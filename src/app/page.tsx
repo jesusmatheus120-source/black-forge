@@ -149,114 +149,220 @@ export default function LandingPage() {
               <span className="block text-branco-cinza">Evolução</span>
             </h1>
 
-            {/* Subtítulo */}
-            <p className="text-aco text-lg max-w-md leading-relaxed">
-              Treinos personalizados com IA para transformar o teu corpo e a tua mente. Sem desculpas.
-            </p>
+{/* Slogan */}
+<div className="mb-5">
+  <p className="text-3xl md:text-4xl font-bold text-white leading-none tracking-tight">
+    Constrói o corpo,
+  </p>
 
-            {/* Botões */}
-            <div className="flex flex-wrap items-center gap-4">
-              <a href="#"
-                className="inline-block px-8 py-4 bg-brasa text-branco-cinza font-black uppercase tracking-widest text-sm hover:brightness-110 transition-all duration-200"
-                style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}>
-                Começar Agora
-              </a>
-              <a href="#"
-                className="inline-flex items-center gap-2 px-6 py-4 text-branco-cinza font-bold uppercase tracking-widest text-sm border border-aco hover:border-dourado hover:text-dourado transition-all duration-200">
-                <PlayIcon />
-                Ver Como Funciona
-              </a>
-            </div>
+  <p className="text-3xl md:text-4xl font-black text-[#D4A72C] leading-none tracking-tight mt-1">
+    Forja a mente.
+  </p>
+</div>
 
-            {/* Três destaques */}
-            <div className="flex flex-col sm:flex-row gap-6 pt-2">
-              {[
-                { titulo: "Treinos Personalizados", desc: "Feitos para ti com IA" },
-                { titulo: "Sem Ginásio", desc: "Treina onde estiveres" },
-                { titulo: "Acompanhamento 24/7", desc: "IA sempre ao teu lado" },
-              ].map((item) => (
-                <div key={item.titulo} className="flex flex-col gap-0.5">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-dourado" />
-                    <span className="text-sm font-bold text-branco-cinza uppercase tracking-wide"
-                      style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}>
-                      {item.titulo}
-                    </span>
-                  </div>
-                  <span className="text-xs text-aco pl-3.5">{item.desc}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+{/* Descrição */}
+<p className="max-w-xl text-lg md:text-xl text-zinc-400 leading-relaxed">
+  Treinos criados por IA para desenvolver{" "}
+  <span className="text-white font-semibold">
+    força física
+  </span>
+  ,{" "}
+  <span className="text-white font-semibold">
+    disciplina mental
+  </span>
+  {" "}e{" "}
+  <span className="text-white font-semibold">
+    evolução contínua
+  </span>.
+</p>
 
-          {/* — COLUNA DIREITA — */}
-          <div className="relative flex flex-col items-end gap-3">
+{/* Botões */}
+<div className="flex flex-wrap items-center gap-4">
+  <a
+    href="#"
+    className="inline-block px-8 py-4 bg-brasa text-branco-cinza font-black uppercase tracking-widest text-sm hover:brightness-110 hover:scale-105 transition-all duration-300"
+    style={{
+      fontFamily: "var(--font-barlow-condensed), sans-serif",
+    }}
+  >
+    CRIAR O MEU PLANO
+  </a>
 
-            {/* Placeholder atleta */}
-            <div className="relative w-full max-w-md mx-auto lg:mx-0 rounded-sm overflow-hidden"
-              style={{
-                height: "420px",
-                background: "linear-gradient(160deg, #1c0a0a 0%, #0E0E10 50%, #111 100%)",
-                border: "1px solid rgba(212,161,42,0.1)",
-              }}>
-              {/* Gradiente decorativo a simular a iluminação dramática do protótipo */}
-              <div className="absolute inset-0"
-                style={{ background: "radial-gradient(ellipse at 60% 30%, rgba(214,40,40,0.18) 0%, transparent 60%)" }} />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-aco text-sm uppercase tracking-widest opacity-40">Imagem do atleta aqui</span>
-              </div>
-              {/* Gradiente no fundo para os cards */}
-              <div className="absolute bottom-0 left-0 right-0 h-24"
-                style={{ background: "linear-gradient(to top, #0E0E10, transparent)" }} />
-            </div>
+  <a
+    href="#"
+    className="inline-flex items-center gap-2 px-6 py-4 text-branco-cinza font-bold uppercase tracking-widest text-sm border border-aco hover:border-dourado hover:text-dourado transition-all duration-300"
+  >
+    <PlayIcon />
+    VER COMO FUNCIONA
+  </a>
+</div>
 
-            {/* Cards flutuantes */}
-            <div className="absolute right-0 top-6 flex flex-col gap-3 w-52">
-              {/* Card 1 */}
-              <div className="px-4 py-3 rounded-sm"
-                style={{ background: "rgba(14,14,16,0.9)", border: "1px solid rgba(212,161,42,0.25)", backdropFilter: "blur(6px)" }}>
-                <p className="text-dourado text-xs font-bold uppercase tracking-wider mb-0.5">Plano 100% Personalizado</p>
-                <p className="text-aco text-xs">Adaptado aos teus objetivos e nível</p>
-              </div>
+{/* Três destaques */}
+<div className="flex flex-col sm:flex-row gap-8 pt-4">
+  {[
+    {
+      titulo: "PLANO COM IA",
+      desc: "Criado para os teus objetivos",
+    },
+    {
+      titulo: "SEM GINÁSIO",
+      desc: "Treina onde estiveres",
+    },
+    {
+      titulo: "EVOLUÇÃO CONTÍNUA",
+      desc: "A IA adapta o teu plano",
+    },
+  ].map((item) => (
+    <div
+      key={item.titulo}
+      className="flex flex-col gap-1 transition-all duration-300 hover:-translate-y-1"
+    >
+      <div className="flex items-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-dourado" />
 
-              {/* Card 2 — destaque vermelho */}
-              <div className="px-4 py-3 rounded-sm"
-                style={{ background: "rgba(214,40,40,0.15)", border: "1px solid rgba(214,40,40,0.4)" }}>
-                <p className="text-branco-cinza text-xs font-bold uppercase tracking-wider mb-0.5">Evolução Contínua</p>
-                <p className="text-aco text-xs">Treinos que evoluem contigo</p>
-              </div>
+        <span
+          className="text-base font-bold text-branco-cinza uppercase tracking-wide"
+          style={{
+            fontFamily:
+              "var(--font-barlow-condensed), sans-serif",
+          }}
+        >
+          {item.titulo}
+        </span>
+      </div>
 
-              {/* Card 3 */}
-              <div className="px-4 py-3 rounded-sm"
-                style={{ background: "rgba(14,14,16,0.9)", border: "1px solid rgba(212,161,42,0.25)", backdropFilter: "blur(6px)" }}>
-                <p className="text-dourado text-xs font-bold uppercase tracking-wider mb-0.5">Assistente IA 24/7</p>
-                <p className="text-aco text-xs">Tira dúvidas, adapta treinos, mantém-te motivado</p>
-              </div>
-            </div>
+      <span className="text-sm text-aco pl-4">
+        {item.desc}
+      </span>
+    </div>
+  ))}
+</div>
 
-            {/* Card atletas transformados */}
-            <div className="flex items-center gap-4 px-5 py-3 rounded-sm w-full max-w-md"
-              style={{ background: "rgba(14,14,16,0.95)", border: "1px solid rgba(212,161,42,0.3)" }}>
-              <div>
-                <p className="text-dourado font-black text-2xl leading-none"
-                  style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}>
-                  +1500
-                </p>
-                <p className="text-branco-cinza text-xs uppercase tracking-widest font-semibold">Atletas Transformados</p>
-              </div>
-              <div className="ml-auto flex flex-col items-end gap-1">
-                <div className="flex gap-0.5 text-dourado text-base">
-                  {'★★★★★'.split('').map((s, i) => <span key={i}>{s}</span>)}
-                </div>
-                <p className="text-aco text-xs">Avaliação média 5.0</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+</div> {/* FECHA A COLUNA ESQUERDA */}
 
-      {/* ===== COMO FUNCIONA ===== */}
-      <section id="como-funciona" className="py-20 px-6 md:px-12 lg:px-16"
+{/* — COLUNA DIREITA — */}
+
+          
+{/* — COLUNA DIREITA — */}
+<div className="relative flex flex-col items-end gap-3 w-full max-w-3xl">
+
+  {/* Imagem do atleta */}
+  <div className="relative w-full">
+
+    <div
+      className="absolute inset-0 -z-10"
+      style={{
+        background:
+          "radial-gradient(circle at center, rgba(214,40,40,0.30) 0%, transparent 70%)",
+      }}
+    />
+
+    <img
+      src="/atleta.png"
+      alt="Atleta Black Forge"
+      className="w-full h-auto object-contain"
+    />
+
+  </div>
+
+  {/* Cards flutuantes */}
+  <div className="absolute right-0 top-6 flex flex-col gap-3 w-52">
+
+    {/* Card 1 */}
+    <div
+      className="px-4 py-3 rounded-sm"
+      style={{
+        background: "rgba(14,14,16,0.9)",
+        border: "1px solid rgba(212,161,42,0.25)",
+        backdropFilter: "blur(6px)",
+      }}
+    >
+      <p className="text-dourado text-xs font-bold uppercase tracking-wider mb-0.5">
+        Plano com IA
+      </p>
+      <p className="text-aco text-xs">
+        Criado para os teus objetivos
+      </p>
+    </div>
+
+    {/* Card 2 */}
+    <div
+      className="px-4 py-3 rounded-sm"
+      style={{
+        background: "rgba(214,40,40,0.15)",
+        border: "1px solid rgba(214,40,40,0.4)",
+      }}
+    >
+      <p className="text-branco-cinza text-xs font-bold uppercase tracking-wider mb-0.5">
+        Evolução Contínua
+      </p>
+      <p className="text-aco text-xs">
+        A IA adapta o teu plano
+      </p>
+    </div>
+
+    {/* Card 3 */}
+    <div
+      className="px-4 py-3 rounded-sm"
+      style={{
+        background: "rgba(14,14,16,0.9)",
+        border: "1px solid rgba(212,161,42,0.25)",
+        backdropFilter: "blur(6px)",
+      }}
+    >
+      <p className="text-dourado text-xs font-bold uppercase tracking-wider mb-0.5">
+        Sem Ginásio
+      </p>
+      <p className="text-aco text-xs">
+        Treina onde estiveres
+      </p>
+    </div>
+  </div>
+
+  {/* Card estatísticas */}
+  <div
+    className="flex items-center gap-4 px-5 py-3 rounded-sm w-full max-w-md"
+    style={{
+      background: "rgba(14,14,16,0.95)",
+      border: "1px solid rgba(212,161,42,0.3)",
+    }}
+  >
+    <div>
+      <p
+        className="text-dourado font-black text-2xl leading-none"
+        style={{
+          fontFamily:
+            "var(--font-barlow-condensed), sans-serif",
+        }}
+      >
+        +1500
+      </p>
+
+      <p className="text-branco-cinza text-xs uppercase tracking-widest font-semibold">
+        Atletas Transformados
+      </p>
+    </div>
+
+    <div className="ml-auto flex flex-col items-end gap-1">
+      <div className="flex gap-0.5 text-dourado text-base">
+        {"★★★★★".split("").map((s, i) => (
+          <span key={i}>{s}</span>
+        ))}
+      </div>
+
+      <p className="text-aco text-xs">
+        Avaliação média 5.0
+      </p>
+    </div>
+  </div>
+
+</div> {/* fecha coluna direita */}
+
+</div> {/* fecha grid principal */}
+</section> {/* fecha HERO */}
+
+{/* ===== COMO FUNCIONA ===== */}
+<section id="como-funciona"
         style={{ background: "#0c0c0e", borderTop: "1px solid rgba(212,161,42,0.1)" }}>
         <div className="max-w-5xl mx-auto">
 
