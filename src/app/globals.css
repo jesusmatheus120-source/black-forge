@@ -10,7 +10,7 @@
 }
 
 :root {
-  --background: #060608;
+  --background: #050507;
   --foreground: #F4F2EC;
 }
 
@@ -29,9 +29,21 @@ body {
   100% { transform: translateY(var(--spark-rise, -160px)) translateX(var(--spark-drift, 12px)) scale(0.2); opacity: 0; }
 }
 
+@keyframes forge-dust {
+  0%   { transform: translateX(0) translateY(0) scale(1); opacity: 0; }
+  15%  { opacity: var(--dust-opacity, 0.25); }
+  85%  { opacity: var(--dust-opacity-mid, 0.08); }
+  100% { transform: translateX(var(--dust-drift, 60px)) translateY(var(--dust-rise, -30px)) scale(1.4); opacity: 0; }
+}
+
+@keyframes forge-ember-pulse {
+  0%, 100% { transform: scale(1); opacity: var(--ember-opacity, 0.06); }
+  50%       { transform: scale(1.15); opacity: var(--ember-opacity-peak, 0.12); }
+}
+
 @keyframes forge-title-glow {
-  0%, 100% { text-shadow: 0 0 50px rgba(214,40,40,0.4), 0 2px 15px rgba(214,40,40,0.25); }
-  50%       { text-shadow: 0 0 80px rgba(214,40,40,0.65), 0 2px 30px rgba(214,40,40,0.4); }
+  0%, 100% { text-shadow: 0 0 60px rgba(214,40,40,0.35), 0 2px 20px rgba(214,40,40,0.2); }
+  50%       { text-shadow: 0 0 100px rgba(214,40,40,0.6), 0 2px 40px rgba(214,40,40,0.35); }
 }
 
 @keyframes forge-shimmer {
@@ -43,7 +55,17 @@ body {
 
 @keyframes forge-stat-pulse {
   0%, 100% { text-shadow: none; }
-  50%       { text-shadow: 0 0 24px rgba(212,161,42,0.5); }
+  50%       { text-shadow: 0 0 28px rgba(212,161,42,0.55); }
+}
+
+@keyframes forge-icon-glow {
+  0%, 100% { filter: drop-shadow(0 0 0px transparent); }
+  50%       { filter: drop-shadow(0 0 6px rgba(212,161,42,0.6)); }
+}
+
+@keyframes forge-card-appear {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 
 /* CTA shimmer */
@@ -80,16 +102,16 @@ body {
   align-items: flex-start;
   gap: 0.875rem;
   padding: 1rem 1.25rem;
-  background: rgba(4, 4, 6, 0.88);
+  background: rgba(3, 3, 5, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .card-forge:hover {
-  transform: translateX(-4px);
-  box-shadow: 6px 0 30px rgba(0, 0, 0, 0.5);
+  transform: translateX(-5px);
 }
 
 .card-forge.gold {
@@ -98,7 +120,14 @@ body {
 
 .card-forge.gold:hover {
   border-left-color: #D4A12A;
-  box-shadow: 6px 0 30px rgba(0,0,0,0.5), -2px 0 16px rgba(212,161,42,0.12);
+  box-shadow:
+    6px 0 40px rgba(0,0,0,0.6),
+    -3px 0 20px rgba(212,161,42,0.14),
+    0 0 0 1px rgba(212,161,42,0.06) inset;
+}
+
+.card-forge.gold:hover .card-icon {
+  animation: forge-icon-glow 1.5s ease-in-out infinite;
 }
 
 .card-forge.red {
@@ -107,19 +136,80 @@ body {
 
 .card-forge.red:hover {
   border-left-color: #D62828;
-  box-shadow: 6px 0 30px rgba(0,0,0,0.5), -2px 0 16px rgba(214,40,40,0.1);
+  box-shadow:
+    6px 0 40px rgba(0,0,0,0.6),
+    -3px 0 20px rgba(214,40,40,0.12),
+    0 0 0 1px rgba(214,40,40,0.05) inset;
 }
 
-/* Method section hover overlay */
+/* Method section */
 .method-card-overlay {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.35s ease;
-  background: linear-gradient(to top, rgba(212,161,42,0.06) 0%, transparent 50%);
+  transition: opacity 0.4s ease;
+  background: linear-gradient(to top, rgba(212,161,42,0.09) 0%, rgba(212,161,42,0.02) 40%, transparent 70%);
   pointer-events: none;
 }
 
 .group:hover .method-card-overlay {
   opacity: 1;
+}
+
+.method-card-number {
+  position: absolute;
+  bottom: 3.5rem;
+  right: 1.25rem;
+  font-size: 7rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: rgba(212,161,42,0.04);
+  pointer-events: none;
+  transition: color 0.4s ease;
+  font-family: var(--font-barlow-condensed), sans-serif;
+}
+
+.group:hover .method-card-number {
+  color: rgba(212,161,42,0.07);
+}
+
+/* Imagem do pilar — escala e filtro no hover */
+.method-card-image {
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease;
+  filter: brightness(0.65) saturate(0.85);
+}
+
+.group:hover .method-card-image {
+  transform: scale(1.06);
+  filter: brightness(0.75) saturate(1);
+}
+
+/* Linha inferior animada */
+.method-card-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(to right, #D4A12A, rgba(212,161,42,0.2));
+  transition: width 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: none;
+}
+
+.group:hover .method-card-line {
+  width: 100%;
+}
+
+/* Barra de título — animação de cor no hover */
+.method-card-bar {
+  height: 2px;
+  width: 2rem;
+  background: #D62828;
+  transition: width 0.4s ease, background-color 0.3s ease;
+}
+
+.group:hover .method-card-bar {
+  width: 3.5rem;
+  background: #D4A12A;
 }

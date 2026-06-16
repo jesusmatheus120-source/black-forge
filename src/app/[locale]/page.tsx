@@ -112,10 +112,10 @@ export default async function LandingPage() {
   ];
 
   const methodPillars = [
-    { key: "p0", image: "/calistenia.jpg",    label: t("method.p0") },
-    { key: "p1", image: "/força.jpg",          label: t("method.p1") },
-    { key: "p2", image: "/Resistência.jpg",    label: t("method.p2") },
-    { key: "p3", image: "/Disciplina.jpg",     label: t("method.p3") },
+    { key: "p0", num: "01", image: "/calistenia.jpg",  label: t("method.p0") },
+    { key: "p1", num: "02", image: "/força.jpg",        label: t("method.p1") },
+    { key: "p2", num: "03", image: "/Resistência.jpg",  label: t("method.p2") },
+    { key: "p3", num: "04", image: "/Disciplina.jpg",   label: t("method.p3") },
   ];
 
   const steps = [
@@ -134,24 +134,24 @@ export default async function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen text-branco-cinza" style={{ background: "#060608", fontFamily: "var(--font-barlow), sans-serif" }}>
+    <div className="min-h-screen text-branco-cinza" style={{ background: "#050507", fontFamily: "var(--font-barlow), sans-serif" }}>
 
       {/* ═══════ NAVEGAÇÃO ═══════ */}
       <nav
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-3"
-        style={{ background: "rgba(6,6,8,0.95)", backdropFilter: "blur(10px)", borderBottom: "1px solid rgba(212,161,42,0.12)" }}
+        style={{ background: "rgba(5,5,7,0.96)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(212,161,42,0.1)" }}
       >
         <a href="/" className="flex items-center gap-2.5 select-none">
           <Image src="/logo.png" alt="Black Forge" width={44} height={44} className="object-contain" />
           <span
             className="font-black uppercase text-branco-cinza text-lg hidden sm:block"
-            style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.2em" }}
+            style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.22em" }}
           >
             BLACK FORGE
           </span>
         </a>
 
-        <ul className="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.15em]" style={{ color: "#3a3a3d" }}>
+        <ul className="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.15em]" style={{ color: "#2e2e32" }}>
           {navLinks.map((link) => (
             <li key={link}>
               <a href="#" className="hover:text-dourado transition-colors duration-200">{link}</a>
@@ -164,7 +164,7 @@ export default async function LandingPage() {
           <a
             href="#"
             className="px-5 py-2 text-xs font-bold uppercase tracking-widest text-dourado transition-all duration-200 hover:bg-dourado hover:text-onix"
-            style={{ border: "1px solid rgba(212,161,42,0.5)", letterSpacing: "0.15em" }}
+            style={{ border: "1px solid rgba(212,161,42,0.4)", letterSpacing: "0.15em" }}
           >
             {t("nav.login")}
           </a>
@@ -180,61 +180,77 @@ export default async function LandingPage() {
       {/* ═══════ HERO ═══════ */}
       <section
         className="relative pt-20 pb-16 px-6 md:px-12 lg:px-16 min-h-screen flex items-center overflow-hidden"
-        style={{ background: "#060608" }}
+        style={{ background: "#050507" }}
       >
 
-        {/* ── L1: Forge floor glow — calor concentrado no chão ── */}
+        {/* ── L1: Forge floor — calor concentrado no chão, mais quente e mais focado ── */}
         <div
           className="absolute bottom-0 left-0 right-0 pointer-events-none"
           style={{
-            height: "45%",
+            height: "55%",
             background: [
-              "radial-gradient(ellipse 65% 100% at 62% 100%, rgba(212,161,42,0.1) 0%, transparent 65%)",
-              "radial-gradient(ellipse 55% 90% at 62% 100%, rgba(214,40,40,0.16) 0%, transparent 55%)",
+              "radial-gradient(ellipse 70% 80% at 62% 100%, rgba(212,161,42,0.07) 0%, transparent 60%)",
+              "radial-gradient(ellipse 50% 70% at 62% 100%, rgba(214,40,40,0.09) 0%, transparent 50%)",
+              "radial-gradient(ellipse 30% 40% at 62% 100%, rgba(255,120,40,0.06) 0%, transparent 40%)",
             ].join(", "),
           }}
         />
 
-        {/* ── L2: Emblema crimson — profundo, atrás do atleta ── */}
-        <div
-          className="absolute pointer-events-none select-none"
-          style={{
-            right: "-8%",
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: "clamp(480px, 75vh, 820px)",
-            height: "clamp(480px, 75vh, 820px)",
-            opacity: 0.1,
-            filter: "sepia(1) saturate(5) hue-rotate(315deg) brightness(0.48) blur(0.5px)",
-          }}
-        >
-          <Image src="/logo.png" alt="" fill sizes="820px" className="object-contain" aria-hidden="true" />
-        </div>
-
-        {/* ── L3: Emblema eco — camada mais recuada, ligeiramente desfasada ── */}
-        <div
-          className="absolute pointer-events-none select-none"
-          style={{
-            right: "-18%",
-            top: "48%",
-            transform: "translateY(-50%) rotate(6deg)",
-            width: "clamp(560px, 90vh, 980px)",
-            height: "clamp(560px, 90vh, 980px)",
-            opacity: 0.038,
-            filter: "sepia(1) saturate(3) hue-rotate(320deg) brightness(0.4) blur(2.5px)",
-          }}
-        >
-          <Image src="/logo.png" alt="" fill sizes="980px" className="object-contain" aria-hidden="true" />
-        </div>
-
-        {/* ── L4: Partículas ── */}
-        <HeroParticles />
-
-        {/* ── L5: Vinheta perimetral ── */}
+        {/* ── L2: Neblina lateral — profundidade industrial ── */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse 110% 110% at 50% 50%, transparent 40%, rgba(4,4,6,0.88) 100%)",
+            background: [
+              "radial-gradient(ellipse 40% 80% at 0% 50%, rgba(214,40,40,0.03) 0%, transparent 70%)",
+              "radial-gradient(ellipse 30% 60% at 100% 30%, rgba(212,161,42,0.025) 0%, transparent 70%)",
+            ].join(", "),
+          }}
+        />
+
+        {/* ── L3: Emblema principal — muito grande, fundido como elemento de cenário ── */}
+        <div
+          className="absolute pointer-events-none select-none"
+          style={{
+            right: "-10%",
+            top: "50%",
+            transform: "translateY(-52%)",
+            width: "clamp(520px, 82vh, 900px)",
+            height: "clamp(520px, 82vh, 900px)",
+            opacity: 0.085,
+            filter: "sepia(1) saturate(4) hue-rotate(320deg) brightness(0.55) blur(0.8px)",
+            mixBlendMode: "luminosity",
+          }}
+        >
+          <Image src="/logo.png" alt="" fill sizes="900px" className="object-contain" aria-hidden="true" />
+        </div>
+
+        {/* ── L4: Emblema eco — camada mais recuada, rotação e escala diferente ── */}
+        <div
+          className="absolute pointer-events-none select-none"
+          style={{
+            right: "-22%",
+            top: "46%",
+            transform: "translateY(-50%) rotate(8deg)",
+            width: "clamp(620px, 100vh, 1080px)",
+            height: "clamp(620px, 100vh, 1080px)",
+            opacity: 0.028,
+            filter: "sepia(1) saturate(2) hue-rotate(325deg) brightness(0.35) blur(3px)",
+          }}
+        >
+          <Image src="/logo.png" alt="" fill sizes="1080px" className="object-contain" aria-hidden="true" />
+        </div>
+
+        {/* ── L5: Partículas ── */}
+        <HeroParticles />
+
+        {/* ── L6: Vinheta perimetral — profundidade cinematográfica ── */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: [
+              "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 35%, rgba(3,3,5,0.75) 80%, rgba(3,3,5,0.96) 100%)",
+              "linear-gradient(to bottom, rgba(3,3,5,0.3) 0%, transparent 12%, transparent 80%, rgba(3,3,5,0.5) 100%)",
+            ].join(", "),
           }}
         />
 
@@ -246,31 +262,37 @@ export default async function LandingPage() {
 
             {/* Tag */}
             <div>
-              <span
-                className="text-dourado text-xs font-bold uppercase"
-                style={{
-                  fontFamily: "var(--font-barlow-condensed), sans-serif",
-                  letterSpacing: "0.32em",
-                }}
-              >
-                ✦ {t("hero.tag")} ✦
-              </span>
-              <div className="mt-2.5 h-px w-12" style={{ background: "linear-gradient(to right, #D4A12A, transparent)" }} />
+              <div className="flex items-center gap-3">
+                <div className="h-px w-6" style={{ background: "rgba(212,161,42,0.5)" }} />
+                <span
+                  className="text-dourado text-xs font-bold uppercase"
+                  style={{
+                    fontFamily: "var(--font-barlow-condensed), sans-serif",
+                    letterSpacing: "0.34em",
+                  }}
+                >
+                  {t("hero.tag")}
+                </span>
+                <div className="h-px flex-1 max-w-8" style={{ background: "linear-gradient(to right, rgba(212,161,42,0.4), transparent)" }} />
+              </div>
             </div>
 
             {/* Título — dominante */}
             <h1
-              className="leading-[0.88] uppercase"
+              className="leading-[0.86] uppercase"
               style={{
                 fontFamily: "var(--font-barlow-condensed), sans-serif",
                 fontWeight: 900,
-                fontSize: "clamp(5rem, 12vw, 10.5rem)",
-                letterSpacing: "0.01em",
+                fontSize: "clamp(5.2rem, 13vw, 11rem)",
+                letterSpacing: "-0.01em",
               }}
             >
               <span
                 className="block"
-                style={{ color: "#F4F2EC", textShadow: "0 2px 50px rgba(212,161,42,0.1)" }}
+                style={{
+                  color: "#F4F2EC",
+                  textShadow: "0 2px 60px rgba(212,161,42,0.08), 0 -1px 0 rgba(255,255,255,0.04)",
+                }}
               >
                 {t("hero.title1")}
               </span>
@@ -279,33 +301,36 @@ export default async function LandingPage() {
               </span>
               <span
                 className="block"
-                style={{ color: "#F4F2EC", textShadow: "0 2px 50px rgba(212,161,42,0.1)" }}
+                style={{
+                  color: "#F4F2EC",
+                  textShadow: "0 2px 60px rgba(212,161,42,0.08), 0 -1px 0 rgba(255,255,255,0.04)",
+                }}
               >
                 {t("hero.title3")}
               </span>
             </h1>
 
-            {/* Slogan — subordinado ao título */}
-            <div>
-              <p className="text-lg md:text-xl font-semibold leading-snug" style={{ color: "#c8c6c0" }}>
+            {/* Slogan */}
+            <div className="flex flex-col gap-1">
+              <p className="text-base md:text-lg font-semibold leading-snug" style={{ color: "#9a9894" }}>
                 {t("hero.slogan1")}
               </p>
               <p
-                className="text-lg md:text-xl font-black leading-snug"
-                style={{ color: "#D4A12A", textShadow: "0 0 24px rgba(212,161,42,0.25)" }}
+                className="text-base md:text-lg font-black leading-snug"
+                style={{ color: "#D4A12A", textShadow: "0 0 30px rgba(212,161,42,0.2)" }}
               >
                 {t("hero.slogan2")}
               </p>
             </div>
 
             {/* Descrição */}
-            <p className="max-w-md text-sm leading-relaxed" style={{ color: "#3d3d40" }}>
+            <p className="max-w-md text-sm leading-relaxed" style={{ color: "#32323a" }}>
               {t("hero.descBase")}{" "}
-              <span style={{ color: "#7a7a7d" }}>{t("hero.descStrength")}</span>
+              <span style={{ color: "#62626a" }}>{t("hero.descStrength")}</span>
               ,{" "}
-              <span style={{ color: "#7a7a7d" }}>{t("hero.descDiscipline")}</span>
+              <span style={{ color: "#62626a" }}>{t("hero.descDiscipline")}</span>
               {" "}{t("hero.descAnd")}{" "}
-              <span style={{ color: "#7a7a7d" }}>{t("hero.descEvolution")}</span>.
+              <span style={{ color: "#62626a" }}>{t("hero.descEvolution")}</span>.
             </p>
 
             {/* CTAs */}
@@ -315,23 +340,21 @@ export default async function LandingPage() {
                 className="cta-primary inline-block px-9 py-4 bg-brasa font-black uppercase text-branco-cinza text-sm transition-all duration-300"
                 style={{
                   fontFamily: "var(--font-barlow-condensed), sans-serif",
-                  letterSpacing: "0.16em",
-                  boxShadow: "0 4px 40px rgba(214,40,40,0.4), 0 1px 0 rgba(255,255,255,0.06) inset",
+                  letterSpacing: "0.18em",
+                  boxShadow: "0 4px 40px rgba(214,40,40,0.35), 0 1px 0 rgba(255,255,255,0.05) inset",
                 }}
               >
                 {t("hero.cta1")}
               </a>
               <a
                 href="#"
-                className="inline-flex items-center gap-2.5 px-6 py-4 font-bold uppercase text-sm transition-all duration-300 hover:text-dourado"
+                className="inline-flex items-center gap-2.5 px-6 py-4 font-bold uppercase text-sm transition-all duration-300 hover:text-dourado hover:border-dourado/40"
                 style={{
-                  color: "#5a5a5d",
-                  border: "1px solid rgba(90,90,93,0.4)",
+                  color: "#48484d",
+                  border: "1px solid rgba(72,72,77,0.4)",
                   fontFamily: "var(--font-barlow-condensed), sans-serif",
                   letterSpacing: "0.14em",
                 }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(212,161,42,0.4)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(90,90,93,0.4)"; }}
               >
                 <PlayIcon />
                 {t("hero.cta2")}
@@ -339,9 +362,9 @@ export default async function LandingPage() {
             </div>
 
             {/* Highlights */}
-            <div className="grid grid-cols-3 gap-4 pt-5" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+            <div className="grid grid-cols-3 gap-4 pt-5" style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}>
               {highlights.map((item) => (
-                <div key={item.titulo} className="flex flex-col gap-1">
+                <div key={item.titulo} className="flex flex-col gap-1.5">
                   <span
                     className="text-xs font-black uppercase"
                     style={{
@@ -352,7 +375,7 @@ export default async function LandingPage() {
                   >
                     {item.titulo}
                   </span>
-                  <span className="text-xs leading-snug" style={{ color: "#3a3a3d" }}>{item.desc}</span>
+                  <span className="text-xs leading-snug" style={{ color: "#2e2e36" }}>{item.desc}</span>
                 </div>
               ))}
             </div>
@@ -362,21 +385,33 @@ export default async function LandingPage() {
           {/* ─ COLUNA DIREITA ─ */}
           <div className="relative w-full flex flex-col gap-4">
 
-            {/* Rim light — luz de forja vinda de baixo */}
+            {/* Halo de calor — luz de forja vinda de baixo do atleta */}
             <div
               className="absolute inset-0 pointer-events-none z-0"
               style={{
                 background: [
-                  "radial-gradient(ellipse 80% 50% at 50% 100%, rgba(212,161,42,0.08) 0%, transparent 60%)",
-                  "radial-gradient(ellipse 60% 50% at 50% 60%, rgba(214,40,40,0.15) 0%, transparent 55%)",
+                  "radial-gradient(ellipse 75% 45% at 50% 100%, rgba(212,161,42,0.07) 0%, transparent 55%)",
+                  "radial-gradient(ellipse 55% 45% at 50% 70%, rgba(214,40,40,0.1) 0%, transparent 50%)",
+                  "radial-gradient(ellipse 35% 25% at 50% 100%, rgba(255,120,40,0.06) 0%, transparent 45%)",
                 ].join(", "),
+              }}
+            />
+
+            {/* Rim light lateral — simula luz quente vinda do lado da forja */}
+            <div
+              className="absolute inset-0 pointer-events-none z-0"
+              style={{
+                background: "radial-gradient(ellipse 20% 80% at 98% 60%, rgba(212,161,42,0.04) 0%, transparent 70%)",
               }}
             />
 
             {/* Fade inferior — integra atleta no fundo */}
             <div
               className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none"
-              style={{ height: "11rem", background: "linear-gradient(to top, #060608 0%, transparent 100%)" }}
+              style={{
+                height: "14rem",
+                background: "linear-gradient(to top, #050507 0%, rgba(5,5,7,0.7) 50%, transparent 100%)",
+              }}
             />
 
             {/* Atleta */}
@@ -387,8 +422,12 @@ export default async function LandingPage() {
               height={1120}
               className="relative z-0 w-full h-auto object-contain"
               style={{
-                marginTop: "-3rem",
-                filter: "drop-shadow(0 0 55px rgba(214,40,40,0.28)) drop-shadow(0 32px 80px rgba(0,0,0,0.98))",
+                marginTop: "-4rem",
+                filter: [
+                  "drop-shadow(0 0 60px rgba(214,40,40,0.22))",
+                  "drop-shadow(0 0 30px rgba(212,161,42,0.08))",
+                  "drop-shadow(0 40px 90px rgba(0,0,0,1))",
+                ].join(" "),
               }}
               priority
             />
@@ -397,7 +436,7 @@ export default async function LandingPage() {
             <div className="absolute left-0 top-10 flex flex-col gap-2.5 z-20" style={{ width: "13.5rem" }}>
 
               <div className="card-forge gold">
-                <span style={{ color: "#D4A12A", flexShrink: 0 }}><IconAI /></span>
+                <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconAI /></span>
                 <div>
                   <p
                     className="text-xs font-black uppercase mb-0.5"
@@ -405,12 +444,12 @@ export default async function LandingPage() {
                   >
                     {t("cards.c0Title")}
                   </p>
-                  <p className="text-xs leading-snug" style={{ color: "#3a3a3d" }}>{t("cards.c0Desc")}</p>
+                  <p className="text-xs leading-snug" style={{ color: "#2e2e36" }}>{t("cards.c0Desc")}</p>
                 </div>
               </div>
 
               <div className="card-forge red">
-                <span style={{ color: "#D62828", flexShrink: 0 }}><IconEvolve /></span>
+                <span className="card-icon" style={{ color: "#D62828", flexShrink: 0 }}><IconEvolve /></span>
                 <div>
                   <p
                     className="text-xs font-black uppercase mb-0.5"
@@ -418,12 +457,12 @@ export default async function LandingPage() {
                   >
                     {t("cards.c1Title")}
                   </p>
-                  <p className="text-xs leading-snug" style={{ color: "#3a3a3d" }}>{t("cards.c1Desc")}</p>
+                  <p className="text-xs leading-snug" style={{ color: "#2e2e36" }}>{t("cards.c1Desc")}</p>
                 </div>
               </div>
 
               <div className="card-forge gold">
-                <span style={{ color: "#D4A12A", flexShrink: 0 }}><IconOutdoor /></span>
+                <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconOutdoor /></span>
                 <div>
                   <p
                     className="text-xs font-black uppercase mb-0.5"
@@ -431,7 +470,7 @@ export default async function LandingPage() {
                   >
                     {t("cards.c2Title")}
                   </p>
-                  <p className="text-xs leading-snug" style={{ color: "#3a3a3d" }}>{t("cards.c2Desc")}</p>
+                  <p className="text-xs leading-snug" style={{ color: "#2e2e36" }}>{t("cards.c2Desc")}</p>
                 </div>
               </div>
 
@@ -441,11 +480,12 @@ export default async function LandingPage() {
             <div
               className="relative z-20 flex items-center gap-4 px-5 py-4 w-full max-w-sm"
               style={{
-                background: "rgba(4,4,6,0.94)",
-                border: "1px solid rgba(212,161,42,0.2)",
-                borderLeft: "2px solid rgba(212,161,42,0.6)",
-                backdropFilter: "blur(16px)",
-                boxShadow: "0 8px 50px rgba(0,0,0,0.7), 0 0 20px rgba(212,161,42,0.04)",
+                background: "rgba(3,3,5,0.96)",
+                border: "1px solid rgba(212,161,42,0.15)",
+                borderLeft: "2px solid rgba(212,161,42,0.55)",
+                borderTop: "1px solid rgba(212,161,42,0.08)",
+                backdropFilter: "blur(20px)",
+                boxShadow: "0 8px 60px rgba(0,0,0,0.8), 0 0 30px rgba(212,161,42,0.03)",
               }}
             >
               <IconFlame />
@@ -456,16 +496,16 @@ export default async function LandingPage() {
                 >
                   +1500
                 </p>
-                <p className="text-xs uppercase tracking-widest font-semibold mt-0.5" style={{ color: "#7a7a7d", letterSpacing: "0.12em" }}>
+                <p className="text-xs uppercase tracking-widest font-semibold mt-0.5" style={{ color: "#52525a", letterSpacing: "0.12em" }}>
                   {t("cards.statsLabel")}
                 </p>
               </div>
-              <div className="w-px self-stretch ml-1" style={{ background: "rgba(212,161,42,0.15)" }} />
+              <div className="w-px self-stretch ml-1" style={{ background: "rgba(212,161,42,0.1)" }} />
               <div className="ml-auto flex flex-col items-end gap-1">
                 <div className="flex gap-px text-dourado" style={{ fontSize: 12, letterSpacing: "0.1em" }}>
                   {"★★★★★".split("").map((s, i) => <span key={i}>{s}</span>)}
                 </div>
-                <p className="text-xs" style={{ color: "#3a3a3d" }}>{t("cards.statsRating")}</p>
+                <p className="text-xs" style={{ color: "#2e2e36" }}>{t("cards.statsRating")}</p>
               </div>
             </div>
 
@@ -476,15 +516,15 @@ export default async function LandingPage() {
       {/* ═══════ COMO FUNCIONA ═══════ */}
       <section
         id="como-funciona"
-        style={{ background: "#080810", borderTop: "1px solid rgba(212,161,42,0.08)", padding: "5rem 1.5rem" }}
+        style={{ background: "#07070a", borderTop: "1px solid rgba(212,161,42,0.07)", padding: "5rem 1.5rem" }}
       >
         <div className="max-w-5xl mx-auto px-6">
 
           <div className="text-center mb-14">
             <div className="flex items-center justify-center gap-4 mb-3">
-              <div className="h-px flex-1 max-w-16" style={{ background: "linear-gradient(to right, transparent, rgba(212,161,42,0.4))" }} />
+              <div className="h-px flex-1 max-w-16" style={{ background: "linear-gradient(to right, transparent, rgba(212,161,42,0.35))" }} />
               <p className="text-dourado text-xs font-bold uppercase tracking-[0.3em]">{t("how.label")}</p>
-              <div className="h-px flex-1 max-w-16" style={{ background: "linear-gradient(to left, transparent, rgba(212,161,42,0.4))" }} />
+              <div className="h-px flex-1 max-w-16" style={{ background: "linear-gradient(to left, transparent, rgba(212,161,42,0.35))" }} />
             </div>
             <h2
               className="text-branco-cinza uppercase leading-none"
@@ -500,7 +540,7 @@ export default async function LandingPage() {
                 <div className="flex flex-col items-center text-center flex-1 px-4">
                   <div
                     className="w-13 h-13 flex items-center justify-center mb-4 text-dourado"
-                    style={{ background: "rgba(212,161,42,0.05)", border: "1px solid rgba(212,161,42,0.15)", width: 52, height: 52 }}
+                    style={{ background: "rgba(212,161,42,0.04)", border: "1px solid rgba(212,161,42,0.12)", width: 52, height: 52 }}
                   >
                     {passo.icon}
                   </div>
@@ -516,7 +556,7 @@ export default async function LandingPage() {
                   >
                     {passo.label}
                   </h3>
-                  <p className="text-xs leading-relaxed" style={{ color: "#3a3a3d" }}>{passo.desc}</p>
+                  <p className="text-xs leading-relaxed" style={{ color: "#2e2e36" }}>{passo.desc}</p>
                 </div>
                 {index < 3 && (
                   <div className="hidden lg:flex items-center self-center mt-[-1.5rem]">
@@ -532,15 +572,15 @@ export default async function LandingPage() {
       {/* ═══════ O MÉTODO ═══════ */}
       <section
         id="o-metodo"
-        style={{ background: "#060608", borderTop: "1px solid rgba(212,161,42,0.08)", padding: "5rem 1.5rem" }}
+        style={{ background: "#050507", borderTop: "1px solid rgba(212,161,42,0.07)", padding: "5rem 1.5rem" }}
       >
         <div className="max-w-7xl mx-auto">
 
           <div className="text-center mb-14">
             <div className="flex items-center justify-center gap-4 mb-3">
-              <div className="h-px flex-1 max-w-16" style={{ background: "linear-gradient(to right, transparent, rgba(212,161,42,0.4))" }} />
+              <div className="h-px flex-1 max-w-16" style={{ background: "linear-gradient(to right, transparent, rgba(212,161,42,0.35))" }} />
               <p className="text-dourado text-xs font-bold uppercase tracking-[0.3em]">{t("method.label")}</p>
-              <div className="h-px flex-1 max-w-16" style={{ background: "linear-gradient(to left, transparent, rgba(212,161,42,0.4))" }} />
+              <div className="h-px flex-1 max-w-16" style={{ background: "linear-gradient(to left, transparent, rgba(212,161,42,0.35))" }} />
             </div>
             <h2
               className="text-branco-cinza uppercase leading-none"
@@ -556,7 +596,7 @@ export default async function LandingPage() {
                 key={pillar.key}
                 href="#"
                 className="group relative block overflow-hidden"
-                style={{ aspectRatio: "3/4", border: "1px solid rgba(255,255,255,0.04)" }}
+                style={{ aspectRatio: "3/4", border: "1px solid rgba(255,255,255,0.03)" }}
               >
                 {/* Imagem */}
                 <Image
@@ -564,14 +604,13 @@ export default async function LandingPage() {
                   alt={pillar.label}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                  style={{ transition: "transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)" }}
+                  className="object-cover method-card-image"
                 />
 
                 {/* Overlay base */}
                 <div
                   className="absolute inset-0"
-                  style={{ background: "linear-gradient(to top, rgba(4,4,6,0.95) 0%, rgba(4,4,6,0.4) 50%, rgba(4,4,6,0.12) 100%)" }}
+                  style={{ background: "linear-gradient(to top, rgba(3,3,5,0.97) 0%, rgba(3,3,5,0.5) 45%, rgba(3,3,5,0.15) 100%)" }}
                 />
 
                 {/* Overlay premium no hover */}
@@ -579,24 +618,31 @@ export default async function LandingPage() {
 
                 {/* Borda dourada no hover */}
                 <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-350 pointer-events-none"
-                  style={{ boxShadow: "inset 0 0 0 1px rgba(212,161,42,0.5)" }}
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none"
+                  style={{ boxShadow: "inset 0 0 0 1px rgba(212,161,42,0.4)" }}
                 />
 
+                {/* Linha inferior dourada animada */}
+                <div className="method-card-line" />
+
+                {/* Número de fundo — elemento decorativo */}
+                <span className="method-card-number">{pillar.num}</span>
+
                 {/* Título */}
-                <div className="absolute bottom-0 left-0 right-0 p-5">
+                <div className="absolute bottom-0 left-0 right-0 p-5 z-10">
                   <h3
                     className="text-branco-cinza uppercase leading-none group-hover:text-dourado transition-colors duration-300"
                     style={{
                       fontFamily: "var(--font-barlow-condensed), sans-serif",
                       fontWeight: 900,
                       fontSize: "clamp(1.5rem, 3vw, 2rem)",
-                      letterSpacing: "0.1em",
+                      letterSpacing: "0.08em",
+                      textShadow: "0 2px 20px rgba(0,0,0,0.8)",
                     }}
                   >
                     {pillar.label}
                   </h3>
-                  <div className="mt-2.5 h-px w-8 bg-brasa transition-all duration-400 group-hover:w-14 group-hover:bg-dourado" />
+                  <div className="method-card-bar mt-2.5" />
                 </div>
               </a>
             ))}
@@ -608,7 +654,7 @@ export default async function LandingPage() {
       {/* ═══════ RODAPÉ ═══════ */}
       <footer
         className="py-7 px-6 md:px-12"
-        style={{ background: "#060608", borderTop: "1px solid rgba(212,161,42,0.1)" }}
+        style={{ background: "#050507", borderTop: "1px solid rgba(212,161,42,0.08)" }}
       >
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
 
@@ -616,7 +662,7 @@ export default async function LandingPage() {
             <Image src="/logo.png" alt="Black Forge" width={26} height={26} className="object-contain" />
             <span
               className="font-black tracking-widest uppercase text-branco-cinza text-sm"
-              style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.2em" }}
+              style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.22em" }}
             >
               Black Forge
             </span>
@@ -626,7 +672,7 @@ export default async function LandingPage() {
             {t("footer.tagline")}
           </p>
 
-          <p className="text-xs tracking-wide" style={{ color: "#2a2a2d" }}>
+          <p className="text-xs tracking-wide" style={{ color: "#22222a" }}>
             © {new Date().getFullYear()} Black Forge
           </p>
         </div>
