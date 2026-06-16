@@ -144,7 +144,7 @@ export default async function LandingPage() {
           </span>
         </a>
 
-        <ul className="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.15em]" style={{ color: "#2e2e32" }}>
+        <ul className="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.15em]" style={{ color: "#a8a8b0" }}>
           {navLinks.map((link) => (
             <li key={link}>
               <a href="#" className="hover:text-dourado transition-colors duration-200">{link}</a>
