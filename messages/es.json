@@ -50,6 +50,14 @@
     "s3Label": "Evoluciona",
     "s3Desc": "La IA ajusta. Tú superas."
   },
+  "method": {
+    "label": "Los Cuatro Pilares",
+    "title": "El Método",
+    "p0": "CALISTENIA",
+    "p1": "FUERZA",
+    "p2": "RESISTENCIA",
+    "p3": "DISCIPLINA"
+  },
   "footer": {
     "tagline": "La disciplina forja resultados."
   }

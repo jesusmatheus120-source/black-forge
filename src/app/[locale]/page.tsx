@@ -69,6 +69,13 @@ export default async function LandingPage() {
     { titulo: t("hero.hl2Title"), desc: t("hero.hl2Desc") },
   ];
 
+  const methodPillars = [
+    { key: "p0", image: "/calistenia.jpg", label: t("method.p0") },
+    { key: "p1", image: "/força.jpg",      label: t("method.p1") },
+    { key: "p2", image: "/Resistência.jpg", label: t("method.p2") },
+    { key: "p3", image: "/Disciplina.jpg", label: t("method.p3") },
+  ];
+
   const steps = [
     { num: "01", label: t("how.s0Label"), desc: t("how.s0Desc"), icon: <IconClipboard /> },
     { num: "02", label: t("how.s1Label"), desc: t("how.s1Desc"), icon: <IconBrain /> },
@@ -298,6 +305,74 @@ export default async function LandingPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ===== O MÉTODO ===== */}
+      <section id="o-metodo"
+        style={{ background: "#0E0E10", borderTop: "1px solid rgba(212,161,42,0.1)", padding: "5rem 1.5rem" }}>
+        <div className="max-w-7xl mx-auto">
+
+          <div className="text-center mb-14">
+            <p className="text-dourado text-sm font-semibold uppercase tracking-[0.25em] mb-3">
+              {t("method.label")}
+            </p>
+            <h2 className="text-branco-cinza uppercase leading-none"
+              style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", fontWeight: 800, fontSize: "clamp(2.5rem, 5vw, 4rem)" }}>
+              {t("method.title")}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {methodPillars.map((pillar) => (
+              <a
+                key={pillar.key}
+                href="#"
+                className="group relative block overflow-hidden"
+                style={{ aspectRatio: "3/4", border: "1px solid rgba(212,161,42,0.12)" }}
+              >
+                {/* Imagem de fundo */}
+                <Image
+                  src={pillar.image}
+                  alt={pillar.label}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                />
+
+                {/* Gradiente escuro */}
+                <div
+                  className="absolute inset-0"
+                  style={{ background: "linear-gradient(to top, rgba(14,14,16,0.92) 0%, rgba(14,14,16,0.35) 55%, rgba(14,14,16,0.1) 100%)" }}
+                />
+
+                {/* Brilho dourado no hover */}
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                  style={{ boxShadow: "inset 0 0 0 2px #D4A12A" }}
+                />
+
+                {/* Título */}
+                <div className="absolute bottom-0 left-0 right-0 p-5">
+                  <h3
+                    className="text-branco-cinza uppercase leading-none group-hover:text-dourado transition-colors duration-300"
+                    style={{
+                      fontFamily: "var(--font-barlow-condensed), sans-serif",
+                      fontWeight: 900,
+                      fontSize: "clamp(1.5rem, 3vw, 2rem)",
+                      letterSpacing: "0.12em",
+                    }}
+                  >
+                    {pillar.label}
+                  </h3>
+                  <div
+                    className="mt-2 h-0.5 w-8 bg-brasa transition-all duration-300 group-hover:w-16 group-hover:bg-dourado"
+                  />
+                </div>
+              </a>
+            ))}
+          </div>
+
         </div>
       </section>
 

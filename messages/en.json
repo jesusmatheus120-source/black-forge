@@ -50,6 +50,14 @@
     "s3Label": "Evolve",
     "s3Desc": "AI adjusts. You conquer."
   },
+  "method": {
+    "label": "The Four Pillars",
+    "title": "The Method",
+    "p0": "CALISTHENICS",
+    "p1": "STRENGTH",
+    "p2": "ENDURANCE",
+    "p3": "DISCIPLINE"
+  },
   "footer": {
     "tagline": "Discipline forges results."
   }
