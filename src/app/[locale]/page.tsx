@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "../../components/LanguageSwitcher";
 import { HeroParticles } from "../../components/HeroParticles";
+import { TestimonialsCarousel } from "../../components/TestimonialsCarousel";
 
 /* ── Ícones ── */
 
@@ -88,14 +89,6 @@ function ArrowRight() {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4A12A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <line x1="5" y1="12" x2="19" y2="12" />
       <polyline points="12 5 19 12 12 19" />
-    </svg>
-  );
-}
-
-function IconFlame() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ color: "#D4A12A" }}>
-      <path d="M12 2c0 0-5 5-5 10a5 5 0 0 0 10 0C17 7 12 2 12 2zm0 14a3 3 0 0 1-3-3c0-2.5 3-6 3-6s3 3.5 3 6a3 3 0 0 1-3 3z" />
     </svg>
   );
 }
@@ -476,38 +469,8 @@ export default async function LandingPage() {
 
             </div>
 
-            {/* Barra de stats */}
-            <div
-              className="relative z-20 flex items-center gap-4 px-5 py-4 w-full max-w-sm"
-              style={{
-                background: "rgba(3,3,5,0.96)",
-                border: "1px solid rgba(212,161,42,0.15)",
-                borderLeft: "2px solid rgba(212,161,42,0.55)",
-                borderTop: "1px solid rgba(212,161,42,0.08)",
-                backdropFilter: "blur(20px)",
-                boxShadow: "0 8px 60px rgba(0,0,0,0.8), 0 0 30px rgba(212,161,42,0.03)",
-              }}
-            >
-              <IconFlame />
-              <div>
-                <p
-                  className="stat-number-pulse font-black text-3xl leading-none"
-                  style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.02em" }}
-                >
-                  +1500
-                </p>
-                <p className="text-xs uppercase tracking-widest font-semibold mt-0.5" style={{ color: "#52525a", letterSpacing: "0.12em" }}>
-                  {t("cards.statsLabel")}
-                </p>
-              </div>
-              <div className="w-px self-stretch ml-1" style={{ background: "rgba(212,161,42,0.1)" }} />
-              <div className="ml-auto flex flex-col items-end gap-1">
-                <div className="flex gap-px text-dourado" style={{ fontSize: 12, letterSpacing: "0.1em" }}>
-                  {"★★★★★".split("").map((s, i) => <span key={i}>{s}</span>)}
-                </div>
-                <p className="text-xs" style={{ color: "#2e2e36" }}>{t("cards.statsRating")}</p>
-              </div>
-            </div>
+            {/* Carrossel de testemunhos */}
+            <TestimonialsCarousel />
 
           </div>
         </div>
