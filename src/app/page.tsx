@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 // Logótipo SVG — morcego geométrico e abstrato em dourado
 function BatLogo({ size = 40 }: { size?: number }) {
   return (
@@ -95,7 +97,7 @@ export default function LandingPage() {
 
         {/* Logótipo */}
         <a href="#" className="flex items-center gap-3 select-none">
-          <BatLogo size={42} />
+          <Image src="/logo.png" alt="Black Forge" width={80} height={80} className="object-contain" />
           <span className="font-black tracking-widest uppercase text-branco-cinza text-xl"
             style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.18em" }}>
             BLACK FORGE
@@ -241,32 +243,29 @@ export default function LandingPage() {
 </div> {/* FECHA A COLUNA ESQUERDA */}
 
 {/* — COLUNA DIREITA — */}
+<div className="relative flex flex-col gap-3 w-full">
 
-          
-{/* — COLUNA DIREITA — */}
-<div className="relative flex flex-col items-end gap-3 w-full max-w-3xl">
+  {/* Gradiente de fundo — efeito de chama por trás do atleta */}
+  <div
+    className="absolute inset-0 -z-10 pointer-events-none"
+    style={{
+      background:
+        "radial-gradient(circle at 50% 60%, rgba(214,40,40,0.35) 0%, transparent 65%)",
+    }}
+  />
 
-  {/* Imagem do atleta */}
-  <div className="relative w-full">
-
-    <div
-      className="absolute inset-0 -z-10"
-      style={{
-        background:
-          "radial-gradient(circle at center, rgba(214,40,40,0.30) 0%, transparent 70%)",
-      }}
-    />
-
-    <img
-      src="/atleta.png"
-      alt="Atleta Black Forge"
-      className="w-full h-auto object-contain"
-    />
-
-  </div>
+  {/* Imagem do atleta — sem moldura, integrada diretamente no fundo */}
+  <Image
+    src="/atleta.png"
+    alt="Atleta Black Forge"
+    width={700}
+    height={900}
+    className="w-full h-auto object-contain"
+    priority
+  />
 
   {/* Cards flutuantes */}
-  <div className="absolute right-0 top-6 flex flex-col gap-3 w-52">
+  <div className="absolute left-0 top-6 flex flex-col gap-3 w-52">
 
     {/* Card 1 */}
     <div
@@ -422,7 +421,7 @@ export default function LandingPage() {
 
           {/* Logótipo pequeno */}
           <div className="flex items-center gap-2.5">
-            <BatLogo size={28} />
+            <Image src="/logo.png" alt="Black Forge" width={28} height={28} className="object-contain" />
             <span className="font-black tracking-widest uppercase text-branco-cinza text-base"
               style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.18em" }}>
               Black Forge
