@@ -16,7 +16,7 @@ function PlayIcon() {
 
 function IconAI() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
       <rect x="3" y="3" width="18" height="18" rx="3" />
       <path d="M9 9h1m5 0h1M9 15h1m5 0h1" />
       <path d="M12 7v2m0 8v-2" />
@@ -27,7 +27,7 @@ function IconAI() {
 
 function IconEvolve() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
       <polyline points="17 6 23 6 23 12" />
     </svg>
@@ -36,7 +36,7 @@ function IconEvolve() {
 
 function IconOutdoor() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="10" r="3" />
       <path d="M12 2a8 8 0 0 1 8 8c0 5-8 13-8 13S4 15 4 10a8 8 0 0 1 8-8z" />
     </svg>
@@ -45,7 +45,7 @@ function IconOutdoor() {
 
 function IconClipboard() {
   return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="8" y="2" width="8" height="4" rx="1" />
       <path d="M5 4h2a1 1 0 0 1 1 1v1H4V5a1 1 0 0 1 1-1z" />
       <rect x="3" y="6" width="18" height="15" rx="2" />
@@ -57,7 +57,7 @@ function IconClipboard() {
 
 function IconBrain() {
   return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 4a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4 4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" />
       <path d="M8 13v3a4 4 0 0 0 8 0v-3" />
       <line x1="12" y1="16" x2="12" y2="20" />
@@ -67,7 +67,7 @@ function IconBrain() {
 
 function IconDumbbell() {
   return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M6.5 6.5h11M6.5 17.5h11" />
       <path d="M3 9.5h3v5H3zM18 9.5h3v5h-3z" />
       <line x1="6.5" y1="12" x2="17.5" y2="12" />
@@ -77,7 +77,7 @@ function IconDumbbell() {
 
 function IconTrendUp() {
   return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
       <polyline points="16 7 22 7 22 13" />
     </svg>
@@ -270,13 +270,14 @@ export default async function LandingPage() {
               </div>
             </div>
 
-            {/* Título — dominante */}
-            <h1
+            {/* Assinatura de marca — DISCIPLINA / SUPERAÇÃO / EVOLUÇÃO (reduzido ~20%) */}
+            <div
               className="leading-[0.86] uppercase"
+              aria-hidden="true"
               style={{
                 fontFamily: "var(--font-barlow-condensed), sans-serif",
                 fontWeight: 900,
-                fontSize: "clamp(5.2rem, 13vw, 11rem)",
+                fontSize: "clamp(4.2rem, 10vw, 8.8rem)",
                 letterSpacing: "-0.01em",
               }}
             >
@@ -301,11 +302,26 @@ export default async function LandingPage() {
               >
                 {t("hero.title3")}
               </span>
+            </div>
+
+            {/* H1 — proposta de valor (principal elemento informativo) */}
+            <h1
+              className="max-w-xl"
+              style={{
+                fontFamily: "var(--font-barlow-condensed), sans-serif",
+                fontWeight: 700,
+                fontSize: "clamp(1.5rem, 2.6vw, 2.1rem)",
+                lineHeight: 1.12,
+                color: "#F4F2EC",
+                letterSpacing: "0.005em",
+              }}
+            >
+              {t("hero.valueProp")}
             </h1>
 
             {/* Slogan */}
             <div className="flex flex-col gap-1">
-              <p className="text-base md:text-lg font-semibold leading-snug" style={{ color: "#9a9894" }}>
+              <p className="text-base md:text-lg font-semibold leading-snug" style={{ color: "#b8b6b0" }}>
                 {t("hero.slogan1")}
               </p>
               <p
@@ -317,13 +333,13 @@ export default async function LandingPage() {
             </div>
 
             {/* Descrição */}
-            <p className="max-w-md text-sm leading-relaxed" style={{ color: "#32323a" }}>
+            <p className="max-w-md text-sm leading-relaxed" style={{ color: "#9a9aa2" }}>
               {t("hero.descBase")}{" "}
-              <span style={{ color: "#62626a" }}>{t("hero.descStrength")}</span>
+              <span style={{ color: "#d6d4cd" }}>{t("hero.descStrength")}</span>
               ,{" "}
-              <span style={{ color: "#62626a" }}>{t("hero.descDiscipline")}</span>
+              <span style={{ color: "#d6d4cd" }}>{t("hero.descDiscipline")}</span>
               {" "}{t("hero.descAnd")}{" "}
-              <span style={{ color: "#62626a" }}>{t("hero.descEvolution")}</span>.
+              <span style={{ color: "#d6d4cd" }}>{t("hero.descEvolution")}</span>.
             </p>
 
             {/* CTAs */}
@@ -341,10 +357,10 @@ export default async function LandingPage() {
               </a>
               <a
                 href="#"
-                className="inline-flex items-center gap-2.5 px-6 py-4 font-bold uppercase text-sm transition-all duration-300 hover:text-dourado hover:border-dourado/40"
+                className="cta-secondary inline-flex items-center gap-2.5 px-6 py-4 font-bold uppercase text-sm"
                 style={{
-                  color: "#48484d",
-                  border: "1px solid rgba(72,72,77,0.4)",
+                  color: "#D4A12A",
+                  border: "1px solid rgba(212,161,42,0.5)",
                   fontFamily: "var(--font-barlow-condensed), sans-serif",
                   letterSpacing: "0.14em",
                 }}
@@ -368,7 +384,7 @@ export default async function LandingPage() {
                   >
                     {item.titulo}
                   </span>
-                  <span className="text-xs leading-snug" style={{ color: "#2e2e36" }}>{item.desc}</span>
+                  <span className="text-xs leading-snug" style={{ color: "#8e8e96" }}>{item.desc}</span>
                 </div>
               ))}
             </div>
@@ -437,7 +453,7 @@ export default async function LandingPage() {
                   >
                     {t("cards.c0Title")}
                   </p>
-                  <p className="text-xs leading-snug" style={{ color: "#2e2e36" }}>{t("cards.c0Desc")}</p>
+                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c0Desc")}</p>
                 </div>
               </div>
 
@@ -450,7 +466,7 @@ export default async function LandingPage() {
                   >
                     {t("cards.c1Title")}
                   </p>
-                  <p className="text-xs leading-snug" style={{ color: "#2e2e36" }}>{t("cards.c1Desc")}</p>
+                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c1Desc")}</p>
                 </div>
               </div>
 
@@ -463,14 +479,14 @@ export default async function LandingPage() {
                   >
                     {t("cards.c2Title")}
                   </p>
-                  <p className="text-xs leading-snug" style={{ color: "#2e2e36" }}>{t("cards.c2Desc")}</p>
+                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c2Desc")}</p>
                 </div>
               </div>
 
             </div>
 
-            {/* Carrossel de testemunhos — canto superior direito, sobre o atleta */}
-            <div className="hidden lg:block absolute right-0 top-8 z-20" style={{ width: "13rem" }}>
+            {/* Carrossel de testemunhos — canto inferior direito, não cobre rosto/peito/braços */}
+            <div className="hidden lg:block absolute right-0 bottom-8 z-20" style={{ width: "13.5rem" }}>
               <TestimonialsCarousel />
             </div>
 
@@ -521,10 +537,10 @@ export default async function LandingPage() {
                   >
                     {passo.label}
                   </h3>
-                  <p className="text-xs leading-relaxed" style={{ color: "#2e2e36" }}>{passo.desc}</p>
+                  <p className="text-xs leading-relaxed" style={{ color: "#a0a0a8" }}>{passo.desc}</p>
                 </div>
                 {index < 3 && (
-                  <div className="hidden lg:flex items-center self-center mt-[-1.5rem]">
+                  <div className="hidden lg:flex items-center self-start" style={{ marginTop: 16 }}>
                     <ArrowRight />
                   </div>
                 )}

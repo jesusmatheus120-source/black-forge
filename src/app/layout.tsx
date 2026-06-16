@@ -4,13 +4,13 @@ import "./globals.css";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "600", "700", "800", "900"],
 });
 
 const barlow = Barlow({
   variable: "--font-barlow",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
 });
 

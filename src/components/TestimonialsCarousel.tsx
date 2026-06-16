@@ -124,7 +124,7 @@ export function TestimonialsCarousel() {
             fontFamily: "var(--font-barlow), sans-serif",
             fontSize: "0.775rem",
             lineHeight: 1.65,
-            color: "#cac8c2",
+            color: "#e2e0da",
             marginBottom: "0.875rem",
             fontStyle: "italic",
             fontWeight: 500,
@@ -141,7 +141,7 @@ export function TestimonialsCarousel() {
               fontFamily: "var(--font-barlow-condensed), sans-serif",
               fontSize: "0.68rem",
               fontWeight: 700,
-              color: "#7a7876",
+              color: "#D4A12A",
               letterSpacing: "0.1em",
               textTransform: "uppercase",
             }}
@@ -151,7 +151,7 @@ export function TestimonialsCarousel() {
           <span
             style={{
               fontSize: "0.62rem",
-              color: "#2e2e38",
+              color: "#8e8e96",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
             }}
@@ -190,7 +190,7 @@ export function TestimonialsCarousel() {
           className="pt-3"
           style={{
             fontSize: "0.58rem",
-            color: "#28282e",
+            color: "#6a6a72",
             letterSpacing: "0.12em",
             fontFamily: "var(--font-barlow-condensed), sans-serif",
             fontWeight: 700,
