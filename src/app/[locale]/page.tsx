@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "../../components/LanguageSwitcher";
+import { HeroParticles } from "../../components/HeroParticles";
 
 function PlayIcon() {
   return (
@@ -131,72 +132,189 @@ export default async function LandingPage() {
       </nav>
 
       {/* ===== HERO ===== */}
-      <section className="pt-24 pb-16 px-6 md:px-12 lg:px-16 min-h-screen flex items-center"
-        style={{ background: "linear-gradient(135deg, #0E0E10 60%, #1a0a0a 100%)" }}>
-        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+      <section
+        className="relative pt-24 pb-20 px-6 md:px-12 lg:px-16 min-h-screen flex items-center overflow-hidden"
+        style={{ background: "#0E0E10" }}
+      >
+
+        {/* ── Camada 1: Gradiente base quente ── */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: "linear-gradient(160deg, #0E0E10 0%, #150606 55%, #0c0c0e 100%)",
+          }}
+        />
+
+        {/* ── Camada 2: Forge glow — calor de baixo ── */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: [
+              "radial-gradient(ellipse 80% 50% at 65% 90%, rgba(214,40,40,0.22) 0%, transparent 70%)",
+              "radial-gradient(ellipse 60% 40% at 65% 80%, rgba(212,161,42,0.14) 0%, transparent 65%)",
+              "radial-gradient(ellipse 40% 30% at 20% 100%, rgba(212,161,42,0.08) 0%, transparent 60%)",
+            ].join(", "),
+          }}
+        />
+
+        {/* ── Camada 3: Logo watermark enorme ── */}
+        <div
+          className="absolute pointer-events-none select-none hero-logo-watermark"
+          style={{
+            right: "-5%",
+            top: "50%",
+            transform: "translateY(-50%)",
+            width: "55%",
+            maxWidth: 700,
+            aspectRatio: "1",
+            opacity: 0.048,
+            filter: "blur(1px) grayscale(30%)",
+          }}
+        >
+          <Image
+            src="/logo.png"
+            alt=""
+            fill
+            sizes="700px"
+            className="object-contain"
+            aria-hidden="true"
+          />
+        </div>
+
+        {/* ── Camada 4: Partículas ── */}
+        <HeroParticles />
+
+        {/* ── Camada 5: Vinheta nos cantos ── */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 55%, rgba(14,14,16,0.7) 100%)",
+          }}
+        />
+
+        {/* ── Conteúdo ── */}
+        <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
 
           {/* — COLUNA ESQUERDA — */}
           <div className="flex flex-col gap-6">
 
-            <div className="flex items-center gap-2 text-dourado text-sm font-semibold tracking-[0.2em] uppercase">
-              <span>★</span>
-              <span>{t("hero.tag")}</span>
-              <span>★</span>
+            {/* Tag */}
+            <div className="inline-flex items-center gap-3 self-start">
+              <span
+                className="text-dourado text-xs font-bold tracking-[0.3em] uppercase"
+                style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
+              >
+                ✦ {t("hero.tag")} ✦
+              </span>
             </div>
+            <div
+              className="h-px w-16"
+              style={{ background: "linear-gradient(to right, #D4A12A, transparent)" }}
+            />
 
-            <h1 className="leading-none uppercase"
-              style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", fontWeight: 900, fontSize: "clamp(4rem, 10vw, 8rem)" }}>
-              <span className="block text-branco-cinza">{t("hero.title1")}</span>
-              <span className="block text-brasa">{t("hero.title2")}</span>
-              <span className="block text-branco-cinza">{t("hero.title3")}</span>
+            {/* Título principal */}
+            <h1
+              className="leading-[0.9] uppercase"
+              style={{
+                fontFamily: "var(--font-barlow-condensed), sans-serif",
+                fontWeight: 900,
+                fontSize: "clamp(4.5rem, 11vw, 9rem)",
+                letterSpacing: "0.02em",
+              }}
+            >
+              <span
+                className="block text-branco-cinza"
+                style={{ textShadow: "0 2px 40px rgba(212,161,42,0.12)" }}
+              >
+                {t("hero.title1")}
+              </span>
+              <span
+                className="block hero-title-brasa"
+                style={{ color: "#D62828" }}
+              >
+                {t("hero.title2")}
+              </span>
+              <span
+                className="block text-branco-cinza"
+                style={{ textShadow: "0 2px 40px rgba(212,161,42,0.12)" }}
+              >
+                {t("hero.title3")}
+              </span>
             </h1>
 
-            <div className="mb-5">
-              <p className="text-3xl md:text-4xl font-bold text-white leading-none tracking-tight">
+            {/* Slogan */}
+            <div className="mt-1">
+              <p className="text-2xl md:text-3xl font-bold text-branco-cinza leading-snug tracking-tight">
                 {t("hero.slogan1")}
               </p>
-              <p className="text-3xl md:text-4xl font-black text-[#D4A72C] leading-none tracking-tight mt-1">
+              <p className="text-2xl md:text-3xl font-black leading-snug tracking-tight"
+                style={{ color: "#D4A12A", textShadow: "0 0 30px rgba(212,161,42,0.3)" }}>
                 {t("hero.slogan2")}
               </p>
             </div>
 
-            <p className="max-w-xl text-lg md:text-xl text-zinc-400 leading-relaxed">
+            {/* Descrição */}
+            <p className="max-w-lg text-base md:text-lg leading-relaxed" style={{ color: "#6b6b6e" }}>
               {t("hero.descBase")}{" "}
-              <span className="text-white font-semibold">{t("hero.descStrength")}</span>
+              <span className="text-branco-cinza font-semibold">{t("hero.descStrength")}</span>
               ,{" "}
-              <span className="text-white font-semibold">{t("hero.descDiscipline")}</span>
+              <span className="text-branco-cinza font-semibold">{t("hero.descDiscipline")}</span>
               {" "}{t("hero.descAnd")}{" "}
-              <span className="text-white font-semibold">{t("hero.descEvolution")}</span>.
+              <span className="text-branco-cinza font-semibold">{t("hero.descEvolution")}</span>.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            {/* CTAs */}
+            <div className="flex flex-wrap items-center gap-4 mt-2">
               <a
                 href="#"
-                className="inline-block px-8 py-4 bg-brasa text-branco-cinza font-black uppercase tracking-widest text-sm hover:brightness-110 hover:scale-105 transition-all duration-300"
-                style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
+                className="cta-primary inline-block px-9 py-4 bg-brasa text-branco-cinza font-black uppercase tracking-widest text-sm transition-all duration-300"
+                style={{
+                  fontFamily: "var(--font-barlow-condensed), sans-serif",
+                  letterSpacing: "0.15em",
+                  boxShadow: "0 4px 30px rgba(214,40,40,0.35)",
+                }}
+                onMouseEnter={undefined}
               >
                 {t("hero.cta1")}
               </a>
               <a
                 href="#"
-                className="inline-flex items-center gap-2 px-6 py-4 text-branco-cinza font-bold uppercase tracking-widest text-sm border border-aco hover:border-dourado hover:text-dourado transition-all duration-300"
+                className="inline-flex items-center gap-2 px-6 py-4 font-bold uppercase tracking-widest text-sm transition-all duration-300 hover:border-dourado hover:text-dourado"
+                style={{
+                  color: "#F4F2EC",
+                  border: "1px solid rgba(74,74,77,0.6)",
+                  fontFamily: "var(--font-barlow-condensed), sans-serif",
+                }}
               >
                 <PlayIcon />
                 {t("hero.cta2")}
               </a>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-8 pt-4">
-              {highlights.map((item) => (
-                <div key={item.titulo} className="flex flex-col gap-1 transition-all duration-300 hover:-translate-y-1">
+            {/* Highlights */}
+            <div
+              className="flex flex-col sm:flex-row gap-6 pt-4 mt-2"
+              style={{ borderTop: "1px solid rgba(212,161,42,0.12)" }}
+            >
+              {highlights.map((item, idx) => (
+                <div
+                  key={item.titulo}
+                  className="flex flex-col gap-1.5 transition-all duration-300 hover:-translate-y-0.5"
+                  style={{ animationDelay: `${idx * 0.1}s` }}
+                >
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-dourado" />
-                    <span className="text-base font-bold text-branco-cinza uppercase tracking-wide"
-                      style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}>
+                    <span
+                      className="w-1.5 h-1.5 rounded-full"
+                      style={{ background: "#D4A12A", boxShadow: "0 0 6px rgba(212,161,42,0.6)" }}
+                    />
+                    <span
+                      className="text-sm font-bold text-branco-cinza uppercase tracking-wider"
+                      style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
+                    >
                       {item.titulo}
                     </span>
                   </div>
-                  <span className="text-sm text-aco pl-4">{item.desc}</span>
+                  <span className="text-xs pl-3.5" style={{ color: "#4A4A4D" }}>{item.desc}</span>
                 </div>
               ))}
             </div>
@@ -204,60 +322,123 @@ export default async function LandingPage() {
           </div>
 
           {/* — COLUNA DIREITA — */}
-          <div className="relative flex flex-col gap-3 w-full">
+          <div className="relative flex flex-col gap-4 w-full">
 
+            {/* Glow de fundo do atleta */}
             <div
-              className="absolute inset-0 -z-10 pointer-events-none"
+              className="absolute inset-0 pointer-events-none"
               style={{
-                background: "radial-gradient(circle at 50% 60%, rgba(214,40,40,0.35) 0%, transparent 65%)",
+                background: [
+                  "radial-gradient(ellipse 75% 60% at 50% 55%, rgba(214,40,40,0.28) 0%, transparent 60%)",
+                  "radial-gradient(ellipse 50% 30% at 50% 95%, rgba(212,161,42,0.2) 0%, transparent 60%)",
+                ].join(", "),
               }}
             />
 
+            {/* Fade inferior (integra o atleta no fundo) */}
+            <div
+              className="absolute bottom-0 left-0 right-0 h-28 pointer-events-none z-10"
+              style={{ background: "linear-gradient(to top, #0E0E10 0%, transparent 100%)" }}
+            />
+
+            {/* Atleta */}
             <Image
               src="/atleta.png"
               alt="Atleta Black Forge"
-              width={700}
-              height={900}
-              className="w-full h-auto object-contain"
+              width={780}
+              height={980}
+              className="relative z-0 w-full h-auto object-contain"
+              style={{ filter: "drop-shadow(0 0 40px rgba(214,40,40,0.25)) drop-shadow(0 20px 60px rgba(0,0,0,0.8))" }}
               priority
             />
 
-            <div className="absolute left-0 top-6 flex flex-col gap-3 w-52">
-              <div className="px-4 py-3 rounded-sm"
-                style={{ background: "rgba(14,14,16,0.9)", border: "1px solid rgba(212,161,42,0.25)", backdropFilter: "blur(6px)" }}>
-                <p className="text-dourado text-xs font-bold uppercase tracking-wider mb-0.5">{t("cards.c0Title")}</p>
-                <p className="text-aco text-xs">{t("cards.c0Desc")}</p>
+            {/* Cards laterais — coluna esquerda da coluna direita */}
+            <div className="absolute left-0 top-8 flex flex-col gap-3 w-52 z-20">
+
+              <div
+                className="card-premium px-5 py-4 rounded-sm"
+                style={{
+                  background: "rgba(14,14,16,0.88)",
+                  border: "1px solid rgba(212,161,42,0.28)",
+                  backdropFilter: "blur(14px)",
+                  animationDelay: "0.1s",
+                }}
+              >
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span style={{ color: "#D4A12A", fontSize: 14 }}>⬡</span>
+                  <p className="text-dourado text-xs font-bold uppercase tracking-wider">{t("cards.c0Title")}</p>
+                </div>
+                <p className="text-xs leading-relaxed" style={{ color: "#4A4A4D" }}>{t("cards.c0Desc")}</p>
               </div>
-              <div className="px-4 py-3 rounded-sm"
-                style={{ background: "rgba(214,40,40,0.15)", border: "1px solid rgba(214,40,40,0.4)", backdropFilter: "blur(6px)" }}>
-                <p className="text-branco-cinza text-xs font-bold uppercase tracking-wider mb-0.5">{t("cards.c1Title")}</p>
-                <p className="text-aco text-xs">{t("cards.c1Desc")}</p>
+
+              <div
+                className="card-premium px-5 py-4 rounded-sm"
+                style={{
+                  background: "rgba(214,40,40,0.1)",
+                  border: "1px solid rgba(214,40,40,0.35)",
+                  backdropFilter: "blur(14px)",
+                  animationDelay: "0.2s",
+                }}
+              >
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span style={{ color: "#D62828", fontSize: 14 }}>↑</span>
+                  <p className="text-branco-cinza text-xs font-bold uppercase tracking-wider">{t("cards.c1Title")}</p>
+                </div>
+                <p className="text-xs leading-relaxed" style={{ color: "#4A4A4D" }}>{t("cards.c1Desc")}</p>
               </div>
-              <div className="px-4 py-3 rounded-sm"
-                style={{ background: "rgba(14,14,16,0.9)", border: "1px solid rgba(212,161,42,0.25)", backdropFilter: "blur(6px)" }}>
-                <p className="text-dourado text-xs font-bold uppercase tracking-wider mb-0.5">{t("cards.c2Title")}</p>
-                <p className="text-aco text-xs">{t("cards.c2Desc")}</p>
+
+              <div
+                className="card-premium px-5 py-4 rounded-sm"
+                style={{
+                  background: "rgba(14,14,16,0.88)",
+                  border: "1px solid rgba(212,161,42,0.28)",
+                  backdropFilter: "blur(14px)",
+                  animationDelay: "0.3s",
+                }}
+              >
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span style={{ color: "#D4A12A", fontSize: 14 }}>◈</span>
+                  <p className="text-dourado text-xs font-bold uppercase tracking-wider">{t("cards.c2Title")}</p>
+                </div>
+                <p className="text-xs leading-relaxed" style={{ color: "#4A4A4D" }}>{t("cards.c2Desc")}</p>
               </div>
+
             </div>
 
+            {/* Barra de stats */}
             <div
-              className="flex items-center gap-4 px-5 py-3 rounded-sm w-full max-w-md"
-              style={{ background: "rgba(14,14,16,0.95)", border: "1px solid rgba(212,161,42,0.3)" }}
+              className="relative z-20 flex items-center gap-5 px-6 py-4 rounded-sm w-full max-w-md"
+              style={{
+                background: "rgba(14,14,16,0.92)",
+                border: "1px solid rgba(212,161,42,0.32)",
+                backdropFilter: "blur(14px)",
+                boxShadow: "0 4px 40px rgba(0,0,0,0.6), 0 0 20px rgba(212,161,42,0.06)",
+              }}
             >
               <div>
-                <p className="text-dourado font-black text-2xl leading-none"
-                  style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}>
+                <p
+                  className="stat-number-pulse font-black text-3xl leading-none"
+                  style={{
+                    fontFamily: "var(--font-barlow-condensed), sans-serif",
+                    color: "#D4A12A",
+                    letterSpacing: "0.02em",
+                  }}
+                >
                   +1500
                 </p>
-                <p className="text-branco-cinza text-xs uppercase tracking-widest font-semibold">
+                <p className="text-branco-cinza text-xs uppercase tracking-widest font-semibold mt-0.5">
                   {t("cards.statsLabel")}
                 </p>
               </div>
+              <div
+                className="w-px self-stretch mx-1"
+                style={{ background: "rgba(212,161,42,0.2)" }}
+              />
               <div className="ml-auto flex flex-col items-end gap-1">
-                <div className="flex gap-0.5 text-dourado text-base">
+                <div className="flex gap-0.5 text-dourado text-sm" style={{ letterSpacing: "0.08em" }}>
                   {"★★★★★".split("").map((s, i) => <span key={i}>{s}</span>)}
                 </div>
-                <p className="text-aco text-xs">{t("cards.statsRating")}</p>
+                <p className="text-xs tracking-wide" style={{ color: "#4A4A4D" }}>{t("cards.statsRating")}</p>
               </div>
             </div>
 
