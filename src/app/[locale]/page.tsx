@@ -469,8 +469,10 @@ export default async function LandingPage() {
 
             </div>
 
-            {/* Carrossel de testemunhos */}
-            <TestimonialsCarousel />
+            {/* Carrossel de testemunhos — canto superior direito, sobre o atleta */}
+            <div className="hidden lg:block absolute right-0 top-8 z-20" style={{ width: "13rem" }}>
+              <TestimonialsCarousel />
+            </div>
 
           </div>
         </div>

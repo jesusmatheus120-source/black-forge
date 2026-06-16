@@ -69,15 +69,15 @@ export function TestimonialsCarousel() {
 
   return (
     <div
-      className="relative z-20 w-full max-w-sm overflow-hidden"
+      className="w-full overflow-hidden"
       style={{
-        background: "rgba(3,3,5,0.94)",
-        border: "1px solid rgba(212,161,42,0.11)",
-        borderLeft: "2px solid rgba(212,161,42,0.5)",
-        borderTop: "1px solid rgba(212,161,42,0.06)",
-        backdropFilter: "blur(24px)",
-        WebkitBackdropFilter: "blur(24px)",
-        boxShadow: "0 12px 60px rgba(0,0,0,0.85), 0 0 40px rgba(212,161,42,0.025)",
+        background: "rgba(3,3,5,0.56)",
+        border: "1px solid rgba(212,161,42,0.1)",
+        borderLeft: "2px solid rgba(212,161,42,0.42)",
+        borderTop: "1px solid rgba(255,255,255,0.04)",
+        backdropFilter: "blur(18px)",
+        WebkitBackdropFilter: "blur(18px)",
+        boxShadow: "0 8px 50px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.03)",
       }}
     >
       {/* Aspas decorativas de fundo */}
