@@ -172,7 +172,7 @@ export default async function LandingPage() {
 
       {/* ═══════ HERO ═══════ */}
       <section
-        className="relative pt-20 pb-16 px-6 md:px-12 lg:px-16 min-h-screen flex items-center overflow-hidden"
+        className="relative pt-20 pb-10 px-6 md:px-12 lg:px-16 min-h-screen flex items-center overflow-hidden"
         style={{ background: "#050507" }}
       >
 
@@ -251,7 +251,7 @@ export default async function LandingPage() {
         <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-4 items-center">
 
           {/* ─ COLUNA ESQUERDA ─ */}
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-4">
 
             {/* Tag */}
             <div>
@@ -272,12 +272,12 @@ export default async function LandingPage() {
 
             {/* Assinatura de marca — DISCIPLINA / SUPERAÇÃO / EVOLUÇÃO (reduzido ~20%) */}
             <div
-              className="leading-[0.86] uppercase"
+              className="leading-[0.82] uppercase"
               aria-hidden="true"
               style={{
                 fontFamily: "var(--font-barlow-condensed), sans-serif",
                 fontWeight: 900,
-                fontSize: "clamp(4.2rem, 10vw, 8.8rem)",
+                fontSize: "clamp(3.6rem, min(9vw, 14vh), 7.6rem)",
                 letterSpacing: "-0.01em",
               }}
             >
@@ -346,7 +346,7 @@ export default async function LandingPage() {
             <div className="flex flex-wrap items-center gap-4 mt-1">
               <a
                 href="#"
-                className="cta-primary inline-block px-9 py-4 bg-brasa font-black uppercase text-branco-cinza text-sm transition-all duration-300"
+                className="cta-primary inline-block px-9 py-3.5 bg-brasa font-black uppercase text-branco-cinza text-sm transition-all duration-300"
                 style={{
                   fontFamily: "var(--font-barlow-condensed), sans-serif",
                   letterSpacing: "0.18em",
@@ -357,7 +357,7 @@ export default async function LandingPage() {
               </a>
               <a
                 href="#"
-                className="cta-secondary inline-flex items-center gap-2.5 px-6 py-4 font-bold uppercase text-sm"
+                className="cta-secondary inline-flex items-center gap-2.5 px-6 py-3.5 font-bold uppercase text-sm"
                 style={{
                   color: "#D4A12A",
                   border: "1px solid rgba(212,161,42,0.5)",
@@ -371,7 +371,7 @@ export default async function LandingPage() {
             </div>
 
             {/* Highlights */}
-            <div className="grid grid-cols-3 gap-4 pt-5" style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}>
+            <div className="grid grid-cols-3 gap-4 pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}>
               {highlights.map((item) => (
                 <div key={item.titulo} className="flex flex-col gap-1.5">
                   <span
@@ -431,7 +431,8 @@ export default async function LandingPage() {
               height={1120}
               className="relative z-0 w-full h-auto object-contain"
               style={{
-                marginTop: "-4rem",
+                marginTop: "-2rem",
+                maxHeight: "84vh",
                 filter: [
                   "drop-shadow(0 0 60px rgba(214,40,40,0.22))",
                   "drop-shadow(0 0 30px rgba(212,161,42,0.08))",
@@ -442,7 +443,7 @@ export default async function LandingPage() {
             />
 
             {/* Cards de funcionalidade — sobrepostos à esquerda do atleta */}
-            <div className="absolute left-0 top-10 flex flex-col gap-2.5 z-20" style={{ width: "13.5rem" }}>
+            <div className="absolute left-0 top-6 flex flex-col gap-2 z-20" style={{ width: "13.5rem" }}>
 
               <div className="card-forge gold">
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconAI /></span>
@@ -486,12 +487,23 @@ export default async function LandingPage() {
             </div>
 
             {/* Carrossel de testemunhos — canto inferior direito, não cobre rosto/peito/braços */}
-            <div className="hidden lg:block absolute right-0 bottom-8 z-20" style={{ width: "13.5rem" }}>
+            <div className="hidden lg:block absolute right-0 bottom-6 z-20" style={{ width: "13.5rem" }}>
               <TestimonialsCarousel />
             </div>
 
           </div>
         </div>
+
+        {/* Indicador de continuidade */}
+        <a
+          href="#como-funciona"
+          aria-label={t("nav.howItWorks")}
+          className="hidden lg:flex scroll-indicator absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-1.5"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4A12A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
       </section>
 
       {/* ═══════ COMO FUNCIONA ═══════ */}
