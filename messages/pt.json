@@ -1,0 +1,56 @@
+{
+  "nav": {
+    "home": "Início",
+    "howItWorks": "Como Funciona",
+    "plans": "Planos",
+    "testimonials": "Depoimentos",
+    "faq": "Perguntas",
+    "login": "Entrar"
+  },
+  "hero": {
+    "tag": "Calistenia & Estilo Militar",
+    "title1": "Disciplina",
+    "title2": "Superação",
+    "title3": "Evolução",
+    "slogan1": "Constrói o corpo,",
+    "slogan2": "Forja a mente.",
+    "descBase": "Treinos criados por IA para desenvolver",
+    "descStrength": "força física",
+    "descDiscipline": "disciplina mental",
+    "descAnd": "e",
+    "descEvolution": "evolução contínua",
+    "cta1": "CRIAR O MEU PLANO",
+    "cta2": "VER COMO FUNCIONA",
+    "hl0Title": "PLANO COM IA",
+    "hl0Desc": "Criado para os teus objetivos",
+    "hl1Title": "SEM GINÁSIO",
+    "hl1Desc": "Treina onde estiveres",
+    "hl2Title": "EVOLUÇÃO CONTÍNUA",
+    "hl2Desc": "A IA adapta o teu plano"
+  },
+  "cards": {
+    "c0Title": "Plano com IA",
+    "c0Desc": "Criado para os teus objetivos",
+    "c1Title": "Evolução Contínua",
+    "c1Desc": "A IA adapta o teu plano",
+    "c2Title": "Sem Ginásio",
+    "c2Desc": "Treina onde estiveres",
+    "statsLabel": "Atletas Transformados",
+    "statsRating": "Avaliação média 5.0"
+  },
+  "how": {
+    "label": "O processo",
+    "title": "Como Funciona",
+    "s0Label": "Responde",
+    "s0Desc": "Questionário rápido sobre ti.",
+    "s1Label": "Plano com IA",
+    "s1Desc": "Recebe o teu plano personalizado.",
+    "s2Label": "Treina",
+    "s2Desc": "Segue o plano e dá o teu melhor.",
+    "s3Label": "Evolui",
+    "s3Desc": "A IA ajusta e tu superas-te."
+  },
+  "footer": {
+    "tagline": "Disciplina forja resultados."
+  }
+}

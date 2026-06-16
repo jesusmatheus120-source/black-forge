@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt" className={`${barlowCondensed.variable} ${barlow.variable} h-full antialiased`}>
+    <html lang="pt" suppressHydrationWarning className={`${barlowCondensed.variable} ${barlow.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-onix text-branco-cinza">
         {children}
       </body>
