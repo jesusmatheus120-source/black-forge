@@ -169,7 +169,7 @@ export default async function LandingPage() {
 
       {/* ═══════ HERO ═══════ */}
       <section
-        className="hero-overflow-guard relative pt-16 sm:pt-20 pb-10 px-4 sm:px-6 md:px-12 lg:px-16 min-h-screen flex items-center"
+        className="overflow-hidden relative pt-16 sm:pt-20 pb-12 lg:pb-10 px-4 sm:px-6 md:px-12 lg:px-16 lg:min-h-screen flex items-start lg:items-center"
         style={{ background: "#050507" }}
       >
 
@@ -261,7 +261,7 @@ export default async function LandingPage() {
         />
 
         {/* ══ CONTEÚDO ══ */}
-        <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-4 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-4 items-start lg:items-center">
 
           {/* ─ COLUNA ESQUERDA ─ */}
           <div className="flex flex-col gap-3 sm:gap-4">
@@ -290,7 +290,7 @@ export default async function LandingPage() {
               style={{
                 fontFamily: "var(--font-barlow-condensed), sans-serif",
                 fontWeight: 900,
-                fontSize: "clamp(3.6rem, min(9vw, 14vh), 7.6rem)",
+                fontSize: "clamp(2rem, min(9vw, 14vh), 7.6rem)",
                 letterSpacing: "-0.01em",
               }}
             >
@@ -388,20 +388,19 @@ export default async function LandingPage() {
               </a>
             </div>
 
-            {/* Highlights */}
+            {/* Highlights — apenas sm+ (não faz parte da ordem mobile obrigatória) */}
             <div
-              className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-4"
+              className="hidden sm:grid grid-cols-3 gap-4 pt-4"
               style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}
             >
               {highlights.map((item) => (
-                <div key={item.titulo} className="flex sm:flex-col gap-3 sm:gap-1.5 items-start">
+                <div key={item.titulo} className="flex flex-col gap-1.5">
                   <span
-                    className="text-xs font-black uppercase shrink-0"
+                    className="text-xs font-black uppercase"
                     style={{
                       fontFamily: "var(--font-barlow-condensed), sans-serif",
                       color: "#D4A12A",
                       letterSpacing: "0.1em",
-                      minWidth: "120px",
                     }}
                   >
                     {item.titulo}
@@ -451,10 +450,8 @@ export default async function LandingPage() {
               alt="Atleta Black Forge"
               width={900}
               height={1120}
-              className="relative z-0 w-full h-auto object-contain"
+              className="relative z-0 w-full h-auto object-contain max-h-[52vh] sm:max-h-[60vh] lg:max-h-[84vh]"
               style={{
-                marginTop: "-1rem",
-                maxHeight: "70vh",
                 filter: [
                   "drop-shadow(0 0 60px rgba(214,40,40,0.22))",
                   "drop-shadow(0 0 30px rgba(212,161,42,0.08))",
@@ -464,73 +461,63 @@ export default async function LandingPage() {
               priority
             />
 
-            {/* Cards de funcionalidade — absolutos só em lg+ */}
+            {/* ── BENEFÍCIOS DESKTOP — absoluto, overlay sobre atleta ── */}
             <div className="hidden lg:flex absolute left-0 top-6 flex-col gap-2 z-20" style={{ width: "13.5rem" }}>
               <div className="card-forge gold">
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconAI /></span>
                 <div>
-                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>
-                    {t("cards.c0Title")}
-                  </p>
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>{t("cards.c0Title")}</p>
                   <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c0Desc")}</p>
                 </div>
               </div>
               <div className="card-forge red">
                 <span className="card-icon" style={{ color: "#D62828", flexShrink: 0 }}><IconEvolve /></span>
                 <div>
-                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#F4F2EC", letterSpacing: "0.1em" }}>
-                    {t("cards.c1Title")}
-                  </p>
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#F4F2EC", letterSpacing: "0.1em" }}>{t("cards.c1Title")}</p>
                   <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c1Desc")}</p>
                 </div>
               </div>
               <div className="card-forge gold">
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconOutdoor /></span>
                 <div>
-                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>
-                    {t("cards.c2Title")}
-                  </p>
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>{t("cards.c2Title")}</p>
                   <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c2Desc")}</p>
                 </div>
               </div>
             </div>
 
-            {/* Cards em mobile — scroll horizontal abaixo do atleta */}
-            <div className="lg:hidden benefits-scroll px-0 z-20 mt-0">
-              <div className="card-forge gold" style={{ width: "200px", flexShrink: 0 }}>
+            {/* ── BENEFÍCIOS MOBILE — empilhados, no fluxo ── */}
+            <div className="flex lg:hidden flex-col gap-2 z-20">
+              <div className="card-forge gold">
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconAI /></span>
                 <div>
-                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>
-                    {t("cards.c0Title")}
-                  </p>
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>{t("cards.c0Title")}</p>
                   <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c0Desc")}</p>
                 </div>
               </div>
-              <div className="card-forge red" style={{ width: "200px", flexShrink: 0 }}>
+              <div className="card-forge red">
                 <span className="card-icon" style={{ color: "#D62828", flexShrink: 0 }}><IconEvolve /></span>
                 <div>
-                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#F4F2EC", letterSpacing: "0.1em" }}>
-                    {t("cards.c1Title")}
-                  </p>
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#F4F2EC", letterSpacing: "0.1em" }}>{t("cards.c1Title")}</p>
                   <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c1Desc")}</p>
                 </div>
               </div>
-              <div className="card-forge gold" style={{ width: "200px", flexShrink: 0 }}>
+              <div className="card-forge gold">
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconOutdoor /></span>
                 <div>
-                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>
-                    {t("cards.c2Title")}
-                  </p>
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>{t("cards.c2Title")}</p>
                   <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c2Desc")}</p>
                 </div>
               </div>
             </div>
 
-            {/* Testemunho — absoluto em desktop, card normal em mobile/tablet */}
+            {/* ── TESTEMUNHO DESKTOP — absoluto, canto inferior direito ── */}
             <div className="hidden lg:block absolute right-0 bottom-6 z-20" style={{ width: "13.5rem" }}>
               <TestimonialsCarousel />
             </div>
-            <div className="lg:hidden w-full z-20">
+
+            {/* ── TESTEMUNHO MOBILE — card no fluxo ── */}
+            <div className="block lg:hidden z-20">
               <TestimonialsCarousel />
             </div>
 
@@ -552,10 +539,10 @@ export default async function LandingPage() {
       {/* ═══════ COMO FUNCIONA ═══════ */}
       <section
         id="como-funciona"
-        className="px-4 sm:px-6"
-        style={{ background: "#07070a", borderTop: "1px solid rgba(212,161,42,0.07)", padding: "4rem 1rem" }}
+        className="py-16 sm:py-20 px-4 sm:px-6"
+        style={{ background: "#07070a", borderTop: "1px solid rgba(212,161,42,0.07)" }}
       >
-        <div className="max-w-5xl mx-auto sm:px-6">
+        <div className="max-w-5xl mx-auto">
 
           <div className="text-center mb-10 sm:mb-14">
             <div className="flex items-center justify-center gap-4 mb-3">
@@ -619,8 +606,8 @@ export default async function LandingPage() {
       {/* ═══════ O MÉTODO ═══════ */}
       <section
         id="o-metodo"
-        className="px-4 sm:px-6"
-        style={{ background: "#050507", borderTop: "1px solid rgba(212,161,42,0.07)", padding: "4rem 1rem" }}
+        className="py-16 sm:py-20 px-4 sm:px-6"
+        style={{ background: "#050507", borderTop: "1px solid rgba(212,161,42,0.07)" }}
       >
         <div className="max-w-7xl mx-auto">
 
@@ -643,8 +630,8 @@ export default async function LandingPage() {
               <a
                 key={pillar.key}
                 href="#"
-                className="group relative block overflow-hidden"
-                style={{ aspectRatio: "3/4", border: "1px solid rgba(255,255,255,0.03)" }}
+                className="group relative block overflow-hidden aspect-[4/3] sm:aspect-[3/4]"
+                style={{ border: "1px solid rgba(255,255,255,0.03)" }}
               >
                 {/* Imagem */}
                 <Image
