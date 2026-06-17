@@ -242,3 +242,36 @@ body {
   width: 3.5rem;
   background: #D4A12A;
 }
+
+/* ── Mobile: cards de benefício em scroll horizontal ── */
+.benefits-scroll {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+
+.benefits-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.benefits-scroll .card-forge {
+  flex-shrink: 0;
+  width: 200px;
+  scroll-snap-align: start;
+}
+
+/* ── Mobile: touch swipe para testemunhos ── */
+@keyframes testimonial-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Garantir que o hero não causa overflow horizontal em mobile */
+.hero-overflow-guard {
+  overflow-x: hidden;
+}

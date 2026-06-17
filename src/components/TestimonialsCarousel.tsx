@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useLocale } from "next-intl";
 
 const TESTIMONIALS = {
@@ -36,8 +36,9 @@ export function TestimonialsCarousel() {
   const idxRef = useRef(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const inTransition = useRef(false);
+  const touchStartX = useRef<number | null>(null);
 
-  const fadeTo = (newIdx: number) => {
+  const fadeTo = useCallback((newIdx: number) => {
     if (inTransition.current) return;
     inTransition.current = true;
     setVisible(false);
@@ -47,21 +48,36 @@ export function TestimonialsCarousel() {
       setVisible(true);
       inTransition.current = false;
     }, 290);
-  };
+  }, []);
 
-  const startTimer = () => {
+  const startTimer = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
       fadeTo((idxRef.current + 1) % total);
     }, 5000);
-  };
+  }, [fadeTo, total]);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { startTimer(); return () => { if (timerRef.current) clearInterval(timerRef.current); }; }, []);
+  useEffect(() => { startTimer(); return () => { if (timerRef.current) clearInterval(timerRef.current); }; }, [startTimer]);
 
   const handleDot = (i: number) => {
     if (i === idxRef.current) return;
     fadeTo(i);
+    startTimer();
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const delta = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 40) return;
+    const next = delta < 0
+      ? (idxRef.current + 1) % total
+      : (idxRef.current - 1 + total) % total;
+    fadeTo(next);
     startTimer();
   };
 
@@ -70,6 +86,8 @@ export function TestimonialsCarousel() {
   return (
     <div
       className="w-full overflow-hidden"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       style={{
         background: "rgba(3,3,5,0.56)",
         border: "1px solid rgba(212,161,42,0.1)",
@@ -78,6 +96,7 @@ export function TestimonialsCarousel() {
         backdropFilter: "blur(18px)",
         WebkitBackdropFilter: "blur(18px)",
         boxShadow: "0 8px 50px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.03)",
+        touchAction: "pan-y",
       }}
     >
       {/* Aspas decorativas de fundo */}

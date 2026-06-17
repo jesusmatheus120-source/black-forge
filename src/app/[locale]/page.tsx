@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "../../components/LanguageSwitcher";
 import { HeroParticles } from "../../components/HeroParticles";
 import { TestimonialsCarousel } from "../../components/TestimonialsCarousel";
+import { MobileNav } from "../../components/MobileNav";
 
 /* ── Ícones ── */
 
@@ -131,13 +132,13 @@ export default async function LandingPage() {
 
       {/* ═══════ NAVEGAÇÃO ═══════ */}
       <nav
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-3"
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 py-3"
         style={{ background: "rgba(5,5,7,0.96)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(212,161,42,0.1)" }}
       >
         <a href="/" className="flex items-center gap-2.5 select-none">
-          <Image src="/logo.png" alt="Black Forge" width={44} height={44} className="object-contain" />
+          <Image src="/logo.png" alt="Black Forge" width={40} height={40} className="object-contain" />
           <span
-            className="font-black uppercase text-branco-cinza text-lg hidden sm:block"
+            className="font-black uppercase text-branco-cinza text-base sm:text-lg hidden sm:block"
             style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.22em" }}
           >
             BLACK FORGE
@@ -152,7 +153,7 @@ export default async function LandingPage() {
           ))}
         </ul>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4">
           <LanguageSwitcher />
           <a
             href="#"
@@ -163,16 +164,12 @@ export default async function LandingPage() {
           </a>
         </div>
 
-        <div className="md:hidden flex flex-col gap-1.5 cursor-pointer">
-          <span className="block w-6 h-0.5 bg-branco-cinza" />
-          <span className="block w-6 h-0.5 bg-branco-cinza" />
-          <span className="block w-4 h-0.5 bg-branco-cinza" />
-        </div>
+        <MobileNav links={navLinks} loginLabel={t("nav.login")} />
       </nav>
 
       {/* ═══════ HERO ═══════ */}
       <section
-        className="relative pt-20 pb-10 px-6 md:px-12 lg:px-16 min-h-screen flex items-center overflow-hidden"
+        className="hero-overflow-guard relative pt-16 sm:pt-20 pb-10 px-4 sm:px-6 md:px-12 lg:px-16 min-h-screen flex items-center"
         style={{ background: "#050507" }}
       >
 
@@ -202,13 +199,13 @@ export default async function LandingPage() {
 
         {/* ── L3: Emblema principal — muito grande, fundido como elemento de cenário ── */}
         <div
-          className="absolute pointer-events-none select-none"
+          className="absolute pointer-events-none select-none hidden sm:block"
           style={{
             right: "-10%",
             top: "50%",
             transform: "translateY(-52%)",
-            width: "clamp(520px, 82vh, 900px)",
-            height: "clamp(520px, 82vh, 900px)",
+            width: "clamp(320px, 82vh, 900px)",
+            height: "clamp(320px, 82vh, 900px)",
             opacity: 0.085,
             filter: "sepia(1) saturate(4) hue-rotate(320deg) brightness(0.55) blur(0.8px)",
             mixBlendMode: "luminosity",
@@ -217,15 +214,31 @@ export default async function LandingPage() {
           <Image src="/logo.png" alt="" fill sizes="900px" className="object-contain" aria-hidden="true" />
         </div>
 
+        {/* ── L3 mobile: versão reduzida do emblema ── */}
+        <div
+          className="absolute pointer-events-none select-none sm:hidden"
+          style={{
+            right: "-15%",
+            top: "30%",
+            width: "min(280px, 75vw)",
+            height: "min(280px, 75vw)",
+            opacity: 0.055,
+            filter: "sepia(1) saturate(4) hue-rotate(320deg) brightness(0.55) blur(1px)",
+            mixBlendMode: "luminosity",
+          }}
+        >
+          <Image src="/logo.png" alt="" fill sizes="280px" className="object-contain" aria-hidden="true" />
+        </div>
+
         {/* ── L4: Emblema eco — camada mais recuada, rotação e escala diferente ── */}
         <div
-          className="absolute pointer-events-none select-none"
+          className="absolute pointer-events-none select-none hidden md:block"
           style={{
             right: "-22%",
             top: "46%",
             transform: "translateY(-50%) rotate(8deg)",
-            width: "clamp(620px, 100vh, 1080px)",
-            height: "clamp(620px, 100vh, 1080px)",
+            width: "clamp(400px, 100vh, 1080px)",
+            height: "clamp(400px, 100vh, 1080px)",
             opacity: 0.028,
             filter: "sepia(1) saturate(2) hue-rotate(325deg) brightness(0.35) blur(3px)",
           }}
@@ -248,10 +261,10 @@ export default async function LandingPage() {
         />
 
         {/* ══ CONTEÚDO ══ */}
-        <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-4 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-4 items-center">
 
           {/* ─ COLUNA ESQUERDA ─ */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3 sm:gap-4">
 
             {/* Tag */}
             <div>
@@ -343,13 +356,17 @@ export default async function LandingPage() {
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 mt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 mt-1">
               <a
                 href="#"
-                className="cta-primary inline-block px-9 py-3.5 bg-brasa font-black uppercase text-branco-cinza text-sm transition-all duration-300"
+                className="cta-primary block sm:inline-block text-center px-9 py-3.5 sm:py-3.5 bg-brasa font-black uppercase text-branco-cinza text-sm transition-all duration-300"
                 style={{
                   fontFamily: "var(--font-barlow-condensed), sans-serif",
                   letterSpacing: "0.18em",
+                  minHeight: "52px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                   boxShadow: "0 4px 40px rgba(214,40,40,0.35), 0 1px 0 rgba(255,255,255,0.05) inset",
                 }}
               >
@@ -357,12 +374,13 @@ export default async function LandingPage() {
               </a>
               <a
                 href="#"
-                className="cta-secondary inline-flex items-center gap-2.5 px-6 py-3.5 font-bold uppercase text-sm"
+                className="cta-secondary inline-flex items-center justify-center sm:justify-start gap-2.5 px-6 font-bold uppercase text-sm"
                 style={{
                   color: "#D4A12A",
                   border: "1px solid rgba(212,161,42,0.5)",
                   fontFamily: "var(--font-barlow-condensed), sans-serif",
                   letterSpacing: "0.14em",
+                  minHeight: "52px",
                 }}
               >
                 <PlayIcon />
@@ -371,15 +389,19 @@ export default async function LandingPage() {
             </div>
 
             {/* Highlights */}
-            <div className="grid grid-cols-3 gap-4 pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}>
+            <div
+              className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-4"
+              style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}
+            >
               {highlights.map((item) => (
-                <div key={item.titulo} className="flex flex-col gap-1.5">
+                <div key={item.titulo} className="flex sm:flex-col gap-3 sm:gap-1.5 items-start">
                   <span
-                    className="text-xs font-black uppercase"
+                    className="text-xs font-black uppercase shrink-0"
                     style={{
                       fontFamily: "var(--font-barlow-condensed), sans-serif",
                       color: "#D4A12A",
                       letterSpacing: "0.1em",
+                      minWidth: "120px",
                     }}
                   >
                     {item.titulo}
@@ -394,7 +416,7 @@ export default async function LandingPage() {
           {/* ─ COLUNA DIREITA ─ */}
           <div className="relative w-full flex flex-col gap-4">
 
-            {/* Halo de calor — luz de forja vinda de baixo do atleta */}
+            {/* Halo de calor */}
             <div
               className="absolute inset-0 pointer-events-none z-0"
               style={{
@@ -406,7 +428,7 @@ export default async function LandingPage() {
               }}
             />
 
-            {/* Rim light lateral — simula luz quente vinda do lado da forja */}
+            {/* Rim light lateral */}
             <div
               className="absolute inset-0 pointer-events-none z-0"
               style={{
@@ -414,7 +436,7 @@ export default async function LandingPage() {
               }}
             />
 
-            {/* Fade inferior — integra atleta no fundo */}
+            {/* Fade inferior */}
             <div
               className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none"
               style={{
@@ -431,8 +453,8 @@ export default async function LandingPage() {
               height={1120}
               className="relative z-0 w-full h-auto object-contain"
               style={{
-                marginTop: "-2rem",
-                maxHeight: "84vh",
+                marginTop: "-1rem",
+                maxHeight: "70vh",
                 filter: [
                   "drop-shadow(0 0 60px rgba(214,40,40,0.22))",
                   "drop-shadow(0 0 30px rgba(212,161,42,0.08))",
@@ -442,52 +464,73 @@ export default async function LandingPage() {
               priority
             />
 
-            {/* Cards de funcionalidade — sobrepostos à esquerda do atleta */}
-            <div className="absolute left-0 top-6 flex flex-col gap-2 z-20" style={{ width: "13.5rem" }}>
-
+            {/* Cards de funcionalidade — absolutos só em lg+ */}
+            <div className="hidden lg:flex absolute left-0 top-6 flex-col gap-2 z-20" style={{ width: "13.5rem" }}>
               <div className="card-forge gold">
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconAI /></span>
                 <div>
-                  <p
-                    className="text-xs font-black uppercase mb-0.5"
-                    style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}
-                  >
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>
                     {t("cards.c0Title")}
                   </p>
                   <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c0Desc")}</p>
                 </div>
               </div>
-
               <div className="card-forge red">
                 <span className="card-icon" style={{ color: "#D62828", flexShrink: 0 }}><IconEvolve /></span>
                 <div>
-                  <p
-                    className="text-xs font-black uppercase mb-0.5"
-                    style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#F4F2EC", letterSpacing: "0.1em" }}
-                  >
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#F4F2EC", letterSpacing: "0.1em" }}>
                     {t("cards.c1Title")}
                   </p>
                   <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c1Desc")}</p>
                 </div>
               </div>
-
               <div className="card-forge gold">
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconOutdoor /></span>
                 <div>
-                  <p
-                    className="text-xs font-black uppercase mb-0.5"
-                    style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}
-                  >
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>
                     {t("cards.c2Title")}
                   </p>
                   <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c2Desc")}</p>
                 </div>
               </div>
-
             </div>
 
-            {/* Carrossel de testemunhos — canto inferior direito, não cobre rosto/peito/braços */}
+            {/* Cards em mobile — scroll horizontal abaixo do atleta */}
+            <div className="lg:hidden benefits-scroll px-0 z-20 mt-0">
+              <div className="card-forge gold" style={{ width: "200px", flexShrink: 0 }}>
+                <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconAI /></span>
+                <div>
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>
+                    {t("cards.c0Title")}
+                  </p>
+                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c0Desc")}</p>
+                </div>
+              </div>
+              <div className="card-forge red" style={{ width: "200px", flexShrink: 0 }}>
+                <span className="card-icon" style={{ color: "#D62828", flexShrink: 0 }}><IconEvolve /></span>
+                <div>
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#F4F2EC", letterSpacing: "0.1em" }}>
+                    {t("cards.c1Title")}
+                  </p>
+                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c1Desc")}</p>
+                </div>
+              </div>
+              <div className="card-forge gold" style={{ width: "200px", flexShrink: 0 }}>
+                <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconOutdoor /></span>
+                <div>
+                  <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>
+                    {t("cards.c2Title")}
+                  </p>
+                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c2Desc")}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Testemunho — absoluto em desktop, card normal em mobile/tablet */}
             <div className="hidden lg:block absolute right-0 bottom-6 z-20" style={{ width: "13.5rem" }}>
+              <TestimonialsCarousel />
+            </div>
+            <div className="lg:hidden w-full z-20">
               <TestimonialsCarousel />
             </div>
 
@@ -509,11 +552,12 @@ export default async function LandingPage() {
       {/* ═══════ COMO FUNCIONA ═══════ */}
       <section
         id="como-funciona"
-        style={{ background: "#07070a", borderTop: "1px solid rgba(212,161,42,0.07)", padding: "5rem 1.5rem" }}
+        className="px-4 sm:px-6"
+        style={{ background: "#07070a", borderTop: "1px solid rgba(212,161,42,0.07)", padding: "4rem 1rem" }}
       >
-        <div className="max-w-5xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto sm:px-6">
 
-          <div className="text-center mb-14">
+          <div className="text-center mb-10 sm:mb-14">
             <div className="flex items-center justify-center gap-4 mb-3">
               <div className="h-px flex-1 max-w-16" style={{ background: "linear-gradient(to right, transparent, rgba(212,161,42,0.35))" }} />
               <p className="text-dourado text-xs font-bold uppercase tracking-[0.3em]">{t("how.label")}</p>
@@ -521,18 +565,18 @@ export default async function LandingPage() {
             </div>
             <h2
               className="text-branco-cinza uppercase leading-none"
-              style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", fontWeight: 800, fontSize: "clamp(2.5rem, 5vw, 4rem)" }}
+              style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", fontWeight: 800, fontSize: "clamp(2rem, 5vw, 4rem)" }}
             >
               {t("how.title")}
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 items-start">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 lg:gap-0 items-start">
             {steps.map((passo, index) => (
               <div key={passo.num} className="flex items-start lg:items-center gap-0">
-                <div className="flex flex-col items-center text-center flex-1 px-4">
+                <div className="flex flex-col items-center text-center flex-1 px-2 sm:px-4">
                   <div
-                    className="w-13 h-13 flex items-center justify-center mb-4 text-dourado"
+                    className="flex items-center justify-center mb-4 text-dourado"
                     style={{ background: "rgba(212,161,42,0.04)", border: "1px solid rgba(212,161,42,0.12)", width: 52, height: 52 }}
                   >
                     {passo.icon}
@@ -550,6 +594,16 @@ export default async function LandingPage() {
                     {passo.label}
                   </h3>
                   <p className="text-xs leading-relaxed" style={{ color: "#a0a0a8" }}>{passo.desc}</p>
+
+                  {/* Seta vertical em mobile entre passos (só sm e abaixo, dentro de grid-cols-1) */}
+                  {index < 3 && (
+                    <div className="flex sm:hidden mt-6" aria-hidden="true">
+                      <svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="rgba(212,161,42,0.4)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="8" y1="0" x2="8" y2="14" />
+                        <polyline points="3,9 8,14 13,9" />
+                      </svg>
+                    </div>
+                  )}
                 </div>
                 {index < 3 && (
                   <div className="hidden lg:flex items-center self-start" style={{ marginTop: 16 }}>
@@ -565,11 +619,12 @@ export default async function LandingPage() {
       {/* ═══════ O MÉTODO ═══════ */}
       <section
         id="o-metodo"
-        style={{ background: "#050507", borderTop: "1px solid rgba(212,161,42,0.07)", padding: "5rem 1.5rem" }}
+        className="px-4 sm:px-6"
+        style={{ background: "#050507", borderTop: "1px solid rgba(212,161,42,0.07)", padding: "4rem 1rem" }}
       >
         <div className="max-w-7xl mx-auto">
 
-          <div className="text-center mb-14">
+          <div className="text-center mb-10 sm:mb-14">
             <div className="flex items-center justify-center gap-4 mb-3">
               <div className="h-px flex-1 max-w-16" style={{ background: "linear-gradient(to right, transparent, rgba(212,161,42,0.35))" }} />
               <p className="text-dourado text-xs font-bold uppercase tracking-[0.3em]">{t("method.label")}</p>
@@ -577,7 +632,7 @@ export default async function LandingPage() {
             </div>
             <h2
               className="text-branco-cinza uppercase leading-none"
-              style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", fontWeight: 800, fontSize: "clamp(2.5rem, 5vw, 4rem)" }}
+              style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", fontWeight: 800, fontSize: "clamp(2rem, 5vw, 4rem)" }}
             >
               {t("method.title")}
             </h2>
@@ -646,10 +701,10 @@ export default async function LandingPage() {
 
       {/* ═══════ RODAPÉ ═══════ */}
       <footer
-        className="py-7 px-6 md:px-12"
+        className="py-7 px-4 sm:px-6 md:px-12"
         style={{ background: "#050507", borderTop: "1px solid rgba(212,161,42,0.08)" }}
       >
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
 
           <div className="flex items-center gap-2">
             <Image src="/logo.png" alt="Black Forge" width={26} height={26} className="object-contain" />
@@ -661,11 +716,11 @@ export default async function LandingPage() {
             </span>
           </div>
 
-          <p className="text-dourado text-xs font-bold tracking-widest uppercase italic" style={{ letterSpacing: "0.15em" }}>
+          <p className="text-dourado text-xs font-bold tracking-widest uppercase italic order-last sm:order-none" style={{ letterSpacing: "0.15em" }}>
             {t("footer.tagline")}
           </p>
 
-          <p className="text-xs tracking-wide" style={{ color: "#22222a" }}>
+          <p className="text-xs tracking-wide" style={{ color: "#4a4a52" }}>
             © {new Date().getFullYear()} Black Forge
           </p>
         </div>
