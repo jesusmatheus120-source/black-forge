@@ -1,12 +1,10 @@
-const MICROCOPY = [
-  'Boa escolha.',
-  'Perfeito.',
-  'Anotado.',
-  'Estás a ir muito bem.',
-  'Isto ajuda-nos a personalizar o teu plano.',
-  'Quase lá.',
-]
+'use client'
 
-export function randomMicrocopy(): string {
-  return MICROCOPY[Math.floor(Math.random() * MICROCOPY.length)]
+import { useTranslations } from 'next-intl'
+
+const MICROCOPY_KEYS = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'] as const
+
+export function useRandomMicrocopy(): () => string {
+  const t = useTranslations('quiz.microcopy')
+  return () => t(MICROCOPY_KEYS[Math.floor(Math.random() * MICROCOPY_KEYS.length)])
 }

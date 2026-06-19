@@ -19,7 +19,18 @@
       "Bash(curl -sf -o /tmp/bf-quiz.html -w \"%{http_code}\\\\n\" http://localhost:3000/pt/questionario)",
       "Bash(curl -sf -o /tmp/bf-quiz.html -w \"%{http_code}\\\\n\" http://localhost:3000/questionario)",
       "Bash(pkill -f \"next dev\")",
-      "Bash(pkill -f \"npm run dev\")"
+      "Bash(pkill -f \"npm run dev\")",
+      "Bash(node -e ' *)",
+      "Bash(node *)",
+      "Bash(echo \"EXIT_CODE=$?\")",
+      "Bash(curl -sf http://localhost:3000/pt/questionario -o /tmp/q-pt.html -w \"pt: %{http_code}\\\\n\")",
+      "Bash(curl -sf http://localhost:3000/en/questionario -o /tmp/q-en.html -w \"en: %{http_code}\\\\n\")",
+      "Bash(curl -sf http://localhost:3000/es/questionario -o /tmp/q-es.html -w \"es: %{http_code}\\\\n\")",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //PID 2968 //F)",
+      "Bash(taskkill /PID 2968 /F)",
+      "Bash(curl -sf http://localhost:3000/pt/questionario -o /tmp/q-pt3.html -w \"pt: %{http_code}\\\\n\")",
+      "Bash(curl -sf http://localhost:3000/pt/questionario -o /dev/null -w \"%{http_code}\\\\n\")"
     ]
   }
 }

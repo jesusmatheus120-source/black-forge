@@ -14,6 +14,7 @@ interface Props<T extends string> {
   onSelect: (id: T) => void
   minLabel: string
   maxLabel: string
+  placeholder: string
 }
 
 export function ScaleSelector<T extends string>({
@@ -22,6 +23,7 @@ export function ScaleSelector<T extends string>({
   onSelect,
   minLabel,
   maxLabel,
+  placeholder,
 }: Props<T>) {
   const selectedIndex = selectedId ? options.findIndex((o) => o.id === selectedId) : -1
   const selected = selectedIndex >= 0 ? options[selectedIndex] : null
@@ -80,7 +82,7 @@ export function ScaleSelector<T extends string>({
             )}
           </motion.div>
         ) : (
-          <p className="text-sm text-[#4A4A4D]">Escolhe o teu nível.</p>
+          <p className="text-sm text-[#4A4A4D]">{placeholder}</p>
         )}
       </div>
     </div>

@@ -6,22 +6,24 @@ import { StepTitle } from '../shared/StepTitle'
 import { MultiOptionCard } from '../shared/MultiOptionCard'
 import { StepCTA } from '../shared/StepCTA'
 import { trackEvent } from '@/lib/quiz/analytics'
-import { randomMicrocopy } from '@/lib/quiz/microcopy'
+import { useRandomMicrocopy } from '@/lib/quiz/microcopy'
 import { LIMITATION_OPTIONS } from '@/lib/quiz/constants'
 import type { LimitationId } from '@/lib/quiz/types'
 
 const ICONS: Record<LimitationId, string> = {
-  knee: '🦵',
-  shoulder: '💪',
-  back: '🔙',
-  wrist: '🤝',
   none: '✅',
+  knee: '🦵',
+  back: '🦴',
+  shoulder: '💪',
+  ankle_foot: '🦶',
+  other: '➕',
 }
 
 export function Step11Limitacoes() {
   const t = useTranslations('quiz.step11')
   const tCta = useTranslations('quiz.cta')
   const { limitacoes, setField, nextStep, showToast } = useQuizStore()
+  const randomMicrocopy = useRandomMicrocopy()
 
   const handleToggle = (value: LimitationId) => {
     if (value === 'none') {

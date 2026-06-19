@@ -72,100 +72,117 @@
       "creatingStrategy": "A criar a tua estratégia",
       "preparingPlan": "A preparar o teu plano personalizado"
     },
+    "microcopy": {
+      "m1": "Boa escolha.",
+      "m2": "Perfeito.",
+      "m3": "Anotado.",
+      "m4": "Estás a ir muito bem.",
+      "m5": "Isto ajuda-nos a personalizar o teu plano.",
+      "m6": "Quase lá."
+    },
     "step01": {
-      "title": "Vamos começar.",
-      "subtitle": "Qual é o teu sexo?",
+      "title": "Qual é o teu sexo?",
+      "subtitle": "Ajuda-nos a personalizar o teu plano de treino.",
       "estimatedTime": "Menos de 60 segundos.",
-      "male": "Homem",
-      "female": "Mulher"
+      "socialProof": "Sem compromissos. Sem cartão de crédito.",
+      "male": "Masculino",
+      "female": "Feminino"
     },
     "step02": {
-      "title": "Qual a tua faixa etária?",
-      "subtitle": "Criamos o teu plano considerando a tua fase atual.",
+      "title": "Qual é a tua faixa etária?",
+      "subtitle": "O teu plano será ajustado à tua fase de vida.",
       "unit": "anos",
-      "18-29": "18 — 29 anos",
-      "30-39": "30 — 39 anos",
-      "40-49": "40 — 49 anos",
-      "50+": "50 ou mais anos"
+      "18-29": "18–29",
+      "30-39": "30–39",
+      "40-49": "40–49",
+      "50+": "50+"
     },
     "step03": {
-      "title": "O que pretendes alcançar?",
+      "title": "Qual é o teu objetivo principal?",
+      "subtitle": "Escolhe o que mais te motiva agora.",
       "fat_loss": "Perder gordura",
       "muscle_gain": "Ganhar músculo",
-      "definition": "Definir o corpo",
+      "definition": "Definição muscular",
       "endurance": "Melhorar resistência",
       "military_aesthetics": "Estética militar",
-      "discipline": "Construir disciplina"
+      "discipline": "Disciplina e foco"
     },
     "step04": {
-      "title": "Como descreves o teu corpo atual?",
+      "title": "Como descreves o teu corpo agora?",
+      "subtitle": "Sê honesto — só assim conseguimos ajudar-te.",
       "lean": "Magro",
       "average": "Médio",
-      "athletic": "Atlético",
-      "overweight": "Acima do peso"
+      "overweight": "Com peso extra"
     },
     "step05": {
-      "title": "Qual o corpo que queres alcançar?",
+      "title": "Como queres o teu corpo no futuro?",
+      "subtitle": "Visualiza o resultado que queres alcançar.",
       "lean": "Magro e definido",
-      "average": "Equilibrado",
-      "athletic": "Atlético",
-      "overweight": "Mais massa"
+      "average": "Musculado",
+      "overweight": "Atlético e equilibrado"
     },
     "step06": {
-      "title": "Qual o teu nível de experiência?",
-      "never": "Nunca treinei",
-      "never_desc": "Começo do zero",
-      "beginner": "Iniciante",
-      "beginner_desc": "Treino há menos de 6 meses",
-      "intermediate": "Intermédio",
-      "intermediate_desc": "Treino há mais de 6 meses",
-      "advanced": "Avançado",
-      "advanced_desc": "Treino há mais de 2 anos"
+      "title": "Qual é o teu nível de experiência?",
+      "subtitle": "Não há resposta errada — queremos adaptar o teu plano.",
+      "scaleMin": "Iniciante",
+      "scaleMax": "Avançado",
+      "placeholder": "Escolhe o teu nível.",
+      "never": "Nunca treinei ou parei há muito tempo",
+      "occasional": "Treino ocasionalmente",
+      "regular": "Treino regularmente",
+      "consistent": "Treino com consistência há mais de 1 ano",
+      "advanced": "Treino avançado ou competitivo"
     },
     "step07": {
       "title": "Onde costumas treinar?",
-      "home": "Casa",
-      "park": "Parque / Exterior",
-      "gym": "Ginásio",
-      "mixed": "Misto"
+      "subtitle": "Vamos adaptar os exercícios ao teu espaço.",
+      "home_no_equipment": "Em casa — sem equipamento",
+      "home_equipment": "Em casa — com equipamento",
+      "outdoor": "Ao ar livre",
+      "gym": "No ginásio"
     },
     "step08": {
-      "title": "Quantos dias por semana podes treinar?",
+      "title": "Quantas vezes por semana podes treinar?",
+      "subtitle": "Sê realista — a consistência é mais importante que a intensidade.",
       "unit": "dias / semana",
-      "d2": "2 dias por semana",
-      "d3": "3 dias por semana",
-      "d4": "4 dias por semana",
-      "d5": "5 ou mais dias"
+      "context": {
+        "low": "Plano de início gradual",
+        "mid": "Plano de progressão equilibrada",
+        "high": "Plano de alta intensidade"
+      }
     },
     "step09": {
-      "title": "Quanto tempo tens por sessão?",
+      "title": "Quanto tempo tens por sessão de treino?",
+      "subtitle": "Mesmo 20 minutos fazem a diferença.",
       "unit": "minutos",
-      "m20": "20 minutos",
-      "m30": "30 minutos",
-      "m45": "45 minutos",
-      "m60": "60 minutos ou mais"
+      "minLabel": "15",
+      "maxLabel": "90+"
     },
     "step10": {
-      "title": "Em que áreas queres focar?",
-      "subtitle": "Seleciona todas as que se aplicam.",
+      "title": "Que zonas do corpo queres trabalhar mais?",
+      "subtitle": "Podes escolher mais do que uma.",
+      "abs": "Abdómen",
       "chest": "Peito",
-      "arms": "Braços",
       "back": "Costas",
-      "abs": "Barriga / Core",
+      "arms": "Braços",
+      "shoulders": "Ombros",
       "legs": "Pernas",
-      "full_body": "Corpo inteiro"
+      "glutes": "Glúteos",
+      "full_core": "Core completo"
     },
     "step11": {
-      "title": "Tens alguma limitação física?",
-      "subtitle": "Seleciona todas as que se aplicam.",
+      "title": "Tens alguma lesão ou limitação física?",
+      "subtitle": "Isto permite-nos evitar exercícios que possam causar dor.",
+      "none": "Não tenho limitações",
       "knee": "Joelho",
+      "back": "Costas / coluna",
       "shoulder": "Ombro",
-      "back": "Costas",
-      "wrist": "Punho",
-      "none": "Nenhuma limitação"
+      "ankle_foot": "Tornozelo / pé",
+      "other": "Outra limitação"
     },
     "step12": {
-      "title": "Quanto água bebes por dia?",
+      "title": "Quanta água bebes por dia?",
+      "subtitle": "A hidratação é parte essencial do teu progresso.",
       "unit": "litros / dia",
       "under1": "Menos de 1 litro",
       "l12": "1 a 2 litros",
@@ -173,27 +190,31 @@
       "over3": "Mais de 3 litros"
     },
     "step13": {
-      "title": "O que mais dificulta a tua evolução?",
+      "title": "Qual é o teu maior obstáculo para treinar?",
+      "subtitle": "Vamos criar estratégias específicas para isso.",
       "no_time": "Falta de tempo",
-      "no_consistency": "Falta de consistência",
-      "no_motivation": "Falta de motivação",
+      "no_energy": "Falta de energia",
       "dont_know_where": "Não sei por onde começar",
-      "no_guidance": "Falta de orientação",
-      "tried_before": "Já tentei várias vezes sem resultado"
+      "no_motivation": "Perco a motivação",
+      "pain_injury": "Dores ou lesões",
+      "habit_difficulty": "Dificuldade em manter hábitos"
     },
     "step14": {
-      "title": "Se tivesses um plano claro e adaptado a ti...",
-      "subtitle": "...estavas disposto a segui-lo durante as próximas semanas?",
-      "yes": "Sim, estou comprometido",
-      "maybe": "Talvez, depende do plano",
-      "doubts": "Ainda tenho dúvidas"
+      "title": "Estás disposto a comprometer-te com o teu plano?",
+      "subtitle": "Os melhores resultados vêm da consistência, não da perfeição.",
+      "yes": "Sim, estou totalmente comprometido",
+      "maybe": "Vou tentar ao máximo",
+      "doubts": "Preciso de ajuda para me manter focado"
     },
     "step15": {
-      "title": "Onde enviamos o teu plano?",
-      "subtitle": "O teu plano personalizado será criado de imediato.",
+      "title": "O teu plano está quase pronto.",
+      "subtitle": "Introduz o teu email para guardarmos os teus resultados.",
+      "contextLine1": "Analisámos as tuas respostas e criámos um plano personalizado para ti.",
+      "contextLine2": "O teu email serve apenas para guardares o acesso ao teu plano — nunca usamos para spam.",
+      "socialProof": "Sem spam. Apenas o teu plano.",
       "placeholder": "O teu endereço de email",
       "rgpd": "Aceito receber o meu plano personalizado e comunicações da Black Forge. Podes cancelar a qualquer momento.",
-      "cta": "VER O MEU PLANO",
+      "cta": "Ver o meu plano",
       "errorEmail": "Introduz um email válido.",
       "errorRgpd": "É necessário aceitar para continuar."
     },
@@ -220,6 +241,7 @@
         "location": "Local de treino",
         "focus": "Áreas de foco"
       },
+      "readinessLabel": "Nível de preparação",
       "strengthLabel": "O teu ponto forte",
       "strengthText": "Tens disponibilidade semanal suficiente para fazer progressos consistentes.",
       "challengeLabel": "O teu maior desafio",
@@ -244,7 +266,42 @@
       },
       "transitionTitle": "O teu plano está pronto.",
       "transitionSubtitle": "Desbloqueia agora o acesso completo ao teu método personalizado.",
-      "cta": "VER O MEU PLANO"
+      "cta": "VER O MEU PLANO",
+      "fallbackGoal": "atingir os teus objetivos",
+      "fallbackStrategy": "uma abordagem progressiva e personalizada",
+      "p1Template": "Com base no teu objetivo de {goal} e na tua disponibilidade de {days} dias por semana ({duration} min/sessão), a estratégia mais adequada passa por {strategy}.",
+      "p3Template": "As tuas áreas de foco — {areas} — foram integradas no plano para garantir uma evolução completa e direcionada ao que realmente importa para ti.",
+      "goalLabel": {
+        "fat_loss": "reduzir gordura",
+        "muscle_gain": "ganhar músculo",
+        "definition": "definição muscular",
+        "endurance": "melhorar a resistência",
+        "military_aesthetics": "alcançar uma estética militar",
+        "discipline": "disciplina e foco"
+      },
+      "goalStrategy": {
+        "fat_loss": "a criação de um défice progressivo e sustentável, combinando força com trabalho metabólico",
+        "muscle_gain": "a construção progressiva de força e hipertrofia com estímulos estruturados e recuperação adequada",
+        "definition": "a combinação estratégica de força e trabalho cardiovascular para máxima definição muscular",
+        "endurance": "o desenvolvimento gradual da capacidade cardiovascular e da resistência muscular funcional",
+        "military_aesthetics": "o equilíbrio entre força funcional, resistência e composição corporal de elite",
+        "discipline": "a criação de hábitos sólidos, rotinas consistentes e uma base mental forte para o longo prazo"
+      },
+      "experienceInsight": {
+        "never": "Como ponto de partida, o plano foca-se na construção de bases sólidas e na criação de hábitos que se mantêm a longo prazo. A progressão será gradual e estruturada para garantir que cada semana seja melhor que a anterior.",
+        "occasional": "Como treinas ocasionalmente, o plano foi estruturado para criar uma rotina mais consistente, com progressões simples que constroem hábito sem sobrecarregar.",
+        "regular": "Como já treinas com regularidade, há espaço real para otimizar a tua rotina. O plano introduz estímulos mais específicos para acelerar os resultados de forma organizada.",
+        "consistent": "A tua consistência ao longo do último ano é uma base sólida. O plano está estruturado para quebrar platôs e introduzir progressões mais avançadas.",
+        "advanced": "O teu nível avançado permite explorar variáveis de treino mais complexas. O plano está estruturado para superar platôs e criar novos estímulos de evolução contínua."
+      },
+      "obstacleInsight": {
+        "no_time": "Identificámos que o tempo é o teu maior desafio. O plano foi construído para ser eficiente — resultados reais sem sessões longas ou complexas.",
+        "no_energy": "Identificámos a falta de energia como o teu maior desafio. O plano foi construído com sessões eficientes que se encaixam na tua rotina sem te esgotar.",
+        "dont_know_where": "A falta de direção está resolvida. O plano dá-te um caminho claro, passo a passo, sem perguntas por responder.",
+        "no_motivation": "Sabemos que a motivação é flutuante. Por isso o plano cria estrutura para que o progresso aconteça independentemente de como te sentes em cada dia.",
+        "pain_injury": "As dores ou lesões foram identificadas como o teu maior obstáculo. O plano foi adaptado para evitar movimentos que possam agravar a tua condição.",
+        "habit_difficulty": "Manter hábitos é o teu maior desafio. O plano foi desenhado com rotinas simples que se tornam automáticas com o tempo."
+      }
     },
     "step18": {
       "badge": "BLACK FORGE",
@@ -255,13 +312,13 @@
         "monthly": {
           "label": "Mensal",
           "period": "/ mês",
-          "badge": null,
+          "badge": "Mais Popular",
           "psychology": "Investe menos de 0,33 € por dia na tua evolução."
         },
         "quarterly": {
           "label": "Trimestral",
           "period": "/ 3 meses",
-          "badge": null,
+          "badge": "Melhor Valor",
           "psychology": "Menor custo face ao plano mensal."
         },
         "yearly": {
@@ -295,7 +352,8 @@
       "decisionP2": "O primeiro passo já foi dado.",
       "decisionP3": "Agora tens apenas de desbloquear o plano criado para ti.",
       "cta": "DESBLOQUEAR O MEU PLANO",
-      "disclaimer": "Pagamento seguro · Cancelas quando quiseres"
+      "disclaimer": "Pagamento seguro · Cancelas quando quiseres",
+      "toastPaymentsSoon": "🔒 Pagamentos em breve — obrigado pelo interesse!"
     }
   },
   "howItWorks": {

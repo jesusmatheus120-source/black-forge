@@ -4,59 +4,15 @@ import { useEffect, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
 import { useQuizStore } from '@/store/useQuizStore'
+import { ScoreGauge } from '../shared/ScoreGauge'
 import { trackEvent } from '@/lib/quiz/analytics'
-import type { GoalId, ExperienceId, ObstacleId } from '@/lib/quiz/types'
+import { FREQUENCY_MIN, FREQUENCY_MAX } from '@/lib/quiz/constants'
+import type { CommitmentId } from '@/lib/quiz/types'
 
-// ── Mapas de texto dinâmico (PT) ─────────────────────────────────────────────
-
-const GOAL_LABEL: Record<GoalId, string> = {
-  fat_loss: 'reduzir gordura',
-  muscle_gain: 'ganhar músculo',
-  definition: 'definir o corpo',
-  endurance: 'melhorar a resistência',
-  military_aesthetics: 'alcançar uma estética militar',
-  discipline: 'construir disciplina',
-}
-
-const GOAL_STRATEGY: Record<GoalId, string> = {
-  fat_loss:
-    'a criação de um défice progressivo e sustentável, combinando força com trabalho metabólico',
-  muscle_gain:
-    'a construção progressiva de força e hipertrofia com estímulos estruturados e recuperação adequada',
-  definition:
-    'a combinação estratégica de força e trabalho cardiovascular para máxima definição muscular',
-  endurance:
-    'o desenvolvimento gradual da capacidade cardiovascular e da resistência muscular funcional',
-  military_aesthetics:
-    'o equilíbrio entre força funcional, resistência e composição corporal de elite',
-  discipline:
-    'a criação de hábitos sólidos, rotinas consistentes e uma base mental forte para o longo prazo',
-}
-
-const EXPERIENCE_INSIGHT: Record<ExperienceId, string> = {
-  never:
-    'Como ponto de partida, o plano foca-se na construção de bases sólidas e na criação de hábitos que se mantêm a longo prazo. A progressão será gradual e estruturada para garantir que cada semana seja melhor que a anterior.',
-  beginner:
-    'Com a tua experiência inicial, o plano foi estruturado para consolidar as bases e introduzir progressões que garantem evolução contínua sem risco de lesão ou desmotivação precoce.',
-  intermediate:
-    'Com o teu nível de experiência, existe espaço real para acelerar a progressão. O plano inclui estímulos mais específicos para maximizar os resultados de forma organizada e mensurável.',
-  advanced:
-    'O teu nível avançado permite explorar variáveis de treino mais complexas. O plano está estruturado para superar platôs e criar novos estímulos de evolução contínua.',
-}
-
-const OBSTACLE_INSIGHT: Record<ObstacleId, string> = {
-  no_time:
-    'Identificámos que o tempo é o teu maior desafio. O plano foi construído para ser eficiente — resultados reais sem sessões longas ou complexas.',
-  no_consistency:
-    'A consistência foi apontada como o teu maior obstáculo. O plano está desenhado para criar rotinas simples que se tornam automáticas ao longo do tempo.',
-  no_motivation:
-    'Sabemos que a motivação é flutuante. Por isso o plano cria estrutura para que o progresso aconteça independentemente de como te sentes em cada dia.',
-  dont_know_where:
-    'A falta de direção está resolvida. O plano dá-te um caminho claro, passo a passo, sem perguntas por responder.',
-  no_guidance:
-    'Agora tens orientação. Cada treino, cada progressão e cada ajuste estão previstos e explicados no teu plano personalizado.',
-  tried_before:
-    'Tentaste antes sem resultado porque faltava personalização e estrutura. Desta vez é diferente — o plano foi criado para o teu perfil específico.',
+const COMMITMENT_SCORE: Record<CommitmentId, number> = {
+  yes: 100,
+  maybe: 65,
+  doubts: 40,
 }
 
 // ── Sub-componentes ───────────────────────────────────────────────────────────
@@ -109,34 +65,50 @@ export function Step17Resultado() {
   const t07 = useTranslations('quiz.step07')
   const t10 = useTranslations('quiz.step10')
 
-  const { objetivo, experiencia, localTreino, diasSemana, tempoSessao, areasFoco, motivacao, nextStep } =
-    useQuizStore()
+  const {
+    objetivo,
+    experiencia,
+    localTreino,
+    diasSemana,
+    tempoSessao,
+    areasFoco,
+    motivacao,
+    compromisso,
+    nextStep,
+  } = useQuizStore()
 
   useEffect(() => {
     trackEvent('result_viewed')
   }, [])
 
+  const readinessScore = useMemo(() => {
+    const commitmentScore = compromisso ? COMMITMENT_SCORE[compromisso] : 65
+    const frequencyScore = diasSemana
+      ? ((diasSemana - FREQUENCY_MIN) / (FREQUENCY_MAX - FREQUENCY_MIN)) * 100
+      : 50
+    const raw = commitmentScore * 0.5 + frequencyScore * 0.5
+    return Math.min(97, Math.max(55, Math.round(raw)))
+  }, [compromisso, diasSemana])
+
   // Texto de interpretação dinâmico baseado nas respostas
   const interpretation = useMemo(() => {
-    const goalLabel = objetivo ? GOAL_LABEL[objetivo] : 'atingir os teus objetivos'
-    const strategy = objetivo ? GOAL_STRATEGY[objetivo] : 'uma abordagem progressiva e personalizada'
+    const goalLabel = objetivo ? t(`goalLabel.${objetivo}`) : t('fallbackGoal')
+    const strategy = objetivo ? t(`goalStrategy.${objetivo}`) : t('fallbackStrategy')
     const days = diasSemana ?? '—'
     const duration = tempoSessao ?? '—'
 
-    const p1 = `Com base no teu objetivo de ${goalLabel} e na tua disponibilidade de ${days} dias por semana (${duration} min/sessão), a estratégia mais adequada passa por ${strategy}.`
-    const p2 = experiencia ? EXPERIENCE_INSIGHT[experiencia] : ''
+    const p1 = t('p1Template', { goal: goalLabel, days, duration, strategy })
+    const p2 = experiencia ? t(`experienceInsight.${experiencia}`) : ''
 
     const focusList = areasFoco.length > 0
       ? areasFoco.map((id) => t10(id).toLowerCase()).join(', ')
       : null
-    const p3 = focusList
-      ? `As tuas áreas de foco — ${focusList} — foram integradas no plano para garantir uma evolução completa e direcionada ao que realmente importa para ti.`
-      : ''
+    const p3 = focusList ? t('p3Template', { areas: focusList }) : ''
 
-    const p4 = motivacao ? OBSTACLE_INSIGHT[motivacao] : ''
+    const p4 = motivacao ? t(`obstacleInsight.${motivacao}`) : ''
 
     return [p1, p2, p3, p4].filter(Boolean)
-  }, [objetivo, experiencia, diasSemana, tempoSessao, areasFoco, motivacao, t10])
+  }, [t, objetivo, experiencia, diasSemana, tempoSessao, areasFoco, motivacao, t10])
 
   const profileCards = [
     { icon: '🎯', label: t('sections.goal'), value: objetivo ? t03(objetivo) : '—' },
@@ -183,6 +155,11 @@ export function Step17Resultado() {
         </span>
         <h1 className="text-[1.85rem] font-black text-[#F5F5F5] leading-[1.15]">{t('title')}</h1>
         <p className="mt-3 text-[#B8B8B8] text-sm leading-relaxed">{t('subtitle')}</p>
+      </motion.div>
+
+      {/* ── Nível de preparação ── */}
+      <motion.div {...anim(0.05)} className="mb-8 flex justify-center">
+        <ScoreGauge percent={readinessScore} label={t('readinessLabel')} />
       </motion.div>
 
       {/* ── Cards de perfil ── */}

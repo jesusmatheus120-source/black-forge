@@ -62,6 +62,300 @@
   "footer": {
     "tagline": "La disciplina forja resultados."
   },
+  "quiz": {
+    "cta": {
+      "continue": "Continuar"
+    },
+    "progress": {
+      "gettingStarted": "Empezando",
+      "buildingProfile": "Construyendo tu perfil",
+      "creatingStrategy": "Creando tu estrategia",
+      "preparingPlan": "Preparando tu plan personalizado"
+    },
+    "microcopy": {
+      "m1": "Buena elección.",
+      "m2": "Perfecto.",
+      "m3": "Anotado.",
+      "m4": "Vas muy bien.",
+      "m5": "Esto nos ayuda a personalizar tu plan.",
+      "m6": "Ya casi."
+    },
+    "step01": {
+      "title": "¿Cuál es tu sexo?",
+      "subtitle": "Esto nos ayuda a personalizar tu plan de entrenamiento.",
+      "estimatedTime": "Menos de 60 segundos.",
+      "socialProof": "Sin compromisos. Sin tarjeta de crédito.",
+      "male": "Masculino",
+      "female": "Femenino"
+    },
+    "step02": {
+      "title": "¿Cuál es tu franja de edad?",
+      "subtitle": "Tu plan se ajustará a tu etapa de vida.",
+      "unit": "años",
+      "18-29": "18–29",
+      "30-39": "30–39",
+      "40-49": "40–49",
+      "50+": "50+"
+    },
+    "step03": {
+      "title": "¿Cuál es tu objetivo principal?",
+      "subtitle": "Elige lo que más te motiva ahora.",
+      "fat_loss": "Perder grasa",
+      "muscle_gain": "Ganar músculo",
+      "definition": "Definición muscular",
+      "endurance": "Mejorar la resistencia",
+      "military_aesthetics": "Estética militar",
+      "discipline": "Disciplina y enfoque"
+    },
+    "step04": {
+      "title": "¿Cómo describirías tu cuerpo ahora?",
+      "subtitle": "Sé honesto — solo así podemos ayudarte.",
+      "lean": "Delgado",
+      "average": "Medio",
+      "overweight": "Con peso extra"
+    },
+    "step05": {
+      "title": "¿Cómo quieres que sea tu cuerpo en el futuro?",
+      "subtitle": "Visualiza el resultado que quieres alcanzar.",
+      "lean": "Delgado y definido",
+      "average": "Musculoso",
+      "overweight": "Atlético y equilibrado"
+    },
+    "step06": {
+      "title": "¿Cuál es tu nivel de experiencia?",
+      "subtitle": "No hay respuesta incorrecta — queremos adaptar tu plan.",
+      "scaleMin": "Principiante",
+      "scaleMax": "Avanzado",
+      "placeholder": "Elige tu nivel.",
+      "never": "Nunca he entrenado o lo dejé hace mucho tiempo",
+      "occasional": "Entreno ocasionalmente",
+      "regular": "Entreno con regularidad",
+      "consistent": "Entreno con constancia desde hace más de 1 año",
+      "advanced": "Entrenamiento avanzado o competitivo"
+    },
+    "step07": {
+      "title": "¿Dónde sueles entrenar?",
+      "subtitle": "Adaptaremos los ejercicios a tu espacio.",
+      "home_no_equipment": "En casa — sin equipo",
+      "home_equipment": "En casa — con equipo",
+      "outdoor": "Al aire libre",
+      "gym": "En el gimnasio"
+    },
+    "step08": {
+      "title": "¿Cuántas veces por semana puedes entrenar?",
+      "subtitle": "Sé realista — la constancia importa más que la intensidad.",
+      "unit": "días / semana",
+      "context": {
+        "low": "Plan de inicio gradual",
+        "mid": "Plan de progresión equilibrada",
+        "high": "Plan de alta intensidad"
+      }
+    },
+    "step09": {
+      "title": "¿Cuánto tiempo tienes por sesión de entrenamiento?",
+      "subtitle": "Incluso 20 minutos marcan la diferencia.",
+      "unit": "minutos",
+      "minLabel": "15",
+      "maxLabel": "90+"
+    },
+    "step10": {
+      "title": "¿Qué zonas del cuerpo quieres trabajar más?",
+      "subtitle": "Puedes elegir más de una.",
+      "abs": "Abdomen",
+      "chest": "Pecho",
+      "back": "Espalda",
+      "arms": "Brazos",
+      "shoulders": "Hombros",
+      "legs": "Piernas",
+      "glutes": "Glúteos",
+      "full_core": "Core completo"
+    },
+    "step11": {
+      "title": "¿Tienes alguna lesión o limitación física?",
+      "subtitle": "Esto nos permite evitar ejercicios que puedan causar dolor.",
+      "none": "No tengo limitaciones",
+      "knee": "Rodilla",
+      "back": "Espalda / columna",
+      "shoulder": "Hombro",
+      "ankle_foot": "Tobillo / pie",
+      "other": "Otra limitación"
+    },
+    "step12": {
+      "title": "¿Cuánta agua bebes al día?",
+      "subtitle": "La hidratación es una parte esencial de tu progreso.",
+      "unit": "litros / día",
+      "under1": "Menos de 1 litro",
+      "l12": "1 a 2 litros",
+      "l23": "2 a 3 litros",
+      "over3": "Más de 3 litros"
+    },
+    "step13": {
+      "title": "¿Cuál es tu mayor obstáculo para entrenar?",
+      "subtitle": "Crearemos estrategias específicas para ello.",
+      "no_time": "Falta de tiempo",
+      "no_energy": "Falta de energía",
+      "dont_know_where": "No sé por dónde empezar",
+      "no_motivation": "Pierdo la motivación",
+      "pain_injury": "Dolores o lesiones",
+      "habit_difficulty": "Dificultad para mantener hábitos"
+    },
+    "step14": {
+      "title": "¿Estás dispuesto a comprometerte con tu plan?",
+      "subtitle": "Los mejores resultados vienen de la constancia, no de la perfección.",
+      "yes": "Sí, estoy totalmente comprometido",
+      "maybe": "Lo intentaré al máximo",
+      "doubts": "Necesito ayuda para mantenerme enfocado"
+    },
+    "step15": {
+      "title": "Tu plan está casi listo.",
+      "subtitle": "Introduce tu email para guardar tus resultados.",
+      "contextLine1": "Hemos analizado tus respuestas y creado un plan personalizado para ti.",
+      "contextLine2": "Tu email solo se usa para guardar el acceso a tu plan — nunca para spam.",
+      "socialProof": "Sin spam. Solo tu plan.",
+      "placeholder": "Tu dirección de email",
+      "rgpd": "Acepto recibir mi plan personalizado y comunicaciones de Black Forge. Puedes cancelar en cualquier momento.",
+      "cta": "Ver mi plan",
+      "errorEmail": "Introduce un email válido.",
+      "errorRgpd": "Debes aceptar para continuar."
+    },
+    "step16": {
+      "title": "Preparando tu plan...",
+      "items": {
+        "goal": "Analizando tu objetivo",
+        "availability": "Verificando tu disponibilidad de entrenamiento",
+        "experience": "Cruzando tu nivel de experiencia",
+        "strategy": "Construyendo tu estrategia personalizada",
+        "recommendations": "Creando recomendaciones",
+        "finalizing": "Finalizando tu plan"
+      }
+    },
+    "step17": {
+      "badge": "BLACK FORGE ANALYSIS",
+      "title": "Tu perfil está completo.",
+      "subtitle": "Analizamos tus respuestas e identificamos el camino más adecuado para tus objetivos.",
+      "profileLabel": "Tu perfil",
+      "sections": {
+        "goal": "Objetivo",
+        "availability": "Disponibilidad",
+        "experience": "Experiencia",
+        "location": "Lugar de entrenamiento",
+        "focus": "Áreas de enfoque"
+      },
+      "readinessLabel": "Nivel de preparación",
+      "strengthLabel": "Tu punto fuerte",
+      "strengthText": "Tienes suficiente disponibilidad semanal para progresar de forma constante.",
+      "challengeLabel": "Tu mayor desafío",
+      "challengeText": "Tu mayor desafío puede no ser entrenar más, sino mantener la constancia.",
+      "interpretTitle": "Lo que tus datos nos muestran",
+      "opportunityTitle": "Tu potencial de progreso",
+      "opportunityP1": "La mayoría de las personas no fracasa por falta de motivación.",
+      "opportunityP2": "Fracasa porque sigue planes genéricos, inconsistentes o imposibles de mantener.",
+      "opportunityP3": "Tu ventaja es simple: ahora tienes",
+      "opportunityH1": "dirección",
+      "opportunityP4": "Cuando existe un plan claro, la",
+      "opportunityH2": "constancia",
+      "opportunityP5": "se vuelve más fácil y los resultados dejan de depender de la motivación del momento.",
+      "methodTitle": "Por qué el Método Black Forge es diferente",
+      "method": {
+        "i1": "Personalizado a tu perfil",
+        "i2": "Adaptado a tu objetivo",
+        "i3": "Evoluciona contigo",
+        "i4": "Construido para la constancia",
+        "i5": "Sin complejidad innecesaria",
+        "i6": "Pensado para resultados sostenibles"
+      },
+      "transitionTitle": "Tu plan está listo.",
+      "transitionSubtitle": "Desbloquea ahora el acceso completo a tu método personalizado.",
+      "cta": "VER MI PLAN",
+      "fallbackGoal": "alcanzar tus objetivos",
+      "fallbackStrategy": "un enfoque progresivo y personalizado",
+      "p1Template": "Según tu objetivo de {goal} y tu disponibilidad de {days} días a la semana ({duration} min/sesión), la estrategia más adecuada es {strategy}.",
+      "p3Template": "Tus áreas de enfoque — {areas} — se han integrado en el plan para garantizar un progreso completo y dirigido a lo que realmente te importa.",
+      "goalLabel": {
+        "fat_loss": "perder grasa",
+        "muscle_gain": "ganar músculo",
+        "definition": "definición muscular",
+        "endurance": "mejorar la resistencia",
+        "military_aesthetics": "lograr una estética militar",
+        "discipline": "disciplina y enfoque"
+      },
+      "goalStrategy": {
+        "fat_loss": "la creación de un déficit progresivo y sostenible, combinando fuerza con trabajo metabólico",
+        "muscle_gain": "la construcción progresiva de fuerza e hipertrofia con estímulos estructurados y recuperación adecuada",
+        "definition": "la combinación estratégica de fuerza y trabajo cardiovascular para máxima definición muscular",
+        "endurance": "el desarrollo gradual de la capacidad cardiovascular y la resistencia muscular funcional",
+        "military_aesthetics": "el equilibrio entre fuerza funcional, resistencia y composición corporal de élite",
+        "discipline": "la creación de hábitos sólidos, rutinas constantes y una base mental fuerte a largo plazo"
+      },
+      "experienceInsight": {
+        "never": "Como punto de partida, el plan se centra en construir bases sólidas y crear hábitos duraderos. El progreso será gradual y estructurado para que cada semana sea mejor que la anterior.",
+        "occasional": "Como entrenas ocasionalmente, el plan se estructuró para crear una rutina más constante, con progresiones simples que generan hábito sin sobrecargarte.",
+        "regular": "Como ya entrenas con regularidad, hay espacio real para optimizar tu rutina. El plan introduce estímulos más específicos para acelerar los resultados de forma organizada.",
+        "consistent": "Tu constancia durante el último año es una base sólida. El plan está estructurado para superar estancamientos e introducir progresiones más avanzadas.",
+        "advanced": "Tu nivel avanzado te permite explorar variables de entrenamiento más complejas. El plan está estructurado para superar estancamientos y crear nuevos estímulos de evolución continua."
+      },
+      "obstacleInsight": {
+        "no_time": "Identificamos que el tiempo es tu mayor desafío. El plan se construyó para ser eficiente — resultados reales sin sesiones largas ni complejas.",
+        "no_energy": "Identificamos la falta de energía como tu mayor desafío. El plan se construyó con sesiones eficientes que se adaptan a tu rutina sin agotarte.",
+        "dont_know_where": "La falta de dirección está resuelta. El plan te da un camino claro, paso a paso, sin preguntas sin responder.",
+        "no_motivation": "Sabemos que la motivación es variable. Por eso el plan crea estructura para que el progreso ocurra sin importar cómo te sientas cada día.",
+        "pain_injury": "Los dolores o lesiones fueron identificados como tu mayor obstáculo. El plan se adaptó para evitar movimientos que puedan agravar tu condición.",
+        "habit_difficulty": "Mantener hábitos es tu mayor desafío. El plan se diseñó con rutinas simples que se vuelven automáticas con el tiempo."
+      }
+    },
+    "step18": {
+      "badge": "BLACK FORGE",
+      "title": "Tu plan está listo.",
+      "subtitle": "Desbloquea el acceso completo al Método Black Forge.",
+      "personalization": "Según tus respuestas, este plan fue recomendado para tu perfil.",
+      "plans": {
+        "monthly": {
+          "label": "Mensual",
+          "period": "/ mes",
+          "badge": "Más Popular",
+          "psychology": "Invierte menos de 0,33 € al día en tu progreso."
+        },
+        "quarterly": {
+          "label": "Trimestral",
+          "period": "/ 3 meses",
+          "badge": "Mejor Valor",
+          "psychology": "Menor costo frente al plan mensual."
+        },
+        "yearly": {
+          "label": "Anual",
+          "period": "/ año",
+          "badge": "🏆 MÁS ELEGIDO",
+          "psychology": "Máximo valor al menor costo mensual."
+        }
+      },
+      "benefitsTitle": "Todo lo que incluye",
+      "benefits": {
+        "b1": "Plan personalizado a tu perfil",
+        "b2": "Método Black Forge completo",
+        "b3": "Evolución continua semana a semana",
+        "b4": "Ajustes futuros del plan",
+        "b5": "Estrategia adaptada a tu objetivo",
+        "b6": "Acceso inmediato tras la activación",
+        "b7": "Nuevas funciones incluidas",
+        "b8": "Comunidad (próximamente)",
+        "b9": "Actualizaciones sin costo adicional"
+      },
+      "reassuranceTitle": "Compra con confianza",
+      "reassurance": {
+        "r1": "Pago seguro",
+        "r2": "Cancelación sencilla",
+        "r3": "Sin compromisos ocultos",
+        "r4": "Acceso inmediato tras la activación"
+      },
+      "decisionTitle": "¿Dentro de 30 días seguirás en el mismo punto o habrás empezado a construir tu progreso?",
+      "decisionP1": "La diferencia entre la intención y el resultado es la ejecución.",
+      "decisionP2": "El primer paso ya está dado.",
+      "decisionP3": "Ahora solo tienes que desbloquear el plan creado para ti.",
+      "cta": "DESBLOQUEAR MI PLAN",
+      "disclaimer": "Pago seguro · Cancela cuando quieras",
+      "toastPaymentsSoon": "🔒 Pagos disponibles próximamente — ¡gracias por tu interés!"
+    }
+  },
   "howItWorks": {
     "meta": {
       "title": "Cómo Funciona | Black Forge",

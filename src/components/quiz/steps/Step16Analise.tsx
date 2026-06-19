@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useQuizStore } from '@/store/useQuizStore'
+import { AnalysisEmbers } from '../shared/AnalysisEmbers'
 import { trackEvent } from '@/lib/quiz/analytics'
 
 const ITEM_KEYS = ['goal', 'availability', 'experience', 'strategy', 'recommendations', 'finalizing'] as const
@@ -49,9 +50,13 @@ export function Step16Analise() {
   }, [nextStep])
 
   return (
-    <div className="flex flex-col min-h-[100dvh] bg-[#050505] px-6 pt-16 pb-10">
+    <div className="relative flex flex-col min-h-[100dvh] bg-[#050505] px-6 pt-16 pb-10 overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <AnalysisEmbers />
+      </div>
+
       {/* Logo / marca */}
-      <div className="text-center mb-12">
+      <div className="relative z-10 text-center mb-12">
         <span className="text-[#D4A017] text-xs tracking-[0.3em] uppercase font-bold">
           BLACK FORGE
         </span>
@@ -61,7 +66,7 @@ export function Step16Analise() {
       </div>
 
       {/* Checklist animada */}
-      <div className="flex flex-col gap-4 flex-1">
+      <div className="relative z-10 flex flex-col gap-4 flex-1">
         {ITEM_KEYS.map((key, i) => (
           <AnimatePresence key={key}>
             {visibleCount > i && (
@@ -95,7 +100,7 @@ export function Step16Analise() {
       </div>
 
       {/* Barra de progresso */}
-      <div className="mt-10">
+      <div className="relative z-10 mt-10">
         <div className="flex justify-between mb-2">
           <span className="text-xs text-[#4A4A4D] uppercase tracking-widest">A preparar...</span>
           <span className="text-xs text-[#D4A017] font-semibold">{Math.round(progress)}%</span>

@@ -4,15 +4,24 @@ import { useTranslations } from 'next-intl'
 import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
 import { DiscreteSlider, type SliderOption } from '../shared/DiscreteSlider'
+import { WaterGlass } from '../shared/WaterGlass'
 import { StepCTA } from '../shared/StepCTA'
 import { trackEvent } from '@/lib/quiz/analytics'
-import { randomMicrocopy } from '@/lib/quiz/microcopy'
+import { useRandomMicrocopy } from '@/lib/quiz/microcopy'
 import type { WaterIntakeId } from '@/lib/quiz/types'
+
+const FILL_PERCENT: Record<WaterIntakeId, number> = {
+  under_1l: 20,
+  '1_2l': 45,
+  '2_3l': 75,
+  over_3l: 100,
+}
 
 export function Step12Agua() {
   const t = useTranslations('quiz.step12')
   const tCta = useTranslations('quiz.cta')
   const { agua, setField, nextStep, showToast } = useQuizStore()
+  const randomMicrocopy = useRandomMicrocopy()
 
   const unit = t('unit')
   const options: SliderOption<WaterIntakeId>[] = [
@@ -30,8 +39,11 @@ export function Step12Agua() {
 
   return (
     <div className="flex flex-col flex-1 px-5 pt-8 pb-6">
-      <StepTitle title={t('title')} />
+      <StepTitle title={t('title')} subtitle={t('subtitle')} />
       <div className="flex-1 flex flex-col justify-center">
+        <div className="flex justify-center mb-6">
+          <WaterGlass fillPercent={FILL_PERCENT[agua ?? 'under_1l']} />
+        </div>
         <DiscreteSlider
           options={options}
           selectedId={agua}

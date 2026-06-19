@@ -5,22 +5,23 @@ import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
 import { BigOptionCard } from '../shared/BigOptionCard'
 import { trackEvent } from '@/lib/quiz/analytics'
-import { randomMicrocopy } from '@/lib/quiz/microcopy'
+import { useRandomMicrocopy } from '@/lib/quiz/microcopy'
 import { OBSTACLE_OPTIONS } from '@/lib/quiz/constants'
 import type { ObstacleId } from '@/lib/quiz/types'
 
 const ICONS: Record<ObstacleId, string> = {
   no_time: '⏰',
-  no_consistency: '📉',
-  no_motivation: '😶',
-  dont_know_where: '❓',
-  no_guidance: '🧭',
-  tried_before: '🔁',
+  no_energy: '😴',
+  dont_know_where: '🤷',
+  no_motivation: '📉',
+  pain_injury: '😣',
+  habit_difficulty: '🧠',
 }
 
 export function Step13Obstaculo() {
   const t = useTranslations('quiz.step13')
   const { motivacao, setField, nextStep, showToast } = useQuizStore()
+  const randomMicrocopy = useRandomMicrocopy()
 
   const handleSelect = (value: ObstacleId) => {
     setField('motivacao', value)
@@ -31,7 +32,7 @@ export function Step13Obstaculo() {
 
   return (
     <div className="flex flex-col flex-1 px-5 pt-8 pb-6">
-      <StepTitle title={t('title')} />
+      <StepTitle title={t('title')} subtitle={t('subtitle')} />
       <div className="flex flex-col gap-3">
         {OBSTACLE_OPTIONS.map((id) => (
           <BigOptionCard

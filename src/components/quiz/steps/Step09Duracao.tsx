@@ -1,41 +1,45 @@
 'use client'
 
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
-import { DiscreteSlider, type SliderOption } from '../shared/DiscreteSlider'
+import { ContinuousSlider } from '../shared/ContinuousSlider'
 import { StepCTA } from '../shared/StepCTA'
 import { trackEvent } from '@/lib/quiz/analytics'
-import { randomMicrocopy } from '@/lib/quiz/microcopy'
-import type { DurationId } from '@/lib/quiz/types'
+import { useRandomMicrocopy } from '@/lib/quiz/microcopy'
+import { DURATION_MIN, DURATION_MAX, DURATION_DEFAULT } from '@/lib/quiz/constants'
 
 export function Step09Duracao() {
   const t = useTranslations('quiz.step09')
   const tCta = useTranslations('quiz.cta')
   const { tempoSessao, setField, nextStep, showToast } = useQuizStore()
+  const randomMicrocopy = useRandomMicrocopy()
+  const [value, setValue] = useState(tempoSessao ?? DURATION_DEFAULT)
 
-  const unit = t('unit')
-  const options: SliderOption<DurationId>[] = [
-    { id: '20', display: '20', unit },
-    { id: '30', display: '30', unit },
-    { id: '45', display: '45', unit },
-    { id: '60', display: '60+', unit },
-  ]
+  const handleChange = (v: number) => {
+    setValue(v)
+    setField('tempoSessao', v)
+  }
 
   const handleContinue = () => {
-    trackEvent('step_completed', { step: 9, value: tempoSessao })
+    trackEvent('step_completed', { step: 9, value })
     showToast(randomMicrocopy())
     nextStep()
   }
 
   return (
     <div className="flex flex-col flex-1 px-5 pt-8 pb-6">
-      <StepTitle title={t('title')} />
+      <StepTitle title={t('title')} subtitle={t('subtitle')} />
       <div className="flex-1 flex flex-col justify-center">
-        <DiscreteSlider
-          options={options}
-          selectedId={tempoSessao}
-          onChange={(value) => setField('tempoSessao', value)}
+        <ContinuousSlider
+          min={DURATION_MIN}
+          max={DURATION_MAX}
+          value={value}
+          unit={t('unit')}
+          minLabel={t('minLabel')}
+          maxLabel={t('maxLabel')}
+          onChange={handleChange}
         />
       </div>
       <StepCTA label={tCta('continue')} onClick={handleContinue} />

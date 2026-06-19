@@ -3,8 +3,6 @@ import type {
   BodyTypeId,
   ExperienceId,
   LocationId,
-  FrequencyId,
-  DurationId,
   FocusAreaId,
   LimitationId,
   WaterIntakeId,
@@ -23,28 +21,52 @@ export const GOAL_OPTIONS: GoalId[] = [
   'military_aesthetics',
   'discipline',
 ]
-export const BODY_TYPE_OPTIONS: BodyTypeId[] = ['lean', 'average', 'athletic', 'overweight']
-export const EXPERIENCE_OPTIONS: ExperienceId[] = ['never', 'beginner', 'intermediate', 'advanced']
-export const LOCATION_OPTIONS: LocationId[] = ['home', 'park', 'gym', 'mixed']
-export const FREQUENCY_OPTIONS: FrequencyId[] = ['2', '3', '4', '5+']
-export const DURATION_OPTIONS: DurationId[] = ['20', '30', '45', '60']
-export const FOCUS_AREA_OPTIONS: FocusAreaId[] = [
-  'chest',
-  'arms',
-  'back',
-  'abs',
-  'legs',
-  'full_body',
+export const BODY_TYPE_OPTIONS: BodyTypeId[] = ['lean', 'average', 'overweight']
+export const EXPERIENCE_OPTIONS: ExperienceId[] = [
+  'never',
+  'occasional',
+  'regular',
+  'consistent',
+  'advanced',
 ]
-export const LIMITATION_OPTIONS: LimitationId[] = ['knee', 'shoulder', 'back', 'wrist', 'none']
+export const LOCATION_OPTIONS: LocationId[] = [
+  'home_no_equipment',
+  'home_equipment',
+  'outdoor',
+  'gym',
+]
+export const FREQUENCY_MIN = 1
+export const FREQUENCY_MAX = 7
+export const FREQUENCY_DEFAULT = 3
+export const DURATION_MIN = 15
+export const DURATION_MAX = 90
+export const DURATION_DEFAULT = 30
+export const FOCUS_AREA_OPTIONS: FocusAreaId[] = [
+  'abs',
+  'chest',
+  'back',
+  'arms',
+  'shoulders',
+  'legs',
+  'glutes',
+  'full_core',
+]
+export const LIMITATION_OPTIONS: LimitationId[] = [
+  'none',
+  'knee',
+  'back',
+  'shoulder',
+  'ankle_foot',
+  'other',
+]
 export const WATER_OPTIONS: WaterIntakeId[] = ['under_1l', '1_2l', '2_3l', 'over_3l']
 export const OBSTACLE_OPTIONS: ObstacleId[] = [
   'no_time',
-  'no_consistency',
-  'no_motivation',
+  'no_energy',
   'dont_know_where',
-  'no_guidance',
-  'tried_before',
+  'no_motivation',
+  'pain_injury',
+  'habit_difficulty',
 ]
 export const COMMITMENT_OPTIONS: CommitmentId[] = ['yes', 'maybe', 'doubts']
 export const PLAN_OPTIONS: PlanId[] = ['monthly', 'quarterly', 'yearly']

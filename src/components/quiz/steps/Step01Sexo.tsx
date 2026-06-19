@@ -4,8 +4,9 @@ import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
 import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
+import { SocialProof } from '../shared/SocialProof'
 import { trackEvent } from '@/lib/quiz/analytics'
-import { randomMicrocopy } from '@/lib/quiz/microcopy'
+import { useRandomMicrocopy } from '@/lib/quiz/microcopy'
 import type { SexoId } from '@/lib/quiz/types'
 
 const MaleIcon = () => (
@@ -29,6 +30,7 @@ const FemaleIcon = () => (
 export function Step01Sexo() {
   const t = useTranslations('quiz.step01')
   const { sexo, setField, nextStep, showToast } = useQuizStore()
+  const randomMicrocopy = useRandomMicrocopy()
 
   const handleSelect = (value: SexoId) => {
     setField('sexo', value)
@@ -69,6 +71,8 @@ export function Step01Sexo() {
           </motion.button>
         ))}
       </div>
+
+      <SocialProof text={t('socialProof')} />
     </div>
   )
 }

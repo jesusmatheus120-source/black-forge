@@ -266,7 +266,7 @@ export function Step18Paywall() {
             transition={{ duration: 0.22 }}
             className="fixed bottom-28 left-1/2 -translate-x-1/2 bg-[#1A1A1A] border border-[#2E2E2E] text-[#F5F5F5] text-sm px-5 py-3 rounded-xl shadow-2xl z-50 whitespace-nowrap"
           >
-            🔒 Pagamentos em breve — obrigado pelo interesse!
+            {t('toastPaymentsSoon')}
           </motion.div>
         )}
       </AnimatePresence>

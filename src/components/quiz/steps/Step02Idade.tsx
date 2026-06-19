@@ -6,13 +6,14 @@ import { StepTitle } from '../shared/StepTitle'
 import { DiscreteSlider, type SliderOption } from '../shared/DiscreteSlider'
 import { StepCTA } from '../shared/StepCTA'
 import { trackEvent } from '@/lib/quiz/analytics'
-import { randomMicrocopy } from '@/lib/quiz/microcopy'
+import { useRandomMicrocopy } from '@/lib/quiz/microcopy'
 import type { IdadeId } from '@/lib/quiz/types'
 
 export function Step02Idade() {
   const t = useTranslations('quiz.step02')
   const tCta = useTranslations('quiz.cta')
   const { idade, setField, nextStep, showToast } = useQuizStore()
+  const randomMicrocopy = useRandomMicrocopy()
 
   const unit = t('unit')
   const options: SliderOption<IdadeId>[] = [

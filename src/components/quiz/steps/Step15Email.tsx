@@ -6,6 +6,7 @@ import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
 import { QuizInput } from '../shared/QuizInput'
 import { StepCTA } from '../shared/StepCTA'
+import { SocialProof } from '../shared/SocialProof'
 import { trackEvent } from '@/lib/quiz/analytics'
 
 function isValidEmail(email: string) {
@@ -41,6 +42,11 @@ export function Step15Email() {
   return (
     <div className="flex flex-col flex-1 px-5 pt-8">
       <StepTitle title={t('title')} subtitle={t('subtitle')} size="large" />
+
+      <div className="mb-5 rounded-2xl border border-[#D4A017]/15 bg-[#0B0900] px-4 py-4">
+        <p className="text-sm text-[#D4D0C8] leading-relaxed">{t('contextLine1')}</p>
+        <p className="mt-2 text-sm text-[#8A8A8A] leading-relaxed">{t('contextLine2')}</p>
+      </div>
 
       <div className="flex flex-col gap-4 flex-1">
         <QuizInput
@@ -89,6 +95,7 @@ export function Step15Email() {
       </div>
 
       <StepCTA label={t('cta')} onClick={handleSubmit} variant="red" />
+      <SocialProof text={t('socialProof')} />
     </div>
   )
 }

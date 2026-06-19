@@ -4,34 +4,31 @@ import { useTranslations } from 'next-intl'
 import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
 import { MultiOptionCard } from '../shared/MultiOptionCard'
+import { BodyDiagram } from '../shared/BodyDiagram'
 import { StepCTA } from '../shared/StepCTA'
 import { trackEvent } from '@/lib/quiz/analytics'
-import { randomMicrocopy } from '@/lib/quiz/microcopy'
+import { useRandomMicrocopy } from '@/lib/quiz/microcopy'
 import { FOCUS_AREA_OPTIONS } from '@/lib/quiz/constants'
 import type { FocusAreaId } from '@/lib/quiz/types'
 
 const ICONS: Record<FocusAreaId, string> = {
+  abs: '🔥',
   chest: '🫁',
-  arms: '💪',
   back: '🔙',
-  abs: '⚡',
+  arms: '💪',
+  shoulders: '🎯',
   legs: '🦵',
-  full_body: '🔥',
+  glutes: '🍑',
+  full_core: '⚡',
 }
 
 export function Step10Areas() {
   const t = useTranslations('quiz.step10')
   const tCta = useTranslations('quiz.cta')
   const { areasFoco, toggleMulti, nextStep, showToast } = useQuizStore()
+  const randomMicrocopy = useRandomMicrocopy()
 
   const handleToggle = (value: FocusAreaId) => {
-    if (value === 'full_body' && !areasFoco.includes('full_body')) {
-      // "Corpo inteiro" seleciona tudo
-      FOCUS_AREA_OPTIONS.forEach((opt) => {
-        if (!areasFoco.includes(opt)) toggleMulti('areasFoco', opt)
-      })
-      return
-    }
     toggleMulti('areasFoco', value)
   }
 
@@ -44,6 +41,9 @@ export function Step10Areas() {
   return (
     <div className="flex flex-col flex-1 px-5 pt-8">
       <StepTitle title={t('title')} subtitle={t('subtitle')} />
+      <div className="mb-5">
+        <BodyDiagram selected={areasFoco} backLabel={t('back')} glutesLabel={t('glutes')} />
+      </div>
       <div className="flex flex-row flex-wrap gap-3 flex-1 content-start">
         {FOCUS_AREA_OPTIONS.map((id) => (
           <MultiOptionCard
