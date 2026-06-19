@@ -5,16 +5,18 @@ import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
 import { BodyTypeCard } from '../shared/BodyTypeCard'
 import { trackEvent } from '@/lib/quiz/analytics'
+import { randomMicrocopy } from '@/lib/quiz/microcopy'
 import { BODY_TYPE_OPTIONS } from '@/lib/quiz/constants'
 import type { BodyTypeId } from '@/lib/quiz/types'
 
 export function Step04CorpoAtual() {
   const t = useTranslations('quiz.step04')
-  const { tipoCorpoAtual, setField, nextStep } = useQuizStore()
+  const { tipoCorpoAtual, setField, nextStep, showToast } = useQuizStore()
 
   const handleSelect = (value: BodyTypeId) => {
     setField('tipoCorpoAtual', value)
     trackEvent('step_completed', { step: 4, value })
+    showToast(randomMicrocopy())
     setTimeout(() => nextStep(), 280)
   }
 

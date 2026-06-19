@@ -2,20 +2,22 @@
 
 import { motion } from 'framer-motion'
 
+const PREMIUM_EASE = [0.22, 0.61, 0.36, 1] as [number, number, number, number]
+
 const variants = {
   enter: (direction: 'forward' | 'back') => ({
-    x: direction === 'forward' ? 40 : -40,
+    x: direction === 'forward' ? 28 : -28,
     opacity: 0,
   }),
   center: {
     x: 0,
     opacity: 1,
-    transition: { duration: 0.22, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] },
+    transition: { duration: 0.32, ease: PREMIUM_EASE },
   },
   exit: (direction: 'forward' | 'back') => ({
-    x: direction === 'forward' ? -40 : 40,
+    x: direction === 'forward' ? -28 : 28,
     opacity: 0,
-    transition: { duration: 0.16, ease: [0.55, 0.06, 0.68, 0.19] as [number, number, number, number] },
+    transition: { duration: 0.2, ease: PREMIUM_EASE },
   }),
 }
 

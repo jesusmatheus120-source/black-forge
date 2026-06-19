@@ -1,13 +1,23 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useTranslations } from 'next-intl'
 import { useQuizStore } from '@/store/useQuizStore'
 import { TOTAL_STEPS } from '@/lib/quiz/constants'
 
+function progressMessageKey(percentage: number): string {
+  if (percentage <= 25) return 'gettingStarted'
+  if (percentage <= 50) return 'buildingProfile'
+  if (percentage <= 75) return 'creatingStrategy'
+  return 'preparingPlan'
+}
+
 export function QuizProgress() {
+  const t = useTranslations('quiz.progress')
   const { currentStep, prevStep } = useQuizStore()
   const percentage = Math.round((currentStep / TOTAL_STEPS) * 100)
   const showBack = currentStep > 1
+  const messageKey = progressMessageKey(percentage)
 
   return (
     <div className="sticky top-0 z-20 bg-[#050505]/96 backdrop-blur-sm px-5 pt-4 pb-3">
@@ -51,6 +61,21 @@ export function QuizProgress() {
           animate={{ width: `${percentage}%` }}
           transition={{ type: 'spring', stiffness: 55, damping: 14 }}
         />
+      </div>
+
+      <div className="mt-2 h-4 overflow-hidden text-center">
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={messageKey}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2 }}
+            className="text-[11px] text-[#6A6A6D] tracking-wide"
+          >
+            {t(messageKey)}
+          </motion.p>
+        </AnimatePresence>
       </div>
     </div>
   )

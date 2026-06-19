@@ -63,16 +63,17 @@ export function BodyTypeCard({ id, label, selected, onClick }: Props) {
     <motion.button
       onClick={onClick}
       whileTap={{ scale: 0.97 }}
-      transition={{ duration: 0.1 }}
+      animate={{ scale: selected ? 1.03 : 1 }}
+      transition={{ duration: 0.15 }}
       className={[
-        'flex flex-col items-center gap-3 p-4 rounded-2xl border transition-all duration-150 cursor-pointer',
+        'flex flex-col items-center gap-3 p-4 pt-6 rounded-2xl border transition-colors duration-150 cursor-pointer min-h-[56px]',
         selected
           ? 'border-[#D4A017] bg-[#110E00] shadow-[0_0_0_1px_#D4A017,0_0_24px_rgba(212,160,23,0.12)]'
           : 'border-[#1E1E1E] bg-[#0B0B0B]',
       ].join(' ')}
     >
       <div
-        className={`w-10 h-20 transition-colors ${selected ? 'text-[#D4A017]' : 'text-[#3A3A3A]'}`}
+        className={`w-16 h-32 transition-colors ${selected ? 'text-[#D4A017]' : 'text-[#3A3A3A]'}`}
       >
         <Silhouette type={id} />
       </div>

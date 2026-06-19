@@ -3,50 +3,42 @@
 import { useTranslations } from 'next-intl'
 import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
-import { BigOptionCard } from '../shared/BigOptionCard'
+import { DiscreteSlider, type SliderOption } from '../shared/DiscreteSlider'
+import { StepCTA } from '../shared/StepCTA'
 import { trackEvent } from '@/lib/quiz/analytics'
-import { WATER_OPTIONS } from '@/lib/quiz/constants'
+import { randomMicrocopy } from '@/lib/quiz/microcopy'
 import type { WaterIntakeId } from '@/lib/quiz/types'
-
-const LABEL_KEYS: Record<WaterIntakeId, string> = {
-  under_1l: 'under1',
-  '1_2l': 'l12',
-  '2_3l': 'l23',
-  over_3l: 'over3',
-}
-
-const ICONS: Record<WaterIntakeId, string> = {
-  under_1l: '💧',
-  '1_2l': '🥤',
-  '2_3l': '💦',
-  over_3l: '🌊',
-}
 
 export function Step12Agua() {
   const t = useTranslations('quiz.step12')
-  const { agua, setField, nextStep } = useQuizStore()
+  const tCta = useTranslations('quiz.cta')
+  const { agua, setField, nextStep, showToast } = useQuizStore()
 
-  const handleSelect = (value: WaterIntakeId) => {
-    setField('agua', value)
-    trackEvent('step_completed', { step: 12, value })
-    setTimeout(() => nextStep(), 280)
+  const unit = t('unit')
+  const options: SliderOption<WaterIntakeId>[] = [
+    { id: 'under_1l', display: '<1', unit },
+    { id: '1_2l', display: '1–2', unit },
+    { id: '2_3l', display: '2–3', unit },
+    { id: 'over_3l', display: '>3', unit },
+  ]
+
+  const handleContinue = () => {
+    trackEvent('step_completed', { step: 12, value: agua })
+    showToast(randomMicrocopy())
+    nextStep()
   }
 
   return (
     <div className="flex flex-col flex-1 px-5 pt-8 pb-6">
       <StepTitle title={t('title')} />
-      <div className="flex flex-col gap-3">
-        {WATER_OPTIONS.map((id) => (
-          <BigOptionCard
-            key={id}
-            id={id}
-            label={t(LABEL_KEYS[id])}
-            icon={ICONS[id]}
-            selected={agua === id}
-            onClick={() => handleSelect(id)}
-          />
-        ))}
+      <div className="flex-1 flex flex-col justify-center">
+        <DiscreteSlider
+          options={options}
+          selectedId={agua}
+          onChange={(value) => setField('agua', value)}
+        />
       </div>
+      <StepCTA label={tCta('continue')} onClick={handleContinue} />
     </div>
   )
 }

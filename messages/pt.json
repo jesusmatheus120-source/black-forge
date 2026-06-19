@@ -66,15 +66,23 @@
     "cta": {
       "continue": "Continuar"
     },
+    "progress": {
+      "gettingStarted": "A começar",
+      "buildingProfile": "A construir o teu perfil",
+      "creatingStrategy": "A criar a tua estratégia",
+      "preparingPlan": "A preparar o teu plano personalizado"
+    },
     "step01": {
       "title": "Vamos começar.",
       "subtitle": "Qual é o teu sexo?",
+      "estimatedTime": "Menos de 60 segundos.",
       "male": "Homem",
       "female": "Mulher"
     },
     "step02": {
       "title": "Qual a tua faixa etária?",
       "subtitle": "Criamos o teu plano considerando a tua fase atual.",
+      "unit": "anos",
       "18-29": "18 — 29 anos",
       "30-39": "30 — 39 anos",
       "40-49": "40 — 49 anos",
@@ -123,6 +131,7 @@
     },
     "step08": {
       "title": "Quantos dias por semana podes treinar?",
+      "unit": "dias / semana",
       "d2": "2 dias por semana",
       "d3": "3 dias por semana",
       "d4": "4 dias por semana",
@@ -130,6 +139,7 @@
     },
     "step09": {
       "title": "Quanto tempo tens por sessão?",
+      "unit": "minutos",
       "m20": "20 minutos",
       "m30": "30 minutos",
       "m45": "45 minutos",
@@ -156,6 +166,7 @@
     },
     "step12": {
       "title": "Quanto água bebes por dia?",
+      "unit": "litros / dia",
       "under1": "Menos de 1 litro",
       "l12": "1 a 2 litros",
       "l23": "2 a 3 litros",
@@ -189,11 +200,11 @@
     "step16": {
       "title": "A preparar o teu plano...",
       "items": {
-        "profile": "A analisar o teu perfil",
-        "goal": "A avaliar o teu objetivo",
-        "availability": "A calcular a tua disponibilidade",
-        "strategy": "A preparar a tua estratégia",
-        "recommendations": "A personalizar as recomendações",
+        "goal": "A analisar o teu objetivo",
+        "availability": "A verificar a tua disponibilidade de treino",
+        "experience": "A cruzar o teu nível de experiência",
+        "strategy": "A construir a tua estratégia personalizada",
+        "recommendations": "A criar recomendações",
         "finalizing": "A finalizar o teu plano"
       }
     },
@@ -209,6 +220,10 @@
         "location": "Local de treino",
         "focus": "Áreas de foco"
       },
+      "strengthLabel": "O teu ponto forte",
+      "strengthText": "Tens disponibilidade semanal suficiente para fazer progressos consistentes.",
+      "challengeLabel": "O teu maior desafio",
+      "challengeText": "O teu maior desafio pode não ser treinar mais, mas manter a consistência.",
       "interpretTitle": "O que os teus dados nos mostram",
       "opportunityTitle": "O teu potencial de evolução",
       "opportunityP1": "A maioria das pessoas não falha por falta de motivação.",

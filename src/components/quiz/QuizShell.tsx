@@ -5,6 +5,7 @@ import { AnimatePresence } from 'framer-motion'
 import { useQuizStore } from '@/store/useQuizStore'
 import { QuizProgress } from './QuizProgress'
 import { SlideWrapper } from './shared/SlideWrapper'
+import { Toast } from './shared/Toast'
 import { trackEvent } from '@/lib/quiz/analytics'
 
 import { Step01Sexo } from './steps/Step01Sexo'
@@ -59,15 +60,22 @@ export function QuizShell() {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="min-h-[100dvh] bg-[#050505] flex flex-col">
+    <div
+      className="h-[100dvh] flex flex-col overflow-hidden"
+      style={{
+        background:
+          'radial-gradient(ellipse 90% 50% at 50% 0%, rgba(212,160,23,0.06) 0%, transparent 55%), #050505',
+      }}
+    >
       {showProgress && <QuizProgress />}
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col overflow-y-auto">
         <AnimatePresence mode="wait" initial={false}>
           <SlideWrapper key={currentStep} stepKey={currentStep} direction={direction}>
             {StepComponent ? <StepComponent /> : null}
           </SlideWrapper>
         </AnimatePresence>
       </div>
+      <Toast />
     </div>
   )
 }

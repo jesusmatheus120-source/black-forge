@@ -16,7 +16,9 @@ export function StepCTA({ label, disabled = false, onClick, variant = 'gold' }: 
         onClick={onClick}
         disabled={disabled}
         whileTap={{ scale: disabled ? 1 : 0.98 }}
-        transition={{ duration: 0.1 }}
+        initial={{ scale: 1 }}
+        animate={disabled ? { scale: 1 } : { scale: [1, 1.025, 1] }}
+        transition={disabled ? { duration: 0.1 } : { duration: 0.6, delay: 0.4, times: [0, 0.5, 1] }}
         className={[
           'w-full py-4 rounded-2xl font-bold text-[15px] tracking-[0.08em] uppercase transition-all duration-200',
           variant === 'red'

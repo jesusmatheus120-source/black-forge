@@ -17,10 +17,11 @@ export function BigOptionCard({ id, label, description, icon, selected, onClick 
       key={id}
       onClick={onClick}
       whileTap={{ scale: 0.97 }}
-      transition={{ duration: 0.1 }}
+      animate={{ scale: selected ? 1.02 : 1 }}
+      transition={{ duration: 0.15 }}
       className={[
-        'w-full text-left px-5 py-4 rounded-2xl border transition-all duration-150',
-        'flex items-center gap-4 cursor-pointer',
+        'w-full text-left px-5 py-4 rounded-2xl border transition-colors duration-150',
+        'flex items-center gap-4 cursor-pointer min-h-[56px]',
         selected
           ? 'border-[#D4A017] bg-[#110E00] shadow-[0_0_0_1px_#D4A017,0_0_24px_rgba(212,160,23,0.12)]'
           : 'border-[#1E1E1E] bg-[#0B0B0B] active:border-[#333333]',

@@ -5,6 +5,7 @@ import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
 import { BigOptionCard } from '../shared/BigOptionCard'
 import { trackEvent } from '@/lib/quiz/analytics'
+import { randomMicrocopy } from '@/lib/quiz/microcopy'
 import { COMMITMENT_OPTIONS } from '@/lib/quiz/constants'
 import type { CommitmentId } from '@/lib/quiz/types'
 
@@ -16,11 +17,12 @@ const ICONS: Record<CommitmentId, string> = {
 
 export function Step14Compromisso() {
   const t = useTranslations('quiz.step14')
-  const { compromisso, setField, nextStep } = useQuizStore()
+  const { compromisso, setField, nextStep, showToast } = useQuizStore()
 
   const handleSelect = (value: CommitmentId) => {
     setField('compromisso', value)
     trackEvent('step_completed', { step: 14, value })
+    showToast(randomMicrocopy())
     setTimeout(() => nextStep(), 280)
   }
 

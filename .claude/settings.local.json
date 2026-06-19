@@ -3,7 +3,23 @@
     "allow": [
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(curl -s http://localhost:3000)"
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(npx tsc *)",
+      "Bash(git stash *)",
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('messages/pt.json','utf8'\\)\\); console.log\\('pt.json OK'\\)\")",
+      "Bash(npx eslint *)",
+      "Skill(run)",
+      "Bash(find .claude/skills -maxdepth 1 -name \"SKILL.md\")",
+      "Bash(ls .claude/skills)",
+      "Bash(node -e \"console.log\\(require.resolve\\('playwright'\\)\\)\")",
+      "Bash(npm ls *)",
+      "Bash(curl -sf http://localhost:3000)",
+      "Bash(break)",
+      "Read(//tmp/**)",
+      "Bash(curl -sf -o /tmp/bf-quiz.html -w \"%{http_code}\\\\n\" http://localhost:3000/pt/questionario)",
+      "Bash(curl -sf -o /tmp/bf-quiz.html -w \"%{http_code}\\\\n\" http://localhost:3000/questionario)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(pkill -f \"npm run dev\")"
     ]
   }
 }

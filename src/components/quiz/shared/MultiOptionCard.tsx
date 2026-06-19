@@ -15,47 +15,42 @@ export function MultiOptionCard({ id, label, icon, selected, onClick }: Props) {
     <motion.button
       key={id}
       onClick={onClick}
-      whileTap={{ scale: 0.97 }}
-      transition={{ duration: 0.1 }}
+      whileTap={{ scale: 0.96 }}
+      animate={{ scale: selected ? 1.02 : 1 }}
+      transition={{ duration: 0.12 }}
       className={[
-        'w-full text-left px-5 py-4 rounded-2xl border transition-all duration-150',
-        'flex items-center gap-4 cursor-pointer',
+        'inline-flex items-center gap-2 px-4 py-3 rounded-full border transition-colors duration-150',
+        'min-h-[56px] cursor-pointer',
         selected
-          ? 'border-[#D4A017] bg-[#110E00] shadow-[0_0_0_1px_#D4A017,0_0_24px_rgba(212,160,23,0.12)]'
+          ? 'border-[#D4A017] bg-[#110E00] shadow-[0_0_0_1px_#D4A017,0_0_20px_rgba(212,160,23,0.14)]'
           : 'border-[#1E1E1E] bg-[#0B0B0B]',
       ].join(' ')}
     >
       {icon && (
         <span
-          className={`text-xl flex-shrink-0 transition-colors ${selected ? 'text-[#D4A017]' : 'text-[#4A4A4D]'}`}
+          className={`text-lg flex-shrink-0 transition-colors ${selected ? 'text-[#D4A017]' : 'text-[#4A4A4D]'}`}
         >
           {icon}
         </span>
       )}
       <span
-        className={`flex-1 text-base font-semibold transition-colors ${selected ? 'text-[#F5F5F5]' : 'text-[#B8B8B8]'}`}
+        className={`text-sm font-semibold whitespace-nowrap transition-colors ${selected ? 'text-[#F5F5F5]' : 'text-[#B8B8B8]'}`}
       >
         {label}
       </span>
-      {/* Checkbox square para indicar multi-select */}
-      <span
-        className={[
-          'w-5 h-5 rounded-md border flex items-center justify-center flex-shrink-0 transition-all',
-          selected ? 'border-[#D4A017] bg-[#D4A017]' : 'border-[#333333] bg-transparent',
-        ].join(' ')}
-      >
-        {selected && (
-          <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+      {selected && (
+        <span className="w-4 h-4 rounded-full bg-[#D4A017] flex items-center justify-center flex-shrink-0">
+          <svg width="8" height="6" viewBox="0 0 10 8" fill="none">
             <path
               d="M1 4L3.5 6.5L9 1"
               stroke="#050505"
-              strokeWidth="1.8"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
-        )}
-      </span>
+        </span>
+      )}
     </motion.button>
   )
 }

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useQuizStore } from '@/store/useQuizStore'
 import { trackEvent } from '@/lib/quiz/analytics'
 
-const ITEM_KEYS = ['profile', 'goal', 'availability', 'strategy', 'recommendations', 'finalizing'] as const
+const ITEM_KEYS = ['goal', 'availability', 'experience', 'strategy', 'recommendations', 'finalizing'] as const
 // Tempos (ms) em que cada item aparece
 const ITEM_DELAYS = [400, 1050, 1700, 2400, 3100, 4000]
 const TOTAL_DURATION = 5200

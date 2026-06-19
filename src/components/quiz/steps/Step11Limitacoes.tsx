@@ -6,6 +6,7 @@ import { StepTitle } from '../shared/StepTitle'
 import { MultiOptionCard } from '../shared/MultiOptionCard'
 import { StepCTA } from '../shared/StepCTA'
 import { trackEvent } from '@/lib/quiz/analytics'
+import { randomMicrocopy } from '@/lib/quiz/microcopy'
 import { LIMITATION_OPTIONS } from '@/lib/quiz/constants'
 import type { LimitationId } from '@/lib/quiz/types'
 
@@ -20,7 +21,7 @@ const ICONS: Record<LimitationId, string> = {
 export function Step11Limitacoes() {
   const t = useTranslations('quiz.step11')
   const tCta = useTranslations('quiz.cta')
-  const { limitacoes, toggleMulti, setField, nextStep } = useQuizStore()
+  const { limitacoes, setField, nextStep, showToast } = useQuizStore()
 
   const handleToggle = (value: LimitationId) => {
     if (value === 'none') {
@@ -36,13 +37,14 @@ export function Step11Limitacoes() {
 
   const handleContinue = () => {
     trackEvent('step_completed', { step: 11, value: limitacoes })
+    showToast(randomMicrocopy())
     nextStep()
   }
 
   return (
     <div className="flex flex-col flex-1 px-5 pt-8">
       <StepTitle title={t('title')} subtitle={t('subtitle')} />
-      <div className="flex flex-col gap-3 flex-1">
+      <div className="flex flex-row flex-wrap gap-3 flex-1 content-start">
         {LIMITATION_OPTIONS.map((id) => (
           <MultiOptionCard
             key={id}

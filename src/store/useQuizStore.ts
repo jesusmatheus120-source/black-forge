@@ -10,6 +10,7 @@ import { TOTAL_STEPS } from '@/lib/quiz/constants'
 interface QuizStore extends QuizAnswers {
   currentStep: number
   direction: 'forward' | 'back'
+  toastMessage: string | null
 
   setField: <K extends keyof QuizAnswers>(key: K, value: QuizAnswers[K]) => void
   toggleMulti: (
@@ -19,6 +20,7 @@ interface QuizStore extends QuizAnswers {
   nextStep: () => void
   prevStep: () => void
   goToStep: (step: number) => void
+  showToast: (message: string) => void
   reset: () => void
 }
 
@@ -49,11 +51,14 @@ const noopStorage = {
   removeItem: () => {},
 }
 
+let toastTimer: ReturnType<typeof setTimeout> | null = null
+
 export const useQuizStore = create<QuizStore>()(
   persist(
     (set, get) => ({
       ...INITIAL_ANSWERS,
       direction: 'forward' as const,
+      toastMessage: null,
 
       setField: (key, value) => set({ [key]: value } as Partial<QuizStore>),
 
@@ -84,7 +89,13 @@ export const useQuizStore = create<QuizStore>()(
         set({ currentStep: step, direction: step > currentStep ? 'forward' : 'back' })
       },
 
-      reset: () => set({ ...INITIAL_ANSWERS, direction: 'forward' }),
+      showToast: (message) => {
+        if (toastTimer) clearTimeout(toastTimer)
+        set({ toastMessage: message })
+        toastTimer = setTimeout(() => set({ toastMessage: null }), 1500)
+      },
+
+      reset: () => set({ ...INITIAL_ANSWERS, direction: 'forward', toastMessage: null }),
     }),
     {
       name: 'bf-quiz-v1',

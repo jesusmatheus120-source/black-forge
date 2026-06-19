@@ -5,6 +5,7 @@ import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
 import { BigOptionCard } from '../shared/BigOptionCard'
 import { trackEvent } from '@/lib/quiz/analytics'
+import { randomMicrocopy } from '@/lib/quiz/microcopy'
 import { GOAL_OPTIONS } from '@/lib/quiz/constants'
 import type { GoalId } from '@/lib/quiz/types'
 
@@ -19,11 +20,12 @@ const ICONS: Record<GoalId, string> = {
 
 export function Step03Objetivo() {
   const t = useTranslations('quiz.step03')
-  const { objetivo, setField, nextStep } = useQuizStore()
+  const { objetivo, setField, nextStep, showToast } = useQuizStore()
 
   const handleSelect = (value: GoalId) => {
     setField('objetivo', value)
     trackEvent('step_completed', { step: 3, value })
+    showToast(randomMicrocopy())
     setTimeout(() => nextStep(), 280)
   }
 

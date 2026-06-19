@@ -207,6 +207,22 @@ export function Step17Resultado() {
         </div>
       </motion.div>
 
+      {/* ── Ponto forte + Maior desafio ── */}
+      <motion.div {...anim(0.15)} className="mb-8 flex flex-col gap-3">
+        <div className="rounded-2xl bg-[#0B0B0B] border border-[#D4A017]/15 p-4">
+          <p className="text-[10px] text-[#D4A017] uppercase tracking-[0.15em] font-bold mb-1.5">
+            {t('strengthLabel')}
+          </p>
+          <p className="text-[#D4D0C8] text-sm leading-relaxed">{t('strengthText')}</p>
+        </div>
+        <div className="rounded-2xl bg-[#0B0B0B] border border-[#1C1C1C] p-4">
+          <p className="text-[10px] text-[#7A7A7D] uppercase tracking-[0.15em] font-bold mb-1.5">
+            {t('challengeLabel')}
+          </p>
+          <p className="text-[#D4D0C8] text-sm leading-relaxed">{t('challengeText')}</p>
+        </div>
+      </motion.div>
+
       {/* ── Interpretação dinâmica ── */}
       <motion.div {...anim(0.2)} className="mb-8">
         <div className="rounded-2xl bg-[#080808] border border-[#1C1C1C] overflow-hidden">

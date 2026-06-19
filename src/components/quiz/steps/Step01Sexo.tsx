@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
 import { trackEvent } from '@/lib/quiz/analytics'
+import { randomMicrocopy } from '@/lib/quiz/microcopy'
 import type { SexoId } from '@/lib/quiz/types'
 
 const MaleIcon = () => (
@@ -27,23 +28,21 @@ const FemaleIcon = () => (
 
 export function Step01Sexo() {
   const t = useTranslations('quiz.step01')
-  const { sexo, setField, nextStep } = useQuizStore()
+  const { sexo, setField, nextStep, showToast } = useQuizStore()
 
   const handleSelect = (value: SexoId) => {
     setField('sexo', value)
     trackEvent('step_completed', { step: 1, value })
+    showToast(randomMicrocopy())
     setTimeout(() => nextStep(), 280)
   }
 
   return (
     <div className="flex flex-col flex-1 px-5 pt-8 pb-6">
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        <StepTitle title={t('title')} subtitle={t('subtitle')} size="large" />
-      </motion.div>
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#D4A017]">
+        {t('estimatedTime')}
+      </p>
+      <StepTitle title={t('title')} subtitle={t('subtitle')} size="large" />
 
       <div className="grid grid-cols-2 gap-3 mt-4">
         {(['male', 'female'] as SexoId[]).map((id) => (

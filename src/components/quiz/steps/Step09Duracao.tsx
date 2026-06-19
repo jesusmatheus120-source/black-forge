@@ -3,50 +3,42 @@
 import { useTranslations } from 'next-intl'
 import { useQuizStore } from '@/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
-import { BigOptionCard } from '../shared/BigOptionCard'
+import { DiscreteSlider, type SliderOption } from '../shared/DiscreteSlider'
+import { StepCTA } from '../shared/StepCTA'
 import { trackEvent } from '@/lib/quiz/analytics'
-import { DURATION_OPTIONS } from '@/lib/quiz/constants'
+import { randomMicrocopy } from '@/lib/quiz/microcopy'
 import type { DurationId } from '@/lib/quiz/types'
-
-const LABEL_KEYS: Record<DurationId, string> = {
-  '20': 'm20',
-  '30': 'm30',
-  '45': 'm45',
-  '60': 'm60',
-}
-
-const ICONS: Record<DurationId, string> = {
-  '20': '⚡',
-  '30': '🕐',
-  '45': '💪',
-  '60': '🏆',
-}
 
 export function Step09Duracao() {
   const t = useTranslations('quiz.step09')
-  const { tempoSessao, setField, nextStep } = useQuizStore()
+  const tCta = useTranslations('quiz.cta')
+  const { tempoSessao, setField, nextStep, showToast } = useQuizStore()
 
-  const handleSelect = (value: DurationId) => {
-    setField('tempoSessao', value)
-    trackEvent('step_completed', { step: 9, value })
-    setTimeout(() => nextStep(), 280)
+  const unit = t('unit')
+  const options: SliderOption<DurationId>[] = [
+    { id: '20', display: '20', unit },
+    { id: '30', display: '30', unit },
+    { id: '45', display: '45', unit },
+    { id: '60', display: '60+', unit },
+  ]
+
+  const handleContinue = () => {
+    trackEvent('step_completed', { step: 9, value: tempoSessao })
+    showToast(randomMicrocopy())
+    nextStep()
   }
 
   return (
     <div className="flex flex-col flex-1 px-5 pt-8 pb-6">
       <StepTitle title={t('title')} />
-      <div className="flex flex-col gap-3">
-        {DURATION_OPTIONS.map((id) => (
-          <BigOptionCard
-            key={id}
-            id={id}
-            label={t(LABEL_KEYS[id])}
-            icon={ICONS[id]}
-            selected={tempoSessao === id}
-            onClick={() => handleSelect(id)}
-          />
-        ))}
+      <div className="flex-1 flex flex-col justify-center">
+        <DiscreteSlider
+          options={options}
+          selectedId={tempoSessao}
+          onChange={(value) => setField('tempoSessao', value)}
+        />
       </div>
+      <StepCTA label={tCta('continue')} onClick={handleContinue} />
     </div>
   )
 }
