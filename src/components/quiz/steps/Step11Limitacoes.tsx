@@ -1,0 +1,64 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
+import { useQuizStore } from '@/store/useQuizStore'
+import { StepTitle } from '../shared/StepTitle'
+import { MultiOptionCard } from '../shared/MultiOptionCard'
+import { StepCTA } from '../shared/StepCTA'
+import { trackEvent } from '@/lib/quiz/analytics'
+import { LIMITATION_OPTIONS } from '@/lib/quiz/constants'
+import type { LimitationId } from '@/lib/quiz/types'
+
+const ICONS: Record<LimitationId, string> = {
+  knee: '🦵',
+  shoulder: '💪',
+  back: '🔙',
+  wrist: '🤝',
+  none: '✅',
+}
+
+export function Step11Limitacoes() {
+  const t = useTranslations('quiz.step11')
+  const tCta = useTranslations('quiz.cta')
+  const { limitacoes, toggleMulti, setField, nextStep } = useQuizStore()
+
+  const handleToggle = (value: LimitationId) => {
+    if (value === 'none') {
+      // "Nenhuma" limpa todas as outras
+      setField('limitacoes', ['none'])
+      return
+    }
+    // Se selecionar outra, remove "nenhuma"
+    const withoutNone = limitacoes.filter((v) => v !== 'none')
+    const exists = withoutNone.includes(value)
+    setField('limitacoes', exists ? withoutNone.filter((v) => v !== value) : [...withoutNone, value])
+  }
+
+  const handleContinue = () => {
+    trackEvent('step_completed', { step: 11, value: limitacoes })
+    nextStep()
+  }
+
+  return (
+    <div className="flex flex-col flex-1 px-5 pt-8">
+      <StepTitle title={t('title')} subtitle={t('subtitle')} />
+      <div className="flex flex-col gap-3 flex-1">
+        {LIMITATION_OPTIONS.map((id) => (
+          <MultiOptionCard
+            key={id}
+            id={id}
+            label={t(id)}
+            icon={ICONS[id]}
+            selected={limitacoes.includes(id)}
+            onClick={() => handleToggle(id)}
+          />
+        ))}
+      </div>
+      <StepCTA
+        label={tCta('continue')}
+        disabled={limitacoes.length === 0}
+        onClick={handleContinue}
+      />
+    </div>
+  )
+}

@@ -61,5 +61,226 @@
   },
   "footer": {
     "tagline": "Disciplina forja resultados."
+  },
+  "quiz": {
+    "cta": {
+      "continue": "Continuar"
+    },
+    "step01": {
+      "title": "Vamos começar.",
+      "subtitle": "Qual é o teu sexo?",
+      "male": "Homem",
+      "female": "Mulher"
+    },
+    "step02": {
+      "title": "Qual a tua faixa etária?",
+      "subtitle": "Criamos o teu plano considerando a tua fase atual.",
+      "18-29": "18 — 29 anos",
+      "30-39": "30 — 39 anos",
+      "40-49": "40 — 49 anos",
+      "50+": "50 ou mais anos"
+    },
+    "step03": {
+      "title": "O que pretendes alcançar?",
+      "fat_loss": "Perder gordura",
+      "muscle_gain": "Ganhar músculo",
+      "definition": "Definir o corpo",
+      "endurance": "Melhorar resistência",
+      "military_aesthetics": "Estética militar",
+      "discipline": "Construir disciplina"
+    },
+    "step04": {
+      "title": "Como descreves o teu corpo atual?",
+      "lean": "Magro",
+      "average": "Médio",
+      "athletic": "Atlético",
+      "overweight": "Acima do peso"
+    },
+    "step05": {
+      "title": "Qual o corpo que queres alcançar?",
+      "lean": "Magro e definido",
+      "average": "Equilibrado",
+      "athletic": "Atlético",
+      "overweight": "Mais massa"
+    },
+    "step06": {
+      "title": "Qual o teu nível de experiência?",
+      "never": "Nunca treinei",
+      "never_desc": "Começo do zero",
+      "beginner": "Iniciante",
+      "beginner_desc": "Treino há menos de 6 meses",
+      "intermediate": "Intermédio",
+      "intermediate_desc": "Treino há mais de 6 meses",
+      "advanced": "Avançado",
+      "advanced_desc": "Treino há mais de 2 anos"
+    },
+    "step07": {
+      "title": "Onde costumas treinar?",
+      "home": "Casa",
+      "park": "Parque / Exterior",
+      "gym": "Ginásio",
+      "mixed": "Misto"
+    },
+    "step08": {
+      "title": "Quantos dias por semana podes treinar?",
+      "d2": "2 dias por semana",
+      "d3": "3 dias por semana",
+      "d4": "4 dias por semana",
+      "d5": "5 ou mais dias"
+    },
+    "step09": {
+      "title": "Quanto tempo tens por sessão?",
+      "m20": "20 minutos",
+      "m30": "30 minutos",
+      "m45": "45 minutos",
+      "m60": "60 minutos ou mais"
+    },
+    "step10": {
+      "title": "Em que áreas queres focar?",
+      "subtitle": "Seleciona todas as que se aplicam.",
+      "chest": "Peito",
+      "arms": "Braços",
+      "back": "Costas",
+      "abs": "Barriga / Core",
+      "legs": "Pernas",
+      "full_body": "Corpo inteiro"
+    },
+    "step11": {
+      "title": "Tens alguma limitação física?",
+      "subtitle": "Seleciona todas as que se aplicam.",
+      "knee": "Joelho",
+      "shoulder": "Ombro",
+      "back": "Costas",
+      "wrist": "Punho",
+      "none": "Nenhuma limitação"
+    },
+    "step12": {
+      "title": "Quanto água bebes por dia?",
+      "under1": "Menos de 1 litro",
+      "l12": "1 a 2 litros",
+      "l23": "2 a 3 litros",
+      "over3": "Mais de 3 litros"
+    },
+    "step13": {
+      "title": "O que mais dificulta a tua evolução?",
+      "no_time": "Falta de tempo",
+      "no_consistency": "Falta de consistência",
+      "no_motivation": "Falta de motivação",
+      "dont_know_where": "Não sei por onde começar",
+      "no_guidance": "Falta de orientação",
+      "tried_before": "Já tentei várias vezes sem resultado"
+    },
+    "step14": {
+      "title": "Se tivesses um plano claro e adaptado a ti...",
+      "subtitle": "...estavas disposto a segui-lo durante as próximas semanas?",
+      "yes": "Sim, estou comprometido",
+      "maybe": "Talvez, depende do plano",
+      "doubts": "Ainda tenho dúvidas"
+    },
+    "step15": {
+      "title": "Onde enviamos o teu plano?",
+      "subtitle": "O teu plano personalizado será criado de imediato.",
+      "placeholder": "O teu endereço de email",
+      "rgpd": "Aceito receber o meu plano personalizado e comunicações da Black Forge. Podes cancelar a qualquer momento.",
+      "cta": "VER O MEU PLANO",
+      "errorEmail": "Introduz um email válido.",
+      "errorRgpd": "É necessário aceitar para continuar."
+    },
+    "step16": {
+      "title": "A preparar o teu plano...",
+      "items": {
+        "profile": "A analisar o teu perfil",
+        "goal": "A avaliar o teu objetivo",
+        "availability": "A calcular a tua disponibilidade",
+        "strategy": "A preparar a tua estratégia",
+        "recommendations": "A personalizar as recomendações",
+        "finalizing": "A finalizar o teu plano"
+      }
+    },
+    "step17": {
+      "badge": "BLACK FORGE ANALYSIS",
+      "title": "O teu perfil está completo.",
+      "subtitle": "Analisámos as tuas respostas e identificámos o caminho mais adequado para os teus objetivos.",
+      "profileLabel": "O teu perfil",
+      "sections": {
+        "goal": "Objetivo",
+        "availability": "Disponibilidade",
+        "experience": "Experiência",
+        "location": "Local de treino",
+        "focus": "Áreas de foco"
+      },
+      "interpretTitle": "O que os teus dados nos mostram",
+      "opportunityTitle": "O teu potencial de evolução",
+      "opportunityP1": "A maioria das pessoas não falha por falta de motivação.",
+      "opportunityP2": "Falha porque segue planos genéricos, inconsistentes ou impossíveis de manter.",
+      "opportunityP3": "A tua vantagem é simples: agora tens",
+      "opportunityH1": "direção",
+      "opportunityP4": "Quando existe um plano claro, a",
+      "opportunityH2": "consistência",
+      "opportunityP5": "torna-se mais fácil e os resultados deixam de depender da motivação do momento.",
+      "methodTitle": "Porque é que o Método Black Forge é diferente",
+      "method": {
+        "i1": "Personalizado ao teu perfil",
+        "i2": "Adaptado ao teu objetivo",
+        "i3": "Evolui contigo",
+        "i4": "Construído para consistência",
+        "i5": "Sem complexidade desnecessária",
+        "i6": "Pensado para resultados sustentáveis"
+      },
+      "transitionTitle": "O teu plano está pronto.",
+      "transitionSubtitle": "Desbloqueia agora o acesso completo ao teu método personalizado.",
+      "cta": "VER O MEU PLANO"
+    },
+    "step18": {
+      "badge": "BLACK FORGE",
+      "title": "O teu plano está pronto.",
+      "subtitle": "Desbloqueia o acesso completo ao Método Black Forge.",
+      "personalization": "Com base nas tuas respostas, este plano foi recomendado para o teu perfil.",
+      "plans": {
+        "monthly": {
+          "label": "Mensal",
+          "period": "/ mês",
+          "badge": null,
+          "psychology": "Investe menos de 0,33 € por dia na tua evolução."
+        },
+        "quarterly": {
+          "label": "Trimestral",
+          "period": "/ 3 meses",
+          "badge": null,
+          "psychology": "Menor custo face ao plano mensal."
+        },
+        "yearly": {
+          "label": "Anual",
+          "period": "/ ano",
+          "badge": "🏆 MAIS ESCOLHIDO",
+          "psychology": "Máximo valor pelo menor custo mensal."
+        }
+      },
+      "benefitsTitle": "Tudo o que está incluído",
+      "benefits": {
+        "b1": "Plano personalizado ao teu perfil",
+        "b2": "Método Black Forge completo",
+        "b3": "Evolução contínua semana a semana",
+        "b4": "Ajustes futuros ao plano",
+        "b5": "Estratégia adaptada ao teu objetivo",
+        "b6": "Acesso imediato após ativação",
+        "b7": "Novas funcionalidades incluídas",
+        "b8": "Comunidade (em breve)",
+        "b9": "Atualizações sem custos adicionais"
+      },
+      "reassuranceTitle": "Compra com confiança",
+      "reassurance": {
+        "r1": "Pagamento seguro",
+        "r2": "Cancelamento simples",
+        "r3": "Sem compromissos escondidos",
+        "r4": "Acesso imediato após ativação"
+      },
+      "decisionTitle": "Daqui a 30 dias vais continuar no mesmo ponto ou começar a construir a tua evolução?",
+      "decisionP1": "A diferença entre intenção e resultado é a execução.",
+      "decisionP2": "O primeiro passo já foi dado.",
+      "decisionP3": "Agora tens apenas de desbloquear o plano criado para ti.",
+      "cta": "DESBLOQUEAR O MEU PLANO",
+      "disclaimer": "Pagamento seguro · Cancelas quando quiseres"
+    }
   }
 }

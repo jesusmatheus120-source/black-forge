@@ -358,7 +358,7 @@ export default async function LandingPage() {
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 mt-1">
               <a
-                href="#"
+                href="/questionario"
                 className="cta-primary block sm:inline-block text-center px-9 py-3.5 sm:py-3.5 bg-brasa font-black uppercase text-branco-cinza text-sm transition-all duration-300"
                 style={{
                   fontFamily: "var(--font-barlow-condensed), sans-serif",
