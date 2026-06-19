@@ -46,8 +46,13 @@ const LOCALES = [
   { code: "es", label: "ES", Flag: FlagES },
 ];
 
+interface NavLink {
+  label: string;
+  href: string;
+}
+
 interface MobileNavProps {
-  links: string[];
+  links: NavLink[];
   loginLabel: string;
 }
 
@@ -146,8 +151,8 @@ export function MobileNav({ links, loginLabel }: MobileNavProps) {
         <nav className="flex flex-col flex-1 px-6 pt-6 gap-1 overflow-y-auto">
           {links.map((link, i) => (
             <a
-              key={link}
-              href={i === 0 ? "#" : `#${["", "como-funciona", "planos", "depoimentos", "faq"][i] ?? ""}`}
+              key={link.label}
+              href={link.href}
               onClick={close}
               className="flex items-center gap-3 py-4 font-bold uppercase text-sm transition-colors duration-200 hover:text-dourado"
               style={{
@@ -163,7 +168,7 @@ export function MobileNav({ links, loginLabel }: MobileNavProps) {
               >
                 0{i + 1}
               </span>
-              {link}
+              {link.label}
             </a>
           ))}
 

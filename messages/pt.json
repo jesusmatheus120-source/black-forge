@@ -282,5 +282,147 @@
       "cta": "DESBLOQUEAR O MEU PLANO",
       "disclaimer": "Pagamento seguro · Cancelas quando quiseres"
     }
+  },
+  "howItWorks": {
+    "meta": {
+      "title": "Como Funciona | Black Forge",
+      "description": "Descobre como funciona o Método Black Forge. Um sistema de evolução física baseado em calistenia, disciplina, consistência e progressão contínua."
+    },
+    "hero": {
+      "badge": "MÉTODO BLACK FORGE",
+      "title": "COMO FUNCIONA O MÉTODO BLACK FORGE",
+      "subtitle": "Descobre como transformamos objetivos vagos num plano claro, estruturado e adaptado à tua realidade.",
+      "body1": "Não acreditamos em atalhos.",
+      "body2": "Acreditamos em direção, execução e consistência.",
+      "cta1": "CRIAR O MEU PLANO",
+      "cta2": "VER O QUESTIONÁRIO"
+    },
+    "reality": {
+      "badge": "A VERDADE",
+      "title": "Porque é que tantas pessoas nunca chegam onde querem?",
+      "p1": "A maioria das pessoas não falha por falta de vontade.",
+      "p2": "Não falha por preguiça.",
+      "p3": "Não falha por falta de motivação.",
+      "p4": "Falha porque tenta evoluir sem direção.",
+      "p5": "Começa um plano. Para. Muda de método. Volta a começar.",
+      "p6": "Passam meses. Passam anos. E continua sem saber o que realmente funciona.",
+      "p7": "Sem estrutura, até a motivação mais forte desaparece.",
+      "highlight": "É precisamente para resolver esse problema que a Black Forge existe."
+    },
+    "whatIs": {
+      "badge": "O QUE É",
+      "title": "Mais do que treinos.",
+      "p1": "A Black Forge não é uma lista de exercícios.",
+      "p2": "É um sistema de evolução física e mental.",
+      "p3": "Combinamos princípios de calistenia, treino funcional, progressão estruturada, disciplina e consistência.",
+      "p4": "O objetivo não é apenas treinar.",
+      "p5": "O objetivo é criar evolução sustentável.",
+      "card1": "Plano Personalizado",
+      "card2": "Método Estruturado",
+      "card3": "Evolução Progressiva",
+      "card4": "Treino Sem Ginásio"
+    },
+    "process": {
+      "badge": "O PROCESSO",
+      "title": "O processo em 4 passos",
+      "subtitle": "Do primeiro clique ao teu plano personalizado.",
+      "step1Title": "RESPONDE",
+      "step1Body": "Tudo começa com um questionário rápido.",
+      "step1P1": "Queremos perceber os teus objetivos, a tua experiência, a tua disponibilidade e o teu contexto.",
+      "step1P2": "Porque um plano só funciona quando faz sentido para quem o vai seguir.",
+      "step2Title": "PLANO À MEDIDA",
+      "step2Body": "Com base nas tuas respostas, definimos uma estratégia adaptada ao teu perfil.",
+      "step2P1": "Sem planos genéricos. Sem copiar e colar.",
+      "step2P2": "Sem soluções iguais para toda a gente.",
+      "step3Title": "TREINA",
+      "step3Body": "Recebes orientação clara sobre o que fazer.",
+      "step3P1": "Sem dúvidas. Sem excesso de informação. Sem complicações desnecessárias.",
+      "step3P2": "Apenas execução.",
+      "step4Title": "EVOLUI",
+      "step4Body": "A evolução não termina no primeiro plano.",
+      "step4P1": "O método acompanha o teu progresso.",
+      "step4P2": "O objetivo é garantir que continuas a avançar. Sem estagnação. Sem perder direção."
+    },
+    "includes": {
+      "badge": "O QUE ESTÁ INCLUÍDO",
+      "title": "Tudo o que recebes",
+      "i1": "Plano Personalizado",
+      "i2": "Método Black Forge",
+      "i3": "Progressão Contínua",
+      "i4": "Treino Sem Ginásio",
+      "i5": "Acompanhamento Inteligente",
+      "i6": "Multi-idioma",
+      "i7": "Atualizações Futuras",
+      "i8": "Comunidade (em breve)"
+    },
+    "forWho": {
+      "badge": "PARA QUEM É",
+      "title": "Quem beneficia do Método Black Forge?",
+      "c1": "Iniciantes",
+      "c2": "Pessoas sem ginásio",
+      "c3": "Quem quer perder gordura",
+      "c4": "Quem quer ganhar músculo",
+      "c5": "Quem quer disciplina",
+      "c6": "Quem quer consistência",
+      "c7": "Físico funcional",
+      "c8": "Cansado de andar perdido"
+    },
+    "comparison": {
+      "badge": "A DIFERENÇA",
+      "title": "Método Black Forge vs Planos Genéricos",
+      "col1": "CRITÉRIO",
+      "col2": "BLACK FORGE",
+      "col3": "GENÉRICOS",
+      "r1": "Personalização",
+      "r2": "Progressão",
+      "r3": "Estrutura",
+      "r4": "Clareza",
+      "r5": "Adaptação",
+      "r6": "Flexibilidade",
+      "r7": "Objetivos definidos",
+      "r8": "Evolução contínua"
+    },
+    "ninetyDays": {
+      "badge": "O TEU FUTURO",
+      "title": "Imagina onde podes estar daqui a 90 dias.",
+      "p1": "Não podemos prometer resultados.",
+      "p2": "Mas podemos afirmar uma coisa.",
+      "p3": "Se continuares sem direção, nada muda.",
+      "highlight": "Com um método estruturado:",
+      "b1": "Cada treino tem um propósito.",
+      "b2": "Cada semana tem uma direção.",
+      "b3": "Cada decisão aproxima-te dos teus objetivos.",
+      "p4": "A evolução acontece quando existe consistência.",
+      "p5": "E a consistência surge quando existe um plano claro."
+    },
+    "faq": {
+      "badge": "PERGUNTAS FREQUENTES",
+      "title": "Perguntas Frequentes",
+      "q1": "Preciso de ginásio?",
+      "a1": "Não. O Método Black Forge foi desenhado para treinar em qualquer lugar — em casa, num parque ou num ginásio. Tudo o que precisas é do teu corpo e determinação.",
+      "q2": "Serve para iniciantes?",
+      "a2": "Sim. O plano adapta-se ao teu nível de experiência. Se nunca treinaste, começas nas bases. Se já tens experiência, o método ajusta a intensidade.",
+      "q3": "Posso treinar em casa?",
+      "a3": "Completamente. A maioria dos treinos não requer equipamento. O teu corpo é a ferramenta principal.",
+      "q4": "Quanto demora o questionário?",
+      "a4": "Menos de 3 minutos. São perguntas simples e diretas sobre ti — objetivos, disponibilidade e contexto.",
+      "q5": "O plano adapta-se à minha evolução?",
+      "a5": "Sim. O método é desenhado para progredir contigo. À medida que evoluis, o plano evolui.",
+      "q6": "Posso utilizar em qualquer país?",
+      "a6": "Sim. A plataforma está disponível em Português, Inglês e Espanhol. Funciona em qualquer dispositivo com acesso à internet.",
+      "q7": "Funciona em telemóvel?",
+      "a7": "Sim. A plataforma foi criada com foco mobile. Funciona perfeitamente em qualquer smartphone."
+    },
+    "finalCta": {
+      "badge": "COMEÇA AGORA",
+      "title": "A tua evolução não começa quando estiveres motivado.",
+      "title2": "Começa quando tomas uma decisão.",
+      "p1": "O primeiro passo não é o treino.",
+      "p2": "É deixar de andar sem direção.",
+      "p3": "O Método Black Forge está pronto.",
+      "p4": "Agora é a tua vez.",
+      "cta": "CRIAR O MEU PLANO",
+      "sub": "Leva menos de 3 minutos. Sem compromisso."
+    }
   }
 }

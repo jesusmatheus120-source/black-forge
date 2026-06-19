@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
-import { LanguageSwitcher } from "../../components/ui/LanguageSwitcher";
+import { getTranslations, getLocale } from "next-intl/server";
 import { HeroParticles } from "../../components/landing/HeroParticles";
 import { TestimonialsCarousel } from "../../components/landing/TestimonialsCarousel";
-import { MobileNav } from "../../components/landing/MobileNav";
+import { Navbar } from "../../components/landing/Navbar";
+import { Footer } from "../../components/landing/Footer";
 
 /* ── Ícones ── */
 
@@ -97,7 +97,7 @@ function ArrowRight() {
 /* ═══════════════════════════════════════════ */
 
 export default async function LandingPage() {
-  const t = await getTranslations();
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
 
   const highlights = [
     { titulo: t("hero.hl0Title"), desc: t("hero.hl0Desc") },
@@ -119,53 +119,11 @@ export default async function LandingPage() {
     { num: "04", label: t("how.s3Label"), desc: t("how.s3Desc"), icon: <IconTrendUp />   },
   ];
 
-  const navLinks = [
-    t("nav.home"),
-    t("nav.howItWorks"),
-    t("nav.plans"),
-    t("nav.testimonials"),
-    t("nav.faq"),
-  ];
-
   return (
     <div className="min-h-screen text-branco-cinza" style={{ background: "#050507", fontFamily: "var(--font-barlow), sans-serif" }}>
 
       {/* ═══════ NAVEGAÇÃO ═══════ */}
-      <nav
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 py-3"
-        style={{ background: "rgba(5,5,7,0.96)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(212,161,42,0.1)" }}
-      >
-        <a href="/" className="flex items-center gap-2.5 select-none">
-          <Image src="/logo.png" alt="Black Forge" width={40} height={40} className="object-contain" />
-          <span
-            className="font-black uppercase text-branco-cinza text-base sm:text-lg hidden sm:block"
-            style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.22em" }}
-          >
-            BLACK FORGE
-          </span>
-        </a>
-
-        <ul className="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.15em]" style={{ color: "#a8a8b0" }}>
-          {navLinks.map((link) => (
-            <li key={link}>
-              <a href="#" className="hover:text-dourado transition-colors duration-200">{link}</a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="hidden lg:flex items-center gap-4">
-          <LanguageSwitcher />
-          <a
-            href="#"
-            className="px-5 py-2 text-xs font-bold uppercase tracking-widest text-dourado transition-all duration-200 hover:bg-dourado hover:text-onix"
-            style={{ border: "1px solid rgba(212,161,42,0.4)", letterSpacing: "0.15em" }}
-          >
-            {t("nav.login")}
-          </a>
-        </div>
-
-        <MobileNav links={navLinks} loginLabel={t("nav.login")} />
-      </nav>
+      <Navbar activePage="home" />
 
       {/* ═══════ HERO ═══════ */}
       <section
@@ -373,7 +331,7 @@ export default async function LandingPage() {
                 {t("hero.cta1")}
               </a>
               <a
-                href="#"
+                href={`/${locale}/como-funciona`}
                 className="cta-secondary inline-flex items-center justify-center sm:justify-start gap-2.5 px-6 font-bold uppercase text-sm"
                 style={{
                   color: "#D4A12A",
@@ -687,31 +645,7 @@ export default async function LandingPage() {
       </section>
 
       {/* ═══════ RODAPÉ ═══════ */}
-      <footer
-        className="py-7 px-4 sm:px-6 md:px-12"
-        style={{ background: "#050507", borderTop: "1px solid rgba(212,161,42,0.08)" }}
-      >
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-
-          <div className="flex items-center gap-2">
-            <Image src="/logo.png" alt="Black Forge" width={26} height={26} className="object-contain" />
-            <span
-              className="font-black tracking-widest uppercase text-branco-cinza text-sm"
-              style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.22em" }}
-            >
-              Black Forge
-            </span>
-          </div>
-
-          <p className="text-dourado text-xs font-bold tracking-widest uppercase italic order-last sm:order-none" style={{ letterSpacing: "0.15em" }}>
-            {t("footer.tagline")}
-          </p>
-
-          <p className="text-xs tracking-wide" style={{ color: "#4a4a52" }}>
-            © {new Date().getFullYear()} Black Forge
-          </p>
-        </div>
-      </footer>
+      <Footer />
 
     </div>
   );
