@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { LanguageSwitcher } from "../../components/LanguageSwitcher";
-import { HeroParticles } from "../../components/HeroParticles";
-import { TestimonialsCarousel } from "../../components/TestimonialsCarousel";
-import { MobileNav } from "../../components/MobileNav";
+import { LanguageSwitcher } from "../../components/ui/LanguageSwitcher";
+import { HeroParticles } from "../../components/landing/HeroParticles";
+import { TestimonialsCarousel } from "../../components/landing/TestimonialsCarousel";
+import { MobileNav } from "../../components/landing/MobileNav";
 
 /* ── Ícones ── */
 
@@ -106,10 +106,10 @@ export default async function LandingPage() {
   ];
 
   const methodPillars = [
-    { key: "p0", num: "01", image: "/calistenia.jpg",  label: t("method.p0") },
-    { key: "p1", num: "02", image: "/força.jpg",        label: t("method.p1") },
-    { key: "p2", num: "03", image: "/Resistência.jpg",  label: t("method.p2") },
-    { key: "p3", num: "04", image: "/Disciplina.jpg",   label: t("method.p3") },
+    { key: "p0", num: "01", image: "/images/calistenia.jpg",  label: t("method.p0") },
+    { key: "p1", num: "02", image: "/images/forca.jpg",       label: t("method.p1") },
+    { key: "p2", num: "03", image: "/images/resistencia.jpg", label: t("method.p2") },
+    { key: "p3", num: "04", image: "/images/disciplina.jpg",  label: t("method.p3") },
   ];
 
   const steps = [
@@ -446,7 +446,7 @@ export default async function LandingPage() {
 
             {/* Atleta */}
             <Image
-              src="/atleta.png"
+              src="/images/atleta.png"
               alt="Atleta Black Forge"
               width={900}
               height={1120}
