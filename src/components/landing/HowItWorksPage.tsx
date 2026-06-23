@@ -86,7 +86,7 @@ function HeroVisual() {
 
   return (
     <div
-      className="relative w-full"
+      className="relative w-full overflow-hidden"
       style={{
         maxWidth: '440px',
         background: 'linear-gradient(160deg, #0C0C0E 0%, #060608 100%)',
@@ -130,24 +130,26 @@ function HeroVisual() {
         {/* Pillars */}
         <div className="w-full flex flex-col gap-3.5">
           {pillars.map((p) => (
-            <div key={p.num} className="flex items-center gap-3">
+            <div key={p.num} className="grid grid-cols-[auto_1fr_auto] items-center gap-3">
               <span
-                className="text-[#D4A017] text-[10px] font-black opacity-50 w-6 flex-shrink-0"
+                className="text-[#D4A017] text-[10px] font-black opacity-50"
                 style={{ fontFamily: 'var(--font-barlow-condensed)' }}
               >
                 {p.num}
               </span>
-              <div className="flex-1 h-px" style={{ background: 'rgba(212,160,23,0.06)' }} />
-              <div
-                className="h-3 flex-shrink-0 rounded-sm"
-                style={{
-                  width: p.w,
-                  background: 'rgba(212,160,23,0.06)',
-                  border: '1px solid rgba(212,160,23,0.14)',
-                }}
-              />
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex-1 h-px" style={{ background: 'rgba(212,160,23,0.06)' }} />
+                <div
+                  className="h-3 max-w-full rounded-sm"
+                  style={{
+                    width: p.w,
+                    background: 'rgba(212,160,23,0.06)',
+                    border: '1px solid rgba(212,160,23,0.14)',
+                  }}
+                />
+              </div>
               <span
-                className="text-[#3A3A3D] text-[9px] font-bold tracking-widest flex-shrink-0 w-20 text-right"
+                className="text-[#3A3A3D] text-[9px] font-bold tracking-widest whitespace-nowrap text-right"
                 style={{ fontFamily: 'var(--font-barlow-condensed)' }}
               >
                 {p.label}
