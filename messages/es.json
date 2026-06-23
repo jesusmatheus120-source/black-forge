@@ -497,5 +497,149 @@
       "cta": "CREAR MI PLAN",
       "sub": "Tarda menos de 3 minutos. Sin compromiso."
     }
+  },
+  "pricingPage": {
+    "meta": {
+      "title": "Planes | Black Forge",
+      "description": "Elige tu plan y da el primer paso hacia una evolución estructurada — dirección, disciplina, constancia y progresión real."
+    },
+    "banner": {
+      "label": "Oferta de Lanzamiento",
+      "note": "Condiciones especiales disponibles actualmente"
+    },
+    "hero": {
+      "title": "Tu Plan. Tu Evolución.",
+      "subtitle1": "El progreso empieza cuando existe una decisión.",
+      "subtitle2": "Elige la forma en que quieres evolucionar.",
+      "toggleMonthly": "Mensual",
+      "toggleAnnual": "Anual",
+      "toggleSaveBadge": "Ahorra 30%"
+    },
+    "plans": {
+      "perMonth": "/ mes",
+      "daily": "menos de {value} al día",
+      "noContract": "Sin contratos · Cancela cuando quieras",
+      "recruta": {
+        "name": "Recluta",
+        "headline": "Empieza tu misión.",
+        "description": "Para quien da el primer paso y quiere una base sólida.",
+        "cta": "Iniciar Misión",
+        "f1": "Plan de entrenamiento personalizado",
+        "f2": "Progresión semanal",
+        "f3": "Acceso a la plataforma",
+        "f4": "Soporte por email",
+        "x1": "Entrenamientos en vídeo",
+        "x2": "Plan nutricional",
+        "x3": "Comunidad exclusiva"
+      },
+      "elite": {
+        "name": "Elite",
+        "badge": "Más Elegido",
+        "discountBadge": "-50% Lanzamiento",
+        "headline": "Eleva tu nivel.",
+        "description": "Para quien quiere un plan completo con dirección y progresión real.",
+        "cta": "Elegir Elite",
+        "f1": "Plan de entrenamiento personalizado",
+        "f2": "Progresión semanal",
+        "f3": "Acceso a la plataforma",
+        "f4": "Soporte por email",
+        "f5": "Entrenamientos en vídeo HD",
+        "f6": "Plan nutricional personalizado",
+        "x1": "Comunidad exclusiva"
+      },
+      "comando": {
+        "name": "Comando",
+        "badge": "Acceso Total",
+        "discountBadge": "-50% Lanzamiento",
+        "headline": "Sin límites. Sin excusas.",
+        "description": "Para quien exige el máximo y no acepta menos.",
+        "cta": "Convertirme en Comando",
+        "f1": "Plan de entrenamiento personalizado",
+        "f2": "Progresión semanal",
+        "f3": "Acceso a la plataforma",
+        "f4": "Soporte prioritario 24/7",
+        "f5": "Entrenamientos en vídeo HD",
+        "f6": "Plan nutricional personalizado",
+        "f7": "Comunidad exclusiva Black Forge",
+        "f8": "Sesión mensual con un entrenador"
+      }
+    },
+    "whyFail": {
+      "badge": "EL PROBLEMA",
+      "title": "El problema rara vez es el esfuerzo.",
+      "subtitle": "Normalmente es falta de dirección.",
+      "highlight1": "dirección",
+      "highlight2": "constancia",
+      "highlight3": "progresión",
+      "l1": "La mayoría de las personas no falla por falta de motivación.",
+      "l2": "Falla porque cambia constantemente de plan.",
+      "l3": "Porque no sabe qué hacer a continuación.",
+      "l4": "Porque intenta hacerlo todo al mismo tiempo.",
+      "l5": "Sin estructura, hasta la mejor motivación desaparece.",
+      "l6": "El Método Black Forge fue creado para resolver exactamente ese problema.",
+      "l7": "No mediante atajos.",
+      "l8": "Sino mediante dirección, constancia y progresión."
+    },
+    "anchor": {
+      "title1": "La mayoría de nuestros atletas elige el plan Elite.",
+      "title2": "Es el equilibrio entre inversión y evolución estructurada.",
+      "t1": "Estructura creada para promover la constancia",
+      "t2": "Método construido para una evolución progresiva",
+      "t3": "Cancelación simple, sin burocracia"
+    },
+    "comparisonTable": {
+      "badge": "COMPARA LOS PLANES",
+      "title": "Compara los Planes en Detalle",
+      "colFeature": "Funcionalidad",
+      "colRecruta": "Recluta",
+      "colElite": "Elite",
+      "colComando": "Comando",
+      "row1": "Plan de entrenamiento personalizado",
+      "row2": "Progresión semanal automática",
+      "row3": "Acceso a la plataforma",
+      "row4": "Entrenamientos en vídeo HD",
+      "row5": "Plan nutricional personalizado",
+      "row6": "Soporte por email",
+      "row7": "Soporte prioritario 24/7",
+      "row8": "Comunidad exclusiva Black Forge",
+      "row9": "Sesión mensual con un entrenador",
+      "row10": "Cancelación en cualquier momento"
+    },
+    "testimonials": {
+      "badge": "ATLETAS REALES",
+      "title": "Atletas Reales. Resultados Reales.",
+      "t1quote": "En 3 meses perdí 8kg y por primera vez tengo una rutina que realmente puedo mantener.",
+      "t1name": "Ricardo M.",
+      "t1plan": "Plan Elite",
+      "t2quote": "El plan nutricional combinado con el entrenamiento fue lo que siempre me faltó.",
+      "t2name": "Ana S.",
+      "t2plan": "Plan Comando",
+      "t3quote": "Entrenar en casa con esta calidad y estructura. Vale cada céntimo.",
+      "t3name": "Miguel F.",
+      "t3plan": "Plan Recluta"
+    },
+    "faq": {
+      "badge": "DUDAS",
+      "title": "¿Tienes Dudas? Te Respondemos.",
+      "q1": "¿Puedo cancelar en cualquier momento?",
+      "a1": "Sí, sin contratos ni penalizaciones. Cancelas cuando quieras directamente en tu área de cliente.",
+      "q2": "¿Cómo se crea mi plan personalizado?",
+      "a2": "Después de completar el cuestionario, analizamos tus objetivos, experiencia, disponibilidad y contexto de entrenamiento para recomendar la estrategia más adecuada a tu perfil.",
+      "q3": "¿Necesito gimnasio o equipamiento?",
+      "a3": "No. El Método Black Forge fue creado para practicarse en cualquier lugar — en casa, al aire libre o en el gimnasio.",
+      "q4": "¿Cuándo empiezo a notar la diferencia?",
+      "a4": "Depende de tu punto de partida y de tu constancia. Lo que sabemos es que seguir un plan estructurado siempre es más eficaz que entrenar sin dirección.",
+      "q5": "¿Puedo cambiar de plan después?",
+      "a5": "Sí. Puedes hacer upgrade o downgrade en cualquier momento a través de tu área de cliente."
+    },
+    "finalCta": {
+      "title": "La Misión Empieza Ahora.",
+      "p1": "Miles de personas buscan una forma más estructurada de entrenar.",
+      "p2": "La diferencia está en tener un método que puedan realmente seguir.",
+      "cta": "Crear Mi Plan",
+      "l1": "Sin excusas.",
+      "l2": "Sin dirección no existe evolución.",
+      "l3": "El primer paso empieza ahora."
+    }
   }
 }

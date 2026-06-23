@@ -30,7 +30,10 @@
       "Bash(taskkill //PID 2968 //F)",
       "Bash(taskkill /PID 2968 /F)",
       "Bash(curl -sf http://localhost:3000/pt/questionario -o /tmp/q-pt3.html -w \"pt: %{http_code}\\\\n\")",
-      "Bash(curl -sf http://localhost:3000/pt/questionario -o /dev/null -w \"%{http_code}\\\\n\")"
+      "Bash(curl -sf http://localhost:3000/pt/questionario -o /dev/null -w \"%{http_code}\\\\n\")",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000/pt/planos -o /tmp/planos.html -w \"HTTP %{http_code}\\\\n\")",
+      "Bash(curl -s http://localhost:3000/pt/planos -o planos_check.html -w \"HTTP %{http_code}\\\\n\")"
     ]
   }
 }

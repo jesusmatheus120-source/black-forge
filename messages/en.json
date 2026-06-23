@@ -497,5 +497,149 @@
       "cta": "BUILD MY PLAN",
       "sub": "Takes less than 3 minutes. No commitment."
     }
+  },
+  "pricingPage": {
+    "meta": {
+      "title": "Plans | Black Forge",
+      "description": "Choose your plan and take the first step toward structured evolution — direction, discipline, consistency and real progression."
+    },
+    "banner": {
+      "label": "Launch Offer",
+      "note": "Special conditions currently available"
+    },
+    "hero": {
+      "title": "Your Plan. Your Evolution.",
+      "subtitle1": "Progress begins when a decision exists.",
+      "subtitle2": "Choose how you want to evolve.",
+      "toggleMonthly": "Monthly",
+      "toggleAnnual": "Annual",
+      "toggleSaveBadge": "Save 30%"
+    },
+    "plans": {
+      "perMonth": "/ month",
+      "daily": "less than {value} a day",
+      "noContract": "No contracts · Cancel whenever you want",
+      "recruta": {
+        "name": "Recruit",
+        "headline": "Start your mission.",
+        "description": "For those taking the first step and wanting a solid foundation.",
+        "cta": "Start Mission",
+        "f1": "Personalized training plan",
+        "f2": "Weekly progression",
+        "f3": "Platform access",
+        "f4": "Email support",
+        "x1": "Video workouts",
+        "x2": "Nutrition plan",
+        "x3": "Exclusive community"
+      },
+      "elite": {
+        "name": "Elite",
+        "badge": "Most Chosen",
+        "discountBadge": "-50% Launch",
+        "headline": "Raise your level.",
+        "description": "For those who want a complete plan with real direction and progression.",
+        "cta": "Choose Elite",
+        "f1": "Personalized training plan",
+        "f2": "Weekly progression",
+        "f3": "Platform access",
+        "f4": "Email support",
+        "f5": "HD video workouts",
+        "f6": "Personalized nutrition plan",
+        "x1": "Exclusive community"
+      },
+      "comando": {
+        "name": "Command",
+        "badge": "Full Access",
+        "discountBadge": "-50% Launch",
+        "headline": "No limits. No excuses.",
+        "description": "For those who demand the maximum and accept nothing less.",
+        "cta": "Become Command",
+        "f1": "Personalized training plan",
+        "f2": "Weekly progression",
+        "f3": "Platform access",
+        "f4": "Priority 24/7 support",
+        "f5": "HD video workouts",
+        "f6": "Personalized nutrition plan",
+        "f7": "Exclusive Black Forge community",
+        "f8": "Monthly session with a coach"
+      }
+    },
+    "whyFail": {
+      "badge": "THE PROBLEM",
+      "title": "The problem is rarely effort.",
+      "subtitle": "Usually it's a lack of direction.",
+      "highlight1": "direction",
+      "highlight2": "consistency",
+      "highlight3": "progression",
+      "l1": "Most people don't fail from a lack of motivation.",
+      "l2": "They fail because they keep switching plans.",
+      "l3": "Because they don't know what to do next.",
+      "l4": "Because they try to do everything at once.",
+      "l5": "Without structure, even the best motivation fades.",
+      "l6": "The Black Forge Method was created to solve exactly this problem.",
+      "l7": "Not through shortcuts.",
+      "l8": "But through direction, consistency and progression."
+    },
+    "anchor": {
+      "title1": "Most of our athletes choose the Elite plan.",
+      "title2": "It's the balance between investment and structured evolution.",
+      "t1": "Structure built to promote consistency",
+      "t2": "Method built for progressive evolution",
+      "t3": "Simple cancellation, no bureaucracy"
+    },
+    "comparisonTable": {
+      "badge": "COMPARE PLANS",
+      "title": "Compare the Plans in Detail",
+      "colFeature": "Feature",
+      "colRecruta": "Recruit",
+      "colElite": "Elite",
+      "colComando": "Command",
+      "row1": "Personalized training plan",
+      "row2": "Automatic weekly progression",
+      "row3": "Platform access",
+      "row4": "HD video workouts",
+      "row5": "Personalized nutrition plan",
+      "row6": "Email support",
+      "row7": "Priority 24/7 support",
+      "row8": "Exclusive Black Forge community",
+      "row9": "Monthly session with a coach",
+      "row10": "Cancel anytime"
+    },
+    "testimonials": {
+      "badge": "REAL ATHLETES",
+      "title": "Real Athletes. Real Results.",
+      "t1quote": "In 3 months I lost 8kg and for the first time I have a routine I can actually stick to.",
+      "t1name": "Ricardo M.",
+      "t1plan": "Elite Plan",
+      "t2quote": "The nutrition plan combined with the training was what I'd always been missing.",
+      "t2name": "Ana S.",
+      "t2plan": "Command Plan",
+      "t3quote": "Training at home with this quality and structure. Worth every cent.",
+      "t3name": "Miguel F.",
+      "t3plan": "Recruit Plan"
+    },
+    "faq": {
+      "badge": "QUESTIONS",
+      "title": "Have Questions? We Have Answers.",
+      "q1": "Can I cancel at any time?",
+      "a1": "Yes, no contracts or penalties. Cancel whenever you want directly from your client area.",
+      "q2": "How is my personalized plan created?",
+      "a2": "After completing the questionnaire, we analyze your goals, experience, availability and training context to recommend the strategy best suited to your profile.",
+      "q3": "Do I need a gym or equipment?",
+      "a3": "No. The Black Forge Method was created to be practiced anywhere — at home, outdoors or at the gym.",
+      "q4": "When will I start feeling a difference?",
+      "a4": "It depends on your starting point and your consistency. What we know is that following a structured plan is always more effective than training without direction.",
+      "q5": "Can I change plans later?",
+      "a5": "Yes. You can upgrade or downgrade at any time through your client area."
+    },
+    "finalCta": {
+      "title": "The Mission Starts Now.",
+      "p1": "Thousands of people are looking for a more structured way to train.",
+      "p2": "The difference lies in having a method they can actually follow.",
+      "cta": "Build My Plan",
+      "l1": "No excuses.",
+      "l2": "Without direction there is no evolution.",
+      "l3": "The first step starts now."
+    }
   }
 }

@@ -497,5 +497,149 @@
       "cta": "CRIAR O MEU PLANO",
       "sub": "Leva menos de 3 minutos. Sem compromisso."
     }
+  },
+  "pricingPage": {
+    "meta": {
+      "title": "Planos | Black Forge",
+      "description": "Escolhe o teu plano e dá o primeiro passo para uma evolução estruturada — direção, disciplina, consistência e progressão real."
+    },
+    "banner": {
+      "label": "Oferta de Lançamento",
+      "note": "Condições especiais atualmente disponíveis"
+    },
+    "hero": {
+      "title": "O Teu Plano. A Tua Evolução.",
+      "subtitle1": "O progresso começa quando existe uma decisão.",
+      "subtitle2": "Escolhe a forma como queres evoluir.",
+      "toggleMonthly": "Mensal",
+      "toggleAnnual": "Anual",
+      "toggleSaveBadge": "Poupa 30%"
+    },
+    "plans": {
+      "perMonth": "/ mês",
+      "daily": "menos de {value} por dia",
+      "noContract": "Sem contratos · Cancela quando quiseres",
+      "recruta": {
+        "name": "Recruta",
+        "headline": "Começa a tua missão.",
+        "description": "Para quem está a dar o primeiro passo e quer uma base sólida.",
+        "cta": "Iniciar Missão",
+        "f1": "Plano de treino personalizado",
+        "f2": "Progressão semanal",
+        "f3": "Acesso à plataforma",
+        "f4": "Suporte por email",
+        "x1": "Treinos em vídeo",
+        "x2": "Plano nutricional",
+        "x3": "Comunidade exclusiva"
+      },
+      "elite": {
+        "name": "Elite",
+        "badge": "Mais Escolhido",
+        "discountBadge": "-50% Lançamento",
+        "headline": "Eleva o teu nível.",
+        "description": "Para quem quer um plano completo com direção e progressão real.",
+        "cta": "Escolher Elite",
+        "f1": "Plano de treino personalizado",
+        "f2": "Progressão semanal",
+        "f3": "Acesso à plataforma",
+        "f4": "Suporte por email",
+        "f5": "Treinos em vídeo HD",
+        "f6": "Plano nutricional personalizado",
+        "x1": "Comunidade exclusiva"
+      },
+      "comando": {
+        "name": "Comando",
+        "badge": "Acesso Total",
+        "discountBadge": "-50% Lançamento",
+        "headline": "Sem limites. Sem desculpas.",
+        "description": "Para quem exige o máximo e não aceita menos.",
+        "cta": "Tornar-me Comando",
+        "f1": "Plano de treino personalizado",
+        "f2": "Progressão semanal",
+        "f3": "Acesso à plataforma",
+        "f4": "Suporte prioritário 24/7",
+        "f5": "Treinos em vídeo HD",
+        "f6": "Plano nutricional personalizado",
+        "f7": "Comunidade exclusiva Black Forge",
+        "f8": "Sessão mensal com treinador"
+      }
+    },
+    "whyFail": {
+      "badge": "O PROBLEMA",
+      "title": "O problema raramente é esforço.",
+      "subtitle": "Normalmente é falta de direção.",
+      "highlight1": "direção",
+      "highlight2": "consistência",
+      "highlight3": "progressão",
+      "l1": "A maioria das pessoas não falha por falta de motivação.",
+      "l2": "Falha porque muda constantemente de plano.",
+      "l3": "Porque não sabe o que fazer a seguir.",
+      "l4": "Porque tenta fazer tudo ao mesmo tempo.",
+      "l5": "Sem estrutura, até a melhor motivação desaparece.",
+      "l6": "O Método Black Forge foi criado para resolver exatamente esse problema.",
+      "l7": "Não através de atalhos.",
+      "l8": "Mas através de direção, consistência e progressão."
+    },
+    "anchor": {
+      "title1": "A maioria dos nossos atletas escolhe o plano Elite.",
+      "title2": "É o equilíbrio entre investimento e evolução estruturada.",
+      "t1": "Estrutura criada para promover consistência",
+      "t2": "Método construído para evolução progressiva",
+      "t3": "Cancelamento simples, sem burocracia"
+    },
+    "comparisonTable": {
+      "badge": "COMPARA OS PLANOS",
+      "title": "Compara os Planos em Detalhe",
+      "colFeature": "Funcionalidade",
+      "colRecruta": "Recruta",
+      "colElite": "Elite",
+      "colComando": "Comando",
+      "row1": "Plano de treino personalizado",
+      "row2": "Progressão semanal automática",
+      "row3": "Acesso à plataforma",
+      "row4": "Treinos em vídeo HD",
+      "row5": "Plano nutricional personalizado",
+      "row6": "Suporte por email",
+      "row7": "Suporte prioritário 24/7",
+      "row8": "Comunidade exclusiva Black Forge",
+      "row9": "Sessão mensal com treinador",
+      "row10": "Cancelamento a qualquer momento"
+    },
+    "testimonials": {
+      "badge": "ATLETAS REAIS",
+      "title": "Atletas Reais. Resultados Reais.",
+      "t1quote": "Em 3 meses perdi 8kg e pela primeira vez tenho uma rotina que consigo realmente manter.",
+      "t1name": "Ricardo M.",
+      "t1plan": "Plano Elite",
+      "t2quote": "O plano nutricional combinado com o treino foi o que sempre me faltou.",
+      "t2name": "Ana S.",
+      "t2plan": "Plano Comando",
+      "t3quote": "Treinar em casa com esta qualidade e estrutura. Vale cada cêntimo.",
+      "t3name": "Miguel F.",
+      "t3plan": "Plano Recruta"
+    },
+    "faq": {
+      "badge": "DÚVIDAS",
+      "title": "Tens Dúvidas? Nós Respondemos.",
+      "q1": "Posso cancelar a qualquer momento?",
+      "a1": "Sim, sem contratos nem penalizações. Cancelas quando quiseres diretamente na tua área de cliente.",
+      "q2": "Como é criado o meu plano personalizado?",
+      "a2": "Após completares o questionário, analisamos os teus objetivos, experiência, disponibilidade e contexto de treino para recomendar a estratégia mais adequada ao teu perfil.",
+      "q3": "Preciso de ginásio ou equipamento?",
+      "a3": "Não. O Método Black Forge foi criado para ser praticado em qualquer lugar — em casa, ao ar livre ou no ginásio.",
+      "q4": "Quando começo a sentir diferença?",
+      "a4": "Depende do teu ponto de partida e da tua consistência. O que sabemos é que seguir um plano estruturado é sempre mais eficaz do que treinar sem direção.",
+      "q5": "Posso mudar de plano depois?",
+      "a5": "Sim. Podes fazer upgrade ou downgrade a qualquer momento através da tua área de cliente."
+    },
+    "finalCta": {
+      "title": "A Missão Começa Agora.",
+      "p1": "Milhares de pessoas procuram uma forma mais estruturada de treinar.",
+      "p2": "A diferença está em ter um método que consigam realmente seguir.",
+      "cta": "Criar o Meu Plano",
+      "l1": "Sem desculpas.",
+      "l2": "Sem direção não existe evolução.",
+      "l3": "O primeiro passo começa agora."
+    }
   }
 }

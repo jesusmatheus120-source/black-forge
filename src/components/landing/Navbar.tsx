@@ -5,22 +5,24 @@ import { MobileNav } from "./MobileNav";
 
 interface NavbarProps {
   activePage?: string;
+  /** Tailwind class controlling the `top` offset, for pages that render a fixed banner above the navbar. Defaults to "top-0". */
+  topOffsetClassName?: string;
 }
 
-export async function Navbar({ activePage }: NavbarProps) {
+export async function Navbar({ activePage, topOffsetClassName = "top-0" }: NavbarProps) {
   const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
 
   const navLinks = [
     { label: t("nav.home"),         href: `/${locale}`,               key: "home" },
     { label: t("nav.howItWorks"),   href: `/${locale}/como-funciona`, key: "howItWorks" },
-    { label: t("nav.plans"),        href: "#",                        key: "plans" },
+    { label: t("nav.plans"),        href: `/${locale}/planos`,        key: "plans" },
     { label: t("nav.testimonials"), href: "#",                        key: "testimonials" },
     { label: t("nav.faq"),          href: "#",                        key: "faq" },
   ];
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 py-3"
+      className={`fixed ${topOffsetClassName} left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 py-3`}
       style={{
         background: "rgba(5,5,7,0.96)",
         backdropFilter: "blur(12px)",
