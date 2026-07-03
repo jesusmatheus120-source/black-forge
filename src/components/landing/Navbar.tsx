@@ -17,7 +17,7 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
     { label: t("nav.howItWorks"),   href: `/${locale}/como-funciona`, key: "howItWorks" },
     { label: t("nav.plans"),        href: `/${locale}/planos`,        key: "plans" },
     { label: t("nav.testimonials"), href: `/${locale}/historias`,      key: "testimonials" },
-    { label: t("nav.faq"),          href: "#",                        key: "faq" },
+    { label: t("nav.faq"),          href: `/${locale}/perguntas`,     key: "faq" },
   ];
 
   return (
