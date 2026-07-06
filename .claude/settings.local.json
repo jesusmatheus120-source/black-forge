@@ -36,7 +36,8 @@
       "Bash(curl -s http://localhost:3000/pt/planos -o planos_check.html -w \"HTTP %{http_code}\\\\n\")",
       "Bash(dir \"C:\\\\Users\\\\danie\\\\OneDrive\\\\Documentos\\\\projeto1\\\\black-forge\")",
       "Bash(cd /c)",
-      "Bash(find \"C:\\\\Users\\\\danie\\\\OneDrive\\\\Documentos\\\\projeto1\\\\black-forge\" -maxdepth 1 -type f \\\\\\( -name \"next.config.*\" -o -name \"middleware.ts\" -o -name \"proxy.ts\" \\\\\\))"
+      "Bash(find \"C:\\\\Users\\\\danie\\\\OneDrive\\\\Documentos\\\\projeto1\\\\black-forge\" -maxdepth 1 -type f \\\\\\( -name \"next.config.*\" -o -name \"middleware.ts\" -o -name \"proxy.ts\" \\\\\\))",
+      "Bash(python -c \"import json; d=json.load\\(open\\('messages/pt.json'\\)\\); print\\(list\\(d.get\\('nav',{}\\).items\\(\\)\\)\\)\")"
     ]
   }
 }

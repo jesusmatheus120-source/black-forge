@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { logout } from "@/lib/auth/actions";
 
 function FlagPT() {
   return (
@@ -53,12 +54,14 @@ interface NavLink {
 
 interface MobileNavProps {
   links: NavLink[];
-  loginLabel: string;
+  isAdmin?: boolean;
+  user?: { email: string; name: string | null } | null;
 }
 
-export function MobileNav({ links, loginLabel }: MobileNavProps) {
+export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const locale = useLocale();
+  const t = useTranslations("nav");
 
   useEffect(() => {
     if (open) {
@@ -172,6 +175,42 @@ export function MobileNav({ links, loginLabel }: MobileNavProps) {
             </a>
           ))}
 
+          {/* Admin link — só visível para admins */}
+          {isAdmin && (
+            <a
+              href="/admin"
+              onClick={close}
+              className="flex items-center gap-3 py-4 font-bold uppercase text-sm transition-colors duration-200 hover:text-dourado"
+              style={{
+                fontFamily: "var(--font-barlow-condensed), sans-serif",
+                letterSpacing: "0.18em",
+                color: "#c8c6c0",
+                borderBottom: "1px solid rgba(255,255,255,0.04)",
+              }}
+            >
+              <span
+                className="flex items-center justify-center text-xs"
+                style={{ color: "rgba(212,161,42,0.4)", minWidth: "1.5rem" }}
+                aria-hidden="true"
+              >
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              Admin
+            </a>
+          )}
+
           {/* Language switcher */}
           <div className="pt-6 pb-2">
             <p
@@ -216,21 +255,63 @@ export function MobileNav({ links, loginLabel }: MobileNavProps) {
           </div>
         </nav>
 
-        {/* Login CTA */}
-        <div className="px-6 pb-8 pt-4" style={{ borderTop: "1px solid rgba(212,161,42,0.08)" }}>
-          <a
-            href={`/${locale}/login`}
-            onClick={close}
-            className="flex items-center justify-center w-full py-4 font-black uppercase text-sm transition-all duration-200 hover:bg-dourado hover:text-onix"
-            style={{
-              fontFamily: "var(--font-barlow-condensed), sans-serif",
-              letterSpacing: "0.18em",
-              color: "#D4A12A",
-              border: "1px solid rgba(212,161,42,0.45)",
-            }}
-          >
-            {loginLabel}
-          </a>
+        {/* Auth CTA */}
+        <div className="px-6 pb-8 pt-4 flex flex-col gap-3" style={{ borderTop: "1px solid rgba(212,161,42,0.08)" }}>
+          {user ? (
+            <>
+              <div className="flex items-center gap-3 px-1 pb-1">
+                <div
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-dourado text-onix text-sm font-black select-none"
+                  aria-hidden="true"
+                >
+                  {(user.name ?? user.email).charAt(0).toUpperCase()}
+                </div>
+                <p className="text-sm text-aco truncate">{user.name ?? user.email}</p>
+              </div>
+              <form action={logout.bind(null, locale)}>
+                <button
+                  type="submit"
+                  onClick={close}
+                  className="flex items-center justify-center w-full py-4 font-black uppercase text-sm transition-all duration-200 hover:bg-brasa/10"
+                  style={{
+                    fontFamily: "var(--font-barlow-condensed), sans-serif",
+                    letterSpacing: "0.18em",
+                    color: "#D62828",
+                    border: "1px solid rgba(214,40,40,0.45)",
+                  }}
+                >
+                  {t("sair")}
+                </button>
+              </form>
+            </>
+          ) : (
+            <>
+              <a
+                href={`/${locale}/login`}
+                onClick={close}
+                className="flex items-center justify-center w-full py-4 font-black uppercase text-sm transition-all duration-200 hover:bg-dourado hover:text-onix"
+                style={{
+                  fontFamily: "var(--font-barlow-condensed), sans-serif",
+                  letterSpacing: "0.18em",
+                  color: "#D4A12A",
+                  border: "1px solid rgba(212,161,42,0.45)",
+                }}
+              >
+                {t("login")}
+              </a>
+              <a
+                href={`/${locale}/registo`}
+                onClick={close}
+                className="flex items-center justify-center w-full py-4 font-black uppercase text-sm bg-dourado text-onix transition-all duration-200 hover:bg-[#E0B33A]"
+                style={{
+                  fontFamily: "var(--font-barlow-condensed), sans-serif",
+                  letterSpacing: "0.18em",
+                }}
+              >
+                {t("registar")}
+              </a>
+            </>
+          )}
         </div>
       </div>
     </>

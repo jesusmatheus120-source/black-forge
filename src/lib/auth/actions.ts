@@ -33,7 +33,7 @@ export async function login(
 
   if (error) return { error: getAuthErrorKey(error) };
 
-  redirect(`/${locale}/conta`);
+  redirect(`/${locale}`);
 }
 
 export async function registar(

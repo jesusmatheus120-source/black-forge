@@ -5,7 +5,10 @@
     "plans": "Plans",
     "testimonials": "Testimonials",
     "faq": "FAQ",
-    "login": "Log In"
+    "login": "Log In",
+    "registar": "Sign up",
+    "sair": "Sign out",
+    "admin": "Admin"
   },
   "hero": {
     "tag": "Calisthenics & Military Style",

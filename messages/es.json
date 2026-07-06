@@ -5,7 +5,10 @@
     "plans": "Planes",
     "testimonials": "Testimonios",
     "faq": "Preguntas",
-    "login": "Entrar"
+    "login": "Entrar",
+    "registar": "Registrarse",
+    "sair": "Cerrar sesión",
+    "admin": "Admin"
   },
   "hero": {
     "tag": "Calistenia y Estilo Militar",
