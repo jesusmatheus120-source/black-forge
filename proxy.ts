@@ -22,6 +22,13 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Rota /admin — bypass do intlMiddleware para evitar redirect de locale
+  if (pathname.startsWith('/admin')) {
+    const nextResponse = NextResponse.next();
+    const { response } = await updateSession(request, nextResponse);
+    return response;
+  }
+
   const intlResponse = intlMiddleware(request);
   const { response, user } = await updateSession(request, intlResponse);
 
