@@ -185,6 +185,7 @@ export function HowItWorksPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   const questionarioHref = `/${locale}/questionario`
+  const planosHref = `/${locale}/planos`
 
   const steps = [
     { num: '01', title: t('process.step1Title'), body: t('process.step1Body'), p1: t('process.step1P1'), p2: t('process.step1P2') },
@@ -246,7 +247,7 @@ export function HowItWorksPage() {
                   {t('hero.cta1')}
                 </a>
                 <a
-                  href={questionarioHref}
+                  href={planosHref}
                   className="cta-secondary flex items-center justify-center px-8 py-4 font-black uppercase text-sm text-[#D4A017]"
                   style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.18em', border: '1px solid rgba(212,160,23,0.4)' }}
                 >
