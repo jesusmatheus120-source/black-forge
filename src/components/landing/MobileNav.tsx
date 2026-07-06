@@ -219,7 +219,7 @@ export function MobileNav({ links, loginLabel }: MobileNavProps) {
         {/* Login CTA */}
         <div className="px-6 pb-8 pt-4" style={{ borderTop: "1px solid rgba(212,161,42,0.08)" }}>
           <a
-            href="#"
+            href={`/${locale}/login`}
             onClick={close}
             className="flex items-center justify-center w-full py-4 font-black uppercase text-sm transition-all duration-200 hover:bg-dourado hover:text-onix"
             style={{

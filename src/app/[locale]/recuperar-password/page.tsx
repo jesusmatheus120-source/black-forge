@@ -1,0 +1,23 @@
+import { getTranslations } from "next-intl/server";
+import { routing } from "../../../../i18n/routing";
+import { AuthLayout } from "@/components/auth/AuthLayout";
+import { RecuperarPasswordForm } from "./RecuperarPasswordForm";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function RecuperarPasswordPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "auth" });
+
+  return (
+    <AuthLayout tagline={t("recuperarPassword.tagline")}>
+      <RecuperarPasswordForm locale={locale} />
+    </AuthLayout>
+  );
+}

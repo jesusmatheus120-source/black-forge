@@ -900,5 +900,126 @@
     "ctaBody": "Desaparece quando começas. Preenche o questionário — leva 3 minutos e o teu plano está pronto.",
     "ctaCta": "COMEÇAR AGORA",
     "ctaSub": "Sem cartão de crédito para ver o preview."
+  },
+  "auth": {
+    "login": {
+      "title": "Entrar",
+      "subtitle": "Continua o teu treino de onde paraste.",
+      "tagline": "Disciplina. Superação. Evolução.",
+      "quote": "Hoje treinas. Sem desculpas.",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "rememberMe": "Lembrar-me",
+      "forgotPassword": "Esqueceste-te da password?",
+      "submit": "Entrar",
+      "submitLoading": "A entrar…",
+      "showPassword": "Mostrar password",
+      "hidePassword": "Ocultar password",
+      "noAccount": "Ainda não tens conta?",
+      "signUpLink": "Cria a tua conta",
+      "passwordRedefinida": "Password redefinida com sucesso. Já podes entrar."
+    },
+    "registo": {
+      "title": "Junta-te ao Black Forge",
+      "subtitle": "Cria a tua conta para desbloquear o teu plano.",
+      "tagline": "Constrói o corpo, forja a mente.",
+      "quote": "Cada conta é o início de um compromisso.",
+      "nameLabel": "Nome completo",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "submit": "Criar conta",
+      "submitLoading": "A criar conta…",
+      "termosPrefixo": "Aceito os",
+      "termosLink": "Termos de Utilização",
+      "eLabel": "e a",
+      "privacidadeLink": "Política de Privacidade",
+      "porqueConta": "Precisamos da tua conta para guardar o teu plano, o teu progresso e a conversa com o IA Coach — sempre disponível para ti.",
+      "temConta": "Já tens conta?",
+      "loginLink": "Entra aqui",
+      "requisitos": {
+        "comprimento": "Mínimo 8 caracteres",
+        "maiuscula": "Uma letra maiúscula",
+        "minuscula": "Uma letra minúscula",
+        "numero": "Um número",
+        "simbolo": "Um símbolo"
+      },
+      "forca": {
+        "fraca": "Password fraca",
+        "razoavel": "Password razoável",
+        "boa": "Password boa",
+        "forte": "Password forte"
+      }
+    },
+    "recuperarPassword": {
+      "title": "Recuperar password",
+      "subtitle": "Indica o teu email e enviamos-te instruções.",
+      "tagline": "Disciplina. Superação. Evolução.",
+      "emailLabel": "Email",
+      "submit": "Enviar instruções",
+      "submitLoading": "A enviar…",
+      "voltarLogin": "Voltar ao login",
+      "successTitle": "Verifica o teu email",
+      "successDescription": "Se este email pertencer a uma conta, enviámos instruções para redefinires a password.",
+      "reenviar": "Reenviar email",
+      "reenviarCooldown": "Reenviar disponível em {segundos}s"
+    },
+    "redefinirPassword": {
+      "title": "Definir nova password",
+      "subtitle": "Escolhe uma password forte para a tua conta.",
+      "tagline": "Disciplina. Superação. Evolução.",
+      "passwordLabel": "Nova password",
+      "confirmarLabel": "Confirmar password",
+      "submit": "Guardar nova password",
+      "submitLoading": "A guardar…",
+      "expiredTitle": "Este link já não é válido",
+      "expiredDescription": "O link expirou ou já foi usado. Pede um novo para continuares.",
+      "pedirNovoLink": "Pedir novo link"
+    },
+    "verificarEmail": {
+      "title": "Confirma o teu email",
+      "subtitle": "Enviámos um link de confirmação para {email}.",
+      "tagline": "Disciplina. Superação. Evolução.",
+      "porqueVerificar": "A verificação confirma que a conta é tua e protege o teu progresso e os teus dados.",
+      "reenviar": "Reenviar email de confirmação",
+      "reenviarCooldown": "Reenviar disponível em {segundos}s",
+      "reenviarSucesso": "Email reenviado. Verifica a tua caixa de entrada.",
+      "voltarLogin": "Voltar ao login"
+    },
+    "conta": {
+      "bemVindo": "Bem-vindo, {email}",
+      "logout": "Terminar sessão"
+    },
+    "social": {
+      "divider": "ou continua com",
+      "comingSoon": "Brevemente disponível"
+    },
+    "security": {
+      "badge": "Protegido pela autenticação segura do Supabase"
+    },
+    "termos": {
+      "titulo": "Termos de Utilização",
+      "corpo": "Esta página está em preparação. Os Termos de Utilização completos serão publicados aqui em breve."
+    },
+    "privacidade": {
+      "titulo": "Política de Privacidade",
+      "corpo": "Esta página está em preparação. A Política de Privacidade completa será publicada aqui em breve."
+    },
+    "errors": {
+      "credenciaisInvalidas": "Email ou password incorretos. Tenta novamente.",
+      "emailNaoVerificado": "Ainda não confirmaste o teu email. Verifica a tua caixa de entrada.",
+      "emailJaRegistado": "Já existe uma conta com este email. Tenta entrar.",
+      "passwordFraca": "A password é fraca. Segue os requisitos indicados abaixo.",
+      "passwordIgualAnterior": "A nova password tem de ser diferente da anterior.",
+      "pedidosRepetidos": "Já pediste isto há pouco. Espera um pouco antes de tentar outra vez.",
+      "timeout": "O pedido demorou demasiado tempo. Tenta novamente.",
+      "linkExpirado": "Este link expirou. Pede um novo para continuares.",
+      "linkInvalido": "Este link é inválido. Inicia sessão ou pede um novo.",
+      "dadosInvalidos": "Preenche todos os campos corretamente.",
+      "emailInvalido": "Este email não é válido.",
+      "contaSuspensa": "Esta conta está suspensa. Contacta o suporte.",
+      "generico": "Algo correu mal. Tenta novamente daqui a instantes.",
+      "passwordsDiferentes": "As passwords não coincidem.",
+      "termosNaoAceites": "Tens de aceitar os Termos e a Política de Privacidade."
+    }
   }
 }

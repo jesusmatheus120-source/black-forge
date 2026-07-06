@@ -1,0 +1,33 @@
+import { getTranslations } from "next-intl/server";
+import { routing } from "../../../../i18n/routing";
+import { AuthLayout } from "@/components/auth/AuthLayout";
+import { LoginForm } from "./LoginForm";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function LoginPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ erro?: string; redefinida?: string }>;
+}) {
+  const { locale } = await params;
+  const { erro, redefinida } = await searchParams;
+  const t = await getTranslations({ locale, namespace: "auth" });
+
+  const initialErrorKey = erro === "link_invalido" ? "linkInvalido" : undefined;
+
+  return (
+    <AuthLayout tagline={t("login.tagline")} quote={t("login.quote")}>
+      {redefinida === "1" && (
+        <p className="mb-4 rounded-2xl border border-dourado/30 bg-dourado/10 px-4 py-3 text-sm text-branco-cinza">
+          {t("login.passwordRedefinida")}
+        </p>
+      )}
+      <LoginForm locale={locale} initialErrorKey={initialErrorKey} />
+    </AuthLayout>
+  );
+}

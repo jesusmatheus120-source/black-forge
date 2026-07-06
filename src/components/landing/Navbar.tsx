@@ -59,7 +59,7 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
       <div className="hidden lg:flex items-center gap-4">
         <LanguageSwitcher />
         <a
-          href="#"
+          href={`/${locale}/login`}
           className="px-5 py-2 text-xs font-bold uppercase tracking-widest text-dourado transition-all duration-200 hover:bg-dourado hover:text-onix"
           style={{ border: "1px solid rgba(212,161,42,0.4)", letterSpacing: "0.15em" }}
         >

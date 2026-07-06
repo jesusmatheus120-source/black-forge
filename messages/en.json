@@ -900,5 +900,126 @@
     "ctaBody": "It disappears when you start. Fill in the questionnaire — it takes 3 minutes and your plan is ready.",
     "ctaCta": "START NOW",
     "ctaSub": "No credit card needed to see the preview."
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Pick up your training where you left off.",
+      "tagline": "Discipline. Growth. Evolution.",
+      "quote": "Today you train. No excuses.",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Sign in",
+      "submitLoading": "Signing in…",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "noAccount": "Don't have an account yet?",
+      "signUpLink": "Create your account",
+      "passwordRedefinida": "Password reset successfully. You can now sign in."
+    },
+    "registo": {
+      "title": "Join Black Forge",
+      "subtitle": "Create your account to unlock your plan.",
+      "tagline": "Build the body, forge the mind.",
+      "quote": "Every account is the start of a commitment.",
+      "nameLabel": "Full name",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "submit": "Create account",
+      "submitLoading": "Creating account…",
+      "termosPrefixo": "I accept the",
+      "termosLink": "Terms of Use",
+      "eLabel": "and the",
+      "privacidadeLink": "Privacy Policy",
+      "porqueConta": "We need your account to save your plan, your progress and your conversation with the AI Coach — always available to you.",
+      "temConta": "Already have an account?",
+      "loginLink": "Sign in here",
+      "requisitos": {
+        "comprimento": "At least 8 characters",
+        "maiuscula": "One uppercase letter",
+        "minuscula": "One lowercase letter",
+        "numero": "One number",
+        "simbolo": "One symbol"
+      },
+      "forca": {
+        "fraca": "Weak password",
+        "razoavel": "Fair password",
+        "boa": "Good password",
+        "forte": "Strong password"
+      }
+    },
+    "recuperarPassword": {
+      "title": "Recover password",
+      "subtitle": "Enter your email and we'll send you instructions.",
+      "tagline": "Discipline. Growth. Evolution.",
+      "emailLabel": "Email",
+      "submit": "Send instructions",
+      "submitLoading": "Sending…",
+      "voltarLogin": "Back to sign in",
+      "successTitle": "Check your email",
+      "successDescription": "If this email belongs to an account, we've sent instructions to reset your password.",
+      "reenviar": "Resend email",
+      "reenviarCooldown": "Resend available in {segundos}s"
+    },
+    "redefinirPassword": {
+      "title": "Set a new password",
+      "subtitle": "Choose a strong password for your account.",
+      "tagline": "Discipline. Growth. Evolution.",
+      "passwordLabel": "New password",
+      "confirmarLabel": "Confirm password",
+      "submit": "Save new password",
+      "submitLoading": "Saving…",
+      "expiredTitle": "This link is no longer valid",
+      "expiredDescription": "The link has expired or was already used. Request a new one to continue.",
+      "pedirNovoLink": "Request new link"
+    },
+    "verificarEmail": {
+      "title": "Confirm your email",
+      "subtitle": "We've sent a confirmation link to {email}.",
+      "tagline": "Discipline. Growth. Evolution.",
+      "porqueVerificar": "Verification confirms the account is yours and protects your progress and data.",
+      "reenviar": "Resend confirmation email",
+      "reenviarCooldown": "Resend available in {segundos}s",
+      "reenviarSucesso": "Email resent. Check your inbox.",
+      "voltarLogin": "Back to sign in"
+    },
+    "conta": {
+      "bemVindo": "Welcome, {email}",
+      "logout": "Sign out"
+    },
+    "social": {
+      "divider": "or continue with",
+      "comingSoon": "Coming soon"
+    },
+    "security": {
+      "badge": "Protected by Supabase secure authentication"
+    },
+    "termos": {
+      "titulo": "Terms of Use",
+      "corpo": "This page is being prepared. The full Terms of Use will be published here soon."
+    },
+    "privacidade": {
+      "titulo": "Privacy Policy",
+      "corpo": "This page is being prepared. The full Privacy Policy will be published here soon."
+    },
+    "errors": {
+      "credenciaisInvalidas": "Incorrect email or password. Please try again.",
+      "emailNaoVerificado": "You haven't confirmed your email yet. Check your inbox.",
+      "emailJaRegistado": "An account with this email already exists. Try signing in.",
+      "passwordFraca": "This password is weak. Follow the requirements below.",
+      "passwordIgualAnterior": "The new password must be different from the previous one.",
+      "pedidosRepetidos": "You already requested this recently. Wait a moment before trying again.",
+      "timeout": "The request took too long. Please try again.",
+      "linkExpirado": "This link has expired. Request a new one to continue.",
+      "linkInvalido": "This link is invalid. Sign in or request a new one.",
+      "dadosInvalidos": "Please fill in all fields correctly.",
+      "emailInvalido": "This email is not valid.",
+      "contaSuspensa": "This account is suspended. Contact support.",
+      "generico": "Something went wrong. Please try again in a moment.",
+      "passwordsDiferentes": "The passwords don't match.",
+      "termosNaoAceites": "You must accept the Terms and the Privacy Policy."
+    }
   }
 }

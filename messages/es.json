@@ -900,5 +900,126 @@
     "ctaBody": "Desaparece cuando empiezas. Rellena el cuestionario — toma 3 minutos y tu plan está listo.",
     "ctaCta": "EMPEZAR AHORA",
     "ctaSub": "Sin tarjeta de crédito para ver el preview."
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión",
+      "subtitle": "Continúa tu entrenamiento donde lo dejaste.",
+      "tagline": "Disciplina. Superación. Evolución.",
+      "quote": "Hoy entrenas. Sin excusas.",
+      "emailLabel": "Email",
+      "passwordLabel": "Contraseña",
+      "rememberMe": "Recordarme",
+      "forgotPassword": "¿Olvidaste tu contraseña?",
+      "submit": "Iniciar sesión",
+      "submitLoading": "Entrando…",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña",
+      "noAccount": "¿Aún no tienes cuenta?",
+      "signUpLink": "Crea tu cuenta",
+      "passwordRedefinida": "Contraseña restablecida con éxito. Ya puedes iniciar sesión."
+    },
+    "registo": {
+      "title": "Únete a Black Forge",
+      "subtitle": "Crea tu cuenta para desbloquear tu plan.",
+      "tagline": "Construye el cuerpo, forja la mente.",
+      "quote": "Cada cuenta es el inicio de un compromiso.",
+      "nameLabel": "Nombre completo",
+      "emailLabel": "Email",
+      "passwordLabel": "Contraseña",
+      "submit": "Crear cuenta",
+      "submitLoading": "Creando cuenta…",
+      "termosPrefixo": "Acepto los",
+      "termosLink": "Términos de Uso",
+      "eLabel": "y la",
+      "privacidadeLink": "Política de Privacidad",
+      "porqueConta": "Necesitamos tu cuenta para guardar tu plan, tu progreso y tu conversación con el IA Coach — siempre disponible para ti.",
+      "temConta": "¿Ya tienes cuenta?",
+      "loginLink": "Inicia sesión aquí",
+      "requisitos": {
+        "comprimento": "Mínimo 8 caracteres",
+        "maiuscula": "Una letra mayúscula",
+        "minuscula": "Una letra minúscula",
+        "numero": "Un número",
+        "simbolo": "Un símbolo"
+      },
+      "forca": {
+        "fraca": "Contraseña débil",
+        "razoavel": "Contraseña razonable",
+        "boa": "Contraseña buena",
+        "forte": "Contraseña fuerte"
+      }
+    },
+    "recuperarPassword": {
+      "title": "Recuperar contraseña",
+      "subtitle": "Indica tu email y te enviaremos instrucciones.",
+      "tagline": "Disciplina. Superación. Evolución.",
+      "emailLabel": "Email",
+      "submit": "Enviar instrucciones",
+      "submitLoading": "Enviando…",
+      "voltarLogin": "Volver al inicio de sesión",
+      "successTitle": "Revisa tu email",
+      "successDescription": "Si este email pertenece a una cuenta, enviamos instrucciones para restablecer la contraseña.",
+      "reenviar": "Reenviar email",
+      "reenviarCooldown": "Reenviar disponible en {segundos}s"
+    },
+    "redefinirPassword": {
+      "title": "Definir nueva contraseña",
+      "subtitle": "Elige una contraseña fuerte para tu cuenta.",
+      "tagline": "Disciplina. Superación. Evolución.",
+      "passwordLabel": "Nueva contraseña",
+      "confirmarLabel": "Confirmar contraseña",
+      "submit": "Guardar nueva contraseña",
+      "submitLoading": "Guardando…",
+      "expiredTitle": "Este enlace ya no es válido",
+      "expiredDescription": "El enlace expiró o ya fue usado. Pide uno nuevo para continuar.",
+      "pedirNovoLink": "Pedir nuevo enlace"
+    },
+    "verificarEmail": {
+      "title": "Confirma tu email",
+      "subtitle": "Enviamos un enlace de confirmación a {email}.",
+      "tagline": "Disciplina. Superación. Evolución.",
+      "porqueVerificar": "La verificación confirma que la cuenta es tuya y protege tu progreso y tus datos.",
+      "reenviar": "Reenviar email de confirmación",
+      "reenviarCooldown": "Reenviar disponible en {segundos}s",
+      "reenviarSucesso": "Email reenviado. Revisa tu bandeja de entrada.",
+      "voltarLogin": "Volver al inicio de sesión"
+    },
+    "conta": {
+      "bemVindo": "Bienvenido, {email}",
+      "logout": "Cerrar sesión"
+    },
+    "social": {
+      "divider": "o continúa con",
+      "comingSoon": "Próximamente disponible"
+    },
+    "security": {
+      "badge": "Protegido por la autenticación segura de Supabase"
+    },
+    "termos": {
+      "titulo": "Términos de Uso",
+      "corpo": "Esta página está en preparación. Los Términos de Uso completos se publicarán aquí pronto."
+    },
+    "privacidade": {
+      "titulo": "Política de Privacidad",
+      "corpo": "Esta página está en preparación. La Política de Privacidad completa se publicará aquí pronto."
+    },
+    "errors": {
+      "credenciaisInvalidas": "Email o contraseña incorrectos. Inténtalo de nuevo.",
+      "emailNaoVerificado": "Aún no has confirmado tu email. Revisa tu bandeja de entrada.",
+      "emailJaRegistado": "Ya existe una cuenta con este email. Intenta iniciar sesión.",
+      "passwordFraca": "La contraseña es débil. Sigue los requisitos indicados abajo.",
+      "passwordIgualAnterior": "La nueva contraseña debe ser diferente de la anterior.",
+      "pedidosRepetidos": "Ya solicitaste esto hace poco. Espera un momento antes de intentarlo de nuevo.",
+      "timeout": "La solicitud tardó demasiado. Inténtalo de nuevo.",
+      "linkExpirado": "Este enlace ha expirado. Pide uno nuevo para continuar.",
+      "linkInvalido": "Este enlace no es válido. Inicia sesión o pide uno nuevo.",
+      "dadosInvalidos": "Completa todos los campos correctamente.",
+      "emailInvalido": "Este email no es válido.",
+      "contaSuspensa": "Esta cuenta está suspendida. Contacta con soporte.",
+      "generico": "Algo salió mal. Inténtalo de nuevo en unos instantes.",
+      "passwordsDiferentes": "Las contraseñas no coinciden.",
+      "termosNaoAceites": "Debes aceptar los Términos y la Política de Privacidad."
+    }
   }
 }
