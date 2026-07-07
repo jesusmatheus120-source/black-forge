@@ -2,9 +2,10 @@ import { iniciarOAuth } from "@/lib/auth/actions";
 
 type Provider = "google" | "apple";
 
-// Providers ativos, por ordem de aparição. Para lançar só com Google,
-// basta remover "apple" desta lista — nada mais precisa de mudar.
-const ENABLED_PROVIDERS: Provider[] = ["google", "apple"];
+// Providers ativos, por ordem de aparição. Apple fica de fora até a conta
+// Apple Developer estar configurada no Supabase — sem isto, mostrar o
+// botão seria um placeholder que falha ao clicar.
+const ENABLED_PROVIDERS: Provider[] = ["google"];
 
 function GoogleIcon() {
   return (

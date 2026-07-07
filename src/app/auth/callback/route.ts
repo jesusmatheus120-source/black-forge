@@ -7,8 +7,13 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get("code");
-  const next = searchParams.get("next");
   const oauthError = searchParams.get("error");
+
+  // "next" vem de um query param — só aceita um caminho relativo interno
+  // (começa por "/" e não por "//" ou "/\"), para nunca servir de redirect
+  // aberto para um domínio externo.
+  const rawNext = searchParams.get("next");
+  const next = rawNext && /^\/(?!\/|\\)/.test(rawNext) ? rawNext : null;
 
   const savedLocale = request.cookies.get("NEXT_LOCALE")?.value;
   const locale = (routing.locales as readonly string[]).includes(savedLocale ?? "")

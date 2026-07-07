@@ -37,7 +37,13 @@
       "Bash(dir \"C:\\\\Users\\\\danie\\\\OneDrive\\\\Documentos\\\\projeto1\\\\black-forge\")",
       "Bash(cd /c)",
       "Bash(find \"C:\\\\Users\\\\danie\\\\OneDrive\\\\Documentos\\\\projeto1\\\\black-forge\" -maxdepth 1 -type f \\\\\\( -name \"next.config.*\" -o -name \"middleware.ts\" -o -name \"proxy.ts\" \\\\\\))",
-      "Bash(python -c \"import json; d=json.load\\(open\\('messages/pt.json'\\)\\); print\\(list\\(d.get\\('nav',{}\\).items\\(\\)\\)\\)\")"
+      "Bash(python -c \"import json; d=json.load\\(open\\('messages/pt.json'\\)\\); print\\(list\\(d.get\\('nav',{}\\).items\\(\\)\\)\\)\")",
+      "Bash(grep -i \"\\\\.sql$\")",
+      "Bash(grep -iE \"readme|docs/|\\\\.md$|CLAUDE\")",
+      "Bash(git status *)",
+      "Bash(curl -s -o /dev/null -w \"port3000: %{http_code}\\\\n\" http://localhost:3000/pt)",
+      "Bash(curl -s -o /dev/null -w \"port3001: %{http_code}\\\\n\" http://localhost:3001/pt)",
+      "Bash(curl -s http://localhost:3000/pt)"
     ]
   }
 }

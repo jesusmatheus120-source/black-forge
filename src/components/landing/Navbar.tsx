@@ -2,8 +2,8 @@ import Image from "next/image";
 import { getTranslations, getLocale } from "next-intl/server";
 import { LanguageSwitcher } from "../ui/LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
+import { UserMenu } from "./UserMenu";
 import { createClient } from "@/lib/supabase/server";
-import { logout } from "@/lib/auth/actions";
 
 interface NavbarProps {
   activePage?: string;
@@ -106,24 +106,7 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
       <div className="hidden lg:flex items-center gap-4">
         <LanguageSwitcher />
         {user ? (
-          <>
-            <div
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-dourado text-onix text-xs font-black select-none"
-              title={user.name ?? user.email}
-              aria-label={user.name ?? user.email}
-            >
-              {(user.name ?? user.email).charAt(0).toUpperCase()}
-            </div>
-            <form action={logout.bind(null, locale)}>
-              <button
-                type="submit"
-                className="px-5 py-2 text-xs font-bold uppercase tracking-widest text-brasa transition-all duration-200 hover:bg-brasa/10"
-                style={{ border: "1px solid rgba(214,40,40,0.4)", letterSpacing: "0.15em" }}
-              >
-                {t("nav.sair")}
-              </button>
-            </form>
-          </>
+          <UserMenu user={user} isAdmin={isAdmin} locale={locale} />
         ) : (
           <>
             <a

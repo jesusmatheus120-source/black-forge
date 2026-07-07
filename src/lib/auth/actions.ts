@@ -205,7 +205,7 @@ export async function reenviarVerificacao(
   const { error } = await supabase.auth.resend({
     type: "signup",
     email,
-    options: { emailRedirectTo: `${origin}/auth/callback?next=/${locale}/conta` },
+    options: { emailRedirectTo: `${origin}/auth/callback?next=/${locale}` },
   });
 
   if (error) return { error: getAuthErrorKey(error) };
