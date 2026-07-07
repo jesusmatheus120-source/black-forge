@@ -1099,6 +1099,9 @@
     "codigoLabel": "Your code",
     "usarDesconto": "Use the discount",
     "jaTemDesconto": "You already have an active discount on your account.",
+    "precisaConta": "Create an account or sign in to spin and claim the discount.",
+    "criarConta": "Create account",
+    "entrar": "Sign in",
     "erro": "We couldn't spin the wheel. Please try again."
   }
 }

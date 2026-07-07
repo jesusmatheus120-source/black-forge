@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link";
 
 // Mais fatias com 5% do que com 10% ou 15% — dá a sensação certa (5% é
 // disparado o mais comum) sem declarar percentagens/probabilidades exatas.
@@ -9,7 +10,7 @@ const SEGMENTS = [5, 10, 5, 15, 5, 10, 5, 5] as const;
 const SEGMENT_ANGLE = 360 / SEGMENTS.length;
 const SEGMENT_COLORS: Record<number, string> = { 5: "#1A1A1D", 10: "#4A4A4D", 15: "#D62828" };
 
-type SpinStatus = "idle" | "spinning" | "done" | "blocked" | "error";
+type SpinStatus = "idle" | "spinning" | "done" | "blocked" | "error" | "authRequired";
 
 interface SpinResponse {
   percent?: 5 | 10 | 15;
@@ -33,6 +34,7 @@ function buildWheelBackground(): string {
 
 export function DiscountWheel({ onClose }: Props) {
   const t = useTranslations("wheel");
+  const locale = useLocale();
   const [status, setStatus] = useState<SpinStatus>("idle");
   const [rotation, setRotation] = useState(0);
   const [result, setResult] = useState<{ percent: number; code: string } | null>(null);
@@ -43,7 +45,9 @@ export function DiscountWheel({ onClose }: Props) {
   const [transitionMs, setTransitionMs] = useState(3500);
 
   async function handleSpin() {
-    if (status === "spinning" || status === "done" || status === "blocked") return;
+    if (status === "spinning" || status === "done" || status === "blocked" || status === "authRequired") {
+      return;
+    }
 
     setStatus("spinning");
     setAnnouncement(t("aSpinnar"));
@@ -52,6 +56,15 @@ export function DiscountWheel({ onClose }: Props) {
 
     try {
       const res = await fetch("/api/wheel/spin", { method: "POST" });
+
+      // Visitante sem conta — a roleta é visível a todos, mas o resultado
+      // só é decidido (e o código só é real) depois de ter conta.
+      if (res.status === 401) {
+        setStatus("authRequired");
+        setAnnouncement(t("precisaConta"));
+        return;
+      }
+
       const data = (await res.json()) as SpinResponse;
 
       if (res.status === 409) {
@@ -127,7 +140,9 @@ export function DiscountWheel({ onClose }: Props) {
       <button
         type="button"
         onClick={handleSpin}
-        disabled={status === "spinning" || status === "done" || status === "blocked"}
+        disabled={
+          status === "spinning" || status === "done" || status === "blocked" || status === "authRequired"
+        }
         className="mt-6 w-full rounded-2xl bg-dourado py-3 text-sm font-bold uppercase tracking-[0.06em] text-onix transition-colors hover:bg-[#E0B33A] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {status === "spinning" ? t("aRodar") : t("rodar")}
@@ -147,6 +162,25 @@ export function DiscountWheel({ onClose }: Props) {
 
       {status === "blocked" && (
         <p className="mt-5 text-sm text-aco">{t("jaTemDesconto")}</p>
+      )}
+      {status === "authRequired" && (
+        <div className="mt-5 rounded-2xl border border-dourado/40 bg-dourado/10 p-4">
+          <p className="text-sm text-branco-cinza">{t("precisaConta")}</p>
+          <div className="mt-3 flex gap-2">
+            <Link
+              href={`/${locale}/registo`}
+              className="flex-1 rounded-xl bg-dourado py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-onix hover:bg-[#E0B33A]"
+            >
+              {t("criarConta")}
+            </Link>
+            <Link
+              href={`/${locale}/login`}
+              className="flex-1 rounded-xl border border-dourado/50 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-dourado hover:bg-dourado/10"
+            >
+              {t("entrar")}
+            </Link>
+          </div>
+        </div>
       )}
       {status === "error" && <p className="mt-5 text-sm text-brasa">{t("erro")}</p>}
     </div>

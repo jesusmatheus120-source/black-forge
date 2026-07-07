@@ -1,9 +1,14 @@
 import Image from "next/image";
-import { getTranslations, getLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { routing } from "../../../i18n/routing";
 import { HeroParticles } from "../../components/landing/HeroParticles";
 import { TestimonialsCarousel } from "../../components/landing/TestimonialsCarousel";
 import { Navbar } from "../../components/landing/Navbar";
 import { Footer } from "../../components/landing/Footer";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 /* ── Ícones ── */
 
@@ -96,8 +101,13 @@ function ArrowRight() {
 
 /* ═══════════════════════════════════════════ */
 
-export default async function LandingPage() {
-  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
+export default async function LandingPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
 
   const highlights = [
     { titulo: t("hero.hl0Title"), desc: t("hero.hl0Desc") },
@@ -316,7 +326,7 @@ export default async function LandingPage() {
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 mt-1">
               <a
-                href="/questionario"
+                href={`/${locale}/questionario`}
                 className="cta-primary block sm:inline-block text-center px-9 py-3.5 sm:py-3.5 bg-brasa font-black uppercase text-branco-cinza text-sm transition-all duration-300"
                 style={{
                   fontFamily: "var(--font-barlow-condensed), sans-serif",

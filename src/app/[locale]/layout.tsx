@@ -3,6 +3,7 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "../../../i18n/routing";
 import { HtmlLang } from "../../components/ui/HtmlLang";
+import { WheelExitIntent } from "../../components/wheel/WheelExitIntent";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -21,12 +22,13 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
 
   return (
     <NextIntlClientProvider messages={messages} locale={locale}>
       <HtmlLang lang={locale} />
       {children}
+      <WheelExitIntent />
     </NextIntlClientProvider>
   );
 }

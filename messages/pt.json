@@ -1099,6 +1099,9 @@
     "codigoLabel": "O teu código",
     "usarDesconto": "Usar o desconto",
     "jaTemDesconto": "Já tens um desconto ativo na tua conta.",
+    "precisaConta": "Cria conta ou inicia sessão para rodar e resgatar o desconto.",
+    "criarConta": "Criar conta",
+    "entrar": "Entrar",
     "erro": "Não foi possível rodar a roleta. Tenta novamente."
   }
 }

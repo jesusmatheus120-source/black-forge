@@ -1099,6 +1099,9 @@
     "codigoLabel": "Tu código",
     "usarDesconto": "Usar el descuento",
     "jaTemDesconto": "Ya tienes un descuento activo en tu cuenta.",
+    "precisaConta": "Crea una cuenta o inicia sesión para girar y reclamar el descuento.",
+    "criarConta": "Crear cuenta",
+    "entrar": "Iniciar sesión",
     "erro": "No pudimos girar la ruleta. Inténtalo de nuevo."
   }
 }
