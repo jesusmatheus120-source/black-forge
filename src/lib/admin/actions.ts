@@ -64,14 +64,28 @@ export async function reactivateUser(userId: string): Promise<ActionResult> {
 export async function removeUser(userId: string): Promise<ActionResult> {
   try {
     const { supabase } = await requireAdmin();
-    const { error } = await supabase
+    // .select() a seguir ao delete devolve as linhas apagadas — sem isto,
+    // um DELETE bloqueado pelo RLS não gera "error" nenhum, só apaga 0
+    // linhas em silêncio, e o catch abaixo nunca dispara.
+    const { data, error } = await supabase
       .from('profiles')
       .delete()
-      .eq('id', userId);
+      .eq('id', userId)
+      .select('id');
     if (error) throw error;
+    if (!data || data.length === 0) {
+      throw new Error('Nenhuma linha apagada — provável bloqueio de RLS (falta a policy profiles_delete_admin).');
+    }
     return { success: true };
   } catch (e) {
-    console.error('[admin] removeUser:', e);
+    const err = e as { message?: string; code?: string; status?: number; details?: string; hint?: string };
+    console.error('[admin] removeUser:', {
+      message: err?.message,
+      code: err?.code,
+      status: err?.status,
+      details: err?.details,
+      hint: err?.hint,
+    });
     return { success: false, error: 'Erro ao remover utilizador.' };
   }
 }
