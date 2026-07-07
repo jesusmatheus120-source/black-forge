@@ -28,6 +28,9 @@ export interface Profile {
   created_at: string;
   updated_at: string;
   last_sign_in_at: string | null;
+  marketing_consent: boolean;
+  marketing_consent_at: string | null;
+  locale: string;
 }
 
 export interface Subscription {

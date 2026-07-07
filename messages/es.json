@@ -936,6 +936,7 @@
       "termosLink": "Términos de Uso",
       "eLabel": "y la",
       "privacidadeLink": "Política de Privacidad",
+      "marketingLabel": "Quiero recibir consejos y ofertas por email",
       "porqueConta": "Necesitamos tu cuenta para guardar tu plan, tu progreso y tu conversación con el IA Coach — siempre disponible para ti.",
       "temConta": "¿Ya tienes cuenta?",
       "loginLink": "Inicia sesión aquí",
@@ -998,7 +999,14 @@
     },
     "conta": {
       "bemVindo": "Bienvenido, {email}",
-      "logout": "Cerrar sesión"
+      "logout": "Cerrar sesión",
+      "consentimentoTitulo": "Emails",
+      "consentimentoDescricao": "Controla si quieres recibir consejos de entrenamiento y ofertas por email. Puedes cambiar de opinión cuando quieras.",
+      "consentimentoLabel": "Quiero recibir consejos y ofertas por email",
+      "consentimentoGuardar": "Guardar preferencia",
+      "consentimentoGuardarLoading": "Guardando…",
+      "consentimentoGuardado": "Preferencia guardada.",
+      "consentimentoErro": "No se pudo guardar. Inténtalo de nuevo."
     },
     "social": {
       "divider": "o continúa con",
@@ -1037,5 +1045,60 @@
       "oauthCancelado": "Inicio de sesión cancelado. Inténtalo de nuevo cuando quieras.",
       "oauthErro": "No pudimos continuar con este método. Inténtalo de nuevo o usa email y contraseña."
     }
+  },
+  "unsubscribe": {
+    "sucesso": {
+      "titulo": "Ya no recibirás emails de marketing",
+      "descricao": "Cancelamos tu suscripción a consejos y ofertas. Los emails de tu cuenta (como confirmaciones y recuperación de contraseña) seguirán llegando con normalidad."
+    },
+    "erro": {
+      "titulo": "No pudimos procesar esta solicitud",
+      "descricao": "Este enlace puede ser inválido o haber expirado. Puedes cancelar la suscripción cuando quieras desde los ajustes de tu cuenta."
+    }
+  },
+  "email": {
+    "common": {
+      "footerAddress": "Black Forge — [CONFIRMAR dirección legal de la empresa]",
+      "unsubscribeText": "Cancelar suscripción a estos emails",
+      "saudacaoComNome": "Hola, {nome}.",
+      "saudacaoSemNome": "Hola."
+    },
+    "weekly": {
+      "subject": "Tu semana de entrenamiento empieza ahora",
+      "preheader": "Sin excusas. A entrenar.",
+      "tips": [
+        "La constancia vale más que la intensidad. Un entrenamiento corto y hecho siempre es mejor que el perfecto aplazado.",
+        "Duerme bien. La recuperación es donde el cuerpo reconstruye lo que el entrenamiento destruye.",
+        "Si hoy no tienes tiempo para el entrenamiento completo, haz la mitad. Nunca cero.",
+        "Repite lo básico. Flexiones, dominadas, sentadillas — la base sostiene todo lo demás."
+      ],
+      "nudge": "¿Todavía no has empezado esta semana? Entra en tu cuenta y continúa donde lo dejaste.",
+      "cta": "Continuar mi entrenamiento"
+    },
+    "discountOffer": {
+      "subject": "10% en todo Black Forge — solo para ti",
+      "preheader": "Tu oferta te está esperando.",
+      "corpo": "Vimos que respondiste al cuestionario pero aún no avanzaste. Aquí tienes 10% de descuento en cualquier plan, para empezar sin excusas.",
+      "codigoLabel": "Tu código:",
+      "cta": "Usar mi descuento"
+    },
+    "wheelResult": {
+      "subject": "Ganaste {percent}% de descuento",
+      "preheader": "Tu código ya está listo para usar.",
+      "corpo": "Giraste la ruleta y ganaste {percent}% de descuento en cualquier plan de Black Forge. El código ya es tuyo — no hace falta girar otra vez."
+    }
+  },
+  "wheel": {
+    "titulo": "Gira y gana un descuento",
+    "subtitulo": "Una vuelta por cuenta. El descuento es real y ya es tuyo.",
+    "rodar": "Girar la ruleta",
+    "aRodar": "Girando…",
+    "fechar": "Cerrar",
+    "aSpinnar": "Girando la ruleta…",
+    "ganhaste": "¡Ganaste {percent}% de descuento!",
+    "codigoLabel": "Tu código",
+    "usarDesconto": "Usar el descuento",
+    "jaTemDesconto": "Ya tienes un descuento activo en tu cuenta.",
+    "erro": "No pudimos girar la ruleta. Inténtalo de nuevo."
   }
 }

@@ -29,9 +29,15 @@ export async function login(
   if (!email || !password) return { error: "dadosInvalidos" };
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) return { error: getAuthErrorKey(error) };
+
+  // Mantém o locale do perfil atualizado com o do login mais recente —
+  // é o que os emails automáticos (semanal, funil) usam para traduzir.
+  if (data.user) {
+    await supabase.from("profiles").update({ locale }).eq("id", data.user.id);
+  }
 
   redirect(`/${locale}`);
 }
@@ -45,6 +51,9 @@ export async function registar(
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const aceitouTermos = formData.get("termos") === "on";
+  // Checkbox separado dos Termos — consentimento de marketing é opcional
+  // e RGPD exige que nunca venha pré-marcado nem junto da aceitação legal.
+  const aceitouMarketing = formData.get("marketing") === "on";
 
   if (!nome || !email || !password) return { error: "dadosInvalidos" };
   if (!aceitouTermos) return { error: "termosNaoAceites" };
@@ -57,7 +66,10 @@ export async function registar(
     email,
     password,
     options: {
-      data: { full_name: nome },
+      // Guardado nos metadados do utilizador porque ainda não há sessão
+      // ativa (email por confirmar) para escrever diretamente em
+      // "profiles". É lido e persistido em verificarCodigoEmail().
+      data: { full_name: nome, marketing_consent: aceitouMarketing },
       // Fallback só para quem clicar no link do email em vez de escrever o
       // código — o fluxo principal é verificarCodigoEmail() abaixo.
       emailRedirectTo: `${origin}/auth/callback?next=/${locale}`,
@@ -99,6 +111,21 @@ export async function verificarCodigoEmail(
   const { error } = await supabase.auth.verifyOtp({ email, token: codigo, type: "email" });
 
   if (error) return { error: getAuthErrorKey(error) };
+
+  // Só agora existe sessão ativa — persiste o consentimento de marketing
+  // dado no registo (guardado em user_metadata) e o locale na linha de
+  // "profiles". O locale é o que os emails automáticos usam para traduzir.
+  const { data: userData } = await supabase.auth.getUser();
+  if (userData.user) {
+    const consentiu = userData.user.user_metadata?.marketing_consent === true;
+    await supabase
+      .from("profiles")
+      .update({
+        locale,
+        ...(consentiu ? { marketing_consent: true, marketing_consent_at: new Date().toISOString() } : {}),
+      })
+      .eq("id", userData.user.id);
+  }
 
   redirect(`/${locale}`);
 }

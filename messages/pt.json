@@ -936,6 +936,7 @@
       "termosLink": "Termos de Utilização",
       "eLabel": "e a",
       "privacidadeLink": "Política de Privacidade",
+      "marketingLabel": "Quero receber dicas e ofertas por email",
       "porqueConta": "Precisamos da tua conta para guardar o teu plano, o teu progresso e a conversa com o IA Coach — sempre disponível para ti.",
       "temConta": "Já tens conta?",
       "loginLink": "Entra aqui",
@@ -998,7 +999,14 @@
     },
     "conta": {
       "bemVindo": "Bem-vindo, {email}",
-      "logout": "Terminar sessão"
+      "logout": "Terminar sessão",
+      "consentimentoTitulo": "Emails",
+      "consentimentoDescricao": "Controla se queres receber dicas de treino e ofertas por email. Podes mudar de ideias quando quiseres.",
+      "consentimentoLabel": "Quero receber dicas e ofertas por email",
+      "consentimentoGuardar": "Guardar preferência",
+      "consentimentoGuardarLoading": "A guardar…",
+      "consentimentoGuardado": "Preferência guardada.",
+      "consentimentoErro": "Não foi possível guardar. Tenta novamente."
     },
     "social": {
       "divider": "ou continua com",
@@ -1037,5 +1045,60 @@
       "oauthCancelado": "Iniciação de sessão cancelada. Tenta novamente quando quiseres.",
       "oauthErro": "Não foi possível continuar com este método. Tenta novamente ou usa email e password."
     }
+  },
+  "unsubscribe": {
+    "sucesso": {
+      "titulo": "Já não vais receber emails de marketing",
+      "descricao": "Cancelámos a tua subscrição de dicas e ofertas. Os emails da tua conta (como confirmações e recuperação de password) continuam a chegar normalmente."
+    },
+    "erro": {
+      "titulo": "Não foi possível processar este pedido",
+      "descricao": "Este link pode estar inválido ou expirado. Podes cancelar a subscrição a qualquer momento nas definições da tua conta."
+    }
+  },
+  "email": {
+    "common": {
+      "footerAddress": "Black Forge — [CONFIRMAR morada legal da empresa]",
+      "unsubscribeText": "Cancelar subscrição destes emails",
+      "saudacaoComNome": "Olá, {nome}.",
+      "saudacaoSemNome": "Olá."
+    },
+    "weekly": {
+      "subject": "A tua semana de treino começa agora",
+      "preheader": "Sem desculpas. É treinar.",
+      "tips": [
+        "A consistência vale mais do que a intensidade. Um treino curto e feito é sempre melhor do que o treino perfeito adiado.",
+        "Dorme bem. A recuperação é onde o corpo constrói o que o treino destrói.",
+        "Se hoje não tens tempo para o treino completo, faz metade. Nunca zero.",
+        "Repete os básicos. Flexões, dominadas, agachamentos — a base sustenta tudo o resto."
+      ],
+      "nudge": "Ainda não começaste esta semana? Entra na tua conta e continua de onde paraste.",
+      "cta": "Continuar o meu treino"
+    },
+    "discountOffer": {
+      "subject": "10% em todo o Black Forge — só para ti",
+      "preheader": "A tua oferta está à espera.",
+      "corpo": "Reparámos que respondeste ao questionário mas ainda não avançaste. Aqui tens 10% de desconto em qualquer plano, para começares sem desculpas.",
+      "codigoLabel": "O teu código:",
+      "cta": "Usar o meu desconto"
+    },
+    "wheelResult": {
+      "subject": "Ganhaste {percent}% de desconto",
+      "preheader": "O teu código está pronto a usar.",
+      "corpo": "Rodaste a roleta e ganhaste {percent}% de desconto em qualquer plano do Black Forge. O código já é teu — não é preciso rodar outra vez."
+    }
+  },
+  "wheel": {
+    "titulo": "Roda e ganha um desconto",
+    "subtitulo": "Uma jogada por conta. O desconto é real e é já teu.",
+    "rodar": "Rodar a roleta",
+    "aRodar": "A rodar…",
+    "fechar": "Fechar",
+    "aSpinnar": "A rodar a roleta…",
+    "ganhaste": "Ganhaste {percent}% de desconto!",
+    "codigoLabel": "O teu código",
+    "usarDesconto": "Usar o desconto",
+    "jaTemDesconto": "Já tens um desconto ativo na tua conta.",
+    "erro": "Não foi possível rodar a roleta. Tenta novamente."
   }
 }

@@ -81,6 +81,15 @@ export function RegistoForm({ locale }: Props) {
           </span>
         </label>
 
+        <label className="flex items-start gap-2.5 text-sm text-aco">
+          <input
+            type="checkbox"
+            name="marketing"
+            className="mt-0.5 h-4 w-4 rounded border-aco/40 accent-[#D4A12A]"
+          />
+          <span>{t("registo.marketingLabel")}</span>
+        </label>
+
         <AuthButton loadingLabel={t("registo.submitLoading")}>{t("registo.submit")}</AuthButton>
       </form>
 

@@ -91,6 +91,7 @@ export async function getUsers(): Promise<ProfileWithSubscription[]> {
       .select(`
         id, email, full_name, avatar_url, role, status,
         created_at, updated_at, last_sign_in_at,
+        marketing_consent, marketing_consent_at, locale,
         subscriptions(
           id, user_id, plan, billing_cycle, status, amount,
           started_at, next_billing_at, cancelled_at, created_at
@@ -114,6 +115,9 @@ export async function getUsers(): Promise<ProfileWithSubscription[]> {
         created_at: row.created_at as string,
         updated_at: row.updated_at as string,
         last_sign_in_at: row.last_sign_in_at as string | null,
+        marketing_consent: row.marketing_consent as boolean,
+        marketing_consent_at: row.marketing_consent_at as string | null,
+        locale: row.locale as string,
         subscription: activeSub,
       };
     });

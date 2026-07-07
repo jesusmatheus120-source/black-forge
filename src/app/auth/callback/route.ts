@@ -23,8 +23,14 @@ export async function GET(request: NextRequest) {
 
   if (code) {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
+      // Mantém o locale do perfil atualizado — usado pelos emails
+      // automáticos (semanal, funil) para traduzir. Cobre logins OAuth e
+      // qualquer outro fluxo que passe por este callback (ex: recovery).
+      if (data.user) {
+        await supabase.from("profiles").update({ locale }).eq("id", data.user.id);
+      }
       return NextResponse.redirect(`${origin}${next ?? `/${locale}`}`);
     }
   }
