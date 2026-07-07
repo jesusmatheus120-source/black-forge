@@ -13,7 +13,7 @@ import { PasswordStrength } from "@/components/auth/PasswordStrength";
 import { AuthButton } from "@/components/auth/AuthButton";
 import { ErrorBanner } from "@/components/auth/ErrorBanner";
 import { SecurityBadge } from "@/components/auth/SecurityBadge";
-import { SocialLoginPlaceholder } from "@/components/auth/SocialLoginPlaceholder";
+import { SocialAuthButtons } from "@/components/auth/SocialAuthButtons";
 
 interface Props {
   locale: string;
@@ -86,7 +86,11 @@ export function RegistoForm({ locale }: Props) {
 
       <p className="mt-4 text-center text-xs text-aco leading-relaxed">{t("registo.porqueConta")}</p>
 
-      <SocialLoginPlaceholder dividerLabel={t("social.divider")} comingSoonLabel={t("social.comingSoon")} />
+      <SocialAuthButtons
+        locale={locale}
+        dividerLabel={t("social.divider")}
+        labels={{ google: t("social.google"), apple: t("social.apple") }}
+      />
 
       <p className="mt-6 text-center text-sm text-aco">
         {t("registo.temConta")}{" "}

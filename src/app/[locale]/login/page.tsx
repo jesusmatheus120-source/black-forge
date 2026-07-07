@@ -18,7 +18,12 @@ export default async function LoginPage({
   const { erro, redefinida } = await searchParams;
   const t = await getTranslations({ locale, namespace: "auth" });
 
-  const initialErrorKey = erro === "link_invalido" ? "linkInvalido" : undefined;
+  const ERRO_KEY_MAP: Record<string, string> = {
+    link_invalido: "linkInvalido",
+    oauth_cancelado: "oauthCancelado",
+    oauth_erro: "oauthErro",
+  };
+  const initialErrorKey = erro ? ERRO_KEY_MAP[erro] : undefined;
 
   return (
     <AuthLayout tagline={t("login.tagline")} quote={t("login.quote")}>

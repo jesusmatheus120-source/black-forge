@@ -962,9 +962,14 @@
       "submitLoading": "Sending…",
       "voltarLogin": "Back to sign in",
       "successTitle": "Check your email",
-      "successDescription": "If this email belongs to an account, we've sent instructions to reset your password.",
-      "reenviar": "Resend email",
-      "reenviarCooldown": "Resend available in {segundos}s"
+      "successDescription": "If this email belongs to an account, we've sent you a 6-digit code.",
+      "reenviar": "Resend code",
+      "reenviarCooldown": "Resend available in {segundos}s",
+      "codigoTitle": "Enter the code",
+      "codigoSubtitle": "We've sent a 6-digit code to {email}.",
+      "codigoLabel": "Verification code",
+      "codigoSubmit": "Verify code",
+      "codigoSubmitLoading": "Verifying…"
     },
     "redefinirPassword": {
       "title": "Set a new password",
@@ -974,18 +979,21 @@
       "confirmarLabel": "Confirm password",
       "submit": "Save new password",
       "submitLoading": "Saving…",
-      "expiredTitle": "This link is no longer valid",
-      "expiredDescription": "The link has expired or was already used. Request a new one to continue.",
-      "pedirNovoLink": "Request new link"
+      "expiredTitle": "This session is no longer valid",
+      "expiredDescription": "The recovery session expired or was already used. Request a new code to continue.",
+      "pedirNovoLink": "Request new code"
     },
     "verificarEmail": {
       "title": "Confirm your email",
-      "subtitle": "We've sent a confirmation link to {email}.",
+      "subtitle": "We've sent a 6-digit code to {email}.",
       "tagline": "Discipline. Growth. Evolution.",
       "porqueVerificar": "Verification confirms the account is yours and protects your progress and data.",
-      "reenviar": "Resend confirmation email",
+      "codigoLabel": "Verification code",
+      "submit": "Verify code",
+      "submitLoading": "Verifying…",
+      "reenviar": "Resend code",
       "reenviarCooldown": "Resend available in {segundos}s",
-      "reenviarSucesso": "Email resent. Check your inbox.",
+      "reenviarSucesso": "Code resent. Check your inbox.",
       "voltarLogin": "Back to sign in"
     },
     "conta": {
@@ -994,7 +1002,8 @@
     },
     "social": {
       "divider": "or continue with",
-      "comingSoon": "Coming soon"
+      "google": "Continue with Google",
+      "apple": "Continue with Apple"
     },
     "security": {
       "badge": "Protected by Supabase secure authentication"
@@ -1022,7 +1031,11 @@
       "contaSuspensa": "This account is suspended. Contact support.",
       "generico": "Something went wrong. Please try again in a moment.",
       "passwordsDiferentes": "The passwords don't match.",
-      "termosNaoAceites": "You must accept the Terms and the Privacy Policy."
+      "termosNaoAceites": "You must accept the Terms and the Privacy Policy.",
+      "codigoInvalido": "Enter the 6-digit code.",
+      "codigoInvalidoOuExpirado": "Incorrect or expired code. Try again or request a new one.",
+      "oauthCancelado": "Sign-in was cancelled. Try again whenever you're ready.",
+      "oauthErro": "We couldn't continue with this method. Try again or use email and password."
     }
   }
 }

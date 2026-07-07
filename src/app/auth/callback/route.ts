@@ -8,17 +8,24 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get("code");
   const next = searchParams.get("next");
+  const oauthError = searchParams.get("error");
 
   const savedLocale = request.cookies.get("NEXT_LOCALE")?.value;
   const locale = (routing.locales as readonly string[]).includes(savedLocale ?? "")
     ? savedLocale!
     : routing.defaultLocale;
 
+  // Utilizador cancelou o consentimento ou o provider falhou — o Supabase
+  // devolve isto sem "code", nunca chega a tentar trocar por sessão.
+  if (oauthError) {
+    return NextResponse.redirect(`${origin}/${locale}/login?erro=oauth_cancelado`);
+  }
+
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      return NextResponse.redirect(`${origin}${next ?? `/${locale}/conta`}`);
+      return NextResponse.redirect(`${origin}${next ?? `/${locale}`}`);
     }
   }
 

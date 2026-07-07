@@ -12,7 +12,7 @@ import { PasswordInput } from "@/components/auth/PasswordInput";
 import { AuthButton } from "@/components/auth/AuthButton";
 import { ErrorBanner } from "@/components/auth/ErrorBanner";
 import { SecurityBadge } from "@/components/auth/SecurityBadge";
-import { SocialLoginPlaceholder } from "@/components/auth/SocialLoginPlaceholder";
+import { SocialAuthButtons } from "@/components/auth/SocialAuthButtons";
 
 interface Props {
   locale: string;
@@ -59,7 +59,11 @@ export function LoginForm({ locale, initialErrorKey }: Props) {
         <AuthButton loadingLabel={t("login.submitLoading")}>{t("login.submit")}</AuthButton>
       </form>
 
-      <SocialLoginPlaceholder dividerLabel={t("social.divider")} comingSoonLabel={t("social.comingSoon")} />
+      <SocialAuthButtons
+        locale={locale}
+        dividerLabel={t("social.divider")}
+        labels={{ google: t("social.google"), apple: t("social.apple") }}
+      />
 
       <p className="mt-6 text-center text-sm text-aco">
         {t("login.noAccount")}{" "}

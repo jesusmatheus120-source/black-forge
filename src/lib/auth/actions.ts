@@ -58,13 +58,67 @@ export async function registar(
     password,
     options: {
       data: { full_name: nome },
-      emailRedirectTo: `${origin}/auth/callback?next=/${locale}/conta`,
+      // Fallback só para quem clicar no link do email em vez de escrever o
+      // código — o fluxo principal é verificarCodigoEmail() abaixo.
+      emailRedirectTo: `${origin}/auth/callback?next=/${locale}`,
     },
   });
 
   if (error) return { error: getAuthErrorKey(error) };
 
   redirect(`/${locale}/verificar-email?email=${encodeURIComponent(email)}`);
+}
+
+// Login/registo social (Google, Apple). Devolve o URL do provider e
+// redireciona — a troca do código por sessão acontece em /auth/callback.
+export async function iniciarOAuth(locale: string, provider: "google" | "apple") {
+  const supabase = await createClient();
+  const origin = await getOrigin();
+
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: `${origin}/auth/callback?next=/${locale}` },
+  });
+
+  if (error || !data?.url) redirect(`/${locale}/login?erro=oauth_erro`);
+
+  redirect(data.url);
+}
+
+export async function verificarCodigoEmail(
+  locale: string,
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const email = String(formData.get("email") ?? "").trim();
+  const codigo = String(formData.get("codigo") ?? "").trim();
+
+  if (!email || codigo.length !== 6) return { error: "codigoInvalido" };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({ email, token: codigo, type: "email" });
+
+  if (error) return { error: getAuthErrorKey(error) };
+
+  redirect(`/${locale}`);
+}
+
+export async function verificarCodigoRecuperacao(
+  locale: string,
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const email = String(formData.get("email") ?? "").trim();
+  const codigo = String(formData.get("codigo") ?? "").trim();
+
+  if (!email || codigo.length !== 6) return { error: "codigoInvalido" };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({ email, token: codigo, type: "recovery" });
+
+  if (error) return { error: getAuthErrorKey(error) };
+
+  redirect(`/${locale}/redefinir-password`);
 }
 
 export async function pedirRecuperacao(

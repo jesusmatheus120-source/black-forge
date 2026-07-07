@@ -962,9 +962,14 @@
       "submitLoading": "Enviando…",
       "voltarLogin": "Volver al inicio de sesión",
       "successTitle": "Revisa tu email",
-      "successDescription": "Si este email pertenece a una cuenta, enviamos instrucciones para restablecer la contraseña.",
-      "reenviar": "Reenviar email",
-      "reenviarCooldown": "Reenviar disponible en {segundos}s"
+      "successDescription": "Si este email pertenece a una cuenta, te enviamos un código de 6 dígitos.",
+      "reenviar": "Reenviar código",
+      "reenviarCooldown": "Reenviar disponible en {segundos}s",
+      "codigoTitle": "Introduce el código",
+      "codigoSubtitle": "Enviamos un código de 6 dígitos a {email}.",
+      "codigoLabel": "Código de verificación",
+      "codigoSubmit": "Verificar código",
+      "codigoSubmitLoading": "Verificando…"
     },
     "redefinirPassword": {
       "title": "Definir nueva contraseña",
@@ -974,18 +979,21 @@
       "confirmarLabel": "Confirmar contraseña",
       "submit": "Guardar nueva contraseña",
       "submitLoading": "Guardando…",
-      "expiredTitle": "Este enlace ya no es válido",
-      "expiredDescription": "El enlace expiró o ya fue usado. Pide uno nuevo para continuar.",
-      "pedirNovoLink": "Pedir nuevo enlace"
+      "expiredTitle": "Esta sesión ya no es válida",
+      "expiredDescription": "La sesión de recuperación expiró o ya fue usada. Pide un nuevo código para continuar.",
+      "pedirNovoLink": "Pedir nuevo código"
     },
     "verificarEmail": {
       "title": "Confirma tu email",
-      "subtitle": "Enviamos un enlace de confirmación a {email}.",
+      "subtitle": "Enviamos un código de 6 dígitos a {email}.",
       "tagline": "Disciplina. Superación. Evolución.",
       "porqueVerificar": "La verificación confirma que la cuenta es tuya y protege tu progreso y tus datos.",
-      "reenviar": "Reenviar email de confirmación",
+      "codigoLabel": "Código de verificación",
+      "submit": "Verificar código",
+      "submitLoading": "Verificando…",
+      "reenviar": "Reenviar código",
       "reenviarCooldown": "Reenviar disponible en {segundos}s",
-      "reenviarSucesso": "Email reenviado. Revisa tu bandeja de entrada.",
+      "reenviarSucesso": "Código reenviado. Revisa tu bandeja de entrada.",
       "voltarLogin": "Volver al inicio de sesión"
     },
     "conta": {
@@ -994,7 +1002,8 @@
     },
     "social": {
       "divider": "o continúa con",
-      "comingSoon": "Próximamente disponible"
+      "google": "Continuar con Google",
+      "apple": "Continuar con Apple"
     },
     "security": {
       "badge": "Protegido por la autenticación segura de Supabase"
@@ -1022,7 +1031,11 @@
       "contaSuspensa": "Esta cuenta está suspendida. Contacta con soporte.",
       "generico": "Algo salió mal. Inténtalo de nuevo en unos instantes.",
       "passwordsDiferentes": "Las contraseñas no coinciden.",
-      "termosNaoAceites": "Debes aceptar los Términos y la Política de Privacidad."
+      "termosNaoAceites": "Debes aceptar los Términos y la Política de Privacidad.",
+      "codigoInvalido": "Introduce el código de 6 dígitos.",
+      "codigoInvalidoOuExpirado": "Código incorrecto o expirado. Inténtalo de nuevo o pide uno nuevo.",
+      "oauthCancelado": "Inicio de sesión cancelado. Inténtalo de nuevo cuando quieras.",
+      "oauthErro": "No pudimos continuar con este método. Inténtalo de nuevo o usa email y contraseña."
     }
   }
 }

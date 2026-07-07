@@ -18,7 +18,8 @@ const ERROR_KEY_MAP: Record<string, string> = {
   session_not_found: "linkExpirado",
   flow_state_expired: "linkExpirado",
   flow_state_not_found: "linkExpirado",
-  otp_expired: "linkExpirado",
+  // O GoTrue usa o mesmo código para OTP incorreto e OTP expirado.
+  otp_expired: "codigoInvalidoOuExpirado",
   bad_code_verifier: "linkInvalido",
   validation_failed: "dadosInvalidos",
   email_address_invalid: "emailInvalido",
