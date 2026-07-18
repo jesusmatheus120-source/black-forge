@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { registar } from "@/lib/auth/actions";
 import { initialActionState } from "@/lib/auth/actionState";
+import { getLegalPath } from "@/lib/legal/paths";
+import type { Locale } from "../../../../i18n/routing";
 import { AuthCard } from "@/components/auth/AuthCard";
 import { AuthHeader } from "@/components/auth/AuthHeader";
 import { AuthInput } from "@/components/auth/AuthInput";
@@ -71,11 +73,11 @@ export function RegistoForm({ locale }: Props) {
           />
           <span>
             {t("registo.termosPrefixo")}{" "}
-            <Link href={`/${locale}/termos`} className="text-dourado hover:underline">
+            <Link href={getLegalPath("terms", locale as Locale)} className="text-dourado hover:underline">
               {t("registo.termosLink")}
             </Link>{" "}
             {t("registo.eLabel")}{" "}
-            <Link href={`/${locale}/privacidade`} className="text-dourado hover:underline">
+            <Link href={getLegalPath("privacy", locale as Locale)} className="text-dourado hover:underline">
               {t("registo.privacidadeLink")}
             </Link>
           </span>

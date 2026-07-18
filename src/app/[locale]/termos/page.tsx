@@ -1,25 +1,64 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { routing } from "../../../../i18n/routing";
+import { routing, type Locale } from "../../../../i18n/routing";
+import { getLegalPath, getLegalAlternates } from "@/lib/legal/paths";
+import { Navbar } from "@/components/landing/Navbar";
+import { Footer } from "@/components/landing/Footer";
+import { TermsContent } from "@/components/legal/TermsContent";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-// Placeholder — conteúdo legal real ainda por escrever.
-export default async function TermosPage({
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "legal" });
+
+  return {
+    title: t("terms.metaTitle"),
+    description: t("terms.metaDescription"),
+    alternates: {
+      canonical: getLegalPath("terms", locale as Locale),
+      languages: getLegalAlternates("terms"),
+    },
+    openGraph: {
+      title: t("terms.metaTitle"),
+      description: t("terms.metaDescription"),
+      type: "website",
+      locale: locale === "pt" ? "pt_PT" : locale === "es" ? "es_ES" : "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("terms.metaTitle"),
+      description: t("terms.metaDescription"),
+    },
+  };
+}
+
+// Slug canónico PT ("termos") — EN/ES são servidos em /en/terms e
+// /es/terminos (ver src/lib/legal/paths.ts), por isso qualquer acesso a
+// este slug com outro idioma é reencaminhado para o slug correto.
+export default async function TermosPageRoute({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "auth" });
+
+  if (locale !== "pt") {
+    redirect(getLegalPath("terms", locale as Locale));
+  }
 
   return (
-    <div className="min-h-screen bg-onix px-4 py-16 sm:px-6">
-      <div className="mx-auto max-w-2xl">
-        <h1 className="text-2xl font-bold text-branco-cinza">{t("termos.titulo")}</h1>
-        <p className="mt-4 text-sm text-aco leading-relaxed">{t("termos.corpo")}</p>
-      </div>
-    </div>
+    <>
+      <Navbar activePage="legal" />
+      <TermsContent locale={locale as Locale} />
+      <Footer />
+    </>
   );
 }

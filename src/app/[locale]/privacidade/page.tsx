@@ -1,25 +1,63 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { routing } from "../../../../i18n/routing";
+import { routing, type Locale } from "../../../../i18n/routing";
+import { getLegalPath, getLegalAlternates } from "@/lib/legal/paths";
+import { Navbar } from "@/components/landing/Navbar";
+import { Footer } from "@/components/landing/Footer";
+import { PrivacyContent } from "@/components/legal/PrivacyContent";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-// Placeholder — conteúdo legal real ainda por escrever.
-export default async function PrivacidadePage({
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "legal" });
+
+  return {
+    title: t("privacy.metaTitle"),
+    description: t("privacy.metaDescription"),
+    alternates: {
+      canonical: getLegalPath("privacy", locale as Locale),
+      languages: getLegalAlternates("privacy"),
+    },
+    openGraph: {
+      title: t("privacy.metaTitle"),
+      description: t("privacy.metaDescription"),
+      type: "website",
+      locale: locale === "pt" ? "pt_PT" : locale === "es" ? "es_ES" : "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("privacy.metaTitle"),
+      description: t("privacy.metaDescription"),
+    },
+  };
+}
+
+// Slug canónico PT ("privacidade") — EN/ES são servidos em /en/privacy e
+// /es/privacidad (ver src/lib/legal/paths.ts).
+export default async function PrivacidadePageRoute({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "auth" });
+
+  if (locale !== "pt") {
+    redirect(getLegalPath("privacy", locale as Locale));
+  }
 
   return (
-    <div className="min-h-screen bg-onix px-4 py-16 sm:px-6">
-      <div className="mx-auto max-w-2xl">
-        <h1 className="text-2xl font-bold text-branco-cinza">{t("privacidade.titulo")}</h1>
-        <p className="mt-4 text-sm text-aco leading-relaxed">{t("privacidade.corpo")}</p>
-      </div>
-    </div>
+    <>
+      <Navbar activePage="legal" />
+      <PrivacyContent locale={locale as Locale} />
+      <Footer />
+    </>
   );
 }

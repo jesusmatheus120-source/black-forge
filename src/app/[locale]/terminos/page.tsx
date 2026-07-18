@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { routing, type Locale } from "../../../../i18n/routing";
+import { getLegalPath, getLegalAlternates } from "@/lib/legal/paths";
+import { Navbar } from "@/components/landing/Navbar";
+import { Footer } from "@/components/landing/Footer";
+import { TermsContent } from "@/components/legal/TermsContent";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "legal" });
+
+  return {
+    title: t("terms.metaTitle"),
+    description: t("terms.metaDescription"),
+    alternates: {
+      canonical: getLegalPath("terms", locale as Locale),
+      languages: getLegalAlternates("terms"),
+    },
+    openGraph: {
+      title: t("terms.metaTitle"),
+      description: t("terms.metaDescription"),
+      type: "website",
+      locale: locale === "pt" ? "pt_PT" : locale === "es" ? "es_ES" : "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("terms.metaTitle"),
+      description: t("terms.metaDescription"),
+    },
+  };
+}
+
+// Slug canónico ES ("terminos") — ver termos/page.tsx para o slug PT.
+export default async function TerminosPageRoute({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  if (locale !== "es") {
+    redirect(getLegalPath("terms", locale as Locale));
+  }
+
+  return (
+    <>
+      <Navbar activePage="legal" />
+      <TermsContent locale={locale as Locale} />
+      <Footer />
+    </>
+  );
+}

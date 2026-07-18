@@ -1045,14 +1045,6 @@
     "security": {
       "badge": "Protegido por la autenticación segura de Supabase"
     },
-    "termos": {
-      "titulo": "Términos de Uso",
-      "corpo": "Esta página está en preparación. Los Términos de Uso completos se publicarán aquí pronto."
-    },
-    "privacidade": {
-      "titulo": "Política de Privacidad",
-      "corpo": "Esta página está en preparación. La Política de Privacidad completa se publicará aquí pronto."
-    },
     "errors": {
       "credenciaisInvalidas": "Email o contraseña incorrectos. Inténtalo de nuevo.",
       "emailNaoVerificado": "Aún no has confirmado tu email. Revisa tu bandeja de entrada.",
@@ -1132,5 +1124,390 @@
     "criarConta": "Crear cuenta",
     "entrar": "Iniciar sesión",
     "erro": "No pudimos girar la ruleta. Inténtalo de nuevo."
+  },
+  "legal": {
+    "nav": {
+      "terms": "Términos de Uso",
+      "privacy": "Política de Privacidad",
+      "cookies": "Política de Cookies"
+    },
+    "common": {
+      "lastUpdatedLabel": "Última actualización",
+      "lastUpdatedDate": "18 de julio de 2026",
+      "tableOfContents": "Índice",
+      "backToTop": "Volver arriba",
+      "contactTitle": "Contacto",
+      "contactBody": "Para cualquier duda sobre este documento, escribe a {{EMAIL_GERAL}}.",
+      "heroEyebrow": "Documento legal"
+    },
+    "terms": {
+      "metaTitle": "Términos de Uso — Black Forge",
+      "metaDescription": "Términos de Uso de la plataforma Black Forge: cuenta, uso aceptable, suscripciones, responsabilidad y ley aplicable.",
+      "heroTitle": "Términos de Uso",
+      "heroSubtitle": "Las reglas que hacen tu cuenta y tu uso de Black Forge claras para ambas partes.",
+      "sections": [
+        {
+          "id": "introducao",
+          "title": "1. Introducción",
+          "body": [
+            "Estos Términos de Uso regulan el acceso y el uso de la plataforma Black Forge (\"nosotros\", \"la plataforma\"), operada por {{NOME_LEGAL}} ({{ESTATUTO_LEGAL}}), NIF/CIF {{NIF}}, con domicilio en {{MORADA}}.",
+            "Al crear una cuenta o usar cualquier funcionalidad de Black Forge, aceptas estos Términos en su totalidad. Si no estás de acuerdo con algún punto, no debes utilizar la plataforma."
+          ]
+        },
+        {
+          "id": "aceitacao",
+          "title": "2. Aceptación de los Términos",
+          "body": [
+            "La aceptación de estos Términos se hace de forma explícita en el momento del registro, mediante una casilla propia y separada del consentimiento de marketing — nunca premarcada."
+          ]
+        },
+        {
+          "id": "elegibilidade",
+          "title": "3. Elegibilidad",
+          "body": [
+            "Solo puedes crear una cuenta y usar Black Forge si tienes, como mínimo, {{IDADE_MINIMA}} años. Al registrarte, declaras y garantizas que cumples este requisito de edad mínima."
+          ]
+        },
+        {
+          "id": "conta",
+          "title": "4. Cuenta",
+          "body": [
+            "La creación de cuenta se hace por email y contraseña, o mediante inicio de sesión social (Google/Apple), gestionados por la infraestructura de autenticación de Supabase.",
+            "Eres responsable de mantener la confidencialidad de tu contraseña y de toda la actividad que ocurra en tu cuenta. Debes proporcionar información verdadera y actualizada (nombre, email) y notificarnos inmediatamente cualquier uso no autorizado.",
+            "Cada cuenta es personal e intransferible — no está permitido compartir credenciales de acceso con terceros."
+          ]
+        },
+        {
+          "id": "uso-aceitavel",
+          "title": "5. Uso Aceptable",
+          "body": [
+            "Al usar Black Forge, te comprometes a no: eludir los límites técnicos de la plataforma (por ejemplo, intentar conseguir más de una tirada en la ruleta de descuento, limitada a una por cuenta y reforzada a nivel de base de datos); hacer scraping, ingeniería inversa o automatizar accesos a la plataforma; usar la cuenta de otra persona sin autorización; o revender, sublicenciar o ceder el acceso a la plataforma a terceros."
+          ]
+        },
+        {
+          "id": "responsabilidades",
+          "title": "6. Responsabilidades del Usuario",
+          "body": [
+            "Eres responsable de la veracidad de las respuestas que proporcionas en el cuestionario inicial (objetivos, experiencia, limitaciones físicas, entre otras) — estas respuestas influyen directamente en las recomendaciones que recibes."
+          ]
+        },
+        {
+          "id": "aviso-fitness",
+          "title": "7. Aviso de Fitness",
+          "body": [
+            "Black Forge proporciona orientación y planes de entrenamiento de calistenia y estilo militar con fines de acondicionamiento físico general. Los resultados varían de persona a persona y no están garantizados.",
+            "Entrenas siempre por tu cuenta y riesgo. Es tu responsabilidad adaptar la intensidad del entrenamiento a tus capacidades reales y detenerte de inmediato si sientes dolor, mareo o cualquier malestar anormal."
+          ]
+        },
+        {
+          "id": "aviso-saude",
+          "title": "8. Aviso de Salud",
+          "body": [
+            "El contenido de Black Forge no constituye, en ningún caso, asesoramiento médico, diagnóstico o tratamiento. No sustituye la consulta a un médico, fisioterapeuta u otro profesional de la salud cualificado.",
+            "Antes de iniciar cualquier nuevo programa de ejercicio — especialmente si tienes una condición médica previa, una lesión, o estás embarazada — consulta a un profesional de la salud. Si indicaste una limitación física en el cuestionario (por ejemplo, rodilla, hombro o espalda), esto nos ayuda a adaptar sugerencias, pero no sustituye una evaluación médica o fisioterapéutica real."
+          ]
+        },
+        {
+          "id": "subscricoes",
+          "title": "9. Suscripciones",
+          "body": [
+            "A la fecha de esta versión de los Términos, Black Forge no procesa ningún pago real. La selección de plan (mensual, trimestral o anual) al final del cuestionario es solo informativa y no genera ningún cargo.",
+            "Cuando las suscripciones de pago se activen (vía Stripe), esta sección se actualizará para describir claramente el precio, el ciclo de facturación, la renovación automática y cómo cancelar — antes de que se realice cualquier cargo real a un usuario."
+          ]
+        },
+        {
+          "id": "pagamentos",
+          "title": "10. Pagos",
+          "body": [
+            "Actualmente no existe ningún procesador de pagos activo en la plataforma. Ningún dato de tarjeta o pago es recogido, procesado o almacenado por Black Forge."
+          ]
+        },
+        {
+          "id": "reembolsos",
+          "title": "11. Reembolsos",
+          "body": [
+            "Como no se procesan pagos reales en este momento, esta política de reembolso todavía no se aplica en la práctica.",
+            "Política prevista: {{REEMBOLSO}}"
+          ]
+        },
+        {
+          "id": "cancelamento",
+          "title": "12. Cancelación",
+          "body": [
+            "Puedes dejar de usar la plataforma en cualquier momento. Para solicitar la eliminación de tu cuenta y los datos asociados, contáctanos en {{EMAIL_GERAL}} — la eliminación self-service desde tu cuenta todavía no está disponible.",
+            "Nos reservamos el derecho de suspender o cancelar cuentas que infrinjan la sección \"Uso Aceptable\" de estos Términos."
+          ]
+        },
+        {
+          "id": "propriedade-intelectual",
+          "title": "13. Propiedad Intelectual",
+          "body": [
+            "La marca Black Forge, el diseño, los textos, los planes de entrenamiento generados y el resto del contenido de la plataforma son propiedad de {{NOME_LEGAL}} o de sus licenciantes, y están protegidos por derechos de autor y de marca.",
+            "Se te concede una licencia personal, no exclusiva e intransferible para usar la plataforma con fines propios de entrenamiento — nunca para redistribución comercial del contenido."
+          ]
+        },
+        {
+          "id": "limitacao-responsabilidade",
+          "title": "14. Limitación de Responsabilidad",
+          "body": [
+            "En la máxima medida permitida por la ley, Black Forge no es responsable de lesiones, daños indirectos o pérdidas resultantes del uso de los planes de entrenamiento u orientaciones proporcionadas por la plataforma, incluso en caso de información incorrecta o incompleta proporcionada por ti en el cuestionario."
+          ]
+        },
+        {
+          "id": "rescisao",
+          "title": "15. Rescisión",
+          "body": [
+            "Podemos suspender o cancelar el acceso a tu cuenta, con aviso cuando sea razonablemente posible, en caso de incumplimiento de estos Términos, actividad fraudulenta, o a tu propia solicitud."
+          ]
+        },
+        {
+          "id": "alteracoes",
+          "title": "16. Cambios a Estos Términos",
+          "body": [
+            "Podemos actualizar estos Términos para reflejar cambios en la plataforma (por ejemplo, la activación de pagos reales). Los cambios materiales se comunicarán por email o mediante un aviso en la plataforma. La fecha de \"última actualización\" en la parte superior de esta página siempre refleja la versión más reciente."
+          ]
+        },
+        {
+          "id": "lei-aplicavel",
+          "title": "17. Ley Aplicable",
+          "body": [
+            "Estos Términos se rigen por {{LEI_APLICAVEL}}."
+          ]
+        },
+        {
+          "id": "jurisdicao",
+          "title": "18. Jurisdicción",
+          "body": [
+            "Para la resolución de cualquier litigio derivado de estos Términos, es competente el {{TRIBUNAL}}, sin perjuicio de los derechos que asisten a los consumidores conforme a las normas de protección del consumidor aplicables."
+          ]
+        },
+        {
+          "id": "contacto",
+          "title": "19. Contacto",
+          "body": [
+            "Para cualquier duda sobre estos Términos, contacta con {{EMAIL_GERAL}}."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "metaTitle": "Política de Privacidad — Black Forge",
+      "metaDescription": "Cómo Black Forge recoge, usa y protege tus datos personales: qué recogemos, por qué, dónde se guarda y cuáles son tus derechos.",
+      "heroTitle": "Política de Privacidad",
+      "heroSubtitle": "Qué recogemos, por qué, y qué puedes hacer con tus datos — descrito tal como funciona realmente la aplicación, sin letra pequeña genérica.",
+      "sections": [
+        {
+          "id": "introducao",
+          "title": "1. Quiénes Somos",
+          "body": [
+            "Esta Política de Privacidad describe cómo {{NOME_LEGAL}} ({{ESTATUTO_LEGAL}}), NIF/CIF {{NIF}}, con domicilio en {{MORADA}}, trata los datos personales de quienes usan Black Forge.",
+            "Para cuestiones de privacidad, contacta con {{EMAIL_PRIVACIDADE}}."
+          ]
+        },
+        {
+          "id": "dados-recolhidos",
+          "title": "2. Qué Datos Recogemos y Por Qué",
+          "body": [
+            "Recogemos solo los datos descritos en la tabla siguiente — nada más que esto es recogido por la aplicación hoy."
+          ]
+        },
+        {
+          "id": "base-legal",
+          "title": "3. Base Legal",
+          "body": [
+            "Tratamos tus datos con base en distintos fundamentos legales, según la actividad: la creación y gestión de tu cuenta se basa en la ejecución del contrato de uso; los emails de marketing (semanal, ofertas) se basan en tu consentimiento explícito, que puedes retirar en cualquier momento; y la atribución del descuento de la ruleta se basa en nuestro interés legítimo en gestionar esa funcionalidad de la plataforma de forma justa (un descuento por cuenta)."
+          ]
+        },
+        {
+          "id": "questionario",
+          "title": "4. Respuestas del Cuestionario",
+          "body": [
+            "Las respuestas al cuestionario inicial (objetivo, experiencia, lugar de entrenamiento, limitaciones físicas, entre otras) se guardan solo en el almacenamiento local de tu navegador (localStorage), para que puedas continuar el cuestionario más tarde sin perder el progreso.",
+            "Actualmente, estas respuestas no se envían ni se guardan en nuestros servidores mientras navegas por el cuestionario — solo el email que indicas y los datos de cuenta (nombre, email, contraseña) llegan al servidor, a través del registro. Esto está señalado internamente como algo a revisar técnicamente (para que tus respuestas puedan llegar a alimentar un plan real), y esta política se actualizará en cuanto eso cambie."
+          ]
+        },
+        {
+          "id": "armazenamento",
+          "title": "5. Dónde Se Guardan los Datos",
+          "body": [
+            "Los datos de tu cuenta se guardan en la base de datos de Supabase (PostgreSQL), con control de acceso a nivel de base de datos (Row Level Security) que garantiza que solo tú — o nuestro equipo, cuando sea estrictamente necesario para soporte — puede acceder a tu información."
+          ]
+        },
+        {
+          "id": "retencao",
+          "title": "6. Retención de Datos",
+          "body": [
+            "No existe hoy ningún mecanismo automático de eliminación de datos tras un período de inactividad. Guardamos los datos de tu cuenta mientras la cuenta exista, y durante {{RETENCAO}} tras su eliminación, salvo obligación legal de retención más larga."
+          ]
+        },
+        {
+          "id": "eliminacao",
+          "title": "7. Eliminación de Datos",
+          "body": [
+            "Puedes solicitar la eliminación de tu cuenta y de los datos asociados en cualquier momento, contactando con {{EMAIL_PRIVACIDADE}}. Esta solicitud se procesa manualmente por nuestro equipo — la eliminación self-service directamente desde tu cuenta todavía no está disponible."
+          ]
+        },
+        {
+          "id": "cookies-armazenamento",
+          "title": "8. Cookies y Almacenamiento Local",
+          "body": [
+            "Usamos un número muy reducido de cookies y ninguna cookie de publicidad o de analítica. Para la lista completa de cookies y claves de almacenamiento local, consulta nuestra {{LINK_COOKIES}}."
+          ]
+        },
+        {
+          "id": "terceiros",
+          "title": "9. Terceros que Reciben Datos",
+          "body": [
+            "Compartimos datos solo con los proveedores de servicio estrictamente necesarios para operar la plataforma: Supabase (autenticación y base de datos), Resend (envío de emails transaccionales y de marketing) y Vercel (alojamiento de la aplicación). Ninguno de estos se usa para publicidad.",
+            "Previsto, pero todavía no activo: Stripe (procesamiento de pagos) y Anthropic (generación de planes por IA). Ningún dato tuyo se envía hoy a estos dos servicios — esta política se actualizará con una sección propia en cuanto se activen."
+          ]
+        },
+        {
+          "id": "transferencias-internacionais",
+          "title": "10. Transferencias Internacionales",
+          "body": [
+            "Los proveedores de servicio que usamos (Supabase, Resend, Vercel) tienen sede en Estados Unidos. Según la región de alojamiento configurada en cada uno, esto puede implicar una transferencia internacional de datos fuera del Espacio Económico Europeo.",
+            "Cuando sea aplicable, esa transferencia está salvaguardada por las Cláusulas Contractuales Tipo de la Comisión Europea u otro mecanismo de adecuación previsto en el RGPD, conforme al acuerdo de protección de datos de cada proveedor. [Señalado para revisión legal: confirmar la región exacta de alojamiento de cada proveedor.]"
+          ]
+        },
+        {
+          "id": "dados-saude",
+          "title": "11. Datos de Salud",
+          "body": [
+            "El cuestionario pregunta si tienes alguna limitación física (por ejemplo, rodilla, hombro, espalda o tobillo). Esta información puede considerarse un dato relativo a la salud, una categoría especial de datos conforme al artículo 9 del RGPD.",
+            "Hoy, esta respuesta se guarda solo en tu navegador y no llega a nuestros servidores (ver sección 4). Aun así, señalamos este punto para revisión legal antes de cualquier cambio que envíe esta información a nuestros servidores."
+          ]
+        },
+        {
+          "id": "seguranca",
+          "title": "12. Seguridad",
+          "body": [
+            "Aplicamos las siguientes medidas de seguridad: toda la comunicación con la plataforma se realiza por HTTPS; las contraseñas nunca se guardan en texto plano — son gestionadas y encriptadas por la infraestructura de autenticación de Supabase; la base de datos usa Row Level Security, que restringe a cada usuario a sus propios datos a nivel de la propia base de datos; la lógica sensible corre en Server Actions, nunca expuesta directamente al navegador; y los enlaces de cancelación de suscripción de email están firmados criptográficamente para impedir que sean manipulados."
+          ]
+        },
+        {
+          "id": "direitos",
+          "title": "13. Tus Derechos",
+          "body": [
+            "Conforme al RGPD, tienes derecho a: acceder a los datos que tenemos sobre ti; rectificar datos incorrectos o incompletos; solicitar la eliminación de tus datos (\"derecho al olvido\"); solicitar la limitación del tratamiento; recibir tus datos en un formato portable; oponerte al tratamiento basado en interés legítimo; y retirar el consentimiento de marketing en cualquier momento, sin afectar a la licitud del tratamiento anterior."
+          ],
+          "bullets": [
+            "Acceso — solicitar una copia de tus datos",
+            "Rectificación — corregir datos incorrectos",
+            "Eliminación — solicitar que borremos tus datos",
+            "Limitación — restringir cómo usamos tus datos",
+            "Portabilidad — recibir tus datos para llevarlos a otro servicio",
+            "Oposición — oponerte a un tratamiento específico",
+            "Retirada del consentimiento — en cualquier momento, sin efectos retroactivos",
+            "Reclamación — ante la CNPD (Comisión Nacional de Protección de Datos de Portugal) o tu autoridad de protección de datos, si crees que tus derechos no fueron respetados"
+          ]
+        },
+        {
+          "id": "menores",
+          "title": "14. Menores",
+          "body": [
+            "Black Forge no está destinado a personas menores de {{IDADE_MINIMA}} años, y no recogemos conscientemente datos de menores de esa edad."
+          ]
+        },
+        {
+          "id": "alteracoes",
+          "title": "15. Cambios a Esta Política",
+          "body": [
+            "Podemos actualizar esta política a medida que la plataforma evoluciona (por ejemplo, al activar Stripe o la IA). La fecha de \"última actualización\" en la parte superior de la página siempre refleja la versión más reciente."
+          ]
+        },
+        {
+          "id": "contacto",
+          "title": "16. Contacto",
+          "body": [
+            "Para cualquier duda sobre esta Política de Privacidad, o para ejercer tus derechos, contacta con {{EMAIL_PRIVACIDADE}}."
+          ]
+        }
+      ],
+      "dataTable": {
+        "headers": ["Campo", "Dónde se recoge", "Por qué", "Base legal", "Retención"],
+        "rows": [
+          ["Email", "Registro de cuenta", "Autenticación, comunicación sobre la cuenta y (con consentimiento) emails de marketing", "Contrato / Consentimiento", "{{RETENCAO}}"],
+          ["Nombre", "Registro de cuenta", "Personalizar el saludo y las comunicaciones", "Contrato", "{{RETENCAO}}"],
+          ["Contraseña", "Registro de cuenta", "Autenticación — gestionada y encriptada por Supabase Auth, nunca vista en texto plano por nuestro equipo", "Contrato", "{{RETENCAO}}"],
+          ["Idioma preferido", "Automático (idioma del sitio) o selector de idioma", "Mostrar el sitio y enviar emails automáticos en el idioma correcto", "Interés legítimo", "{{RETENCAO}}"],
+          ["Consentimiento de marketing + fecha", "Registro o página \"Mi Cuenta\"", "Saber si podemos enviar emails de marketing y probar cuándo se dio el consentimiento", "Consentimiento", "{{RETENCAO}}"],
+          ["Resultado de la ruleta de descuento (porcentaje, código, fecha)", "Al girar la ruleta en \"Mi Cuenta\"", "Otorgar y mostrar permanentemente el descuento ganado", "Interés legítimo", "{{RETENCAO}}"],
+          ["Respuestas del cuestionario (objetivo, experiencia, limitaciones físicas, etc.)", "Cuestionario inicial", "Personalizar recomendaciones — guardadas solo en tu navegador, no en el servidor (ver sección 4)", "Consentimiento implícito en el uso de la función", "Hasta que borres los datos del navegador"]
+        ]
+      }
+    },
+    "cookies": {
+      "metaTitle": "Política de Cookies — Black Forge",
+      "metaDescription": "La lista completa y real de las cookies y el almacenamiento local usados por Black Forge — sin analítica, sin publicidad, sin tracking.",
+      "heroTitle": "Política de Cookies",
+      "heroSubtitle": "La lista completa de lo que guardamos en tu navegador — nada más que esto.",
+      "sections": [
+        {
+          "id": "introducao",
+          "title": "1. Qué Son las Cookies y el Almacenamiento Local",
+          "body": [
+            "Las cookies son pequeños archivos de texto guardados por tu navegador. El almacenamiento local (\"localStorage\") es un mecanismo similar, pero permanece en tu navegador hasta que tú lo borres (no expira solo).",
+            "Black Forge usa muy pocos de ambos, y ninguno para publicidad o perfiles de comportamiento entre sitios."
+          ]
+        },
+        {
+          "id": "sem-analytics",
+          "title": "2. Lo Que NO Usamos",
+          "body": [
+            "No usamos Google Analytics, Meta Pixel, Hotjar, ni ninguna otra herramienta de analítica, publicidad o tracking entre sitios. Si esto cambia en el futuro, esta política se actualizará antes del cambio, y se pedirá consentimiento explícito cuando la ley lo exija."
+          ]
+        },
+        {
+          "id": "cookies-tabela",
+          "title": "3. Cookies Que Usamos",
+          "body": [
+            "Estas son todas las cookies creadas por Black Forge o por los servicios que usamos directamente para que el sitio funcione."
+          ]
+        },
+        {
+          "id": "armazenamento-local-tabela",
+          "title": "4. Almacenamiento Local Que Usamos",
+          "body": [
+            "Además de cookies, guardamos una clave en el almacenamiento local de tu navegador."
+          ]
+        },
+        {
+          "id": "como-controlar",
+          "title": "5. Cómo Controlar o Borrar Estos Datos",
+          "body": [
+            "Como solo usamos cookies estrictamente necesarias para el funcionamiento del sitio (idioma y sesión de acceso), no mostramos un banner de consentimiento de cookies — no es legalmente exigido para este tipo de cookie.",
+            "Aun así, puedes borrar cookies y datos de almacenamiento local en cualquier momento en la configuración de privacidad de tu navegador. Ten en cuenta que borrar la cookie de sesión termina tu sesión (deberás volver a iniciar sesión), y borrar el almacenamiento local del cuestionario hace que pierdas el progreso ya completado."
+          ]
+        },
+        {
+          "id": "alteracoes",
+          "title": "6. Cambios a Esta Política",
+          "body": [
+            "Si en el futuro añadimos cualquier cookie de analítica, publicidad o tracking, esta página se actualizará primero y, cuando la ley lo exija, pediremos tu consentimiento mediante un banner propio antes de activar esas cookies."
+          ]
+        },
+        {
+          "id": "contacto",
+          "title": "7. Contacto",
+          "body": [
+            "Para cualquier duda sobre esta Política de Cookies, contacta con {{EMAIL_GERAL}}."
+          ]
+        }
+      ],
+      "cookieTable": {
+        "headers": ["Cookie", "Finalidad", "Proveedor", "Duración", "Esencial", "Base legal"],
+        "rows": [
+          ["NEXT_LOCALE", "Guarda el idioma que elegiste (PT/EN/ES)", "Black Forge (propia)", "1 año", "Sí", "Necesaria para el funcionamiento del sitio"],
+          ["sb-*-auth-token", "Mantiene tu sesión de acceso activa", "Supabase (a través de Black Forge)", "Mientras la sesión esté activa, según la configuración de Supabase Auth", "Sí", "Necesaria para la autenticación"]
+        ]
+      },
+      "storageTable": {
+        "headers": ["Clave", "Finalidad", "Creado por", "Persistencia"],
+        "rows": [
+          ["bf-quiz-v1", "Guarda tus respuestas del cuestionario en el navegador, para que puedas continuar más tarde sin perder el progreso", "useQuizStore (almacenamiento local del sitio)", "Permanece en el navegador hasta que borres los datos del sitio o lo elimines manualmente"]
+        ]
+      }
+    }
   }
 }

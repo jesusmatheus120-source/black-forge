@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { logout } from "@/lib/auth/actions";
+import { getLegalPath } from "@/lib/legal/paths";
+import type { Locale } from "../../../i18n/routing";
 
 function FlagPT() {
   return (
@@ -62,6 +64,7 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
   const [open, setOpen] = useState(false);
   const locale = useLocale();
   const t = useTranslations("nav");
+  const tLegal = useTranslations("legal.nav");
 
   useEffect(() => {
     if (open) {
@@ -252,6 +255,20 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
                 );
               })}
             </div>
+          </div>
+
+          {/* Legal links */}
+          <div className="flex flex-wrap gap-x-4 gap-y-2 pb-4 pt-2 text-xs" style={{ color: "rgba(168,168,176,0.7)" }}>
+            {(["terms", "privacy", "cookies"] as const).map((doc) => (
+              <a
+                key={doc}
+                href={getLegalPath(doc, locale as Locale)}
+                onClick={close}
+                className="underline-offset-2 transition-colors duration-200 hover:text-dourado hover:underline"
+              >
+                {tLegal(doc)}
+              </a>
+            ))}
           </div>
         </nav>
 
