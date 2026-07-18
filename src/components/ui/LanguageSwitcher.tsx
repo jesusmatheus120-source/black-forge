@@ -58,7 +58,7 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <div className="hidden md:flex items-center select-none" style={{ gap: "2px" }}>
+    <div className="flex items-center select-none" style={{ gap: "2px" }}>
       {LOCALES.map(({ code, label, Flag }, i) => {
         const isActive = locale === code;
         return (

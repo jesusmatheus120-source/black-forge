@@ -1,24 +1,30 @@
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/lib/auth/actions";
-import { AuthButton } from "@/components/auth/AuthButton";
-import { ConsentimentoToggle } from "@/components/conta/ConsentimentoToggle";
-import { WheelTrigger } from "@/components/wheel/WheelTrigger";
+import { isOAuthOnlyUser } from "@/lib/auth/oauth";
+import { getOwnWheelSpin } from "@/lib/wheel/queries";
+import { AccountCard } from "@/components/conta/AccountCard";
+import { AccountHeader } from "@/components/conta/AccountHeader";
+import { ProfileCard } from "@/components/conta/ProfileCard";
+import { DiscountCard } from "@/components/conta/DiscountCard";
+import { PreferencesCard } from "@/components/conta/PreferencesCard";
+import { ProgressCard } from "@/components/conta/ProgressCard";
+import { AccountSettingsCard } from "@/components/conta/AccountSettingsCard";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-// Placeholder protegido — prova que a proteção de rotas funciona.
+// O quartel-general do utilizador — perfil, desconto ganho, preferências,
+// progresso (placeholder) e definições de conta, tudo em cartões premium
+// independentes.
 export default async function ContaPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "auth" });
 
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
@@ -29,26 +35,51 @@ export default async function ContaPage({
     redirect(`/${locale}/login`);
   }
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("marketing_consent, discount_offer_sent_at")
-    .eq("id", data.claims.sub as string)
-    .single();
+  const userId = data.claims.sub as string;
+
+  const [{ data: profile }, { data: userData }, spin] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("full_name, email, marketing_consent, discount_offer_sent_at")
+      .eq("id", userId)
+      .single(),
+    supabase.auth.getUser(),
+    getOwnWheelSpin(userId),
+  ]);
+
+  const nome = profile?.full_name ?? null;
+  const email = profile?.email ?? String(data.claims.email ?? "");
+  const isOAuth = userData.user ? isOAuthOnlyUser(userData.user) : false;
 
   const logoutComLocale = logout.bind(null, locale);
 
   return (
-    <div className="min-h-screen bg-onix flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-aco/25 bg-[#0B0B0D] px-6 py-10 text-center">
-        <h1 className="text-2xl font-bold text-branco-cinza">
-          {t("conta.bemVindo", { email: String(data.claims.email ?? "") })}
-        </h1>
-        <form action={logoutComLocale} className="mt-8">
-          <AuthButton>{t("conta.logout")}</AuthButton>
-        </form>
+    <div className="min-h-screen bg-onix px-4 py-12 sm:py-16">
+      <div className="mx-auto max-w-5xl">
+        <AccountHeader nome={nome} email={email} />
 
-        <ConsentimentoToggle consentimentoAtual={profile?.marketing_consent ?? false} />
-        <WheelTrigger jaTemDesconto={Boolean(profile?.discount_offer_sent_at)} />
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
+          <div className="flex flex-col gap-6">
+            <AccountCard delay={0.05}>
+              <ProfileCard nome={nome} email={email} isOAuth={isOAuth} />
+            </AccountCard>
+            <AccountCard delay={0.2}>
+              <ProgressCard />
+            </AccountCard>
+          </div>
+
+          <div className="flex flex-col gap-6">
+            <AccountCard delay={0.1}>
+              <DiscountCard spin={spin} />
+            </AccountCard>
+            <AccountCard delay={0.15}>
+              <PreferencesCard consentimentoAtual={profile?.marketing_consent ?? false} />
+            </AccountCard>
+            <AccountCard delay={0.25}>
+              <AccountSettingsCard logoutAction={logoutComLocale} />
+            </AccountCard>
+          </div>
+        </div>
       </div>
     </div>
   );

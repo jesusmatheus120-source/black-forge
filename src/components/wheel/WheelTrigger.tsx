@@ -18,7 +18,7 @@ export function WheelTrigger({ jaTemDesconto }: Props) {
   if (jaTemDesconto) return null;
 
   return (
-    <div className="mt-8 border-t border-aco/20 pt-6 text-left">
+    <div className="text-left">
       <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-branco-cinza">{t("titulo")}</h2>
       <p className="mt-1 text-xs text-aco leading-relaxed">{t("subtitulo")}</p>
       <button
