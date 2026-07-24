@@ -12,25 +12,30 @@ const SETTING_TOGGLES: {
   warning?: boolean;
 }[] = [
   {
-    key: 'banner_active',
-    label: 'Banner de lançamento',
-    description: 'Exibe o banner de oferta no topo do site',
-  },
-  {
     key: 'maintenance_mode',
     label: 'Modo de manutenção',
-    description: 'O site fica em manutenção para utilizadores anónimos',
+    description: 'Visitantes não-admin são redirecionados para uma página de manutenção. Admins continuam a passar.',
     warning: true,
   },
   {
     key: 'new_registrations',
     label: 'Novos registos',
-    description: 'Permite que novos utilizadores se registem',
+    description: 'Permite novos registos por email/password (não cobre OAuth — ver relatório)',
   },
   {
     key: 'quiz_active',
     label: 'Questionário ativo',
-    description: 'Permite que utilizadores iniciem o quiz',
+    description: 'Permite que utilizadores iniciem o quiz — desligado, /questionario mostra uma mensagem',
+  },
+  {
+    key: 'plans_page_public',
+    label: 'Página de planos pública',
+    description: 'Desligado, /planos mostra uma mensagem em vez dos preços',
+  },
+  {
+    key: 'wheel_active',
+    label: 'Roleta de desconto ativa',
+    description: 'Desligado, o popup não aparece e /api/wheel/spin recusa',
   },
 ];
 

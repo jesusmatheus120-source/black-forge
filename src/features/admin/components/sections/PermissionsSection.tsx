@@ -44,6 +44,7 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
   const [promoteRole, setPromoteRole] = useState<'admin' | 'suporte'>('admin');
   const [promoting, setPromoting] = useState(false);
   const [confirmRevoke, setConfirmRevoke] = useState<AdminUser | null>(null);
+  const [confirmRoleChange, setConfirmRoleChange] = useState<{ user: AdminUser; newRole: UserRole } | null>(null);
   const [changingRole, setChangingRole] = useState<string | null>(null);
   const { showToast } = useToast();
 
@@ -69,9 +70,15 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
     setPromoting(false);
   }
 
-  async function handleChangeRole(user: AdminUser, newRole: UserRole) {
+  // E-3: mudar role já passa por confirmação, tal como suspender/remover/
+  // revogar — um clique errado num select não pode conceder/revogar admin
+  // instantaneamente.
+  async function handleChangeRoleConfirmed() {
+    if (!confirmRoleChange) return;
+    const { user, newRole } = confirmRoleChange;
+    setConfirmRoleChange(null);
     setChangingRole(user.id);
-    const result = await updateUserRole(user.id, newRole);
+    const result = await updateUserRole(user.id, newRole, user.email);
     if (result.success) {
       setAdminUsers((prev) =>
         prev.map((u) => (u.id === user.id ? { ...u, role: newRole } : u))
@@ -87,7 +94,7 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
     if (!confirmRevoke) return;
     const user = confirmRevoke;
     setConfirmRevoke(null);
-    const result = await revokeAdminAccess(user.id);
+    const result = await revokeAdminAccess(user.id, user.email);
     if (result.success) {
       setAdminUsers((prev) => prev.filter((u) => u.id !== user.id));
       showToast('Acesso de administrador revogado', 'success');
@@ -155,7 +162,7 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
                 {isSuperAdmin && !isCurrentUser ? (
                   <select
                     value={user.role}
-                    onChange={(e) => handleChangeRole(user, e.target.value as UserRole)}
+                    onChange={(e) => setConfirmRoleChange({ user, newRole: e.target.value as UserRole })}
                     disabled={changingRole === user.id}
                     aria-label={`Role de ${user.email}`}
                     className="rounded-lg border border-aco/25 bg-[#0B0B0E] px-3 py-1.5 text-xs font-semibold text-branco-cinza transition-colors hover:border-aco/50 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-dourado/50"
@@ -242,6 +249,18 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
         confirmLabel="Revogar acesso"
         onConfirm={handleRevokeConfirmed}
         onCancel={() => setConfirmRevoke(null)}
+      />
+      <ConfirmDialog
+        open={!!confirmRoleChange}
+        title="Alterar role"
+        description={
+          confirmRoleChange
+            ? `Tens a certeza que queres mudar o role de ${confirmRoleChange.user.email} para ${ROLE_CONFIG[confirmRoleChange.newRole].label}?`
+            : ''
+        }
+        confirmLabel="Confirmar alteração"
+        onConfirm={handleChangeRoleConfirmed}
+        onCancel={() => setConfirmRoleChange(null)}
       />
     </div>
   );

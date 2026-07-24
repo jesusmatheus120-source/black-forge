@@ -6,6 +6,7 @@ import { buildWheelResultEmail } from "@/lib/email/templates/wheelResult";
 import { pickWheelOutcome } from "@/features/wheel/lib/pickOutcome";
 import { generateWheelCode } from "@/features/wheel/lib/code";
 import { isRateLimited } from "@/features/wheel/lib/rateLimit";
+import { isWheelActive } from "@/lib/siteSettings";
 
 const UNIQUE_VIOLATION = "23505";
 
@@ -31,6 +32,11 @@ function logSupabaseError(context: string, error: unknown) {
 // a causa real atrás de um "spin_failed" genérico no ecrã.
 export async function POST() {
   try {
+    // Resolve D-6: wheel_active em site_settings agora tem efeito real.
+    if (!(await isWheelActive())) {
+      return NextResponse.json({ error: "wheel_disabled" }, { status: 403 });
+    }
+
     const supabase = await createClient();
     const { data: claims } = await supabase.auth.getClaims();
     if (!claims?.claims) {

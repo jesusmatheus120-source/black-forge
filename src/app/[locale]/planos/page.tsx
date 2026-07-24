@@ -4,6 +4,7 @@ import { routing } from "../../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PlanosPage } from "@/features/landing/components/PlanosPage";
+import { isPlansPagePublic } from "@/lib/siteSettings";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -42,7 +43,28 @@ export async function generateMetadata({
   };
 }
 
-export default function PlanosPageRoute() {
+export default async function PlanosPageRoute() {
+  const isPublic = await isPlansPagePublic();
+
+  // Resolve D-6: plans_page_public em site_settings agora tem efeito real.
+  if (!isPublic) {
+    const t = await getTranslations("pricingPage.unavailable");
+    return (
+      <div
+        className="flex min-h-screen flex-col items-center justify-center px-6 text-center text-branco-cinza"
+        style={{ background: "#050505" }}
+      >
+        <h1
+          className="text-2xl font-black uppercase tracking-wide"
+          style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
+        >
+          {t("title")}
+        </h1>
+        <p className="mt-4 max-w-md text-sm text-aco">{t("body")}</p>
+      </div>
+    );
+  }
+
   return (
     <div
       className="min-h-screen text-branco-cinza"

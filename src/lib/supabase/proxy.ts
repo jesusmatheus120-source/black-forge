@@ -31,5 +31,8 @@ export async function updateSession(request: NextRequest, response: NextResponse
   // usa chaves assimétricas) — nunca usar getSession() no servidor.
   const { data } = await supabase.auth.getClaims();
 
-  return { response, user: data?.claims ?? null };
+  // Devolve também o client — usado pelo proxy.ts para a verificação
+  // pontual de "é admin?" no bypass do modo de manutenção, sem duplicar a
+  // criação do client.
+  return { response, user: data?.claims ?? null, supabase };
 }

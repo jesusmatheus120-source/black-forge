@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { isWheelActive } from "@/lib/siteSettings";
 import { AutoOpenWheelModal } from "./AutoOpenWheelModal";
 
 // Só para utilizadores autenticados que ainda não têm nenhum desconto
@@ -6,6 +7,10 @@ import { AutoOpenWheelModal } from "./AutoOpenWheelModal";
 // já não veem este popup automático, ao contrário da versão anterior por
 // exit-intent.
 export async function WheelAutoOpen() {
+  // Resolve D-6: wheel_active em site_settings agora tem efeito real —
+  // desligado, o modal simplesmente não é montado.
+  if (!(await isWheelActive())) return null;
+
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
 

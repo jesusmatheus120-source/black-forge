@@ -358,6 +358,10 @@
       "cta": "UNLOCK MY PLAN",
       "disclaimer": "Secure payment · Cancel anytime",
       "toastPaymentsSoon": "🔒 Payments coming soon — thanks for your interest!"
+    },
+    "unavailable": {
+      "title": "Quiz unavailable.",
+      "body": "The quiz is temporarily disabled. Please check back shortly."
     }
   },
   "howItWorks": {
@@ -637,6 +641,10 @@
       "l1": "No excuses.",
       "l2": "Without direction there is no evolution.",
       "l3": "The first step starts now."
+    },
+    "unavailable": {
+      "title": "Plans unavailable.",
+      "body": "The plans page is temporarily unavailable. Please check back shortly."
     }
   },
   "stories": {
@@ -1072,7 +1080,12 @@
       "codigoInvalido": "Enter the 6-digit code.",
       "codigoInvalidoOuExpirado": "Incorrect or expired code. Try again or request a new one.",
       "oauthCancelado": "Sign-in was cancelled. Try again whenever you're ready.",
-      "oauthErro": "We couldn't continue with this method. Try again or use email and password."
+      "oauthErro": "We couldn't continue with this method. Try again or use email and password.",
+      "registosFechados": "Registrations temporarily closed."
+    },
+    "registoFechado": {
+      "title": "Registrations temporarily closed.",
+      "body": "We're not accepting new sign-ups right now. Please check back shortly."
     }
   },
   "unsubscribe": {
@@ -1596,5 +1609,9 @@
         ]
       }
     }
+  },
+  "maintenance": {
+    "title": "Under maintenance.",
+    "body": "We're making quick adjustments. Check back shortly — your training isn't going anywhere."
   }
 }

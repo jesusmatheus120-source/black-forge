@@ -616,3 +616,42 @@ Ficheiros alterados: `src/lib/auth/actions.ts`, `src/app/auth/callback/route.ts`
 
 Ficheiros criados: `src/components/quiz/shared/sliderKeyboard.ts`.
 Ficheiros alterados: `src/components/quiz/shared/{ContinuousSlider,DiscreteSlider,ScaleSelector}.tsx`, `src/components/quiz/steps/{Step02Idade,Step06Experiencia,Step08Frequencia,Step09Duracao,Step12Agua}.tsx`.
+
+---
+
+## Painel de Administração Completo — 2026-07-24
+
+Reconstrução do painel `/admin`: segurança em camadas, 6+ secções com dados reais, log de auditoria novo, toggles ligados a sério. Resolve D-6, D-8, E-1, E-2, E-3, E-4, F-2 e parte do F-3/F-4 da auditoria original.
+
+**D-8 removeUser depende de policy RLS não confirmada → Resolvido.** A policy `profiles_delete_admin` está agora escrita na migração `0006_admin_security.sql` (nunca confirmada como aplicada — ver SQL no relatório final). O código já reagia corretamente à ausência da policy (erro explícito, não silencioso) desde a sessão anterior; agora também regista a tentativa falhada no `admin_audit_log`. Adicionalmente corrigida uma falha nova encontrada: `removeUser` não impedia um admin de apagar a própria conta — agora bloqueado explicitamente antes de tocar na BD.
+
+**E-1 queries.ts nunca verifica o role → Resolvido.** Todas as funções em `lib/admin/queries.ts` chamam `requireAdminContext()` (novo helper único, `lib/admin/auth.ts`) no primeiro passo — nunca dependem só de quem as chama já ter verificado.
+
+**E-2 promoteUser sucesso falso → Resolvido.** Verifica `data.length === 0` e devolve erro explícito.
+
+**E-3 Mudança de role sem confirmação → Resolvido.** Passa por `ConfirmDialog` tal como suspender/remover/revogar.
+
+**E-4 getUsers/getSubscriptions limitados a 200 sem paginação → Resolvido (utilizadores).** `getUsersPage()` faz paginação/pesquisa/filtro/ordenação no Supabase (`.range()`, `.ilike()`, `.order()`), nunca carrega todos. Subscrições não foi paginada porque a secção foi substituída por um placeholder honesto (ver abaixo) — sem Stripe, a tabela `subscriptions` está sempre vazia.
+
+**D-6 Toggles sem efeito real → Resolvido para `maintenance_mode`, `quiz_active`, `wheel_active`, `plans_page_public`, `new_registrations`. `banner_active` removido** (controlava o `UrgencyBanner` já removido na Fase 0 — ficou órfão, decisão: remover, não religar).
+- `maintenance_mode`: `proxy.ts` redireciona não-admins para `/{locale}/manutencao`; admins passam (verificação de role feita só quando o toggle está ativo, para não pagar o custo numa query extra em cada pedido).
+- `quiz_active`: `/questionario` mostra mensagem em vez do `QuizShell`.
+- `wheel_active`: `WheelAutoOpen` não monta o modal; `/api/wheel/spin` devolve 403.
+- `plans_page_public`: `/planos` mostra mensagem em vez dos preços.
+- `new_registrations`: `registar()` recusa e a página `/registo` mostra mensagem. **Limitação conhecida:** só cobre o registo por email/password — o registo por OAuth (Google/Apple) partilha o mesmo callback do login, e não há forma segura de distinguir "conta nova" de "sessão existente" antes da troca do código pela sessão sem infraestrutura adicional. Não implementado — documentado, não escondido.
+- Leitura via `src/lib/siteSettings.ts`, cache de 30s em memória, falha aberta (nunca bloqueia o site por um erro de leitura de definições).
+
+**F-2 Queries eager no arranque do admin → Resolvido.** `/admin` deixou de ser um único Client Component SPA que buscava os 6 conjuntos de dados de uma vez (`Promise.all` em `page.tsx`) — agora são rotas reais (`/admin`, `/admin/utilizadores`, `/admin/questionario`, `/admin/definicoes`, `/admin/permissoes`, `/admin/auditoria`, `/admin/subscricoes`, `/admin/emails`, `/admin/ia`), cada uma busca só os seus próprios dados, com deep-link e URL partilhável por secção/filtro/página. Loading skeleton existente (`src/app/admin/loading.tsx`) aplica-se automaticamente a todas.
+
+**F-4 Locale `pt` fixo nos redirects do admin → Resolvido.** `requireAdminPage()` e `AccessDenied` leem o cookie `NEXT_LOCALE`, tal como o resto do site.
+
+**Novo: log de auditoria (`admin_audit_log`).** Todas as ações de escrita do painel (suspender, reativar, remover, mudar role, promover, revogar, atualizar definição) passam por `logAdminAction()`, que escreve sempre via client admin (nunca a chave publishable) — a tabela só tem policy de SELECT para admins, nunca INSERT/UPDATE/DELETE via RLS, por isso um admin não consegue apagar o próprio rasto através da app.
+
+**Novo: placeholders honestos.** `/admin/subscricoes`, `/admin/emails`, `/admin/ia` mostram "Brevemente" + a dependência real em falta (Stripe/painel próprio/Anthropic), sem dados simulados. `SubscriptionsSection.tsx` ficou sem uso (a secção antiga de subscrições foi substituída pelo placeholder) — **não apagado, fica pendente de decisão** (ver relatório final).
+
+**Build:** PASS · **TypeScript:** PASS · **Lint:** FAIL (13 erros — 11 pré-existentes e não relacionados, 2 novos da mesma classe já tolerada no código antes desta sessão — `react-hooks/set-state-in-effect` no padrão "fetch ao abrir modal", igual ao já existente em `FAQPage.tsx:659`; ver relatório final).
+
+**Pendente de ação do utilizador:**
+1. Aplicar `supabase/migrations/0006_admin_security.sql` no Supabase — sem isto, `removeUser`/atualizações de outros perfis continuam bloqueadas por RLS, e o log de auditoria/leitura pública de `site_settings` não existem.
+2. Confirmar se `rafaelferreira2811@gmail.com` e `jesusmatheus120@gmail.com` devem mesmo ser `super_admin` (decisão tomada por serem os únicos 2 admins no arranque — sem isso ninguém consegue promover mais ninguém pela UI).
+3. Decidir se `SubscriptionsSection.tsx` deve ser apagado (ficou sem uso).

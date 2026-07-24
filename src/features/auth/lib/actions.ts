@@ -7,6 +7,7 @@ import { getAuthErrorKey } from "./errors";
 import { isPasswordValid } from "./password";
 import type { ActionState } from "./actionState";
 import { associateQuizSession } from "@/features/quiz/lib/associateSession";
+import { areNewRegistrationsOpen } from "@/lib/siteSettings";
 
 // Deriva a origem do pedido a partir dos headers — evita depender de uma
 // variável de ambiente extra só para montar o link de callback.
@@ -60,6 +61,9 @@ export async function registar(
   if (!nome || !email || !password) return { error: "dadosInvalidos" };
   if (!aceitouTermos) return { error: "termosNaoAceites" };
   if (!isPasswordValid(password)) return { error: "passwordFraca" };
+
+  // Resolve D-6: new_registrations em site_settings agora tem efeito real.
+  if (!(await areNewRegistrationsOpen())) return { error: "registosFechados" };
 
   const supabase = await createClient();
   const origin = await getOrigin();

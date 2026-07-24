@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { adminLogout } from "@/features/admin/lib/actions";
 import { AvatarInitials } from "@/components/ui/AvatarInitials";
-import type { AdminSection, UserRole } from "@/features/admin/lib/types";
+import type { UserRole } from "@/features/admin/lib/types";
 
 interface NavItem {
-  id: AdminSection;
+  href: string;
   label: string;
   icon: React.ReactNode;
 }
@@ -52,6 +54,13 @@ function IconLock() {
     </svg>
   );
 }
+function IconAudit() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+    </svg>
+  );
+}
 function IconLogout() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -61,28 +70,31 @@ function IconLogout() {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'dashboard',     label: 'Dashboard',     icon: <IconChart /> },
-  { id: 'users',        label: 'Utilizadores',   icon: <IconUser /> },
-  { id: 'subscriptions',label: 'Subscrições',    icon: <IconStar /> },
-  { id: 'quiz',         label: 'Questionário',   icon: <IconFile /> },
-  { id: 'settings',     label: 'Definições',     icon: <IconSettings /> },
-  { id: 'permissions',  label: 'Permissões',     icon: <IconLock /> },
+  { href: "/admin",              label: "Dashboard",     icon: <IconChart /> },
+  { href: "/admin/utilizadores", label: "Utilizadores",  icon: <IconUser /> },
+  { href: "/admin/subscricoes",  label: "Subscrições",   icon: <IconStar /> },
+  { href: "/admin/questionario", label: "Questionário",  icon: <IconFile /> },
+  { href: "/admin/emails",       label: "Emails",        icon: <IconFile /> },
+  { href: "/admin/ia",           label: "Uso de IA",     icon: <IconFile /> },
+  { href: "/admin/definicoes",   label: "Definições",    icon: <IconSettings /> },
+  { href: "/admin/permissoes",   label: "Permissões",    icon: <IconLock /> },
+  { href: "/admin/auditoria",    label: "Auditoria",     icon: <IconAudit /> },
 ];
 
 const ROLE_LABELS: Record<UserRole, string> = {
-  user: 'Utilizador',
-  admin: 'Admin',
-  super_admin: 'Super Admin',
-  suporte: 'Suporte',
+  user: "Utilizador",
+  admin: "Admin",
+  super_admin: "Super Admin",
+  suporte: "Suporte",
 };
 
 interface Props {
-  activeSection: AdminSection;
-  onSectionChange: (section: AdminSection) => void;
   adminProfile: { email: string; full_name: string | null; role: UserRole };
 }
 
-export function AdminSidebar({ activeSection, onSectionChange, adminProfile }: Props) {
+export function AdminSidebar({ adminProfile }: Props) {
+  const pathname = usePathname();
+
   return (
     <aside className="w-60 shrink-0 flex flex-col border-r border-aco/15 bg-[#0B0B0E]">
       {/* Logo */}
@@ -90,7 +102,7 @@ export function AdminSidebar({ activeSection, onSectionChange, adminProfile }: P
         <div className="flex items-center gap-2">
           <span
             className="text-lg font-black uppercase tracking-widest text-branco-cinza"
-            style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif' }}
+            style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
           >
             Black Forge
           </span>
@@ -103,22 +115,21 @@ export function AdminSidebar({ activeSection, onSectionChange, adminProfile }: P
       {/* Nav */}
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="Navegação admin">
         {NAV_ITEMS.map((item) => {
-          const isActive = activeSection === item.id;
+          const isActive = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
           return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSectionChange(item.id)}
-              aria-current={isActive ? 'page' : undefined}
-              className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50 ${
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive ? "page" : undefined}
+              className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50 ${
                 isActive
-                  ? 'bg-dourado/10 text-dourado border-l-2 border-dourado ml-0 pl-2.5'
-                  : 'text-aco hover:text-branco-cinza hover:bg-aco/10 border-l-2 border-transparent'
+                  ? "bg-dourado/10 text-dourado border-l-2 border-dourado pl-2.5"
+                  : "text-aco hover:text-branco-cinza hover:bg-aco/10 border-l-2 border-transparent"
               }`}
             >
               {item.icon}
               {item.label}
-            </button>
+            </Link>
           );
         })}
       </nav>
@@ -126,14 +137,10 @@ export function AdminSidebar({ activeSection, onSectionChange, adminProfile }: P
       {/* Footer */}
       <div className="border-t border-aco/15 px-4 py-4 space-y-3">
         <div className="flex items-center gap-3">
-          <AvatarInitials
-            name={adminProfile.full_name}
-            email={adminProfile.email}
-            size="md"
-          />
+          <AvatarInitials name={adminProfile.full_name} email={adminProfile.email} size="md" />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-branco-cinza truncate">
-              {adminProfile.full_name ?? adminProfile.email.split('@')[0]}
+              {adminProfile.full_name ?? adminProfile.email.split("@")[0]}
             </p>
             <p className="text-xs text-aco truncate">{adminProfile.email}</p>
             <span className="inline-flex mt-0.5 rounded-full bg-brasa/10 border border-brasa/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brasa">

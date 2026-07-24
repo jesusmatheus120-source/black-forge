@@ -358,6 +358,10 @@
       "cta": "DESBLOQUEAR O MEU PLANO",
       "disclaimer": "Pagamento seguro · Cancelas quando quiseres",
       "toastPaymentsSoon": "🔒 Pagamentos em breve — obrigado pelo interesse!"
+    },
+    "unavailable": {
+      "title": "Questionário indisponível.",
+      "body": "O questionário está temporariamente desativado. Volta a tentar dentro de momentos."
     }
   },
   "howItWorks": {
@@ -637,6 +641,10 @@
       "l1": "Sem desculpas.",
       "l2": "Sem direção não existe evolução.",
       "l3": "O primeiro passo começa agora."
+    },
+    "unavailable": {
+      "title": "Planos indisponíveis.",
+      "body": "A página de planos está temporariamente indisponível. Volta a tentar dentro de momentos."
     }
   },
   "stories": {
@@ -1072,7 +1080,12 @@
       "codigoInvalido": "Introduz o código de 6 dígitos.",
       "codigoInvalidoOuExpirado": "Código incorreto ou expirado. Tenta novamente ou pede um novo.",
       "oauthCancelado": "Iniciação de sessão cancelada. Tenta novamente quando quiseres.",
-      "oauthErro": "Não foi possível continuar com este método. Tenta novamente ou usa email e password."
+      "oauthErro": "Não foi possível continuar com este método. Tenta novamente ou usa email e password.",
+      "registosFechados": "Registos temporariamente fechados."
+    },
+    "registoFechado": {
+      "title": "Registos temporariamente fechados.",
+      "body": "Não estamos a aceitar novos registos neste momento. Volta a tentar dentro de momentos."
     }
   },
   "unsubscribe": {
@@ -1596,5 +1609,9 @@
         ]
       }
     }
+  },
+  "maintenance": {
+    "title": "Em manutenção.",
+    "body": "Estamos a fazer ajustes rápidos. Volta dentro de momentos — o teu treino não vai a lado nenhum."
   }
 }

@@ -1,4 +1,8 @@
-export function AccessDenied() {
+interface Props {
+  locale?: string;
+}
+
+export function AccessDenied({ locale = 'pt' }: Props) {
   return (
     <div className="fixed inset-0 z-0 flex items-center justify-center bg-[#050507]">
       <div className="text-center max-w-sm px-6">
@@ -30,7 +34,7 @@ export function AccessDenied() {
           Não tens permissão para aceder ao painel de administração. Contacta um super administrador.
         </p>
         <a
-          href="/pt/conta"
+          href={`/${locale}/conta`}
           className="inline-flex items-center gap-2 rounded-xl border border-aco/30 px-5 py-2.5 text-sm font-semibold text-branco-cinza transition-colors hover:border-aco/60"
         >
           Voltar à conta

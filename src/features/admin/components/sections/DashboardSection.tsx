@@ -1,116 +1,76 @@
 import { MetricCard } from "../MetricCard";
-import { ToggleSwitch } from "../ToggleSwitch";
-import type { DashboardStats, SiteSetting, SettingKey } from "@/features/admin/lib/types";
+import { StepFunnelChart } from "../StepFunnelChart";
+import { RegistrationsChart } from "../RegistrationsChart";
+import type { DashboardMetrics } from "@/features/admin/lib/types";
 
 interface Props {
-  stats: DashboardStats;
-  settings: SiteSetting[];
+  metrics: DashboardMetrics;
 }
 
-const QUICK_TOGGLES: { key: SettingKey; label: string; description: string; warning?: boolean }[] = [
-  {
-    key: 'banner_active',
-    label: 'Banner de lançamento',
-    description: 'Exibe o banner de oferta no topo do site',
-  },
-  {
-    key: 'quiz_active',
-    label: 'Questionário ativo',
-    description: 'Permite que novos utilizadores iniciem o quiz',
-  },
-  {
-    key: 'plans_page_public',
-    label: 'Página de planos pública',
-    description: 'A página /planos está acessível a todos',
-  },
-  {
-    key: 'maintenance_mode',
-    label: 'Modo manutenção',
-    description: 'Ativa o modo de manutenção no site',
-    warning: true,
-  },
-];
-
-export function DashboardSection({ stats, settings }: Props) {
-  const settingsMap = Object.fromEntries(settings.map((s) => [s.key, s.value]));
-
-  const mrrFormatted = new Intl.NumberFormat('pt-PT', {
-    style: 'currency',
-    currency: 'EUR',
-  }).format(stats.mrr);
-
-  const conversionFormatted = `${(stats.quizConversionRate * 100).toFixed(1)}%`;
+export function DashboardSection({ metrics }: Props) {
+  const mrrFormatted = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" }).format(metrics.mrr);
+  const conversionFormatted = `${(metrics.quizConversionRate * 100).toFixed(1)}%`;
 
   return (
     <div className="space-y-6">
-      {/* Métricas principais */}
+      {/* Utilizadores */}
       <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-aco mb-3">
-          Visão Geral
-        </p>
+        <p className="text-xs font-bold uppercase tracking-widest text-aco mb-3">Utilizadores</p>
         <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
-          <MetricCard
-            label="Utilizadores totais"
-            value={stats.totalUsers.toLocaleString('pt-PT')}
-          />
+          <MetricCard label="Total registados" value={metrics.totalUsers.toLocaleString("pt-PT")} />
+          <MetricCard label="Novos (7 dias)" value={metrics.newUsers7d.toLocaleString("pt-PT")} gold />
+          <MetricCard label="Novos (30 dias)" value={metrics.newUsers30d.toLocaleString("pt-PT")} />
           <MetricCard
             label="Subscrições ativas"
-            value={stats.activeSubscriptions.toLocaleString('pt-PT')}
+            value={metrics.activeSubscriptions.toLocaleString("pt-PT")}
+            sub="Stripe ainda não integrado"
           />
-          <MetricCard
-            label="Receita mensal"
-            value={mrrFormatted}
-            gold
-          />
-          <MetricCard
-            label="Conversão quiz"
-            value={conversionFormatted}
-          />
+        </div>
+      </div>
+
+      {/* Quiz */}
+      <div>
+        <p className="text-xs font-bold uppercase tracking-widest text-aco mb-3">Questionário</p>
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
+          <MetricCard label="Iniciados" value={metrics.quizStarted.toLocaleString("pt-PT")} />
+          <MetricCard label="Completos" value={metrics.quizCompleted.toLocaleString("pt-PT")} />
+          <MetricCard label="Taxa de conclusão" value={conversionFormatted} gold={metrics.quizConversionRate >= 0.5} red={metrics.quizConversionRate < 0.3} />
+          <MetricCard label="Receita mensal (MRR)" value={mrrFormatted} sub="Stripe ainda não integrado" />
+        </div>
+        <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+          <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">Abandono por Passo</p>
+          <StepFunnelChart stepStats={metrics.stepStats} totalStarted={metrics.quizStarted} />
+        </div>
+      </div>
+
+      {/* Registos ao longo do tempo */}
+      <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+        <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">Registos — últimos 30 dias</p>
+        <RegistrationsChart data={metrics.registrationsByDay} />
+      </div>
+
+      {/* Roleta */}
+      <div>
+        <p className="text-xs font-bold uppercase tracking-widest text-aco mb-3">Descontos da Roleta</p>
+        <div className="grid grid-cols-3 gap-4">
+          {metrics.wheelDiscountsByTier.map((tier) => (
+            <MetricCard
+              key={tier.percent}
+              label={`${tier.percent}% de desconto`}
+              value={tier.count.toLocaleString("pt-PT")}
+              gold={tier.percent === 15}
+            />
+          ))}
         </div>
       </div>
 
       {/* Distribuição de planos */}
       <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-aco mb-3">
-          Distribuição de Planos
-        </p>
+        <p className="text-xs font-bold uppercase tracking-widest text-aco mb-3">Distribuição de Planos</p>
         <div className="grid grid-cols-3 gap-4">
-          <MetricCard
-            label="Recruta"
-            value={stats.planCounts.recruta.toLocaleString('pt-PT')}
-            sub="plano base"
-          />
-          <MetricCard
-            label="Elite"
-            value={stats.planCounts.elite.toLocaleString('pt-PT')}
-            sub="plano intermédio"
-            gold
-          />
-          <MetricCard
-            label="Comando"
-            value={stats.planCounts.comando.toLocaleString('pt-PT')}
-            sub="plano premium"
-            red
-          />
-        </div>
-      </div>
-
-      {/* Ações rápidas */}
-      <div className="rounded-2xl border border-aco/20 bg-onix p-5">
-        <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">
-          Ações Rápidas
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {QUICK_TOGGLES.map((toggle) => (
-            <ToggleSwitch
-              key={toggle.key}
-              settingKey={toggle.key}
-              initialValue={settingsMap[toggle.key] ?? 'true'}
-              label={toggle.label}
-              description={toggle.description}
-              warning={toggle.warning}
-            />
-          ))}
+          <MetricCard label="Recruta" value={metrics.planCounts.recruta.toLocaleString("pt-PT")} sub="plano base" />
+          <MetricCard label="Elite" value={metrics.planCounts.elite.toLocaleString("pt-PT")} sub="plano intermédio" gold />
+          <MetricCard label="Comando" value={metrics.planCounts.comando.toLocaleString("pt-PT")} sub="plano premium" red />
         </div>
       </div>
     </div>
