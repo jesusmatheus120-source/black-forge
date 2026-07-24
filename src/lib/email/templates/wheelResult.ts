@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { escapeHtml, renderButton, renderEmailLayout, renderMarketingFooter } from "../layout";
 import { buildUnsubscribeUrl, getAppUrl } from "../unsubscribeToken";
 import type { EmailContent } from "./weekly";
-import type { WheelTier } from "@/lib/wheel/config";
+import type { WheelTier } from "@/features/wheel/lib/config";
 
 export interface WheelResultEmailInput {
   locale: string;

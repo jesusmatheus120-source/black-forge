@@ -1,18 +1,18 @@
 import { redirect } from "next/navigation";
 import { routing } from "../../../../i18n/routing";
 import { createClient } from "@/lib/supabase/server";
-import { logout } from "@/lib/auth/actions";
-import { isOAuthOnlyUser } from "@/lib/auth/oauth";
-import { getOwnWheelSpin } from "@/lib/wheel/queries";
-import { getOwnQuizResponse } from "@/lib/quiz/queries";
-import { AccountCard } from "@/components/conta/AccountCard";
-import { AccountHeader } from "@/components/conta/AccountHeader";
-import { ProfileCard } from "@/components/conta/ProfileCard";
-import { DiscountCard } from "@/components/conta/DiscountCard";
-import { PreferencesCard } from "@/components/conta/PreferencesCard";
-import { ProgressCard } from "@/components/conta/ProgressCard";
-import { QuizProfileCard } from "@/components/conta/QuizProfileCard";
-import { AccountSettingsCard } from "@/components/conta/AccountSettingsCard";
+import { logout } from "@/features/auth/lib/actions";
+import { isOAuthOnlyUser } from "@/features/auth/lib/oauth";
+import { getOwnWheelSpin } from "@/features/wheel/lib/queries";
+import { getOwnQuizResponse } from "@/features/quiz/lib/queries";
+import { AccountCard } from "@/features/conta/components/AccountCard";
+import { AccountHeader } from "@/features/conta/components/AccountHeader";
+import { ProfileCard } from "@/features/conta/components/ProfileCard";
+import { DiscountCard } from "@/features/conta/components/DiscountCard";
+import { PreferencesCard } from "@/features/conta/components/PreferencesCard";
+import { ProgressCard } from "@/features/conta/components/ProgressCard";
+import { QuizProfileCard } from "@/features/conta/components/QuizProfileCard";
+import { AccountSettingsCard } from "@/features/conta/components/AccountSettingsCard";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

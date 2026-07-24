@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "../../../../i18n/routing";
 import { createClient } from "@/lib/supabase/server";
-import { associateQuizSession } from "@/lib/quiz/associateSession";
+import { associateQuizSession } from "@/features/quiz/lib/associateSession";
 
 // Rota fixa (fora de /{locale}) porque é o endereço que o Supabase usa
 // nos links de email — não pode ser prefixada com idioma.

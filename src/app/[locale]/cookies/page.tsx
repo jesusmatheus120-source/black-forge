@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { routing, type Locale } from "../../../../i18n/routing";
-import { getLegalPath, getLegalAlternates } from "@/lib/legal/paths";
-import { Navbar } from "@/components/landing/Navbar";
-import { Footer } from "@/components/landing/Footer";
-import { CookiesContent } from "@/components/legal/CookiesContent";
+import { getLegalPath, getLegalAlternates } from "@/features/legal/lib/paths";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { CookiesContent } from "@/features/legal/components/CookiesContent";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

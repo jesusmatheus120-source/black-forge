@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { AdminDashboard } from "@/components/admin/AdminDashboard";
-import { AccessDenied } from "@/components/admin/AccessDenied";
+import { AdminDashboard } from "@/features/admin/components/AdminDashboard";
+import { AccessDenied } from "@/features/admin/components/AccessDenied";
 import {
   getDashboardStats,
   getUsers,
@@ -9,8 +9,8 @@ import {
   getSubscriptions,
   getQuizStats,
   getAdminUsers,
-} from "@/lib/admin/queries";
-import type { UserRole } from "@/lib/admin/types";
+} from "@/features/admin/lib/queries";
+import type { UserRole } from "@/features/admin/lib/types";
 
 export default async function AdminPage() {
   const supabase = await createClient();

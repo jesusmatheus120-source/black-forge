@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
-import { AuthLayout } from "@/components/auth/AuthLayout";
-import { VerificarEmailForm } from "./VerificarEmailForm";
+import { AuthLayout } from "@/features/auth/components/AuthLayout";
+import { VerificarEmailForm } from "@/features/auth/components/VerificarEmailForm";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

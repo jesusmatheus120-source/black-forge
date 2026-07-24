@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
-import { Navbar } from "../../../components/landing/Navbar";
-import { Footer } from "../../../components/landing/Footer";
-import { HowItWorksPage } from "../../../components/landing/HowItWorksPage";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { HowItWorksPage } from "@/features/landing/components/HowItWorksPage";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

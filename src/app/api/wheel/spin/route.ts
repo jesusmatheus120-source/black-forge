@@ -3,9 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/email/client";
 import { buildWheelResultEmail } from "@/lib/email/templates/wheelResult";
-import { pickWheelOutcome } from "@/lib/wheel/pickOutcome";
-import { generateWheelCode } from "@/lib/wheel/code";
-import { isRateLimited } from "@/lib/wheel/rateLimit";
+import { pickWheelOutcome } from "@/features/wheel/lib/pickOutcome";
+import { generateWheelCode } from "@/features/wheel/lib/code";
+import { isRateLimited } from "@/features/wheel/lib/rateLimit";
 
 const UNIQUE_VIOLATION = "23505";
 

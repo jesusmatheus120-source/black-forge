@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { isRateLimited } from "@/lib/wheel/rateLimit";
-import { validateQuizSavePayload, SENSITIVE_KEYS, SPECIAL_CONSENT_VERSION } from "@/lib/quiz/validate";
+import { isRateLimited } from "@/features/wheel/lib/rateLimit";
+import { validateQuizSavePayload, SENSITIVE_KEYS, SPECIAL_CONSENT_VERSION } from "@/features/quiz/lib/validate";
 
 const SESSION_COOKIE = "bf_quiz_sid";
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

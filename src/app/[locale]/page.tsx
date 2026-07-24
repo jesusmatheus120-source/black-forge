@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { routing } from "../../../i18n/routing";
-import { HeroParticles } from "../../components/landing/HeroParticles";
-import { MethodCarousel } from "../../components/landing/MethodCarousel";
-import { Navbar } from "../../components/landing/Navbar";
-import { Footer } from "../../components/landing/Footer";
+import { HeroParticles } from "@/features/landing/components/HeroParticles";
+import { MethodCarousel } from "@/features/landing/components/MethodCarousel";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

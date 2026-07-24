@@ -2,9 +2,9 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { createClient } from "@/lib/supabase/server";
-import { AuthLayout } from "@/components/auth/AuthLayout";
-import { AuthCard } from "@/components/auth/AuthCard";
-import { RedefinirPasswordForm } from "./RedefinirPasswordForm";
+import { AuthLayout } from "@/features/auth/components/AuthLayout";
+import { AuthCard } from "@/features/auth/components/AuthCard";
+import { RedefinirPasswordForm } from "@/features/auth/components/RedefinirPasswordForm";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
