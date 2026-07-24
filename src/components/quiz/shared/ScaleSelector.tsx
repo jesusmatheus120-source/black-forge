@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { handleDiscreteSliderKeyDown } from './sliderKeyboard'
 
 export interface ScaleOption<T extends string> {
   id: T
@@ -15,6 +16,7 @@ interface Props<T extends string> {
   minLabel: string
   maxLabel: string
   placeholder: string
+  ariaLabel?: string
 }
 
 export function ScaleSelector<T extends string>({
@@ -24,23 +26,38 @@ export function ScaleSelector<T extends string>({
   minLabel,
   maxLabel,
   placeholder,
+  ariaLabel,
 }: Props<T>) {
+  const stops = options.length
   const selectedIndex = selectedId ? options.findIndex((o) => o.id === selectedId) : -1
+  const activeIndex = selectedIndex >= 0 ? selectedIndex : 0
   const selected = selectedIndex >= 0 ? options[selectedIndex] : null
 
   return (
     <div className="w-full">
-      <div className="flex items-center justify-between">
+      <div
+        onKeyDown={(e) => handleDiscreteSliderKeyDown(e, activeIndex, stops, (i) => onSelect(options[i].id))}
+        role="slider"
+        tabIndex={0}
+        aria-valuemin={0}
+        aria-valuemax={stops - 1}
+        aria-valuenow={activeIndex}
+        aria-valuetext={selected ? selected.label : placeholder}
+        aria-label={ariaLabel}
+        className="flex items-center justify-between rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505]"
+      >
         {options.map((opt, i) => {
           const filled = selectedIndex >= 0 && i <= selectedIndex
           const isActive = i === selectedIndex
           return (
-            <button
+            <div
               key={opt.id}
-              type="button"
-              onClick={() => onSelect(opt.id)}
-              aria-label={opt.label}
-              className="flex h-14 w-14 items-center justify-center"
+              onPointerDown={(e) => {
+                e.stopPropagation()
+                onSelect(opt.id)
+              }}
+              aria-hidden="true"
+              className="flex h-14 w-14 items-center justify-center cursor-pointer"
             >
               <motion.span
                 animate={{ scale: isActive ? 1.08 : 1 }}
@@ -54,7 +71,7 @@ export function ScaleSelector<T extends string>({
               >
                 {i + 1}
               </motion.span>
-            </button>
+            </div>
           )
         })}
       </div>

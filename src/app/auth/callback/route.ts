@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "../../../../i18n/routing";
 import { createClient } from "@/lib/supabase/server";
+import { associateQuizSession } from "@/lib/quiz/associateSession";
 
 // Rota fixa (fora de /{locale}) porque é o endereço que o Supabase usa
 // nos links de email — não pode ser prefixada com idioma.
@@ -35,6 +36,7 @@ export async function GET(request: NextRequest) {
       // qualquer outro fluxo que passe por este callback (ex: recovery).
       if (data.user) {
         await supabase.from("profiles").update({ locale }).eq("id", data.user.id);
+        await associateQuizSession(data.user.id);
       }
       return NextResponse.redirect(`${origin}${next ?? `/${locale}`}`);
     }

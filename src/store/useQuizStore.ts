@@ -6,6 +6,7 @@ import type {
   LimitationId,
 } from '@/lib/quiz/types'
 import { TOTAL_STEPS } from '@/lib/quiz/constants'
+import { saveQuizProgress } from '@/lib/quiz/persist'
 
 interface QuizStore extends QuizAnswers {
   currentStep: number
@@ -53,6 +54,31 @@ const noopStorage = {
 
 let toastTimer: ReturnType<typeof setTimeout> | null = null
 
+// Extrai só os campos de QuizAnswers do estado completo da store (que
+// também tem currentStep/direction/toastMessage misturados). Exportado
+// para ser reutilizado fora da store (ex: Step15Email.tsx).
+export function extractAnswers(state: QuizAnswers): QuizAnswers {
+  return {
+    sexo: state.sexo,
+    idade: state.idade,
+    objetivo: state.objetivo,
+    tipoCorpoAtual: state.tipoCorpoAtual,
+    tipoCorpoDesejado: state.tipoCorpoDesejado,
+    experiencia: state.experiencia,
+    localTreino: state.localTreino,
+    diasSemana: state.diasSemana,
+    tempoSessao: state.tempoSessao,
+    areasFoco: state.areasFoco,
+    limitacoes: state.limitacoes,
+    agua: state.agua,
+    motivacao: state.motivacao,
+    compromisso: state.compromisso,
+    email: state.email,
+    rgpd: state.rgpd,
+    selectedPlan: state.selectedPlan,
+  }
+}
+
 export const useQuizStore = create<QuizStore>()(
   persist(
     (set, get) => ({
@@ -60,7 +86,19 @@ export const useQuizStore = create<QuizStore>()(
       direction: 'forward' as const,
       toastMessage: null,
 
-      setField: (key, value) => set({ [key]: value } as Partial<QuizStore>),
+      setField: (key, value) => {
+        set({ [key]: value } as Partial<QuizStore>)
+        // selectedPlan muda fora da transição de passo (Step18 não avança
+        // para um passo 19) — guarda-o explicitamente para não se perder.
+        if (key === 'selectedPlan') {
+          const state = get()
+          void saveQuizProgress({
+            answers: extractAnswers(state),
+            currentStep: state.currentStep,
+            completed: state.currentStep > 15,
+          })
+        }
+      },
 
       toggleMulti: (field, value) => {
         const current = get()[field] as (FocusAreaId | LimitationId)[]
@@ -71,9 +109,17 @@ export const useQuizStore = create<QuizStore>()(
       },
 
       nextStep: () => {
-        const { currentStep } = get()
-        if (currentStep < TOTAL_STEPS) {
-          set({ currentStep: currentStep + 1, direction: 'forward' })
+        const state = get()
+        if (state.currentStep < TOTAL_STEPS) {
+          const newStep = state.currentStep + 1
+          set({ currentStep: newStep, direction: 'forward' })
+          // Guarda o progresso a cada passo concluído — nunca bloqueia a
+          // transição (fire-and-forget), ver lib/quiz/persist.ts.
+          void saveQuizProgress({
+            answers: extractAnswers(state),
+            currentStep: newStep,
+            completed: newStep > 15,
+          })
         }
       },
 

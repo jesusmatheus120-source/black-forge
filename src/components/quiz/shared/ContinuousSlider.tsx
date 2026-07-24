@@ -2,6 +2,7 @@
 
 import { useCallback, useRef } from 'react'
 import { motion } from 'framer-motion'
+import { handleContinuousSliderKeyDown } from './sliderKeyboard'
 
 interface Props {
   min: number
@@ -12,6 +13,7 @@ interface Props {
   maxLabel: string
   contextMessage?: string
   onChange: (value: number) => void
+  ariaLabel?: string
 }
 
 export function ContinuousSlider({
@@ -23,6 +25,7 @@ export function ContinuousSlider({
   maxLabel,
   contextMessage,
   onChange,
+  ariaLabel,
 }: Props) {
   const trackRef = useRef<HTMLDivElement>(null)
 
@@ -71,7 +74,15 @@ export function ContinuousSlider({
         ref={trackRef}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        className="relative h-14 flex items-center cursor-pointer touch-none"
+        onKeyDown={(e) => handleContinuousSliderKeyDown(e, value, min, max, onChange)}
+        role="slider"
+        tabIndex={0}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-valuenow={value}
+        aria-valuetext={`${value} ${unit}`}
+        aria-label={ariaLabel ?? unit}
+        className="relative h-14 flex items-center cursor-pointer touch-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505]"
       >
         <div className="absolute left-0 right-0 h-[3px] rounded-full bg-[#1E1E1E]" />
         <motion.div

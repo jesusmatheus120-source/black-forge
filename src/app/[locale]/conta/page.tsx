@@ -4,12 +4,14 @@ import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/lib/auth/actions";
 import { isOAuthOnlyUser } from "@/lib/auth/oauth";
 import { getOwnWheelSpin } from "@/lib/wheel/queries";
+import { getOwnQuizResponse } from "@/lib/quiz/queries";
 import { AccountCard } from "@/components/conta/AccountCard";
 import { AccountHeader } from "@/components/conta/AccountHeader";
 import { ProfileCard } from "@/components/conta/ProfileCard";
 import { DiscountCard } from "@/components/conta/DiscountCard";
 import { PreferencesCard } from "@/components/conta/PreferencesCard";
 import { ProgressCard } from "@/components/conta/ProgressCard";
+import { QuizProfileCard } from "@/components/conta/QuizProfileCard";
 import { AccountSettingsCard } from "@/components/conta/AccountSettingsCard";
 
 export function generateStaticParams() {
@@ -37,7 +39,7 @@ export default async function ContaPage({
 
   const userId = data.claims.sub as string;
 
-  const [{ data: profile }, { data: userData }, spin] = await Promise.all([
+  const [{ data: profile }, { data: userData }, spin, quizResponse] = await Promise.all([
     supabase
       .from("profiles")
       .select("full_name, email, marketing_consent, discount_offer_sent_at")
@@ -45,6 +47,7 @@ export default async function ContaPage({
       .single(),
     supabase.auth.getUser(),
     getOwnWheelSpin(userId),
+    getOwnQuizResponse(userId),
   ]);
 
   const nome = profile?.full_name ?? null;
@@ -65,6 +68,9 @@ export default async function ContaPage({
             </AccountCard>
             <AccountCard delay={0.2}>
               <ProgressCard />
+            </AccountCard>
+            <AccountCard delay={0.3}>
+              <QuizProfileCard quizResponse={quizResponse} />
             </AccountCard>
           </div>
 

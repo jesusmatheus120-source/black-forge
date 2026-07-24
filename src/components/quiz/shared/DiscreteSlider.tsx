@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import { handleDiscreteSliderKeyDown } from './sliderKeyboard'
 
 export interface SliderOption<T extends string> {
   id: T
@@ -13,9 +14,10 @@ interface Props<T extends string> {
   options: SliderOption<T>[]
   selectedId: T | null
   onChange: (id: T) => void
+  ariaLabel?: string
 }
 
-export function DiscreteSlider<T extends string>({ options, selectedId, onChange }: Props<T>) {
+export function DiscreteSlider<T extends string>({ options, selectedId, onChange, ariaLabel }: Props<T>) {
   const trackRef = useRef<HTMLDivElement>(null)
   const stops = options.length
   const initialIndex = selectedId ? options.findIndex((o) => o.id === selectedId) : -1
@@ -23,18 +25,24 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
 
   const active = options[activeIndex]
 
+  const selectIndex = useCallback(
+    (index: number) => {
+      setActiveIndex(index)
+      const opt = options[index]
+      if (opt) onChange(opt.id)
+    },
+    [options, onChange]
+  )
+
   const updateFromClientX = useCallback(
     (clientX: number) => {
       const el = trackRef.current
       if (!el) return
       const rect = el.getBoundingClientRect()
       const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width))
-      const index = Math.round(ratio * (stops - 1))
-      setActiveIndex(index)
-      const opt = options[index]
-      if (opt) onChange(opt.id)
+      selectIndex(Math.round(ratio * (stops - 1)))
     },
-    [stops, options, onChange]
+    [stops, selectIndex]
   )
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -72,7 +80,15 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
         ref={trackRef}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        className="relative h-14 flex items-center cursor-pointer touch-none"
+        onKeyDown={(e) => handleDiscreteSliderKeyDown(e, activeIndex, stops, selectIndex)}
+        role="slider"
+        tabIndex={0}
+        aria-valuemin={0}
+        aria-valuemax={stops - 1}
+        aria-valuenow={activeIndex}
+        aria-valuetext={active.unit ? `${active.display} ${active.unit}` : active.display}
+        aria-label={ariaLabel}
+        className="relative h-14 flex items-center cursor-pointer touch-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505]"
       >
         <div className="absolute left-0 right-0 h-[3px] rounded-full bg-[#1E1E1E]" />
         <motion.div
@@ -80,16 +96,17 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
           animate={{ width: `${percent}%` }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         />
-        <div className="absolute left-0 right-0 flex items-center justify-between">
+        {/* Pontos clicáveis por rato/toque — a interação por teclado/leitor de
+            ecrã é feita pelo slider (div acima), por isso estes ficam fora da
+            árvore de acessibilidade para não duplicar o mesmo controlo. */}
+        <div className="absolute left-0 right-0 flex items-center justify-between" aria-hidden="true">
           {options.map((opt, i) => (
-            <button
+            <div
               key={opt.id}
-              type="button"
-              onClick={() => {
-                setActiveIndex(i)
-                onChange(opt.id)
+              onPointerDown={(e) => {
+                e.stopPropagation()
+                selectIndex(i)
               }}
-              aria-label={opt.display}
               className="flex h-14 w-14 -mx-3.5 items-center justify-center first:-ml-0 last:-mr-0"
             >
               <span
@@ -101,7 +118,7 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
                     : 'w-2.5 h-2.5',
                 ].join(' ')}
               />
-            </button>
+            </div>
           ))}
         </div>
       </div>

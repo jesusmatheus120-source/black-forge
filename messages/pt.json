@@ -39,9 +39,7 @@
     "c1Title": "Evolução Contínua",
     "c1Desc": "Evolui contigo, semana a semana",
     "c2Title": "Sem Ginásio",
-    "c2Desc": "Treina onde estiveres",
-    "statsLabel": "Atletas Transformados",
-    "statsRating": "Avaliação média 5.0"
+    "c2Desc": "Treina onde estiveres"
   },
   "how": {
     "label": "O processo",
@@ -220,7 +218,9 @@
       "rgpd": "Aceito receber o meu plano personalizado e comunicações da Black Forge. Podes cancelar a qualquer momento.",
       "cta": "Ver o meu plano",
       "errorEmail": "Introduz um email válido.",
-      "errorRgpd": "É necessário aceitar para continuar."
+      "errorRgpd": "É necessário aceitar para continuar.",
+      "specialConsentLabel": "Aceito que dados sobre o meu objetivo físico, tipo de corpo e limitações/dores sejam guardados para personalizar o plano.",
+      "specialConsentExplain": "Estes dados podem ser considerados categoria especial ao abrigo do RGPD. Só são guardados com este consentimento, separado dos Termos e da Política de Privacidade. Podes retirá-lo ou pedir a eliminação destes dados a qualquer momento, na tua conta ou contactando-nos."
     },
     "step16": {
       "title": "A preparar o teu plano...",
@@ -507,10 +507,6 @@
       "title": "Planos | Black Forge",
       "description": "Escolhe o teu plano e dá o primeiro passo para uma evolução estruturada — direção, disciplina, consistência e progressão real."
     },
-    "banner": {
-      "label": "Oferta de Lançamento",
-      "note": "Condições especiais atualmente disponíveis"
-    },
     "hero": {
       "title": "O Teu Plano. A Tua Evolução.",
       "subtitle1": "O progresso começa quando existe uma decisão.",
@@ -609,18 +605,15 @@
       "row9": "Sessão mensal com treinador",
       "row10": "Cancelamento a qualquer momento"
     },
-    "testimonials": {
-      "badge": "ATLETAS REAIS",
-      "title": "Atletas Reais. Resultados Reais.",
-      "t1quote": "Em 3 meses perdi 8kg e pela primeira vez tenho uma rotina que consigo realmente manter.",
-      "t1name": "Ricardo M.",
-      "t1plan": "Plano Elite",
-      "t2quote": "O plano nutricional combinado com o treino foi o que sempre me faltou.",
-      "t2name": "Ana S.",
-      "t2plan": "Plano Comando",
-      "t3quote": "Treinar em casa com esta qualidade e estrutura. Vale cada cêntimo.",
-      "t3name": "Miguel F.",
-      "t3plan": "Plano Recruta"
+    "methodPillars": {
+      "badge": "O MÉTODO",
+      "title": "Disciplina. Estrutura. Evolução.",
+      "p1title": "Personalização",
+      "p1body": "Cada plano nasce das tuas respostas: nível, objetivo, tempo disponível e equipamento que tens.",
+      "p2title": "Estrutura Semanal",
+      "p2body": "Sabes exatamente o que treinar a cada dia — sem adivinhar, sem esforço desperdiçado.",
+      "p3title": "Progressão Contínua",
+      "p3body": "O plano evolui contigo. O que funciona hoje ajusta-se para continuar a funcionar amanhã."
     },
     "faq": {
       "badge": "DÚVIDAS",
@@ -1035,7 +1028,22 @@
       "consentimentoGuardar": "Guardar preferência",
       "consentimentoGuardarLoading": "A guardar…",
       "consentimentoGuardado": "Preferência guardada.",
-      "consentimentoErro": "Não foi possível guardar. Tenta novamente."
+      "consentimentoErro": "Não foi possível guardar. Tenta novamente.",
+      "quizProfile": {
+        "titulo": "O teu perfil de treino",
+        "objetivoLabel": "Objetivo",
+        "experienciaLabel": "Experiência",
+        "diasLabel": "Dias disponíveis",
+        "tempoLabel": "Tempo disponível",
+        "equipamentoLabel": "Onde treinas",
+        "limitacoesLabel": "Limitações",
+        "semLimitacoes": "Nenhuma referida",
+        "semDadosSensiveis": "Não guardado — não autorizaste ainda. Podes ativar isto ao refazer o questionário.",
+        "vazioTitulo": "Ainda não fizeste o questionário",
+        "vazioDescricao": "Responde a algumas perguntas para receberes um plano personalizado.",
+        "vazioCta": "Fazer o questionário",
+        "refazerCta": "Refazer questionário"
+      }
     },
     "social": {
       "divider": "ou continua com",
@@ -1425,15 +1433,63 @@
         }
       ],
       "dataTable": {
-        "headers": ["Campo", "Onde é recolhido", "Porquê", "Base legal", "Retenção"],
+        "headers": [
+          "Campo",
+          "Onde é recolhido",
+          "Porquê",
+          "Base legal",
+          "Retenção"
+        ],
         "rows": [
-          ["Email", "Registo de conta", "Autenticação, comunicação sobre a conta e (com consentimento) emails de marketing", "Contrato / Consentimento", "{{RETENCAO}}"],
-          ["Nome", "Registo de conta", "Personalizar a saudação e as comunicações", "Contrato", "{{RETENCAO}}"],
-          ["Password", "Registo de conta", "Autenticação — gerida e encriptada pelo Supabase Auth, nunca vista em texto simples pela nossa equipa", "Contrato", "{{RETENCAO}}"],
-          ["Idioma preferido", "Automático (idioma do site) ou seletor de idioma", "Mostrar o site e enviar emails automáticos no idioma correto", "Interesse legítimo", "{{RETENCAO}}"],
-          ["Consentimento de marketing + data", "Registo ou página \"A Minha Conta\"", "Saber se podemos enviar emails de marketing e provar quando o consentimento foi dado", "Consentimento", "{{RETENCAO}}"],
-          ["Resultado da roleta de desconto (percentagem, código, data)", "Ao rodar a roleta em \"A Minha Conta\"", "Atribuir e mostrar permanentemente o desconto ganho", "Interesse legítimo", "{{RETENCAO}}"],
-          ["Respostas do questionário (objetivo, experiência, limitações físicas, etc.)", "Questionário inicial", "Personalizar recomendações — guardadas apenas no teu navegador, não no servidor (ver secção 4)", "Consentimento implícito na utilização da funcionalidade", "Até limpares os dados do navegador"]
+          [
+            "Email",
+            "Registo de conta",
+            "Autenticação, comunicação sobre a conta e (com consentimento) emails de marketing",
+            "Contrato / Consentimento",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Nome",
+            "Registo de conta",
+            "Personalizar a saudação e as comunicações",
+            "Contrato",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Password",
+            "Registo de conta",
+            "Autenticação — gerida e encriptada pelo Supabase Auth, nunca vista em texto simples pela nossa equipa",
+            "Contrato",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Idioma preferido",
+            "Automático (idioma do site) ou seletor de idioma",
+            "Mostrar o site e enviar emails automáticos no idioma correto",
+            "Interesse legítimo",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Consentimento de marketing + data",
+            "Registo ou página \"A Minha Conta\"",
+            "Saber se podemos enviar emails de marketing e provar quando o consentimento foi dado",
+            "Consentimento",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Resultado da roleta de desconto (percentagem, código, data)",
+            "Ao rodar a roleta em \"A Minha Conta\"",
+            "Atribuir e mostrar permanentemente o desconto ganho",
+            "Interesse legítimo",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Respostas do questionário (objetivo, experiência, limitações físicas, etc.)",
+            "Questionário inicial",
+            "Personalizar recomendações — guardadas apenas no teu navegador, não no servidor (ver secção 4)",
+            "Consentimento implícito na utilização da funcionalidade",
+            "Até limpares os dados do navegador"
+          ]
         ]
       }
     },
@@ -1496,16 +1552,47 @@
         }
       ],
       "cookieTable": {
-        "headers": ["Cookie", "Finalidade", "Origem", "Duração", "Essencial", "Base legal"],
+        "headers": [
+          "Cookie",
+          "Finalidade",
+          "Origem",
+          "Duração",
+          "Essencial",
+          "Base legal"
+        ],
         "rows": [
-          ["NEXT_LOCALE", "Guarda o idioma que escolheste (PT/EN/ES)", "Black Forge (própria)", "1 ano", "Sim", "Necessário para o funcionamento do site"],
-          ["sb-*-auth-token", "Mantém a tua sessão de login ativa", "Supabase (via Black Forge)", "Enquanto a sessão estiver ativa, conforme configuração do Supabase Auth", "Sim", "Necessário para a autenticação"]
+          [
+            "NEXT_LOCALE",
+            "Guarda o idioma que escolheste (PT/EN/ES)",
+            "Black Forge (própria)",
+            "1 ano",
+            "Sim",
+            "Necessário para o funcionamento do site"
+          ],
+          [
+            "sb-*-auth-token",
+            "Mantém a tua sessão de login ativa",
+            "Supabase (via Black Forge)",
+            "Enquanto a sessão estiver ativa, conforme configuração do Supabase Auth",
+            "Sim",
+            "Necessário para a autenticação"
+          ]
         ]
       },
       "storageTable": {
-        "headers": ["Chave", "Finalidade", "Criado por", "Persistência"],
+        "headers": [
+          "Chave",
+          "Finalidade",
+          "Criado por",
+          "Persistência"
+        ],
         "rows": [
-          ["bf-quiz-v1", "Guarda as tuas respostas do questionário no navegador, para poderes continuar mais tarde sem perder o progresso", "useQuizStore (armazenamento local do site)", "Fica no navegador até limpares os dados do site ou apagares manualmente"]
+          [
+            "bf-quiz-v1",
+            "Guarda as tuas respostas do questionário no navegador, para poderes continuar mais tarde sem perder o progresso",
+            "useQuizStore (armazenamento local do site)",
+            "Fica no navegador até limpares os dados do site ou apagares manualmente"
+          ]
         ]
       }
     }

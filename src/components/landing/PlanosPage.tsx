@@ -96,7 +96,7 @@ const COMPARISON_ROWS: { key: string; recruta: boolean; elite: boolean; comando:
   { key: 'row10', recruta: true,  elite: true, comando: true },
 ]
 
-const TESTIMONIAL_KEYS = ['t1', 't2', 't3'] as const
+const METHOD_PILLAR_KEYS = ['p1', 'p2', 'p3'] as const
 const FAQ_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5'] as const
 
 // ── Animation helper ──────────────────────────────────────────────────────────
@@ -374,7 +374,7 @@ export function PlanosPage() {
   const tWhyFail = useTranslations('pricingPage.whyFail')
   const tAnchor = useTranslations('pricingPage.anchor')
   const tTable = useTranslations('pricingPage.comparisonTable')
-  const tTestimonials = useTranslations('pricingPage.testimonials')
+  const tMethodPillars = useTranslations('pricingPage.methodPillars')
   const tFaq = useTranslations('pricingPage.faq')
   const tFinal = useTranslations('pricingPage.finalCta')
   const locale = useLocale()
@@ -517,42 +517,26 @@ export function PlanosPage() {
         </div>
       </section>
 
-      {/* ═══ S6 — TESTIMONIALS ═══ */}
+      {/* ═══ S6 — O MÉTODO ═══ */}
       <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16" style={{ background: '#07070A', borderTop: '1px solid rgba(212,161,42,0.07)' }}>
         <div className="max-w-6xl mx-auto">
           <motion.div {...anim(0)} className="text-center mb-12">
-            <SectionLabel text={tTestimonials('badge')} center />
-            <SectionTitle text={tTestimonials('title')} center />
+            <SectionLabel text={tMethodPillars('badge')} center />
+            <SectionTitle text={tMethodPillars('title')} center />
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {TESTIMONIAL_KEYS.map((k, i) => {
-              const name = tTestimonials(`${k}name`)
-              const initials = name.split(' ').map((w) => w[0]).join('').toUpperCase()
-              return (
-                <motion.div
-                  key={k}
-                  {...anim(i * 0.1)}
-                  className="flex flex-col gap-4 p-6"
-                  style={{ background: 'linear-gradient(160deg, #0C0C0E 0%, #060608 100%)', border: '1px solid rgba(255,255,255,0.06)' }}
-                >
-                  <span style={{ color: '#D4A12A', letterSpacing: '0.1em' }}>★★★★★</span>
-                  <p className="text-sm leading-relaxed flex-1" style={{ color: '#D4D0C8' }}>&ldquo;{tTestimonials(`${k}quote`)}&rdquo;</p>
-                  <div className="flex items-center gap-3 pt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-                    <span
-                      className="flex items-center justify-center w-9 h-9 rounded-full font-black text-xs flex-shrink-0"
-                      style={{ background: 'rgba(212,161,42,0.12)', color: '#D4A12A', border: '1px solid rgba(212,161,42,0.3)' }}
-                    >
-                      {initials}
-                    </span>
-                    <div>
-                      <p className="text-sm font-bold" style={{ color: '#F5F5F5' }}>{name}</p>
-                      <p className="text-xs" style={{ color: '#6a6a70' }}>{tTestimonials(`${k}plan`)}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              )
-            })}
+            {METHOD_PILLAR_KEYS.map((k, i) => (
+              <motion.div
+                key={k}
+                {...anim(i * 0.1)}
+                className="flex flex-col gap-4 p-6"
+                style={{ background: 'linear-gradient(160deg, #0C0C0E 0%, #060608 100%)', border: '1px solid rgba(255,255,255,0.06)' }}
+              >
+                <p className="text-sm font-bold uppercase tracking-wide" style={{ color: '#D4A12A' }}>{tMethodPillars(`${k}title`)}</p>
+                <p className="text-sm leading-relaxed flex-1" style={{ color: '#D4D0C8' }}>{tMethodPillars(`${k}body`)}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

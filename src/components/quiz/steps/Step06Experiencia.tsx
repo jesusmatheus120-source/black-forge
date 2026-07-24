@@ -37,6 +37,7 @@ export function Step06Experiencia() {
           minLabel={t('scaleMin')}
           maxLabel={t('scaleMax')}
           placeholder={t('placeholder')}
+          ariaLabel={t('title')}
         />
       </div>
     </div>

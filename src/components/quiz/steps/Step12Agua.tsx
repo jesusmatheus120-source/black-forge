@@ -48,6 +48,7 @@ export function Step12Agua() {
           options={options}
           selectedId={agua}
           onChange={(value) => setField('agua', value)}
+          ariaLabel={t('title')}
         />
       </div>
       <StepCTA label={tCta('continue')} onClick={handleContinue} />

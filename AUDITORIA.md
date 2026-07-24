@@ -532,3 +532,87 @@ Nota sobre a remoção de `"use client"`: os três ficheiros só compõem outros
 - 15 erros de ESLint restantes (`react-hooks/immutability` em `document.cookie` × 3 ficheiros, `react/no-unescaped-entities` × 2 ficheiros, `react-hooks/set-state-in-effect` em `FAQPage.tsx`, `@next/next/no-html-link-for-pages` × 3 ficheiros) — nenhum destes cai nas categorias mecânicas autorizadas (não são chaves de tradução, imports/variáveis mortas, `use client`, alt/aria-label, `img`→`next/image`, links mortos ou hex de paleta). `npm run lint` continua a falhar (exit 1) por causa destes.
 
 Ficheiros alterados nesta sessão: `i18n/request.ts`, `src/components/admin/sections/QuizSection.tsx`, `src/components/admin/sections/DashboardSection.tsx`, `src/components/admin/sections/SettingsSection.tsx`. Nenhuma migração, RLS, variável de ambiente, dependência, Termos/Privacidade/Cookies, copy de marketing ou lógica de autenticação/pagamento foi tocada, conforme instruído.
+
+---
+
+## Fase 0 — Tarefa 1 — 2026-07-24
+
+**D-5 Testemunhos de clientes fabricados apresentados como reais → Resolvido**
+- Removido por completo `src/components/landing/TestimonialsCarousel.tsx` (5 testemunhos fabricados por locale, nomes fictícios "João M."/"Ricardo S."/etc., resultado fabricado "Perdi 12kg em 4 meses", 5 estrelas fixas). Substituído por `src/components/landing/MethodCarousel.tsx` — mesmo widget visual/animação, conteúdo agora são frases sobre o método (personalização, disciplina, calistenia, evolução, consistência), sem nomes, sem estrelas, sem resultados numéricos.
+- Removida a secção "Atletas Reais. Resultados Reais." em `src/components/landing/PlanosPage.tsx` (badge/título + 3 testemunhos fabricados com nome/plano/estrelas: "Ricardo M.", "Ana S.", "Miguel F."). Substituída por secção "O Método" com 3 pilares (Personalização, Estrutura Semanal, Progressão Contínua), sem atribuição a clientes.
+- Chaves `messages/{pt,en,es}.json` → `pricingPage.testimonials.*` substituídas por `pricingPage.methodPillars.*` (conteúdo honesto). Removidas chaves órfãs `cards.statsLabel`/`cards.statsRating` ("Atletas Transformados" / "Avaliação média 5.0") — não estavam a ser renderizadas em lado nenhum, mas eram um contador/rating fabricado morto no código.
+- Evidência de que ficou limpo: `grep -rniE "★|garantid|aprovad|certificad|recomendad|líder|atletas reais|resultados reais" src/components/landing/ src/app/[locale]/page.tsx` → 0 resultados.
+
+**E-5 Contador de urgência falso que nunca expira → Resolvido**
+- Removido `src/components/landing/UrgencyBanner.tsx` (contava 15:00 e reiniciava para sempre ao chegar a 0 — `prev <= 0 ? START_SECONDS : prev - 1`) e a sua utilização em `src/app/[locale]/planos/page.tsx`. `Navbar` voltou ao `topOffsetClassName` default (`top-0`), igual às restantes páginas.
+- Removidas chaves órfãs `pricingPage.banner.label`/`.note` ("Oferta de Lançamento" / "Condições especiais atualmente disponíveis") de `messages/{pt,en,es}.json`, por ficarem sem consumidor após a remoção do banner.
+- Decisão tomada: remoção total (não um "contador real"), porque não existe hoje uma oferta com prazo real definido a que ligar um temporizador verdadeiro — está alinhado com a recomendação da auditoria original ("implementar um contador real... ou remover").
+
+**Build:** PASS · **TypeScript:** PASS (verificado após as alterações).
+
+**Ficheiros alterados/criados/removidos:**
+- Criado: `src/components/landing/MethodCarousel.tsx`
+- Removidos: `src/components/landing/TestimonialsCarousel.tsx`, `src/components/landing/UrgencyBanner.tsx`
+- Alterados: `src/app/[locale]/page.tsx`, `src/components/landing/PlanosPage.tsx`, `src/app/[locale]/planos/page.tsx`, `messages/pt.json`, `messages/en.json`, `messages/es.json`
+
+**Observado mas não corrigido (fora do âmbito da Tarefa 1):**
+- `PLANS` em `PlanosPage.tsx` mostra preços "riscados" (`monthlyOld`/`annualOld`, ex. "de €39,99 por €19,99") — não estava na lista de conteúdo a rever nesta tarefa e não é um testemunho/contador; é uma decisão de preços/negócio. Não alterado.
+- Nav label `nav.testimonials` ("Depoimentos") continua a apontar para `/historias`, que já é conteúdo honesto (sem testemunhos fabricados, secção "Membros Fundadores" já assume explicitamente que a marca está a começar). Label mantido — não é conteúdo fabricado em si.
+
+---
+
+## Fase 0 — Tarefa 2 — 2026-07-24
+
+**D-2 Respostas do questionário e email nunca guardados no servidor → Resolvido** (pendente de ação do utilizador: aplicar a migração no Supabase — ver abaixo)
+
+- Nova tabela `public.quiz_responses` (migração `supabase/migrations/0005_quiz_responses.sql`) — reutiliza o nome/colunas (`completed`, `current_step`) já esperados por `lib/admin/queries.ts` (`getQuizStats`), que já lia desta tabela sem que ela alguma vez tivesse existido (D-7).
+- Nova rota `POST /api/quiz/save` (`src/app/api/quiz/save/route.ts`) — guarda o progresso a cada passo concluído (chamada a partir de `nextStep()` em `useQuizStore.ts`) e quando `selectedPlan` muda em `Step18Paywall.tsx`. Funciona para visitantes anónimos (sessão identificada por cookie HttpOnly `bf_quiz_sid`, UUID gerado sempre no servidor) e para utilizadores autenticados (identificados por `user_id`).
+- Estratégia escolhida: **A — guardar após cada passo** (não B — só no fim). Justificação: o próprio objetivo da tarefa ("nunca perder respostas de quem abandona antes do registo") só é cumprido se o progresso parcial for guardado incrementalmente; guardar só no fim não protege ninguém que abandone a meio, que é exactamente o cenário que esta tarefa existe para resolver.
+- Campos enquadráveis no Artigo 9.º RGPD (`objetivo`, `tipoCorpoAtual`, `tipoCorpoDesejado`, `limitacoes`, `motivacao`) vão para uma coluna separada (`sensitive_answers`) e só são persistidos com consentimento explícito e separado (checkbox novo em `Step15Email.tsx`, distinto do checkbox de RGPD/comunicações já existente). Recusar esse checkbox não bloqueia o quiz — só significa que esses campos ficam só em localStorage, como já acontecia antes desta tarefa.
+- Validação server-side completa em `src/lib/quiz/validate.ts` (tipos, enums, intervalos — reutiliza as constantes já existentes em `lib/quiz/constants.ts`, sem nova dependência).
+- RLS: visitante anónimo pode escrever mas nunca ler; utilizador autenticado só lê/atualiza a própria linha. Ver comentário de arquitetura completo na própria migração.
+
+**Build:** PASS · **TypeScript:** PASS.
+
+**Pendente de ação do utilizador (não pode ser feito a partir daqui):**
+1. Aplicar `supabase/migrations/0005_quiz_responses.sql` no SQL Editor do Supabase — sem isto, `/api/quiz/save` falha (tabela inexistente) até ser corrido.
+2. Ver secção "Pontos para revisão jurídica" e o texto de consentimento no relatório entregue ao utilizador nesta sessão.
+
+Ficheiros criados: `supabase/migrations/0005_quiz_responses.sql`, `src/app/api/quiz/save/route.ts`, `src/lib/quiz/validate.ts`, `src/lib/quiz/persist.ts`.
+Ficheiros alterados: `src/store/useQuizStore.ts`, `src/components/quiz/steps/Step15Email.tsx`, `messages/pt.json`, `messages/en.json`, `messages/es.json`.
+
+---
+
+## Fase 0 — Tarefa 3 — 2026-07-24
+
+**D-3 Respostas do questionário desligadas da criação de conta → Resolvido** (depende da migração 0005 da Tarefa 2 estar aplicada)
+
+- Nova função `associateQuizSession(userId)` (`src/lib/quiz/associateSession.ts`), chamada nos três pontos onde uma sessão passa a existir: `login()` e `verificarCodigoEmail()` em `lib/auth/actions.ts`, e `GET /auth/callback` — este último cobre Google/Apple OAuth e qualquer provider futuro, porque todos os fluxos de login social passam pelo mesmo callback.
+- Idempotente por construção: procura sempre por uma linha anónima ainda não associada (`session_id = cookie AND user_id IS NULL`); na segunda chamada com o mesmo cookie, essa procura já não encontra nada e a função não faz nada. Nunca elimina a sessão anónima em caso de erro — permite nova tentativa no próximo login.
+- **Utilizador com quiz existente**: se o `user_id` já tiver uma linha de `quiz_responses` (ex: já tinha feito o quiz autenticado antes), a associação da sessão anónima atual é **recusada silenciosamente** — não funde, não substitui, não apaga nada. Esta decisão (manter/substituir/fundir) fica explicitamente pendente de aprovação, conforme pedido na tarefa — ver "Questões pendentes" no relatório entregue nesta sessão.
+- Nova secção "O teu perfil de treino" em `/conta` (`src/components/conta/QuizProfileCard.tsx`, lida via `getOwnQuizResponse` em `lib/quiz/queries.ts`, usando o client normal + a policy `quiz_responses_self_select` da migração 0005). Mostra objetivo, experiência, dias/tempo disponíveis, onde treina e limitações — reutiliza as mesmas chaves de tradução já usadas nos passos do quiz (`quiz.step03`, `.step06`, `.step07`, `.step08.unit`, `.step09.unit`, `.step11`), sem duplicar rótulos. Campos sensíveis (objetivo, limitações) só aparecem se `special_consent = true`; caso contrário mostra uma mensagem explícita em vez do valor.
+- Botão "Refazer questionário" (`RefazerQuestionarioButton.tsx`) reutiliza o `reset()` já existente em `useQuizStore.ts` e navega para `/questionario` — nenhum fluxo paralelo.
+- Estado vazio (nunca fez o quiz) e estado de erro (falha a ler a BD) tratados; não foi criado um skeleton de loading dedicado só para este cartão — a página `/conta` já busca todos os cartões num único `Promise.all` bloqueante, sem streaming/skeleton por cartão em nenhum dos existentes (`DiscountCard`, `ProfileCard`, `PreferencesCard`); um skeleton só para este cartão seria inconsistente com o resto da página e uma mudança de arquitetura maior do que o pedido desta tarefa.
+
+**Build:** PASS · **TypeScript:** PASS.
+
+Ficheiros criados: `src/lib/quiz/associateSession.ts`, `src/lib/quiz/queries.ts`, `src/components/conta/QuizProfileCard.tsx`, `src/components/conta/RefazerQuestionarioButton.tsx`.
+Ficheiros alterados: `src/lib/auth/actions.ts`, `src/app/auth/callback/route.ts`, `src/app/[locale]/conta/page.tsx`, `messages/pt.json`, `messages/en.json`, `messages/es.json`.
+
+---
+
+## Fase 0 — Tarefa 4 — 2026-07-24
+
+**D-4 Sliders do questionário inacessíveis por teclado/leitor de ecrã → Resolvido** (ver nota sobre teste manual em falta, abaixo)
+
+- Descoberta relevante da auditoria desta tarefa: dos 3 componentes partilhados, só `ContinuousSlider.tsx` (usado por Step08 dias/semana e Step09 tempo/sessão) era **totalmente** inoperável por teclado (era só uma `<div>` com `onPointerDown`/`onPointerMove`, zero elementos focáveis). `DiscreteSlider.tsx` (Step02 idade, Step12 água) e `ScaleSelector.tsx` (Step06 experiência) já usavam `<button>` reais por opção — já eram *parcialmente* operáveis por Tab+Enter/Espaço (semântica nativa do browser), só sem os atributos ARIA de valor/intervalo que o grep original da auditoria (por `tabIndex|onKeyDown|role="slider"|aria-valuenow`) não conseguia detetar por não procurar sinais de acessibilidade nativa.
+- Corrigido só nos 3 componentes partilhados (`ContinuousSlider.tsx`, `DiscreteSlider.tsx`, `ScaleSelector.tsx`), nunca nos 18 passos individuais — os 5 passos que os usam (`Step02Idade`, `Step06Experiencia`, `Step08Frequencia`, `Step09Duracao`, `Step12Agua`) só ganharam uma prop nova (`ariaLabel={t('title')}`) para dar nome acessível ao slider.
+- Padrão adotado: um único elemento com `role="slider"` + `tabIndex={0}` + `aria-valuemin/max/now/text` + `aria-label`, com teclado completo (setas, Home/End, Page Up/Down) via `src/components/quiz/shared/sliderKeyboard.ts` (novo, partilhado pelos 3 componentes — não duplicado). Nos sliders discretos, os antigos `<button>` por opção passaram a `<div>` só de rato/toque com `aria-hidden="true"` — a interação por teclado/leitor de ecrã passou a ser feita inteiramente pelo slider único, evitando N paragens de Tab redundantes para o mesmo controlo (o padrão ARIA APG de slider é um único ponto de foco, não N botões).
+- Visual: zero alterações — mesmas classes Tailwind, mesmo Framer Motion, mesmos elementos decorativos. Só foi adicionado `focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4` no track para foco visível, usando a mesma cor que os sliders já usavam para o estado ativo.
+
+**Build:** PASS · **TypeScript:** PASS · **Lint:** FAIL (12 erros — todos pré-existentes e não relacionados; ver relatório final entregue ao utilizador nesta sessão).
+
+**Teste manual "quiz completo só com teclado" — NÃO CONFIRMADO.** Este ambiente não tem uma ferramenta de automação de browser (Playwright ou equivalente) disponível, por isso não foi possível simular fisicamente Tab/setas/Enter num browser real. O que foi verificado: (1) o código dos 3 componentes foi revisto atributo a atributo contra o padrão ARIA APG "Slider"; (2) `npm run build`/`tsc` confirmam que o bundle compila sem erros com as novas props; (3) a ordem do DOM não foi alterada (só atributos adicionados aos elementos existentes), por isso a ordem de Tab através da página não deve ter mudado de forma inesperada. **Recomenda-se fortemente que o utilizador faça o teste manual descrito na tarefa (percorrer o quiz completo só com teclado) antes de considerar D-4 definitivamente fechado**, dado que a instrução original é explícita: nunca declarar sucesso sem conseguir terminar o teste.
+
+Ficheiros criados: `src/components/quiz/shared/sliderKeyboard.ts`.
+Ficheiros alterados: `src/components/quiz/shared/{ContinuousSlider,DiscreteSlider,ScaleSelector}.tsx`, `src/components/quiz/steps/{Step02Idade,Step06Experiencia,Step08Frequencia,Step09Duracao,Step12Agua}.tsx`.

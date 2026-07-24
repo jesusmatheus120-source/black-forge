@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { routing } from "../../../i18n/routing";
 import { HeroParticles } from "../../components/landing/HeroParticles";
-import { TestimonialsCarousel } from "../../components/landing/TestimonialsCarousel";
+import { MethodCarousel } from "../../components/landing/MethodCarousel";
 import { Navbar } from "../../components/landing/Navbar";
 import { Footer } from "../../components/landing/Footer";
 
@@ -479,14 +479,14 @@ export default async function LandingPage({
               </div>
             </div>
 
-            {/* ── TESTEMUNHO DESKTOP — absoluto, canto inferior direito ── */}
+            {/* ── MÉTODO DESKTOP — absoluto, canto inferior direito ── */}
             <div className="hidden lg:block absolute right-0 bottom-6 z-20" style={{ width: "13.5rem" }}>
-              <TestimonialsCarousel />
+              <MethodCarousel />
             </div>
 
-            {/* ── TESTEMUNHO MOBILE — card no fluxo ── */}
+            {/* ── MÉTODO MOBILE — card no fluxo ── */}
             <div className="block lg:hidden z-20">
-              <TestimonialsCarousel />
+              <MethodCarousel />
             </div>
 
           </div>

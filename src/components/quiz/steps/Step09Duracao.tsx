@@ -40,6 +40,7 @@ export function Step09Duracao() {
           minLabel={t('minLabel')}
           maxLabel={t('maxLabel')}
           onChange={handleChange}
+          ariaLabel={t('title')}
         />
       </div>
       <StepCTA label={tCta('continue')} onClick={handleContinue} />

@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { Navbar } from "../../../components/landing/Navbar";
 import { Footer } from "../../../components/landing/Footer";
-import { UrgencyBanner } from "../../../components/landing/UrgencyBanner";
 import { PlanosPage } from "../../../components/landing/PlanosPage";
 
 export function generateStaticParams() {
@@ -49,8 +48,7 @@ export default function PlanosPageRoute() {
       className="min-h-screen text-branco-cinza"
       style={{ background: "#050505", fontFamily: "var(--font-barlow), sans-serif" }}
     >
-      <UrgencyBanner />
-      <Navbar activePage="plans" topOffsetClassName="top-[84px] sm:top-11" />
+      <Navbar activePage="plans" />
       <PlanosPage />
       <Footer />
     </div>

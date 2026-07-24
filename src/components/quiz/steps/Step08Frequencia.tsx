@@ -47,6 +47,7 @@ export function Step08Frequencia() {
           maxLabel={`${FREQUENCY_MAX}+`}
           contextMessage={t(`context.${contextKey(value)}`)}
           onChange={handleChange}
+          ariaLabel={t('title')}
         />
       </div>
       <StepCTA label={tCta('continue')} onClick={handleContinue} />

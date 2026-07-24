@@ -37,6 +37,7 @@ export function Step02Idade() {
           options={options}
           selectedId={idade}
           onChange={(value) => setField('idade', value)}
+          ariaLabel={t('title')}
         />
       </div>
       <StepCTA label={tCta('continue')} onClick={handleContinue} />

@@ -2,33 +2,35 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useLocale } from "next-intl";
 
-const TESTIMONIALS = {
+// Frases sobre o método — sem nomes, sem resultados fabricados, sem
+// avaliações. Só o que é verificável hoje: como o método funciona.
+const STATEMENTS = {
   pt: [
-    { quote: "Perdi 12kg em 4 meses e finalmente consegui manter uma rotina.", name: "João M.", category: "Plano Personalizado" },
-    { quote: "A disciplina que ganhei foi mais importante do que os resultados físicos.", name: "Ricardo S.", category: "Calistenia" },
-    { quote: "Nunca tinha conseguido seguir um plano durante tanto tempo.", name: "Tiago F.", category: "Transformação Física" },
-    { quote: "O acompanhamento constante ajudou-me a não desistir.", name: "André P.", category: "Treino em Casa" },
-    { quote: "Passei de inconsistente para treinar todas as semanas.", name: "Pedro C.", category: "Evolução Contínua" },
+    { quote: "O plano adapta-se a ti, não o contrário — nível, tempo e equipamento que tens.", label: "Personalização" },
+    { quote: "Disciplina não é motivação. É uma estrutura que segues mesmo nos dias difíceis.", label: "Disciplina" },
+    { quote: "Calistenia e peso corporal. Treinas onde estiveres, sem depender de ginásio.", label: "Calistenia" },
+    { quote: "O plano evolui contigo semana a semana — nunca fica parado no mesmo sítio.", label: "Evolução Contínua" },
+    { quote: "Um plano que consegues seguir vale mais do que um plano perfeito que abandonas.", label: "Consistência" },
   ],
   en: [
-    { quote: "I lost 12kg in 4 months and finally managed to keep a routine.", name: "James M.", category: "Personalised Plan" },
-    { quote: "The discipline I gained mattered more than the physical results.", name: "Richard S.", category: "Calisthenics" },
-    { quote: "I had never managed to follow a plan for this long before.", name: "Thomas F.", category: "Physical Transformation" },
-    { quote: "The constant support helped me not to give up.", name: "Andrew P.", category: "Home Training" },
-    { quote: "I went from inconsistent to training every single week.", name: "Peter C.", category: "Continuous Evolution" },
+    { quote: "The plan adapts to you, not the other way around — your level, time, and equipment.", label: "Personalisation" },
+    { quote: "Discipline isn't motivation. It's a structure you follow even on the hard days.", label: "Discipline" },
+    { quote: "Calisthenics and bodyweight training. Train wherever you are, no gym required.", label: "Calisthenics" },
+    { quote: "The plan evolves with you week by week — it never stays static.", label: "Continuous Evolution" },
+    { quote: "A plan you can actually follow beats a perfect plan you abandon.", label: "Consistency" },
   ],
   es: [
-    { quote: "Perdí 12kg en 4 meses y por fin conseguí mantener una rutina.", name: "Juan M.", category: "Plan Personalizado" },
-    { quote: "La disciplina que gané fue más importante que los resultados físicos.", name: "Ricardo S.", category: "Calistenia" },
-    { quote: "Nunca había podido seguir un plan durante tanto tiempo.", name: "Diego F.", category: "Transformación Física" },
-    { quote: "El seguimiento constante me ayudó a no abandonar.", name: "Andrés P.", category: "Entrenamiento en Casa" },
-    { quote: "Pasé de ser inconsistente a entrenar todas las semanas.", name: "Pedro C.", category: "Evolución Continua" },
+    { quote: "El plan se adapta a ti, no al contrario — tu nivel, tiempo y equipamiento.", label: "Personalización" },
+    { quote: "La disciplina no es motivación. Es una estructura que sigues incluso en los días difíciles.", label: "Disciplina" },
+    { quote: "Calistenia y peso corporal. Entrenas donde estés, sin depender de un gimnasio.", label: "Calistenia" },
+    { quote: "El plan evoluciona contigo semana a semana — nunca se queda parado.", label: "Evolución Continua" },
+    { quote: "Un plan que consigues seguir vale más que un plan perfecto que abandonas.", label: "Consistencia" },
   ],
 };
 
-export function TestimonialsCarousel() {
+export function MethodCarousel() {
   const locale = useLocale() as "pt" | "en" | "es";
-  const list = TESTIMONIALS[locale] ?? TESTIMONIALS.pt;
+  const list = STATEMENTS[locale] ?? STATEMENTS.pt;
   const total = list.length;
 
   const [idx, setIdx] = useState(0);
@@ -115,7 +117,7 @@ export function TestimonialsCarousel() {
           fontWeight: 700,
         }}
       >
-        "
+        &ldquo;
       </div>
 
       {/* Conteúdo animado */}
@@ -127,16 +129,6 @@ export function TestimonialsCarousel() {
           transform: visible ? "translateY(0)" : "translateY(6px)",
         }}
       >
-        {/* Estrelas */}
-        <div
-          className="flex gap-px mb-3"
-          style={{ color: "#D4A12A", fontSize: 10, letterSpacing: "0.18em" }}
-        >
-          {"★★★★★".split("").map((s, i) => (
-            <span key={i}>{s}</span>
-          ))}
-        </div>
-
         {/* Citação */}
         <p
           style={{
@@ -150,10 +142,10 @@ export function TestimonialsCarousel() {
             minHeight: "3.8rem",
           }}
         >
-          "{current.quote}"
+          &ldquo;{current.quote}&rdquo;
         </p>
 
-        {/* Nome e categoria */}
+        {/* Rótulo do princípio */}
         <div className="flex flex-col gap-0.5">
           <span
             style={{
@@ -165,17 +157,7 @@ export function TestimonialsCarousel() {
               textTransform: "uppercase",
             }}
           >
-            {current.name}
-          </span>
-          <span
-            style={{
-              fontSize: "0.62rem",
-              color: "#8e8e96",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-            }}
-          >
-            {current.category}
+            {current.label}
           </span>
         </div>
       </div>
@@ -190,7 +172,7 @@ export function TestimonialsCarousel() {
             <button
               key={i}
               onClick={() => handleDot(i)}
-              aria-label={`Testemunho ${i + 1}`}
+              aria-label={`Princípio ${i + 1}`}
               style={{
                 width: i === idx ? 18 : 5,
                 height: 5,

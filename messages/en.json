@@ -39,9 +39,7 @@
     "c1Title": "Continuous Evolution",
     "c1Desc": "Evolves with you, week by week",
     "c2Title": "No Gym",
-    "c2Desc": "Train anywhere",
-    "statsLabel": "Athletes Transformed",
-    "statsRating": "Average rating 5.0"
+    "c2Desc": "Train anywhere"
   },
   "how": {
     "label": "The process",
@@ -220,7 +218,9 @@
       "rgpd": "I agree to receive my personalised plan and communications from Black Forge. You can cancel at any time.",
       "cta": "See my plan",
       "errorEmail": "Enter a valid email.",
-      "errorRgpd": "You need to agree to continue."
+      "errorRgpd": "You need to agree to continue.",
+      "specialConsentLabel": "I agree that data about my physical goal, body type, and limitations/pain be stored to personalise my plan.",
+      "specialConsentExplain": "This data may be considered a special category under GDPR. It is only stored with this consent, separate from the Terms and Privacy Policy. You can withdraw it or request deletion of this data at any time, from your account or by contacting us."
     },
     "step16": {
       "title": "Preparing your plan...",
@@ -507,10 +507,6 @@
       "title": "Plans | Black Forge",
       "description": "Choose your plan and take the first step toward structured evolution — direction, discipline, consistency and real progression."
     },
-    "banner": {
-      "label": "Launch Offer",
-      "note": "Special conditions currently available"
-    },
     "hero": {
       "title": "Your Plan. Your Evolution.",
       "subtitle1": "Progress begins when a decision exists.",
@@ -609,18 +605,15 @@
       "row9": "Monthly session with a coach",
       "row10": "Cancel anytime"
     },
-    "testimonials": {
-      "badge": "REAL ATHLETES",
-      "title": "Real Athletes. Real Results.",
-      "t1quote": "In 3 months I lost 8kg and for the first time I have a routine I can actually stick to.",
-      "t1name": "Ricardo M.",
-      "t1plan": "Elite Plan",
-      "t2quote": "The nutrition plan combined with the training was what I'd always been missing.",
-      "t2name": "Ana S.",
-      "t2plan": "Command Plan",
-      "t3quote": "Training at home with this quality and structure. Worth every cent.",
-      "t3name": "Miguel F.",
-      "t3plan": "Recruit Plan"
+    "methodPillars": {
+      "badge": "THE METHOD",
+      "title": "Discipline. Structure. Evolution.",
+      "p1title": "Personalisation",
+      "p1body": "Every plan is built from your answers: level, goal, time available, and the equipment you have.",
+      "p2title": "Weekly Structure",
+      "p2body": "You know exactly what to train each day — no guessing, no wasted effort.",
+      "p3title": "Continuous Progression",
+      "p3body": "The plan evolves with you. What works today adjusts to keep working tomorrow."
     },
     "faq": {
       "badge": "QUESTIONS",
@@ -1035,7 +1028,22 @@
       "consentimentoGuardar": "Save preference",
       "consentimentoGuardarLoading": "Saving…",
       "consentimentoGuardado": "Preference saved.",
-      "consentimentoErro": "Couldn't save. Please try again."
+      "consentimentoErro": "Couldn't save. Please try again.",
+      "quizProfile": {
+        "titulo": "Your training profile",
+        "objetivoLabel": "Goal",
+        "experienciaLabel": "Experience",
+        "diasLabel": "Days available",
+        "tempoLabel": "Time available",
+        "equipamentoLabel": "Where you train",
+        "limitacoesLabel": "Limitations",
+        "semLimitacoes": "None reported",
+        "semDadosSensiveis": "Not stored — not authorised yet. You can enable this when you redo the quiz.",
+        "vazioTitulo": "You haven't done the quiz yet",
+        "vazioDescricao": "Answer a few questions to get a personalised plan.",
+        "vazioCta": "Take the quiz",
+        "refazerCta": "Redo the quiz"
+      }
     },
     "social": {
       "divider": "or continue with",
@@ -1425,15 +1433,63 @@
         }
       ],
       "dataTable": {
-        "headers": ["Field", "Where it's collected", "Why", "Legal basis", "Retention"],
+        "headers": [
+          "Field",
+          "Where it's collected",
+          "Why",
+          "Legal basis",
+          "Retention"
+        ],
         "rows": [
-          ["Email", "Account registration", "Authentication, account-related communication, and (with consent) marketing emails", "Contract / Consent", "{{RETENCAO}}"],
-          ["Name", "Account registration", "Personalizing the greeting and communications", "Contract", "{{RETENCAO}}"],
-          ["Password", "Account registration", "Authentication — managed and encrypted by Supabase Auth, never seen in plain text by our team", "Contract", "{{RETENCAO}}"],
-          ["Preferred language", "Automatic (site language) or language switcher", "Showing the site and sending automated emails in the correct language", "Legitimate interest", "{{RETENCAO}}"],
-          ["Marketing consent + timestamp", "Registration or \"My Account\" page", "Knowing whether we can send marketing emails, and proving when consent was given", "Consent", "{{RETENCAO}}"],
-          ["Discount wheel result (percentage, code, date)", "Spinning the wheel in \"My Account\"", "Awarding and permanently displaying the discount you won", "Legitimate interest", "{{RETENCAO}}"],
-          ["Questionnaire answers (goal, experience, physical limitations, etc.)", "Initial questionnaire", "Personalizing recommendations — stored only in your browser, not on the server (see section 4)", "Consent implicit in using the feature", "Until you clear your browser data"]
+          [
+            "Email",
+            "Account registration",
+            "Authentication, account-related communication, and (with consent) marketing emails",
+            "Contract / Consent",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Name",
+            "Account registration",
+            "Personalizing the greeting and communications",
+            "Contract",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Password",
+            "Account registration",
+            "Authentication — managed and encrypted by Supabase Auth, never seen in plain text by our team",
+            "Contract",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Preferred language",
+            "Automatic (site language) or language switcher",
+            "Showing the site and sending automated emails in the correct language",
+            "Legitimate interest",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Marketing consent + timestamp",
+            "Registration or \"My Account\" page",
+            "Knowing whether we can send marketing emails, and proving when consent was given",
+            "Consent",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Discount wheel result (percentage, code, date)",
+            "Spinning the wheel in \"My Account\"",
+            "Awarding and permanently displaying the discount you won",
+            "Legitimate interest",
+            "{{RETENCAO}}"
+          ],
+          [
+            "Questionnaire answers (goal, experience, physical limitations, etc.)",
+            "Initial questionnaire",
+            "Personalizing recommendations — stored only in your browser, not on the server (see section 4)",
+            "Consent implicit in using the feature",
+            "Until you clear your browser data"
+          ]
         ]
       }
     },
@@ -1496,16 +1552,47 @@
         }
       ],
       "cookieTable": {
-        "headers": ["Cookie", "Purpose", "Provider", "Duration", "Essential", "Legal basis"],
+        "headers": [
+          "Cookie",
+          "Purpose",
+          "Provider",
+          "Duration",
+          "Essential",
+          "Legal basis"
+        ],
         "rows": [
-          ["NEXT_LOCALE", "Stores the language you chose (PT/EN/ES)", "Black Forge (first-party)", "1 year", "Yes", "Necessary for the site to function"],
-          ["sb-*-auth-token", "Keeps your login session active", "Supabase (via Black Forge)", "While the session is active, per Supabase Auth's configuration", "Yes", "Necessary for authentication"]
+          [
+            "NEXT_LOCALE",
+            "Stores the language you chose (PT/EN/ES)",
+            "Black Forge (first-party)",
+            "1 year",
+            "Yes",
+            "Necessary for the site to function"
+          ],
+          [
+            "sb-*-auth-token",
+            "Keeps your login session active",
+            "Supabase (via Black Forge)",
+            "While the session is active, per Supabase Auth's configuration",
+            "Yes",
+            "Necessary for authentication"
+          ]
         ]
       },
       "storageTable": {
-        "headers": ["Key", "Purpose", "Created by", "Persistence"],
+        "headers": [
+          "Key",
+          "Purpose",
+          "Created by",
+          "Persistence"
+        ],
         "rows": [
-          ["bf-quiz-v1", "Stores your questionnaire answers in the browser, so you can resume later without losing progress", "useQuizStore (site's local storage)", "Stays in the browser until you clear site data or delete it manually"]
+          [
+            "bf-quiz-v1",
+            "Stores your questionnaire answers in the browser, so you can resume later without losing progress",
+            "useQuizStore (site's local storage)",
+            "Stays in the browser until you clear site data or delete it manually"
+          ]
         ]
       }
     }

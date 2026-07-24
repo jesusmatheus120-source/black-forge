@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getAuthErrorKey } from "./errors";
 import { isPasswordValid } from "./password";
 import type { ActionState } from "./actionState";
+import { associateQuizSession } from "@/lib/quiz/associateSession";
 
 // Deriva a origem do pedido a partir dos headers — evita depender de uma
 // variável de ambiente extra só para montar o link de callback.
@@ -37,6 +38,7 @@ export async function login(
   // é o que os emails automáticos (semanal, funil) usam para traduzir.
   if (data.user) {
     await supabase.from("profiles").update({ locale }).eq("id", data.user.id);
+    await associateQuizSession(data.user.id);
   }
 
   redirect(`/${locale}`);
@@ -125,6 +127,7 @@ export async function verificarCodigoEmail(
         ...(consentiu ? { marketing_consent: true, marketing_consent_at: new Date().toISOString() } : {}),
       })
       .eq("id", userData.user.id);
+    await associateQuizSession(userData.user.id);
   }
 
   redirect(`/${locale}`);
