@@ -8,6 +8,50 @@
 
 ---
 
+## Verificação de Estado — 2026-07-24
+
+**Método:** re-verificação de cada finding contra o código atual (grep + leitura direta dos ficheiros/linhas citados originalmente, mais `git log` para findings onde houve commits desde 18/07). Nenhum finding antigo foi apagado — só o estado foi atualizado. Esta verificação não modificou código; as correções mecânicas aplicadas a seguir (ver secção "Correções Aplicadas — 2026-07-24" no final do documento) são tratadas à parte.
+
+| Finding | Estado Atual | Evidência | Ação |
+|---|---|---|---|
+| D-1 Zero integração de IA | Continua por resolver | `grep -rn "anthropic\|ANTHROPIC_API_KEY" src/` → 0 resultados; `buildAIPayload` (`lib/quiz/buildPayload.ts:3`) nunca chamada | Nenhuma mudança |
+| D-2 Respostas/email do quiz nunca guardados no servidor | Continua por resolver | 0 chamadas a `supabase`/`fetch` em `src/store/useQuizStore.ts`, `src/components/quiz/`, `src/lib/quiz/` | Nenhuma mudança |
+| D-3 Quiz desligado da criação de conta | Continua por resolver | 0 refs a `useQuizStore`/`quiz` em `RegistoForm.tsx`/`auth/actions.ts` | Nenhuma mudança |
+| D-4 Sliders inacessíveis por teclado | Continua por resolver | 0 ocorrências de `tabIndex`/`onKeyDown`/`role="slider"`/`aria-valuenow` em `src/components/quiz/shared/` | Nenhuma mudança |
+| D-5 Testemunhos fabricados | Continua por resolver | `TestimonialsCarousel.tsx:6` mantém "Perdi 12kg em 4 meses..." / "João M." sem rótulo de exemplo | Nenhuma mudança |
+| D-6 Toggles de admin sem efeito real | Continua por resolver | `proxy.ts` não lê `maintenance_mode`/`quiz_active`/`plans_page_public`; `site_settings` só referenciado em `lib/admin/*` | Nenhuma mudança |
+| D-7 Schema não versionado | Continua por resolver | Só 4 migrações (`0001`–`0004`); `profiles` (base), `quiz_responses`, `subscriptions`, `site_settings` sem `CREATE TABLE` | Nenhuma mudança |
+| D-8 `removeUser` depende de policy RLS não confirmada | Continua por resolver (deteção de erro já corrigida antes da auditoria original) | `lib/admin/actions.ts:64-91` idêntico; nenhuma migração cria `profiles_delete_admin` | Código de deteção de 0-linhas é pré-existente à auditoria; policy em si continua por confirmar/criar |
+| D-9 Zero integração Stripe | Continua por resolver | `package.json` sem `stripe`; `Step18Paywall.tsx` `handleCheckout` só mostra toast | Nenhuma mudança |
+| E-1 `queries.ts` do admin sem guarda de role | Continua por resolver | Nenhuma das 6 funções em `lib/admin/queries.ts` chama `requireAdmin()` | Nenhuma mudança |
+| E-2 `promoteUser` sucesso falso | Continua por resolver | `actions.ts:152-171` sem `.select()`/verificação de linhas | Nenhuma mudança |
+| E-3 Mudança de role sem confirmação | Continua por resolver | `PermissionsSection.tsx:158` `<select onChange>` dispara direto, sem `ConfirmDialog` | Nenhuma mudança |
+| E-4 `getUsers`/`getSubscriptions` limitados a 200 | Continua por resolver | `.limit(200)` em `queries.ts:101,155`, sem paginação/aviso | Nenhuma mudança |
+| E-5 Contador de urgência falso | Continua por resolver | `UrgencyBanner.tsx` reinicia para `START_SECONDS` sempre que chega a 0 | Nenhuma mudança |
+| E-6 Páginas legais placeholder | **Resolvido** | Commit `9d5b912` ("Legal Center — Termos, Privacidade e Cookies PT/EN/ES") substituiu os placeholders por conteúdo real, 950 chaves com paridade pt/en/es confirmada | Dados concretos do negócio (NIF/morada) continuam `[A PREENCHER]` em `lib/legal/business.ts`, por decisão deliberada registada no commit — não é um esquecimento |
+| E-7 Links sem destino no "Método" | Continua por resolver | `page.tsx:600` ainda `href="#"` nos 4 cartões-pilar | Avaliado para correção mecânica nesta sessão; não há secções-âncora reais por pilar para ligar — requer decisão de conteúdo (ver "Não Corrigido" no relatório final) |
+| E-8 `LanguageSwitcher` duplicado em `MobileNav` | Continua por resolver | `MobileNav.tsx` mantém `FlagPT/FlagUK/FlagES` e `switchLocale` próprios | Nenhuma mudança |
+| F-1 Classe Tailwind dinâmica no skeleton | Continua por resolver | `SkeletonCard.tsx:24` mantém `` `w-${w}` `` interpolado | Nenhuma mudança |
+| F-2 6 datasets do admin eagerly | Continua por resolver | `admin/page.tsx:36-43` mantém `Promise.all` com as 6 queries | Nenhuma mudança |
+| F-3 `ROLE_LABELS`/`formatDate` duplicados | Continua por resolver | 3 implementações de `formatDate` confirmadas | Nenhuma mudança |
+| F-4 Locale `pt` fixo nos redirects do admin | Continua por resolver | `admin/page.tsx:19` `redirect('/pt/login')`; `AccessDenied.tsx:33` `href="/pt/conta"` | Nenhuma mudança |
+| F-5 `BigOptionCard` sem `aria-pressed` | Continua por resolver | 0 ocorrências de `aria-pressed`/`aria-checked`/`role=` | Nenhuma mudança |
+| F-6 Sem gestão de foco entre passos do quiz | Continua por resolver | 0 ocorrências de `.focus()`/`tabIndex` em `QuizShell.tsx`/`SlideWrapper.tsx` | Nenhuma mudança |
+| F-7 `trackEvent` é stub | Continua por resolver | `lib/quiz/analytics.ts:12-16` só `console.debug` | Nenhuma mudança |
+| F-8 Checkout Step18 é só toast | Continua por resolver | Mesma evidência de D-9 | Depende de D-9 |
+| F-9 Unsubscribe muda dados num GET | Continua por resolver | `unsubscribe/page.tsx:26-32` mutação direta no render da página | Nenhuma mudança |
+| F-10 Animações sem `prefers-reduced-motion` | Continua por resolver | 0 ocorrências em `globals.css` | Nenhuma mudança |
+| F-11 Fonte base do body não é a de marca | Continua por resolver | `globals.css:20` `body { font-family: Arial, Helvetica, sans-serif; }` | Nenhuma mudança |
+| F-12 Metadata mínima (sem SEO/OG/robots/sitemap) | Continua por resolver | Sem `alternates`/`openGraph`; sem `robots.ts`/`sitemap.ts`/`manifest.json` | Nenhuma mudança |
+| G-1 Falta `role="table"`/`scope="col"` | Continua por resolver | Só `UsersSection.tsx:192` tem `role="table"`; 0 `scope="col"` | Nenhuma mudança |
+| G-2 `ToggleSwitch` não desativa irmãos durante save | Continua por resolver | `pending` continua estado local só do próprio toggle | Nenhuma mudança |
+| G-3 Partículas do hero sem `prefers-reduced-motion` | Continua por resolver | 0 ocorrências em `HeroParticles.tsx` | Nenhuma mudança |
+| G-4 Hex de dourado inconsistente em estilo inline | Continua por resolver (âmbito real é maior do que o estimado: hex exato da paleta usado inline em 100+ locais adicionais, além dos ~28 `#D4A017`/`#D4A012` já contados) | Ver secção "Não Corrigido" do relatório final | Avaliado nesta sessão e propositadamente não corrigido — risco de regressão visual num refactor de larga escala sem verificação visual página a página |
+| G-5 Comparação do segredo do cron sem `timingSafeEqual` | Continua por resolver | `abandoned-funnel/route.ts:13`, `weekly-email/route.ts:25` ainda usam `!==` direto | Nenhuma mudança |
+| G-6 Vulnerabilidades `npm audit` | **Parcialmente diferente — piorou por fator externo** | `npm audit --omit=dev` agora reporta **3 vulnerabilidades HIGH** (não "2 moderate"): `next` (inclui advisory novo "Middleware/Proxy bypass ... using Turbopack and single locale"), `postcss` (herdado do Next), e novo: `sharp`. Mudança se deve a CVEs divulgadas depois de 18/07, não a alterações de código | NÃO CONFIRMADO se o advisory "Middleware/Proxy bypass... single locale" afeta especificamente o `proxy.ts` deste projeto (usa routing de locale único) — recomenda-se revisão dedicada de segurança antes do próximo deploy |
+
+---
+
 ## A. Sumário Executivo
 
 Black Forge tem uma fundação técnica **sólida e acima da média** nas partes que já foram construídas: autenticação (email/password, OAuth Google/Apple, OTP, recuperação de password), o sistema de conta, a roleta de desconto e a automação de emails são bem estruturados, com boas práticas de segurança (HMAC + `timingSafeEqual` no unsubscribe, RLS na maioria das tabelas, nunca expõe segredos ao cliente, zero uso de `any` em todo o TypeScript). O trabalho de sessões anteriores já corrigiu o bug crítico da roleta e redesenhou `/conta`.
@@ -467,3 +511,24 @@ Lista consolidada (agrupada por prioridade), sem incluir alterações já feitas
 
 **Fase 3 — Polish e performance (contínuo, não bloqueia lançamento):**
 11. F-2 (performance do admin), F-6/F-5 (acessibilidade do questionário restante), F-10/F-11/F-12 (motion, tipografia, SEO), G-1 a G-6 (itens de baixo risco).
+
+---
+
+## Correções Aplicadas — 2026-07-24
+
+Varredura funcional + correções mecânicas seguras (build/typecheck/lint reais + análise estática). Ver relatório completo entregue ao utilizador na mesma data para o detalhe de build/typecheck/lint e a análise de rotas/links/botões/BD/traduções/segurança. Resumo do que mudou no código:
+
+**Corrigido (mecânico, sem alteração de comportamento):**
+- `i18n/request.ts` — import `Locale` não usado removido (aviso ESLint).
+- `src/components/admin/sections/QuizSection.tsx` — parâmetro `total` não usado removido de `StepBar`; `"use client"` removido (sem hooks/handlers próprios).
+- `src/components/admin/sections/DashboardSection.tsx` — `"use client"` removido (sem hooks/handlers próprios).
+- `src/components/admin/sections/SettingsSection.tsx` — `"use client"` removido (sem hooks/handlers próprios).
+
+Nota sobre a remoção de `"use client"`: os três ficheiros só compõem outros Client Components (`MetricCard`, `ToggleSwitch`) e não têm hooks/handlers/APIs de browser próprios — mecanicamente seguro. Como o componente pai direto (`AdminDashboard.tsx`) já é `"use client"`, isto não reduz o bundle nesta árvore específica; é limpeza de diretiva redundante, não uma otimização de performance real (ver F-2, que continua por resolver).
+
+**Avaliado e propositadamente não corrigido nesta sessão** (fora do âmbito mecânico/seguro definido, ou dependente de decisão de conteúdo/negócio):
+- G-4 (hex da paleta fora dos tokens Tailwind) — âmbito real descoberto é muito maior que o estimado (100+ ocorrências adicionais em `style={{}}`, atributos SVG `stroke`/`fill`, e classes Tailwind arbitrárias `text-[#D4A12A]` em dezenas de ficheiros). Não é um "hex ligeiramente errado" isolado — é o padrão dominante do projeto. Convertê-lo em massa sem verificação visual página a página arrisca regressão; mantido como item de refactor dedicado (esforço L, conforme já estimado na auditoria original).
+- E-7 (cartões "Método" com `href="#"`) — não existem secções-âncora reais por pilar (calistenia/força/etc.) para ligar; decisão de conteúdo necessária antes de qualquer correção de código.
+- 15 erros de ESLint restantes (`react-hooks/immutability` em `document.cookie` × 3 ficheiros, `react/no-unescaped-entities` × 2 ficheiros, `react-hooks/set-state-in-effect` em `FAQPage.tsx`, `@next/next/no-html-link-for-pages` × 3 ficheiros) — nenhum destes cai nas categorias mecânicas autorizadas (não são chaves de tradução, imports/variáveis mortas, `use client`, alt/aria-label, `img`→`next/image`, links mortos ou hex de paleta). `npm run lint` continua a falhar (exit 1) por causa destes.
+
+Ficheiros alterados nesta sessão: `i18n/request.ts`, `src/components/admin/sections/QuizSection.tsx`, `src/components/admin/sections/DashboardSection.tsx`, `src/components/admin/sections/SettingsSection.tsx`. Nenhuma migração, RLS, variável de ambiente, dependência, Termos/Privacidade/Cookies, copy de marketing ou lógica de autenticação/pagamento foi tocada, conforme instruído.

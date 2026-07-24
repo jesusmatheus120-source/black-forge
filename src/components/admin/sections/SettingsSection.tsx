@@ -1,5 +1,3 @@
-"use client";
-
 import { ToggleSwitch } from "../ToggleSwitch";
 import type { SiteSetting, SettingKey } from "@/lib/admin/types";
 

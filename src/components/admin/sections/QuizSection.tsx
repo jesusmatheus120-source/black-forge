@@ -1,5 +1,3 @@
-"use client";
-
 import { MetricCard } from "../MetricCard";
 import type { QuizStats } from "@/lib/admin/types";
 
@@ -7,12 +5,11 @@ interface Props {
   quizStats: QuizStats;
 }
 
-function StepBar({ step, label, reached, rate, total }: {
+function StepBar({ step, label, reached, rate }: {
   step: number;
   label: string;
   reached: number;
   rate: number;
-  total: number;
 }) {
   const pct = Math.round(rate * 100);
   const barColor =
@@ -115,7 +112,6 @@ export function QuizSection({ quizStats }: Props) {
                   label={label}
                   reached={reached}
                   rate={rate}
-                  total={quizStats.totalStarted}
                 />
               ))}
             </div>

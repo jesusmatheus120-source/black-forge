@@ -1,5 +1,3 @@
-"use client";
-
 import { MetricCard } from "../MetricCard";
 import { ToggleSwitch } from "../ToggleSwitch";
 import type { DashboardStats, SiteSetting, SettingKey } from "@/lib/admin/types";
