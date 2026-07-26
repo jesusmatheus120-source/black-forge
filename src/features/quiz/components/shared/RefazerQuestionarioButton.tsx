@@ -1,0 +1,69 @@
+'use client'
+
+import { useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
+import { useLocale, useTranslations } from 'next-intl'
+import { useQuizStore } from '@/features/quiz/store/useQuizStore'
+import { resetQuizProgressAction } from '@/features/quiz/lib/actions'
+
+interface Props {
+  label: string
+  /** false só quando não há nada para perder (ainda não fez o questionário). */
+  confirm?: boolean
+  className?: string
+}
+
+const DEFAULT_CLASS =
+  'mt-4 w-full rounded-xl border border-dourado/40 bg-dourado/10 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-dourado transition-colors hover:bg-dourado/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50 disabled:cursor-not-allowed disabled:opacity-60'
+
+/**
+ * Reinicia o questionário — usado em /conta (perfil de treino) e no passo 18
+ * (paywall), para quem já o completou e quer responder de novo.
+ *
+ * ORDEM CRÍTICA: espera pelo reset do servidor (resetQuizProgressAction)
+ * ANTES de limpar o store local e navegar. Se a navegação acontecesse
+ * primeiro, o QuizHydrator podia encontrar a linha antiga no servidor e
+ * hidratar respostas que o utilizador já tinha decidido deixar para trás —
+ * ver o comentário em quiz/lib/actions.ts.
+ */
+export function RefazerQuestionarioButton({ label, confirm = true, className }: Props) {
+  const router = useRouter()
+  const locale = useLocale()
+  const t = useTranslations('quiz.refazer')
+  const [pending, startTransition] = useTransition()
+  const [error, setError] = useState(false)
+
+  function handleClick() {
+    if (confirm && !window.confirm(t('confirmar'))) return
+
+    setError(false)
+    startTransition(async () => {
+      const result = await resetQuizProgressAction()
+      if (!result.ok) {
+        setError(true)
+        return
+      }
+      useQuizStore.getState().reset()
+      router.push(`/${locale}/questionario`)
+    })
+  }
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={handleClick}
+        disabled={pending}
+        aria-busy={pending}
+        className={className ?? DEFAULT_CLASS}
+      >
+        {label}
+      </button>
+      {error && (
+        <p role="alert" className="mt-2 text-[11px] leading-relaxed text-brasa">
+          {t('erro')}
+        </p>
+      )}
+    </div>
+  )
+}

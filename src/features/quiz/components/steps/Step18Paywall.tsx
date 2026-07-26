@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useQuizStore } from '@/features/quiz/store/useQuizStore'
 import { PLAN_PRICES } from '@/features/quiz/lib/constants'
 import { trackEvent } from '@/features/quiz/lib/analytics'
+import { RefazerQuestionarioButton } from '../shared/RefazerQuestionarioButton'
 import type { PlanId } from '@/features/quiz/lib/types'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -162,6 +163,16 @@ export function Step18Paywall() {
           <p className="text-[#D4A017] text-xs font-semibold leading-relaxed">
             ✦ {t('personalization')}
           </p>
+        </div>
+
+        {/* Ação discreta para quem chega aqui com um questionário antigo e
+            quer respostas diferentes — nunca compete visualmente com o CTA
+            principal do paywall. */}
+        <div className="mt-3">
+          <RefazerQuestionarioButton
+            label={t('refazerCta')}
+            className="text-[11px] font-semibold text-[#5A5A5D] underline underline-offset-2 hover:text-[#D4A017] transition-colors"
+          />
         </div>
       </motion.div>
 
