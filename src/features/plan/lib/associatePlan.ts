@@ -51,6 +51,7 @@ export async function associatePlanSession(userId: string): Promise<void> {
       .eq('session_id', sessionId)
       .is('user_id', null)
       .is('superseded_at', null)
+      .is('archived_at', null)
       .maybeSingle()
 
     if (anonError) {
@@ -67,6 +68,7 @@ export async function associatePlanSession(userId: string): Promise<void> {
       .select('id, created_at')
       .eq('user_id', userId)
       .is('superseded_at', null)
+      .is('archived_at', null)
       .maybeSingle()
 
     if (ownedError) {

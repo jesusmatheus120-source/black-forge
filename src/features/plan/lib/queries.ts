@@ -45,6 +45,7 @@ export async function getOwnPlan(userId: string): Promise<StoredPlan | null> {
     .select(SELECT_COLUMNS)
     .eq('user_id', userId)
     .is('superseded_at', null)
+    .is('archived_at', null) // um plano arquivado pelo admin desaparece de /conta
     .maybeSingle()
 
   if (error) {
@@ -102,6 +103,7 @@ export async function getPlanTeaserForSession(sessionId: string): Promise<PlanTe
     .eq('session_id', sessionId)
     .is('user_id', null) // guarda de posse — ver actions.ts
     .is('superseded_at', null)
+    .is('archived_at', null)
     .maybeSingle()
 
   if (error) {
