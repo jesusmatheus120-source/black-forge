@@ -36,17 +36,22 @@ export type PlanId = 'monthly' | 'quarterly' | 'yearly'
 export interface QuizAnswers {
   sexo: SexoId | null
   idade: IdadeId | null
+  /** Objetivo principal — continua a definir a prescrição base do plano. */
   objetivo: GoalId | null
+  /** Objetivo secundário, opcional — influencia acessórios, nunca a estrutura. */
+  objetivoSecundario: GoalId | null
   tipoCorpoAtual: BodyTypeId | null
   tipoCorpoDesejado: BodyTypeId | null
   experiencia: ExperienceId | null
-  localTreino: LocationId | null
+  /** Multi-select sem limite — pode treinar em mais do que um local. */
+  localTreino: LocationId[]
   diasSemana: FrequencyId | null
   tempoSessao: DurationId | null
   areasFoco: FocusAreaId[]
   limitacoes: LimitationId[]
   agua: WaterIntakeId | null
-  motivacao: ObstacleId | null
+  /** Multi-select, máximo 2 — ver MAX_OBSTACLES em constants.ts. */
+  motivacao: ObstacleId[]
   compromisso: CommitmentId | null
   email: string
   rgpd: boolean
@@ -58,16 +63,17 @@ export interface AIPayload {
     sex: SexoId | null
     ageRange: IdadeId | null
     goal: GoalId | null
+    secondaryGoal: GoalId | null
     currentBody: BodyTypeId | null
     desiredBody: BodyTypeId | null
     experience: ExperienceId | null
-    location: LocationId | null
+    location: LocationId[]
     daysPerWeek: FrequencyId | null
     sessionMinutes: DurationId | null
     focusAreas: FocusAreaId[]
     limitations: LimitationId[]
     waterIntake: WaterIntakeId | null
-    mainObstacle: ObstacleId | null
+    mainObstacle: ObstacleId[]
     commitment: CommitmentId | null
   }
 }

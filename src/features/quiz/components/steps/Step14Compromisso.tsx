@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useQuizStore } from '@/features/quiz/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
 import { BigOptionCard } from '../shared/BigOptionCard'
+import { handleOptionGroupKeyDown } from '../shared/optionGroupKeyNav'
 import { trackEvent } from '@/features/quiz/lib/analytics'
 import { useRandomMicrocopy } from '@/features/quiz/lib/microcopy'
 import { COMMITMENT_OPTIONS } from '@/features/quiz/lib/constants'
@@ -30,7 +31,12 @@ export function Step14Compromisso() {
   return (
     <div className="flex flex-col flex-1 px-5 pt-8 pb-6">
       <StepTitle title={t('title')} subtitle={t('subtitle')} />
-      <div className="flex flex-col gap-3">
+      <div
+        className="flex flex-col gap-3"
+        role="radiogroup"
+        aria-label={t('title')}
+        onKeyDown={handleOptionGroupKeyDown}
+      >
         {COMMITMENT_OPTIONS.map((id) => (
           <BigOptionCard
             key={id}

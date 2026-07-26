@@ -12,6 +12,7 @@ export function buildAIPayload(state: QuizAnswers): AIPayload {
       sex: state.sexo,
       ageRange: state.idade,
       goal: state.objetivo,
+      secondaryGoal: state.objetivoSecundario,
       currentBody: state.tipoCorpoAtual,
       desiredBody: state.tipoCorpoDesejado,
       experience: state.experiencia,

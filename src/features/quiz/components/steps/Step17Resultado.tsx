@@ -106,7 +106,10 @@ export function Step17Resultado() {
       : null
     const p3 = focusList ? t('p3Template', { areas: focusList }) : ''
 
-    const p4 = motivacao ? t(`obstacleInsight.${motivacao}`) : ''
+    // Usa o obstáculo principal (o primeiro escolhido) para o parágrafo
+    // narrativo — com até 2 obstáculos, elaborar sobre ambos tornaria o
+    // texto pesado sem acrescentar clareza.
+    const p4 = motivacao.length > 0 ? t(`obstacleInsight.${motivacao[0]}`) : ''
 
     return [p1, p2, p3, p4].filter(Boolean)
   }, [t, objetivo, experiencia, diasSemana, tempoSessao, areasFoco, motivacao, t10])
@@ -119,7 +122,11 @@ export function Step17Resultado() {
       label: t('sections.availability'),
       value: diasSemana && tempoSessao ? `${diasSemana} dias × ${tempoSessao} min` : '—',
     },
-    { icon: '📍', label: t('sections.location'), value: localTreino ? t07(localTreino) : '—' },
+    {
+      icon: '📍',
+      label: t('sections.location'),
+      value: localTreino.length > 0 ? localTreino.map((id) => t07(id)).join(', ') : '—',
+    },
   ]
 
   const methodItems = [

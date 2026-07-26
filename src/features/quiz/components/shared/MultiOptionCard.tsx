@@ -14,6 +14,9 @@ export function MultiOptionCard({ id, label, icon, selected, onClick }: Props) {
   return (
     <motion.button
       key={id}
+      type="button"
+      role="checkbox"
+      aria-checked={selected}
       onClick={onClick}
       whileTap={{ scale: 0.96 }}
       animate={{ scale: selected ? 1.02 : 1 }}
@@ -21,6 +24,7 @@ export function MultiOptionCard({ id, label, icon, selected, onClick }: Props) {
       className={[
         'inline-flex items-center gap-2 px-4 py-3 rounded-full border transition-colors duration-150',
         'min-h-[56px] cursor-pointer',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]',
         selected
           ? 'border-[#D4A017] bg-[#110E00] shadow-[0_0_0_1px_#D4A017,0_0_20px_rgba(212,160,23,0.14)]'
           : 'border-[#1E1E1E] bg-[#0B0B0B]',

@@ -138,6 +138,7 @@ function buildTeaser(stored: StoredPlan): PlanTeaser {
     return {
       status: stored.status,
       goal: null,
+      secondaryGoal: null,
       sessionMinutes: 0,
       totalExercises: 0,
       weekCount: 0,
@@ -148,6 +149,7 @@ function buildTeaser(stored: StoredPlan): PlanTeaser {
   return {
     status: stored.status,
     goal: plan.goal,
+    secondaryGoal: plan.summary.secondaryGoal,
     sessionMinutes: plan.summary.sessionMinutes,
     totalExercises: plan.summary.totalExercises,
     weekCount: plan.weeklyPlan.length,

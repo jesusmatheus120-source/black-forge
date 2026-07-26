@@ -28,8 +28,11 @@ export const PLAN_SCHEMA_VERSION = 1
 // plano genérico disfarçado de personalizado.
 export interface NormalizedQuizProfile {
   goal: GoalId
+  /** Opcional — influencia acessórios (recomendações e algum condicionamento extra), nunca a prescrição base nem a divisão semanal. */
+  secondaryGoal: GoalId | null
   experience: ExperienceId
-  location: LocationId
+  /** Um ou mais locais escolhidos. Cada dia de treino usa só um (ver buildDay em generator.ts) — nunca mistura exercícios de locais diferentes no mesmo dia. */
+  location: LocationId[]
   daysPerWeek: number
   sessionMinutes: number
   focusAreas: FocusAreaId[]
@@ -38,7 +41,8 @@ export interface NormalizedQuizProfile {
   ageRange: IdadeId | null
   currentBody: BodyTypeId | null
   desiredBody: BodyTypeId | null
-  mainObstacle: ObstacleId | null
+  /** Até 2 — ver MAX_OBSTACLES. União das listas de hábitos, sem duplicados. */
+  mainObstacle: ObstacleId[]
   commitment: CommitmentId | null
 }
 
@@ -136,8 +140,10 @@ export type NextStepId = 'first_session' | 'schedule_week' | 'read_form_notes'
 
 export interface PlanSummary {
   goal: GoalId
+  /** null se só foi escolhido um objetivo. */
+  secondaryGoal: GoalId | null
   experience: ExperienceId
-  location: LocationId
+  location: LocationId[]
   daysPerWeek: number
   sessionMinutes: number
   focusAreas: FocusAreaId[]
@@ -201,6 +207,8 @@ export interface PlanTeaser {
    * perder gordura seria dados fabricados, e este produto não os produz.
    */
   goal: GoalId | null
+  /** null se só houver um objetivo (ou o plano ainda não tiver resumo legível). */
+  secondaryGoal: GoalId | null
   sessionMinutes: number
   totalExercises: number
   weekCount: number

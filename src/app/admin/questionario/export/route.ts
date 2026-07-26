@@ -4,6 +4,14 @@ import { getAllFilteredQuizResponses } from "@/features/admin/lib/queries";
 import { buildCsv, csvResponse } from "@/features/admin/lib/csv";
 import type { QuizCompletionFilter, QuizAssociationFilter } from "@/features/admin/lib/types";
 
+// localTreino é multi-select — respostas antigas ainda podem ter uma string
+// única gravada. Junta com "; " para não confundir com o separador do CSV
+// (que já vai entre aspas, mas isto lê-se melhor no Excel).
+function formatLocalTreino(value: unknown): string {
+  if (Array.isArray(value)) return value.join("; ");
+  return typeof value === "string" ? value : "";
+}
+
 export async function GET(request: NextRequest) {
   try {
     await requireAdminContext();
@@ -31,7 +39,7 @@ export async function GET(request: NextRequest) {
       sexo: r.answers.sexo ?? "",
       idade: r.answers.idade ?? "",
       experiencia: r.answers.experiencia ?? "",
-      local_treino: r.answers.localTreino ?? "",
+      local_treino: formatLocalTreino(r.answers.localTreino),
     })),
     [
       { key: "email", label: "Email" },

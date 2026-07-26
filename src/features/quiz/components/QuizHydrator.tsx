@@ -39,7 +39,7 @@ export function QuizHydrator({ saved, children }: Props) {
       local.sexo !== null ||
       local.idade !== null ||
       local.experiencia !== null ||
-      local.localTreino !== null ||
+      local.localTreino.length > 0 ||
       local.areasFoco.length > 0
 
     if (!temRespostasLocais) {

@@ -1,10 +1,12 @@
 import type { QuizAnswers } from '@/features/quiz/lib/types'
+import { toArray } from '@/features/quiz/lib/compat'
 import {
   GOAL_OPTIONS,
   EXPERIENCE_OPTIONS,
   LOCATION_OPTIONS,
   FOCUS_AREA_OPTIONS,
   LIMITATION_OPTIONS,
+  OBSTACLE_OPTIONS,
   FREQUENCY_MIN,
   FREQUENCY_MAX,
   DURATION_MIN,
@@ -45,6 +47,10 @@ function isIntInRange(v: unknown, min: number, max: number): v is number {
  *    Revalida contra as mesmas constantes que a UI e a rota de gravação
  *    usam (lib/quiz/constants.ts) — nunca confia no que está na base de
  *    dados só por lá estar.
+ *
+ * COMPATIBILIDADE: localTreino e motivacao podem estar gravados no formato
+ * antigo (string única, de antes do multi-select) ou no novo (array).
+ * toArray() aceita ambos — nunca é preciso migrar os dados existentes.
  */
 export function normalizeQuizProfile(input: {
   answers: Partial<QuizAnswers>
@@ -63,11 +69,20 @@ export function normalizeQuizProfile(input: {
   const goal = sensitiveAnswers.objetivo
   if (!isIn(goal, GOAL_OPTIONS)) missing.push('objetivo')
 
+  // Secundário é opcional — nunca gate de completude. Se vier igual ao
+  // principal (dado corrompido ou de uma escrita concorrente), é descartado
+  // em silêncio em vez de bloquear a geração do plano.
+  const secondaryGoalRaw = sensitiveAnswers.objetivoSecundario
+  const secondaryGoal =
+    isIn(secondaryGoalRaw, GOAL_OPTIONS) && secondaryGoalRaw !== goal ? secondaryGoalRaw : null
+
   const experience = answers.experiencia
   if (!isIn(experience, EXPERIENCE_OPTIONS)) missing.push('experiencia')
 
-  const location = answers.localTreino
-  if (!isIn(location, LOCATION_OPTIONS)) missing.push('localTreino')
+  // localTreino: multi-select sem limite. Continua obrigatório — pelo
+  // menos um local tem de existir para o gerador saber que exercícios usar.
+  const location = toArray<string>(answers.localTreino).filter((l) => isIn(l, LOCATION_OPTIONS))
+  if (location.length === 0) missing.push('localTreino')
 
   const daysPerWeek = answers.diasSemana
   if (!isIntInRange(daysPerWeek, FREQUENCY_MIN, FREQUENCY_MAX)) missing.push('diasSemana')
@@ -91,10 +106,15 @@ export function normalizeQuizProfile(input: {
     ? sensitiveAnswers.limitacoes.filter((l) => isIn(l, LIMITATION_OPTIONS) && l !== 'none')
     : []
 
+  const mainObstacle = toArray<string>(sensitiveAnswers.motivacao).filter((o) =>
+    isIn(o, OBSTACLE_OPTIONS)
+  ) as NormalizedQuizProfile['mainObstacle']
+
   return {
     ok: true,
     value: {
       goal: goal as NormalizedQuizProfile['goal'],
+      secondaryGoal,
       experience: experience as NormalizedQuizProfile['experience'],
       location: location as NormalizedQuizProfile['location'],
       daysPerWeek: daysPerWeek as number,
@@ -105,7 +125,7 @@ export function normalizeQuizProfile(input: {
       ageRange: answers.idade ?? null,
       currentBody: sensitiveAnswers.tipoCorpoAtual ?? null,
       desiredBody: sensitiveAnswers.tipoCorpoDesejado ?? null,
-      mainObstacle: sensitiveAnswers.motivacao ?? null,
+      mainObstacle,
       commitment: answers.compromisso ?? null,
     },
   }

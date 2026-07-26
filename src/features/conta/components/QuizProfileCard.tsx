@@ -48,6 +48,19 @@ export async function QuizProfileCard({ quizResponse }: Props) {
     ? tGoal(sensitiveAnswers.objetivo)
     : t("semDadosSensiveis");
 
+  // Secundário é opcional — só existe se o utilizador tiver escolhido dois.
+  const objetivoSecundarioValue =
+    hasSpecialConsent && sensitiveAnswers.objetivoSecundario
+      ? tGoal(sensitiveAnswers.objetivoSecundario)
+      : null;
+
+  // localTreino já vem normalizado como array por getOwnQuizResponse()
+  // (aceita o formato antigo — string única — e devolve sempre array).
+  const localTreinoValue =
+    answers.localTreino && answers.localTreino.length > 0
+      ? answers.localTreino.map((l) => tLocation(l)).join(", ")
+      : null;
+
   const limitacoesValue = !hasSpecialConsent
     ? t("semDadosSensiveis")
     : !sensitiveAnswers.limitacoes || sensitiveAnswers.limitacoes.length === 0 || sensitiveAnswers.limitacoes.every((l) => l === "none")
@@ -60,6 +73,9 @@ export async function QuizProfileCard({ quizResponse }: Props) {
 
       <div className="mt-4">
         <Row label={t("objetivoLabel")} value={objetivoValue} />
+        {objetivoSecundarioValue && (
+          <Row label={t("objetivoSecundarioLabel")} value={objetivoSecundarioValue} />
+        )}
         {answers.experiencia && <Row label={t("experienciaLabel")} value={tExperience(answers.experiencia)} />}
         {answers.diasSemana != null && (
           <Row label={t("diasLabel")} value={`${answers.diasSemana} ${tUnitDias("unit")}`} />
@@ -67,7 +83,7 @@ export async function QuizProfileCard({ quizResponse }: Props) {
         {answers.tempoSessao != null && (
           <Row label={t("tempoLabel")} value={`${answers.tempoSessao} ${tUnitTempo("unit")}`} />
         )}
-        {answers.localTreino && <Row label={t("equipamentoLabel")} value={tLocation(answers.localTreino)} />}
+        {localTreinoValue && <Row label={t("equipamentoLabel")} value={localTreinoValue} />}
         <Row label={t("limitacoesLabel")} value={limitacoesValue} />
       </div>
 

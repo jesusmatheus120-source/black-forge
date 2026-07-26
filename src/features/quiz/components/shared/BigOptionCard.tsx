@@ -15,6 +15,9 @@ export function BigOptionCard({ id, label, description, icon, selected, onClick 
   return (
     <motion.button
       key={id}
+      type="button"
+      role="radio"
+      aria-checked={selected}
       onClick={onClick}
       whileTap={{ scale: 0.97 }}
       animate={{ scale: selected ? 1.02 : 1 }}
@@ -22,6 +25,7 @@ export function BigOptionCard({ id, label, description, icon, selected, onClick 
       className={[
         'w-full text-left px-5 py-4 rounded-2xl border transition-colors duration-150',
         'flex items-center gap-4 cursor-pointer min-h-[56px]',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]',
         selected
           ? 'border-[#D4A017] bg-[#110E00] shadow-[0_0_0_1px_#D4A017,0_0_24px_rgba(212,160,23,0.12)]'
           : 'border-[#1E1E1E] bg-[#0B0B0B] active:border-[#333333]',

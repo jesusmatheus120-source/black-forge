@@ -4,6 +4,7 @@ import type {
   QuizAnswers,
   FocusAreaId,
   LimitationId,
+  LocationId,
 } from '@/features/quiz/lib/types'
 import { TOTAL_STEPS } from '@/features/quiz/lib/constants'
 import { saveQuizProgress } from '@/features/quiz/lib/persist'
@@ -15,8 +16,8 @@ interface QuizStore extends QuizAnswers {
 
   setField: <K extends keyof QuizAnswers>(key: K, value: QuizAnswers[K]) => void
   toggleMulti: (
-    field: 'areasFoco' | 'limitacoes',
-    value: FocusAreaId | LimitationId
+    field: 'areasFoco' | 'limitacoes' | 'localTreino',
+    value: FocusAreaId | LimitationId | LocationId
   ) => void
   nextStep: () => void
   prevStep: () => void
@@ -30,16 +31,17 @@ const INITIAL_ANSWERS: QuizAnswers & { currentStep: number } = {
   sexo: null,
   idade: null,
   objetivo: null,
+  objetivoSecundario: null,
   tipoCorpoAtual: null,
   tipoCorpoDesejado: null,
   experiencia: null,
-  localTreino: null,
+  localTreino: [],
   diasSemana: null,
   tempoSessao: null,
   areasFoco: [],
   limitacoes: [],
   agua: null,
-  motivacao: null,
+  motivacao: [],
   compromisso: null,
   email: '',
   rgpd: false,
@@ -62,6 +64,7 @@ export function extractAnswers(state: QuizAnswers): QuizAnswers {
     sexo: state.sexo,
     idade: state.idade,
     objetivo: state.objetivo,
+    objetivoSecundario: state.objetivoSecundario,
     tipoCorpoAtual: state.tipoCorpoAtual,
     tipoCorpoDesejado: state.tipoCorpoDesejado,
     experiencia: state.experiencia,
@@ -101,7 +104,7 @@ export const useQuizStore = create<QuizStore>()(
       },
 
       toggleMulti: (field, value) => {
-        const current = get()[field] as (FocusAreaId | LimitationId)[]
+        const current = get()[field] as (FocusAreaId | LimitationId | LocationId)[]
         const exists = current.includes(value as never)
         set({
           [field]: exists ? current.filter((v) => v !== value) : [...current, value],
@@ -153,6 +156,7 @@ export const useQuizStore = create<QuizStore>()(
         sexo: state.sexo,
         idade: state.idade,
         objetivo: state.objetivo,
+        objetivoSecundario: state.objetivoSecundario,
         tipoCorpoAtual: state.tipoCorpoAtual,
         tipoCorpoDesejado: state.tipoCorpoDesejado,
         experiencia: state.experiencia,

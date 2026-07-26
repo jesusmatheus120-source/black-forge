@@ -1,4 +1,4 @@
-import type { GoalId, ExperienceId, LimitationId } from '@/features/quiz/lib/types'
+import type { GoalId, ExperienceId, LimitationId, LocationId } from '@/features/quiz/lib/types'
 import { EXERCISES } from './exercises'
 import {
   PLAN_SCHEMA_VERSION,
@@ -104,11 +104,21 @@ function exerciseCount(sessionMinutes: number): number {
  * Filtro duro. Um exercício contraindicado por uma limitação NUNCA entra —
  * não há avisos nem exceções. É a única regra do gerador que não admite
  * compromisso.
+ *
+ * Recebe UM local (não profile.location inteiro): cada dia é gerado para um
+ * único local, nunca mistura exercícios de locais diferentes no mesmo dia
+ * — ver buildDay(). Quem escolhe ginásio + casa aproveita os dois, só que
+ * em dias separados.
  */
-function isAllowed(ex: ExerciseDef, profile: NormalizedQuizProfile, maxTier: ExerciseTier): boolean {
-  if (!ex.locations.includes(profile.location)) return false
+function isAllowed(
+  ex: ExerciseDef,
+  location: LocationId,
+  limitations: LimitationId[],
+  maxTier: ExerciseTier,
+): boolean {
+  if (!ex.locations.includes(location)) return false
   if (ex.tier > maxTier) return false
-  return !ex.avoid.some((a) => profile.limitations.includes(a))
+  return !ex.avoid.some((a) => limitations.includes(a))
 }
 
 /**
@@ -155,6 +165,7 @@ function buildDay(
   focus: DayFocusId,
   profile: NormalizedQuizProfile,
   goal: GoalPrescription,
+  secondaryGoal: GoalPrescription | null,
   sets: number,
   maxTier: ExerciseTier,
   repFactor: number,
@@ -162,17 +173,26 @@ function buildDay(
   const patterns = [...DAY_PATTERNS[focus]]
 
   // Objetivos com ênfase em condicionamento ganham esse padrão nos dias de
-  // treino normais (nunca no dia de recuperação ativa).
-  if (goal.conditioning && focus !== 'active_recovery' && !patterns.includes('conditioning')) {
+  // treino normais (nunca no dia de recuperação ativa). Um objetivo
+  // secundário com essa ênfase também o acrescenta, mesmo que o principal
+  // não o exija — é exatamente o tipo de influência "acessória" que o
+  // secundário deve ter, sem alterar a divisão semanal em si.
+  const wantsConditioning = goal.conditioning || (secondaryGoal?.conditioning ?? false)
+  if (wantsConditioning && focus !== 'active_recovery' && !patterns.includes('conditioning')) {
     patterns.push('conditioning')
   }
+
+  // Cada dia usa um único local — nunca mistura. Com vários locais
+  // escolhidos, os dias rodam ciclicamente por eles (determinístico: o
+  // mesmo perfil produz sempre o mesmo plano).
+  const dayLocation = profile.location[(dayIndex - 1) % profile.location.length]
 
   // Pools ordenados por padrão de movimento.
   const pools = new Map<MovementPattern, ExerciseDef[]>()
   for (const pattern of patterns) {
-    let pool = EXERCISES.filter((e) => e.pattern === pattern && isAllowed(e, profile, maxTier)).sort((a, b) =>
-      rank(a, b, profile),
-    )
+    let pool = EXERCISES.filter(
+      (e) => e.pattern === pattern && isAllowed(e, dayLocation, profile.limitations, maxTier)
+    ).sort((a, b) => rank(a, b, profile))
 
     // Nunca oferecer exercícios muito abaixo do nível da pessoa quando há
     // alternativas suficientes ao nível dela. Um praticante avançado a
@@ -243,8 +263,11 @@ function buildRecommendations(profile: NormalizedQuizProfile): RecommendationId[
   if (profile.experience === 'never' || profile.experience === 'occasional') {
     out.push('start_conservative')
   }
-  if (profile.goal === 'muscle_gain') out.push('protein_intake')
-  if (profile.goal === 'fat_loss' || profile.goal === 'definition') out.push('hydration')
+  // O secundário conta para as recomendações por objetivo tal como o
+  // principal — é a influência "acessória" dele, nunca na prescrição base.
+  const goals = [profile.goal, profile.secondaryGoal].filter((g): g is GoalId => g !== null)
+  if (goals.includes('muscle_gain')) out.push('protein_intake')
+  if (goals.some((g) => g === 'fat_loss' || g === 'definition')) out.push('hydration')
   if (profile.daysPerWeek >= 5) out.push('rest_between_sessions')
 
   out.push('sleep', 'track_sessions')
@@ -260,9 +283,18 @@ const HABITS_BY_OBSTACLE: Record<string, HabitId[]> = {
   habit_difficulty: ['never_miss_twice', 'two_minute_rule'],
 }
 
+/**
+ * União das listas de hábitos de cada obstáculo escolhido (até 2, sem
+ * duplicados), limitada a 3 no total para o plano não ficar sobrecarregado.
+ */
 function buildHabits(profile: NormalizedQuizProfile): HabitId[] {
-  const base = profile.mainObstacle ? HABITS_BY_OBSTACLE[profile.mainObstacle] : undefined
-  const habits: HabitId[] = base ? [...base] : ['same_time_daily', 'never_miss_twice']
+  const habits: HabitId[] = []
+  for (const obstacle of profile.mainObstacle) {
+    for (const h of HABITS_BY_OBSTACLE[obstacle] ?? []) {
+      if (!habits.includes(h)) habits.push(h)
+    }
+  }
+  if (habits.length === 0) habits.push('same_time_daily', 'never_miss_twice')
   if (!habits.includes('visible_streak')) habits.push('visible_streak')
   return habits.slice(0, 3)
 }
@@ -290,10 +322,13 @@ export class RuleBasedPlanGenerator implements PlanGenerator {
 
   async generate(profile: NormalizedQuizProfile): Promise<TrainingPlan> {
     const goal = GOAL_PRESCRIPTION[profile.goal]
+    const secondaryGoal = profile.secondaryGoal ? GOAL_PRESCRIPTION[profile.secondaryGoal] : null
     const { sets, maxTier, repFactor } = EXPERIENCE_PROFILE[profile.experience]
     const split = buildSplit(profile.daysPerWeek, profile.experience)
 
-    const weeklyPlan = split.map((focus, i) => buildDay(i + 1, focus, profile, goal, sets, maxTier, repFactor))
+    const weeklyPlan = split.map((focus, i) =>
+      buildDay(i + 1, focus, profile, goal, secondaryGoal, sets, maxTier, repFactor)
+    )
 
     const distinct = new Set<string>()
     for (const day of weeklyPlan) {
@@ -310,6 +345,7 @@ export class RuleBasedPlanGenerator implements PlanGenerator {
       goal: profile.goal,
       summary: {
         goal: profile.goal,
+        secondaryGoal: profile.secondaryGoal,
         experience: profile.experience,
         location: profile.location,
         daysPerWeek: profile.daysPerWeek,
@@ -331,7 +367,7 @@ export class RuleBasedPlanGenerator implements PlanGenerator {
 function hasExcluded(profile: NormalizedQuizProfile, maxTier: ExerciseTier): boolean {
   return EXERCISES.some(
     (e) =>
-      e.locations.includes(profile.location) &&
+      e.locations.some((l) => profile.location.includes(l)) &&
       e.tier <= maxTier &&
       e.avoid.some((a: LimitationId) => profile.limitations.includes(a)),
   )

@@ -1,9 +1,22 @@
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import type { QuizAnswers } from "./types";
+import { toArray } from "./compat";
+import type { QuizAnswers, LocationId, ObstacleId } from "./types";
 
 const SESSION_COOKIE = "bf_quiz_sid";
+
+// localTreino e motivacao passaram de string única a array — respostas
+// gravadas antes dessa mudança ainda têm o valor antigo. Normaliza aqui,
+// no único sítio que lê estas colunas diretamente da base de dados, para
+// que ninguém a jusante (QuizHydrator, /conta) tenha de saber que o
+// formato antigo alguma vez existiu.
+function normalizeStoredAnswers(raw: Record<string, unknown>): Record<string, unknown> {
+  const out = { ...raw };
+  if ("localTreino" in out) out.localTreino = toArray<LocationId>(out.localTreino);
+  if ("motivacao" in out) out.motivacao = toArray<ObstacleId>(out.motivacao);
+  return out;
+}
 
 export interface OwnQuizResponse {
   completed: boolean;
@@ -32,8 +45,10 @@ export async function getOwnQuizResponse(userId: string): Promise<OwnQuizRespons
 
   return {
     completed: data.completed,
-    answers: (data.answers as Partial<QuizAnswers> | null) ?? {},
-    sensitiveAnswers: (data.sensitive_answers as Partial<QuizAnswers> | null) ?? {},
+    answers: normalizeStoredAnswers((data.answers as Record<string, unknown> | null) ?? {}) as Partial<QuizAnswers>,
+    sensitiveAnswers: normalizeStoredAnswers(
+      (data.sensitive_answers as Record<string, unknown> | null) ?? {}
+    ) as Partial<QuizAnswers>,
     hasSpecialConsent: data.special_consent === true,
   };
 }
@@ -91,8 +106,10 @@ export async function getSavedQuizProgress(): Promise<SavedQuizProgress | null> 
     current_step: number | null;
   };
 
+  const merged = { ...(row.answers ?? {}), ...(row.sensitive_answers ?? {}) } as Record<string, unknown>;
+
   return {
-    answers: { ...(row.answers ?? {}), ...(row.sensitive_answers ?? {}) },
+    answers: normalizeStoredAnswers(merged) as Partial<QuizAnswers>,
     currentStep: row.current_step ?? 1,
   };
 }

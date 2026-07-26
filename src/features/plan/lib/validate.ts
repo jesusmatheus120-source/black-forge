@@ -39,6 +39,17 @@ function isEnumArray<T extends string>(v: unknown, options: readonly T[]): v is 
   return Array.isArray(v) && v.every((i) => isEnum(i, options))
 }
 
+// Compatibilidade: summary.location era uma string única antes do local de
+// treino passar a multi-select. Planos gerados antes disso ainda têm esse
+// formato gravado em training_plans.plan (jsonb) — nunca migrados, só
+// normalizados ao ler. Aceita os dois formatos e devolve sempre array.
+function isEnumOrEnumArray<T extends string>(v: unknown, options: readonly T[]): v is T | T[] {
+  return isEnum(v, options) || isEnumArray(v, options)
+}
+function toEnumArray<T extends string>(v: T | T[]): T[] {
+  return Array.isArray(v) ? v : [v]
+}
+
 function isIntInRange(v: unknown, min: number, max: number): v is number {
   return typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max
 }
@@ -122,8 +133,18 @@ export function validateTrainingPlan(raw: unknown): PlanValidationResult {
   const s = p.summary as Record<string, unknown>
 
   if (!isEnum(s.goal, GOAL_OPTIONS)) return { ok: false, error: 'summary.goal inválido' }
+
+  // secondaryGoal é opcional — planos gerados antes desta funcionalidade
+  // simplesmente não o têm gravado.
+  let secondaryGoal: (typeof GOAL_OPTIONS)[number] | null = null
+  if (s.secondaryGoal !== undefined && s.secondaryGoal !== null) {
+    if (!isEnum(s.secondaryGoal, GOAL_OPTIONS)) return { ok: false, error: 'summary.secondaryGoal inválido' }
+    secondaryGoal = s.secondaryGoal
+  }
+
   if (!isEnum(s.experience, EXPERIENCE_OPTIONS)) return { ok: false, error: 'summary.experience inválido' }
-  if (!isEnum(s.location, LOCATION_OPTIONS)) return { ok: false, error: 'summary.location inválido' }
+  if (!isEnumOrEnumArray(s.location, LOCATION_OPTIONS)) return { ok: false, error: 'summary.location inválido' }
+  const location = toEnumArray(s.location)
   if (!isIntInRange(s.daysPerWeek, FREQUENCY_MIN, FREQUENCY_MAX)) return { ok: false, error: 'summary.daysPerWeek inválido' }
   if (!isIntInRange(s.sessionMinutes, DURATION_MIN, DURATION_MAX)) return { ok: false, error: 'summary.sessionMinutes inválido' }
   if (!isEnumArray(s.focusAreas, FOCUS_AREA_OPTIONS)) return { ok: false, error: 'summary.focusAreas inválido' }
@@ -154,8 +175,9 @@ export function validateTrainingPlan(raw: unknown): PlanValidationResult {
       goal: p.goal,
       summary: {
         goal: s.goal,
+        secondaryGoal,
         experience: s.experience,
-        location: s.location,
+        location,
         daysPerWeek: s.daysPerWeek,
         sessionMinutes: s.sessionMinutes,
         focusAreas: s.focusAreas,
