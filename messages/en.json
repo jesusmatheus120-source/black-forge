@@ -363,11 +363,16 @@
       "decisionP3": "Now all you need to do is unlock the plan built for you.",
       "cta": "UNLOCK MY PLAN",
       "disclaimer": "Secure payment · Cancel anytime",
-      "toastPaymentsSoon": "🔒 Payments coming soon — thanks for your interest!"
+      "toastPaymentsSoon": "🔒 Payments coming soon — thanks for your interest!",
+      "refazerCta": "Not what you're looking for? Redo the quiz"
     },
     "unavailable": {
       "title": "Quiz unavailable.",
       "body": "The quiz is temporarily disabled. Please check back shortly."
+    },
+    "refazer": {
+      "confirmar": "This replaces your current answers right away. If you already have a plan, it stays active until you finish the new quiz. Continue?",
+      "erro": "Could not restart the quiz. Please try again."
     }
   },
   "howItWorks": {
