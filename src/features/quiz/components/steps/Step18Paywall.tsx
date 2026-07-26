@@ -171,7 +171,7 @@ export function Step18Paywall() {
         <div className="mt-3">
           <RefazerQuestionarioButton
             label={t('refazerCta')}
-            className="text-[11px] font-semibold text-[#5A5A5D] underline underline-offset-2 hover:text-[#D4A017] transition-colors"
+            className="text-xs font-semibold text-[#8A8A8A] underline underline-offset-2 hover:text-[#D4A017] transition-colors"
           />
         </div>
       </motion.div>
