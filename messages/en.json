@@ -101,13 +101,18 @@
     },
     "step03": {
       "title": "What's your main goal?",
-      "subtitle": "Choose what motivates you most right now.",
+      "subtitle": "Choose what motivates you most right now — you can add a second goal.",
       "fat_loss": "Lose fat",
       "muscle_gain": "Gain muscle",
       "definition": "Muscle definition",
       "endurance": "Improve endurance",
       "military_aesthetics": "Military aesthetic",
-      "discipline": "Discipline and focus"
+      "discipline": "Discipline and focus",
+      "principalBadge": "Primary",
+      "secundarioBadge": "Secondary",
+      "tornarPrincipal": "Make primary",
+      "podeAcrescentar": "You can add a second goal, if you want.",
+      "limiteAtingido": "You've already picked 2 goals. Remove one first."
     },
     "step04": {
       "title": "How would you describe your body right now?",
@@ -137,7 +142,7 @@
     },
     "step07": {
       "title": "Where do you usually train?",
-      "subtitle": "We'll adapt the exercises to your space.",
+      "subtitle": "You can pick more than one — we'll adapt the exercises to each.",
       "home_no_equipment": "At home — no equipment",
       "home_equipment": "At home — with equipment",
       "outdoor": "Outdoors",
@@ -192,14 +197,15 @@
       "over3": "More than 3 litres"
     },
     "step13": {
-      "title": "What's your biggest obstacle to training?",
-      "subtitle": "We'll build specific strategies for it.",
+      "title": "What are your biggest obstacles to training?",
+      "subtitle": "You can pick up to two — we'll build specific strategies for them.",
       "no_time": "Lack of time",
       "no_energy": "Lack of energy",
       "dont_know_where": "Don't know where to start",
       "no_motivation": "I lose motivation",
       "pain_injury": "Pain or injuries",
-      "habit_difficulty": "Difficulty keeping habits"
+      "habit_difficulty": "Difficulty keeping habits",
+      "limiteAtingido": "You've already picked 2 obstacles. Remove one first."
     },
     "step14": {
       "title": "Are you willing to commit to your plan?",
@@ -1040,6 +1046,7 @@
       "quizProfile": {
         "titulo": "Your training profile",
         "objetivoLabel": "Goal",
+        "objetivoSecundarioLabel": "Secondary goal",
         "experienciaLabel": "Experience",
         "diasLabel": "Days available",
         "tempoLabel": "Time available",
@@ -1659,7 +1666,8 @@
       "bloqueadoCta": "Create account and see the plan",
       "aGerarTitulo": "Building your plan",
       "aGerarDescricao": "We're putting your training week together. It takes a few seconds.",
-      "subtituloSemObjetivo": "Built from your answers."
+      "subtituloSemObjetivo": "Built from your answers.",
+      "comSecundario": "+ {goal} as a secondary goal"
     },
     "erros": {
       "aGerar": "Building…",

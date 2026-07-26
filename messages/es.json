@@ -101,13 +101,18 @@
     },
     "step03": {
       "title": "¿Cuál es tu objetivo principal?",
-      "subtitle": "Elige lo que más te motiva ahora.",
+      "subtitle": "Elige lo que más te motiva ahora — puedes añadir un segundo objetivo.",
       "fat_loss": "Perder grasa",
       "muscle_gain": "Ganar músculo",
       "definition": "Definición muscular",
       "endurance": "Mejorar la resistencia",
       "military_aesthetics": "Estética militar",
-      "discipline": "Disciplina y enfoque"
+      "discipline": "Disciplina y enfoque",
+      "principalBadge": "Principal",
+      "secundarioBadge": "Secundario",
+      "tornarPrincipal": "Hacer principal",
+      "podeAcrescentar": "Puedes añadir un segundo objetivo, si quieres.",
+      "limiteAtingido": "Ya elegiste 2 objetivos. Quita uno primero."
     },
     "step04": {
       "title": "¿Cómo describirías tu cuerpo ahora?",
@@ -137,7 +142,7 @@
     },
     "step07": {
       "title": "¿Dónde sueles entrenar?",
-      "subtitle": "Adaptaremos los ejercicios a tu espacio.",
+      "subtitle": "Puedes elegir más de uno — adaptaremos los ejercicios a cada uno.",
       "home_no_equipment": "En casa — sin equipo",
       "home_equipment": "En casa — con equipo",
       "outdoor": "Al aire libre",
@@ -192,14 +197,15 @@
       "over3": "Más de 3 litros"
     },
     "step13": {
-      "title": "¿Cuál es tu mayor obstáculo para entrenar?",
-      "subtitle": "Crearemos estrategias específicas para ello.",
+      "title": "¿Cuáles son tus mayores obstáculos para entrenar?",
+      "subtitle": "Puedes elegir hasta dos — crearemos estrategias específicas para ellos.",
       "no_time": "Falta de tiempo",
       "no_energy": "Falta de energía",
       "dont_know_where": "No sé por dónde empezar",
       "no_motivation": "Pierdo la motivación",
       "pain_injury": "Dolores o lesiones",
-      "habit_difficulty": "Dificultad para mantener hábitos"
+      "habit_difficulty": "Dificultad para mantener hábitos",
+      "limiteAtingido": "Ya elegiste 2 obstáculos. Quita uno primero."
     },
     "step14": {
       "title": "¿Estás dispuesto a comprometerte con tu plan?",
@@ -1040,6 +1046,7 @@
       "quizProfile": {
         "titulo": "Tu perfil de entrenamiento",
         "objetivoLabel": "Objetivo",
+        "objetivoSecundarioLabel": "Objetivo secundario",
         "experienciaLabel": "Experiencia",
         "diasLabel": "Días disponibles",
         "tempoLabel": "Tiempo disponible",
@@ -1659,7 +1666,8 @@
       "bloqueadoCta": "Crear cuenta y ver el plan",
       "aGerarTitulo": "Construyendo tu plan",
       "aGerarDescricao": "Estamos montando tu semana de entrenamiento. Tarda unos segundos.",
-      "subtituloSemObjetivo": "Construido a partir de tus respuestas."
+      "subtituloSemObjetivo": "Construido a partir de tus respuestas.",
+      "comSecundario": "+ {goal} como objetivo secundario"
     },
     "erros": {
       "aGerar": "Construyendo…",
