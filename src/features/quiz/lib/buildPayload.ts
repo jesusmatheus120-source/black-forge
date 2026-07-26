@@ -1,5 +1,11 @@
 import type { QuizAnswers, AIPayload } from './types'
 
+// Constrói o payload de perfil para um gerador de planos.
+//
+// NUNCA inclui o email nem qualquer outro dado de contacto: um gerador de
+// treino não precisa de saber quem a pessoa é para montar um plano, e
+// enviar dados pessoais a mais para um serviço externo violaria a
+// minimização de dados (Art. 5.º c) do RGPD).
 export function buildAIPayload(state: QuizAnswers): AIPayload {
   return {
     profile: {
@@ -18,6 +24,5 @@ export function buildAIPayload(state: QuizAnswers): AIPayload {
       mainObstacle: state.motivacao,
       commitment: state.compromisso,
     },
-    email: state.email,
   }
 }

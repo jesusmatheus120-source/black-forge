@@ -70,5 +70,4 @@ export interface AIPayload {
     mainObstacle: ObstacleId | null
     commitment: CommitmentId | null
   }
-  email: string
 }

@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useQuizStore } from '@/features/quiz/store/useQuizStore'
 import { AnalysisEmbers } from '../shared/AnalysisEmbers'
 import { trackEvent } from '@/features/quiz/lib/analytics'
+import { generatePlanAction } from '@/features/plan/lib/actions'
 
 const ITEM_KEYS = ['goal', 'availability', 'experience', 'strategy', 'recommendations', 'finalizing'] as const
 // Tempos (ms) em que cada item aparece
@@ -22,6 +23,28 @@ export function Step16Analise() {
     trackEvent('analysis_started')
 
     const timers: ReturnType<typeof setTimeout>[] = []
+
+    // Gera o plano enquanto a animação corre — quando o utilizador chega ao
+    // passo 17, o plano já existe. A action é idempotente (índice único na
+    // base de dados), por isso um duplo disparo nunca cria dois planos.
+    //
+    // O atraso de 1,2s não é cosmético: a gravação das respostas do passo 15
+    // é fire-and-forget (ver lib/quiz/persist.ts) e pode ainda estar em voo
+    // quando este passo monta. Gerar cedo demais leria uma linha sem
+    // consentimento ou incompleta e não criaria plano nenhum.
+    //
+    // A repetição aos 3s cobre uma rede lenta. Só repete quando o problema é
+    // de dados ainda por chegar — nunca perante falta de consentimento, que
+    // é uma decisão do utilizador e não uma condição de corrida.
+    timers.push(
+      setTimeout(() => {
+        void generatePlanAction().then((result) => {
+          if (!result.ok && (result.reason === 'no_quiz' || result.reason === 'incomplete')) {
+            timers.push(setTimeout(() => void generatePlanAction(), 1800))
+          }
+        })
+      }, 1200),
+    )
 
     ITEM_DELAYS.forEach((delay, i) => {
       timers.push(setTimeout(() => setVisibleCount(i + 1), delay))

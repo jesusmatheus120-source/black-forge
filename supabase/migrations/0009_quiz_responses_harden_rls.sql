@@ -1,0 +1,53 @@
+-- Parte 11 — Endurecer o RLS de quiz_responses: remover as policies de
+-- escrita anónima. Corre isto no SQL Editor do Supabase.
+--
+-- CONTEXTO (auditoria de 2026-07-26): a migração 0007 criou duas policies
+-- que dão ao role `anon` permissão de escrita em quiz_responses:
+--
+--     quiz_responses_anon_insert   -> insert, with check (user_id is null)
+--     quiz_responses_anon_update   -> update, using (user_id is null)
+--
+-- Foi verificado, ficheiro a ficheiro, que NENHUM caminho de código escreve
+-- nesta tabela com o client anónimo:
+--
+--     src/app/api/quiz/save/route.ts              -> createAdminClient()
+--     src/features/quiz/lib/associateSession.ts   -> createAdminClient()
+--     src/app/api/cron/abandoned-funnel/route.ts  -> createAdminClient()
+--     src/features/quiz/lib/queries.ts            -> createClient(), só SELECT
+--     src/features/admin/lib/queries.ts           -> createClient(), só SELECT
+--
+-- Ou seja: as duas policies não servem nenhuma funcionalidade. São
+-- superfície de ataque pura.
+--
+-- RISCO QUE REMOVEM: a chave publishable do Supabase é pública por
+-- definição, por isso qualquer pessoa pode falar com a API REST como
+-- `anon`. Com estas policies era possível:
+--
+--   - inserir linhas arbitrárias (poluir a tabela e envenenar as métricas
+--     do funil de abandono no painel /admin);
+--   - fazer UPDATE de QUALQUER linha anónima — o `using` só verificava
+--     `user_id is null` e NUNCA conferia o session_id, portanto um pedido
+--     podia alterar em massa as respostas de todos os visitantes.
+--
+-- Não havia fuga de dados (não existe policy de SELECT para anon), mas
+-- havia risco real de integridade.
+--
+-- FIX FORWARD: a 0007 não é editada — ficheiros de migração são imutáveis
+-- depois de empurrados. Esta migração corrige para a frente.
+--
+-- Idempotente: `drop policy if exists` pode correr as vezes que forem
+-- precisas.
+
+drop policy if exists "quiz_responses_anon_insert" on public.quiz_responses;
+drop policy if exists "quiz_responses_anon_update" on public.quiz_responses;
+
+-- As policies que FICAM (criadas em 0007, inalteradas aqui):
+--
+--   quiz_responses_self_select   authenticated  -> lê só a própria linha
+--   quiz_responses_self_insert   authenticated  -> escreve só a própria
+--   quiz_responses_self_update   authenticated  -> atualiza só a própria
+--   quiz_responses_admin_select  authenticated  -> admin lê tudo
+--
+-- A escrita de visitantes anónimos continua a funcionar exatamente como
+-- antes, porque sempre foi feita no servidor com o admin client, que ignora
+-- RLS. Nada no fluxo do questionário depende das policies removidas.

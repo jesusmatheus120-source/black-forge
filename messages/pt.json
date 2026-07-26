@@ -219,8 +219,8 @@
       "cta": "Ver o meu plano",
       "errorEmail": "Introduz um email válido.",
       "errorRgpd": "É necessário aceitar para continuar.",
-      "specialConsentLabel": "Aceito que dados sobre o meu objetivo físico, tipo de corpo e limitações/dores sejam guardados para personalizar o plano.",
-      "specialConsentExplain": "Estes dados podem ser considerados categoria especial ao abrigo do RGPD. Só são guardados com este consentimento, separado dos Termos e da Política de Privacidade. Podes retirá-lo ou pedir a eliminação destes dados a qualquer momento, na tua conta ou contactando-nos."
+      "specialConsentLabel": "Autorizo o uso do meu objetivo, tipo de corpo e limitações físicas para gerar o meu plano de treino personalizado.",
+      "specialConsentExplain": "Sem esta autorização não conseguimos gerar-te um plano. O objetivo define o treino inteiro, e as limitações são o que nos permite retirar os exercícios que te podem magoar — não é possível construir um plano seguro sem os dois. Estes dados podem ser considerados categoria especial ao abrigo do RGPD, por isso pedimos-te esta autorização em separado dos Termos e da Política de Privacidade. Podes retirá-la ou pedir a eliminação dos dados a qualquer momento, na tua conta ou contactando-nos."
     },
     "step16": {
       "title": "A preparar o teu plano...",
@@ -1613,5 +1613,267 @@
   "maintenance": {
     "title": "Em manutenção.",
     "body": "Estamos a fazer ajustes rápidos. Volta dentro de momentos — o teu treino não vai a lado nenhum."
+  },
+  "plan": {
+    "dia": "Dia {number}",
+    "seccoes": {
+      "recomendacoes": "Recomendações",
+      "habitos": "Hábitos",
+      "proximoPasso": "Próximo passo"
+    },
+    "unidades": {
+      "minutos": "{value} min",
+      "seriesReps": "{sets}×{reps}",
+      "seriesTempo": "{sets}×{seconds}s",
+      "descanso": "Descanso {seconds}s"
+    },
+    "card": {
+      "titulo": "O teu plano de treino",
+      "vazioTitulo": "Ainda não há plano",
+      "vazioDescricao": "Responde ao questionário e construímos o teu plano a partir das tuas respostas.",
+      "semConsentimentoTitulo": "Falta uma autorização",
+      "semConsentimentoDescricao": "Para construir um plano seguro precisamos do teu objetivo e das tuas limitações físicas — e esses dados só ficam guardados com o consentimento específico do questionário. Sem eles não geramos um plano genérico à mesma: preferimos não te dar nada a dar-te algo que não te serve. Refaz o questionário e aceita essa autorização no passo do email.",
+      "porGerarTitulo": "Pronto para gerar",
+      "porGerarDescricao": "Já temos tudo o que é preciso. Constrói o teu plano quando quiseres.",
+      "gerarCta": "Construir o meu plano",
+      "aGerarTitulo": "A construir o teu plano",
+      "aGerarDescricao": "Demora poucos segundos. Atualiza a página daqui a pouco.",
+      "falhouTitulo": "A geração falhou",
+      "falhouDescricao": "Não conseguimos construir o plano desta vez. As tuas respostas estão guardadas — podes tentar outra vez.",
+      "tentarNovamente": "Tentar novamente",
+      "regerarCta": "Gerar uma versão nova",
+      "versaoLabel": "v{version}",
+      "resumo": "{days} treinos por semana · {minutes} min por sessão · {exercises} exercícios",
+      "adaptadoLimitacoes": "Este plano foi adaptado às limitações físicas que indicaste. Os exercícios de risco foram removidos.",
+      "avisoSaude": "Este plano não é aconselhamento médico. Antes de iniciares qualquer programa de exercício, especialmente com uma condição pré-existente ou lesão, consulta um profissional de saúde. Se sentires dor durante um exercício, para."
+    },
+    "teaser": {
+      "titulo": "O teu plano está pronto",
+      "subtitulo": "Construído a partir das tuas respostas, para {goal}.",
+      "statDias": "dias de treino",
+      "statExercicios": "exercícios",
+      "statMinutos": "por sessão",
+      "adaptado": "Adaptado às limitações físicas que indicaste.",
+      "bloqueadoTitulo": "Cria conta para o desbloquear",
+      "bloqueadoDescricao": "O plano completo — exercícios, séries e repetições — fica na tua conta. É gratuito e demora menos de um minuto.",
+      "bloqueadoCta": "Criar conta e ver o plano",
+      "aGerarTitulo": "A construir o teu plano",
+      "aGerarDescricao": "Estamos a montar a tua semana de treino. Demora poucos segundos.",
+      "subtituloSemObjetivo": "Construído a partir das tuas respostas."
+    },
+    "erros": {
+      "aGerar": "A construir…",
+      "no_quiz": "Não encontrámos as tuas respostas. Faz o questionário primeiro.",
+      "missing_consent": "Falta a autorização para usar o teu objetivo e as tuas limitações.",
+      "incomplete": "Faltam respostas no questionário. Completa-o e tenta outra vez.",
+      "rate_limited": "Demasiados pedidos seguidos. Espera um momento.",
+      "failed": "Algo correu mal. Tenta outra vez daqui a pouco.",
+      "unauthenticated": "Precisas de sessão iniciada para gerar uma versão nova."
+    },
+    "dayFocus": {
+      "full_body": "Corpo inteiro",
+      "upper": "Tronco",
+      "lower": "Pernas",
+      "push": "Empurrar",
+      "pull": "Puxar",
+      "core_conditioning": "Core e condição",
+      "active_recovery": "Recuperação ativa"
+    },
+    "recommendation": {
+      "progressive_overload": "Quando as últimas repetições deixarem de custar, aumenta: mais uma repetição, mais uma série, ou uma variação mais difícil.",
+      "form_over_reps": "Técnica antes de número. Cinco repetições bem feitas valem mais do que quinze à pressa.",
+      "warmup_always": "Cinco minutos de aquecimento antes de cada sessão. Nunca comeces a frio.",
+      "rest_between_sessions": "Com esta frequência, o descanso faz parte do treino. Se acordares destruído dois dias seguidos, tira um dia.",
+      "hydration": "Bebe água ao longo do dia, não só ao treinar. A desidratação aparece primeiro como falta de força.",
+      "protein_intake": "Para ganhar músculo, distribui proteína pelas refeições do dia. O treino é o estímulo; a comida é o material.",
+      "sleep": "É a dormir que o corpo se reconstrói. Sete a oito horas fazem mais diferença do que qualquer suplemento.",
+      "consult_professional": "Indicaste uma limitação física. Este plano evita os exercícios de risco, mas não substitui uma avaliação médica ou de fisioterapia.",
+      "limitation_adapted": "Os exercícios contraindicados pelas limitações que indicaste foram retirados deste plano — não estão escondidos, foram removidos.",
+      "start_conservative": "Nas duas primeiras semanas fica uma repetição abaixo do falhanço. Constrói o hábito antes de construir o esforço.",
+      "track_sessions": "Aponta o que fizeste em cada sessão. O que não se mede, não se melhora."
+    },
+    "habit": {
+      "same_time_daily": "Treina sempre à mesma hora. A decisão deixa de existir quando vira rotina.",
+      "prepare_night_before": "Deixa a roupa pronta na noite anterior. Menos um obstáculo entre ti e o treino.",
+      "two_minute_rule": "Nos dias maus, compromete-te só com dois minutos. Quase sempre acabas por fazer a sessão inteira.",
+      "never_miss_twice": "Falhar um dia acontece. Falhar dois seguidos é como se perde o hábito.",
+      "weekly_review": "Uma vez por semana, revê o que correu bem e o que doeu. Ajusta antes de a lesão aparecer.",
+      "visible_streak": "Marca cada treino feito num sítio que vejas todos os dias. A corrente puxa por ti."
+    },
+    "nextStep": {
+      "first_session": "Faz o Dia 1 nas próximas 48 horas. Não planeies mais — começa.",
+      "schedule_week": "Marca os dias de treino no calendário, agora. Com esta frequência, o que não está marcado não acontece.",
+      "read_form_notes": "Lê as notas de execução de cada exercício antes do primeiro treino. Com uma limitação, a técnica não é detalhe."
+    },
+    "exercise": {
+      "incline_pushup": {
+        "name": "Flexão inclinada",
+        "cue": "Mãos numa superfície elevada. Corpo em linha reta dos calcanhares à cabeça."
+      },
+      "knee_pushup": {
+        "name": "Flexão de joelhos",
+        "cue": "Joelhos no chão, ancas alinhadas com os ombros. Desce o peito, não a cabeça."
+      },
+      "pushup": {
+        "name": "Flexão",
+        "cue": "Cotovelos a cerca de 45° do corpo. Desce até o peito quase tocar o chão."
+      },
+      "diamond_pushup": {
+        "name": "Flexão diamante",
+        "cue": "Polegares e indicadores a formar um triângulo. Cotovelos junto ao corpo."
+      },
+      "pike_pushup": {
+        "name": "Flexão pique",
+        "cue": "Ancas para cima em V invertido. Desce a cabeça entre as mãos."
+      },
+      "bench_dip": {
+        "name": "Fundos no banco",
+        "cue": "Mãos na borda atrás de ti. Desce até os cotovelos a 90°, sem encolher os ombros."
+      },
+      "parallel_bar_dip": {
+        "name": "Fundos em barras",
+        "cue": "Peito ligeiramente à frente. Desce controlado, sobe sem trancar os cotovelos."
+      },
+      "scapular_retraction": {
+        "name": "Retração escapular",
+        "cue": "Junta as omoplatas sem dobrar os cotovelos. Segura um segundo."
+      },
+      "towel_row": {
+        "name": "Remada com toalha",
+        "cue": "Toalha à volta de uma porta fechada. Puxa o peito na direção das mãos."
+      },
+      "band_row": {
+        "name": "Remada com elástico",
+        "cue": "Cotovelos junto ao corpo. Puxa até as mãos chegarem às costelas."
+      },
+      "australian_row": {
+        "name": "Remada australiana",
+        "cue": "Barra à altura da cintura, corpo em prancha. Puxa o peito à barra."
+      },
+      "inverted_row": {
+        "name": "Remada invertida",
+        "cue": "Corpo direito por baixo da barra ou mesa. Quanto mais horizontal, mais difícil."
+      },
+      "pullup": {
+        "name": "Elevação pronada",
+        "cue": "Palmas para a frente. Sobe até o queixo passar a barra, desce controlado."
+      },
+      "chinup": {
+        "name": "Elevação supinada",
+        "cue": "Palmas viradas para ti. Trabalha mais o bíceps do que a pronada."
+      },
+      "glute_bridge": {
+        "name": "Ponte de glúteos",
+        "cue": "Empurra pelos calcanhares. Aperta os glúteos no topo, sem arquear as costas."
+      },
+      "box_squat": {
+        "name": "Agachamento ao banco",
+        "cue": "Senta-te devagar num banco e levanta-te. Controla sempre a descida."
+      },
+      "wall_sit": {
+        "name": "Cadeira na parede",
+        "cue": "Costas na parede, joelhos a 90°. Respira, nunca prendas o ar."
+      },
+      "calf_raise": {
+        "name": "Elevação de gémeos",
+        "cue": "Sobe o mais alto que conseguires. Desce devagar."
+      },
+      "bodyweight_squat": {
+        "name": "Agachamento livre",
+        "cue": "Pés à largura dos ombros. Desce até onde controlas, joelhos alinhados com os pés."
+      },
+      "reverse_lunge": {
+        "name": "Afundo para trás",
+        "cue": "Dá o passo atrás, não à frente — protege mais o joelho."
+      },
+      "step_up": {
+        "name": "Subida ao degrau",
+        "cue": "Empurra pelo calcanhar da perna de cima. Não te impulsiones com a de baixo."
+      },
+      "single_leg_deadlift": {
+        "name": "Peso morto unilateral",
+        "cue": "Anca para trás, costas direitas. A perna livre estende atrás como contrapeso."
+      },
+      "good_morning": {
+        "name": "Bom dia",
+        "cue": "Mãos na nuca, joelhos ligeiramente fletidos. Dobra pela anca, costas sempre direitas."
+      },
+      "split_squat": {
+        "name": "Agachamento búlgaro",
+        "cue": "Pé de trás elevado. Desce a direito, sem forçar o joelho da frente."
+      },
+      "dead_bug": {
+        "name": "Dead bug",
+        "cue": "Costas coladas ao chão. Estende braço e perna opostos devagar."
+      },
+      "bird_dog": {
+        "name": "Bird dog",
+        "cue": "De quatro apoios. Estende braço e perna opostos sem rodar a anca."
+      },
+      "plank": {
+        "name": "Prancha",
+        "cue": "Cotovelos sob os ombros. Aperta glúteos e abdominais, não deixes a anca cair."
+      },
+      "side_plank": {
+        "name": "Prancha lateral",
+        "cue": "Cotovelo sob o ombro. Anca alta, corpo em linha."
+      },
+      "mountain_climber": {
+        "name": "Escalador",
+        "cue": "Posição de prancha. Traz os joelhos ao peito em ritmo constante."
+      },
+      "hollow_hold": {
+        "name": "Hollow hold",
+        "cue": "Lombar colada ao chão. Braços e pernas estendidos, ligeiramente levantados."
+      },
+      "leg_raise": {
+        "name": "Elevação de pernas",
+        "cue": "Costas coladas ao chão. Desce as pernas só até onde a lombar não levanta."
+      },
+      "march_in_place": {
+        "name": "Marcha no lugar",
+        "cue": "Joelhos à altura da anca, braços a acompanhar. Ritmo constante."
+      },
+      "shadow_box": {
+        "name": "Shadow boxing",
+        "cue": "Murros ao ar em guarda alta. Roda o tronco, não só os braços."
+      },
+      "jumping_jack": {
+        "name": "Polichinelo",
+        "cue": "Aterra com os joelhos ligeiramente fletidos, nunca trancados."
+      },
+      "high_knees": {
+        "name": "Joelhos altos",
+        "cue": "Corrida no lugar levando os joelhos acima da anca."
+      },
+      "ruck_march": {
+        "name": "Marcha com carga",
+        "cue": "Mochila com peso moderado, passo firme. Começa leve e aumenta ao longo das semanas."
+      },
+      "burpee": {
+        "name": "Burpee",
+        "cue": "Desce à prancha, sobe e salta. Aterragem sempre suave."
+      },
+      "bear_crawl": {
+        "name": "Marcha do urso",
+        "cue": "Joelhos a poucos centímetros do chão. Move braço e perna opostos."
+      },
+      "cat_cow": {
+        "name": "Gato-camelo",
+        "cue": "Alterna entre arquear e arredondar as costas, ao ritmo da respiração."
+      },
+      "hip_flexor_stretch": {
+        "name": "Alongamento do psoas",
+        "cue": "Um joelho no chão, anca à frente. Sentes na frente da coxa de trás."
+      },
+      "thoracic_rotation": {
+        "name": "Rotação torácica",
+        "cue": "De lado, roda o braço de cima abrindo o peito. Segue a mão com os olhos."
+      },
+      "hamstring_stretch": {
+        "name": "Alongamento isquiotibiais",
+        "cue": "Perna estendida, dobra pela anca com as costas direitas."
+      }
+    }
   }
 }

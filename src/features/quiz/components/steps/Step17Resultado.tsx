@@ -7,6 +7,7 @@ import { useQuizStore } from '@/features/quiz/store/useQuizStore'
 import { ScoreGauge } from '../shared/ScoreGauge'
 import { trackEvent } from '@/features/quiz/lib/analytics'
 import { FREQUENCY_MIN, FREQUENCY_MAX } from '@/features/quiz/lib/constants'
+import { QuizPlanTeaser } from '@/features/plan/components/QuizPlanTeaser'
 import type { CommitmentId } from '@/features/quiz/lib/types'
 
 const COMMITMENT_SCORE: Record<CommitmentId, number> = {
@@ -253,6 +254,14 @@ export function Step17Resultado() {
             ))}
           </div>
         </div>
+      </motion.div>
+
+      {/* ── Plano real, ainda bloqueado ──
+          Gerado no servidor durante o passo 16. Mostra as contagens reais
+          (dias, exercícios, minutos) mas nunca um único exercício — o
+          conteúdo só é enviado ao browser depois de existir conta. */}
+      <motion.div {...anim(0.45)}>
+        <QuizPlanTeaser />
       </motion.div>
 
       {/* ── Transição para paywall ── */}

@@ -5,6 +5,8 @@ import { logout } from "@/features/auth/lib/actions";
 import { isOAuthOnlyUser } from "@/features/auth/lib/oauth";
 import { getOwnWheelSpin } from "@/features/wheel/lib/queries";
 import { getOwnQuizResponse } from "@/features/quiz/lib/queries";
+import { getOwnPlan } from "@/features/plan/lib/queries";
+import { PlanCard } from "@/features/plan/components/PlanCard";
 import { AccountCard } from "@/features/conta/components/AccountCard";
 import { AccountHeader } from "@/features/conta/components/AccountHeader";
 import { ProfileCard } from "@/features/conta/components/ProfileCard";
@@ -39,7 +41,7 @@ export default async function ContaPage({
 
   const userId = data.claims.sub as string;
 
-  const [{ data: profile }, { data: userData }, spin, quizResponse] = await Promise.all([
+  const [{ data: profile }, { data: userData }, spin, quizResponse, plan] = await Promise.all([
     supabase
       .from("profiles")
       .select("full_name, email, marketing_consent, discount_offer_sent_at")
@@ -48,6 +50,7 @@ export default async function ContaPage({
     supabase.auth.getUser(),
     getOwnWheelSpin(userId),
     getOwnQuizResponse(userId),
+    getOwnPlan(userId),
   ]);
 
   const nome = profile?.full_name ?? null;
@@ -65,6 +68,15 @@ export default async function ContaPage({
           <div className="flex flex-col gap-6">
             <AccountCard delay={0.05}>
               <ProfileCard nome={nome} email={email} isOAuth={isOAuth} />
+            </AccountCard>
+            {/* O plano é o item de maior valor da página — fica no topo da
+                coluna, logo a seguir ao perfil, e nunca em último. */}
+            <AccountCard delay={0.15}>
+              <PlanCard
+                plan={plan}
+                hasQuiz={quizResponse !== null}
+                hasConsent={quizResponse?.hasSpecialConsent ?? false}
+              />
             </AccountCard>
             <AccountCard delay={0.2}>
               <ProgressCard />
