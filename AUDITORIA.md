@@ -8,27 +8,86 @@
 
 ---
 
+## Estado Verificado — 2026-07-26 (autoritativo)
+
+**Esta é a secção de referência. As secções datadas abaixo são registo
+histórico e não foram apagadas.**
+
+Todos os estados deste documento passaram a usar o vocabulário do `BF-EOS.md`:
+
+| Estado | Significado |
+|---|---|
+| `WRITTEN` | o código/SQL existe no repositório, nunca foi executado |
+| `APPLIED` | executado contra o ambiente real |
+| `VERIFIED` | observado a funcionar ponta a ponta |
+| `NOT VERIFIED` | nunca observado — pode estar partido sem ninguém saber |
+| `BLOCKED(on X)` | não avança; X é uma ação de dono, com nome |
+
+O antigo marcador "Resolvido" foi removido do documento inteiro (14 ocorrências).
+Era ambíguo e foi a causa direta do modo de falha que este projeto teve: código
+dado como resolvido enquanto a migração de que dependia nunca tinha corrido.
+
+### Base de dados
+
+| Item | Estado | Evidência |
+|---|---|---|
+| Migração `0007_reconciliation.sql` | **APPLIED** (2026-07-26) | Confirmado pelo dono no SQL Editor do Supabase |
+| As 7 tabelas em `public` | **VERIFIED** (2026-07-26) | `profiles`, `quiz_responses`, `site_settings`, `subscriptions`, `wheel_spins`, `email_log`, `admin_audit_log` confirmadas no Table Editor |
+| Migrações `0002`, `0004`, `0005`, `0006` | **WRITTEN** — nunca executadas | Substituídas funcionalmente pela `0007`; ficam no repositório porque ficheiros de migração são imutáveis |
+| Contas `super_admin` | **VERIFIED** (2026-07-26) | `rafaelferreira2811@gmail.com` e `jesusmatheus120@gmail.com` confirmados no Table Editor |
+
+### Funcionalidades
+
+| Item | Estado | Evidência |
+|---|---|---|
+| Roleta de desconto | **VERIFIED** (2026-07-26) | Testada ponta a ponta pelo dono |
+| Fluxo do questionário (anónimo → conta) | **NOT VERIFIED** | Código escrito, dependência de BD resolvida, nunca percorrido |
+| Painel de admin + log de auditoria | **NOT VERIFIED** | Idem |
+| Crons de email (`weekly-email`, `abandoned-funnel`) | **NOT VERIFIED** | Escrevem em `email_log` (já existe), mas sem chave Resend não há envio real |
+| Google OAuth | **NOT VERIFIED** | Configurado tarde; confirmar antes de assumir |
+
+### Gates de qualidade (2026-07-26)
+
+| Gate | Resultado |
+|---|---|
+| `npm run build` | **PASS** |
+| `npx tsc --noEmit` | **PASS** |
+| `npm run lint` | **FAIL** — 13 erros, todos pré-existentes, delta 0. Correção adiada por decisão do dono até existir suite de testes |
+| Paridade de traduções pt/en/es | **PASS** — 1177 chaves em cada |
+
+### Notas de navegação
+
+- **Caminhos:** todos os caminhos deste documento foram atualizados para a
+  estrutura `src/features/` introduzida no commit `ec7c216`. Os comandos `grep`
+  citados como evidência histórica foram corridos contra a estrutura antiga —
+  o resultado mantém-se válido, só a localização dos ficheiros mudou.
+- **Graphify:** grafo reconstruído a 2026-07-26 (1036 nós, 2373 arestas,
+  62 comunidades). **Não cobre** os ficheiros `.sql` das migrações nem os
+  `messages/*.json` — para esses, usar sempre grep.
+
+---
+
 ## Verificação de Estado — 2026-07-24
 
 **Método:** re-verificação de cada finding contra o código atual (grep + leitura direta dos ficheiros/linhas citados originalmente, mais `git log` para findings onde houve commits desde 18/07). Nenhum finding antigo foi apagado — só o estado foi atualizado. Esta verificação não modificou código; as correções mecânicas aplicadas a seguir (ver secção "Correções Aplicadas — 2026-07-24" no final do documento) são tratadas à parte.
 
 | Finding | Estado Atual | Evidência | Ação |
 |---|---|---|---|
-| D-1 Zero integração de IA | Continua por resolver | `grep -rn "anthropic\|ANTHROPIC_API_KEY" src/` → 0 resultados; `buildAIPayload` (`lib/quiz/buildPayload.ts:3`) nunca chamada | Nenhuma mudança |
-| D-2 Respostas/email do quiz nunca guardados no servidor | Continua por resolver | 0 chamadas a `supabase`/`fetch` em `src/store/useQuizStore.ts`, `src/components/quiz/`, `src/lib/quiz/` | Nenhuma mudança |
+| D-1 Zero integração de IA | Continua por resolver | `grep -rn "anthropic\|ANTHROPIC_API_KEY" src/` → 0 resultados; `buildAIPayload` (`src/features/quiz/lib/buildPayload.ts:3`) nunca chamada | Nenhuma mudança |
+| D-2 Respostas/email do quiz nunca guardados no servidor | Continua por resolver | 0 chamadas a `supabase`/`fetch` em `src/features/quiz/store/useQuizStore.ts`, `src/features/quiz/components/`, `src/features/quiz/lib/` | Nenhuma mudança |
 | D-3 Quiz desligado da criação de conta | Continua por resolver | 0 refs a `useQuizStore`/`quiz` em `RegistoForm.tsx`/`auth/actions.ts` | Nenhuma mudança |
-| D-4 Sliders inacessíveis por teclado | Continua por resolver | 0 ocorrências de `tabIndex`/`onKeyDown`/`role="slider"`/`aria-valuenow` em `src/components/quiz/shared/` | Nenhuma mudança |
+| D-4 Sliders inacessíveis por teclado | Continua por resolver | 0 ocorrências de `tabIndex`/`onKeyDown`/`role="slider"`/`aria-valuenow` em `src/features/quiz/components/shared/` | Nenhuma mudança |
 | D-5 Testemunhos fabricados | Continua por resolver | `TestimonialsCarousel.tsx:6` mantém "Perdi 12kg em 4 meses..." / "João M." sem rótulo de exemplo | Nenhuma mudança |
-| D-6 Toggles de admin sem efeito real | Continua por resolver | `proxy.ts` não lê `maintenance_mode`/`quiz_active`/`plans_page_public`; `site_settings` só referenciado em `lib/admin/*` | Nenhuma mudança |
+| D-6 Toggles de admin sem efeito real | Continua por resolver | `proxy.ts` não lê `maintenance_mode`/`quiz_active`/`plans_page_public`; `site_settings` só referenciado em `src/features/admin/lib/*` | Nenhuma mudança |
 | D-7 Schema não versionado | Continua por resolver | Só 4 migrações (`0001`–`0004`); `profiles` (base), `quiz_responses`, `subscriptions`, `site_settings` sem `CREATE TABLE` | Nenhuma mudança |
-| D-8 `removeUser` depende de policy RLS não confirmada | Continua por resolver (deteção de erro já corrigida antes da auditoria original) | `lib/admin/actions.ts:64-91` idêntico; nenhuma migração cria `profiles_delete_admin` | Código de deteção de 0-linhas é pré-existente à auditoria; policy em si continua por confirmar/criar |
+| D-8 `removeUser` depende de policy RLS não confirmada | Continua por resolver (deteção de erro já corrigida antes da auditoria original) | `src/features/admin/lib/actions.ts:64-91` idêntico; nenhuma migração cria `profiles_delete_admin` | Código de deteção de 0-linhas é pré-existente à auditoria; policy em si continua por confirmar/criar |
 | D-9 Zero integração Stripe | Continua por resolver | `package.json` sem `stripe`; `Step18Paywall.tsx` `handleCheckout` só mostra toast | Nenhuma mudança |
-| E-1 `queries.ts` do admin sem guarda de role | Continua por resolver | Nenhuma das 6 funções em `lib/admin/queries.ts` chama `requireAdmin()` | Nenhuma mudança |
+| E-1 `queries.ts` do admin sem guarda de role | Continua por resolver | Nenhuma das 6 funções em `src/features/admin/lib/queries.ts` chama `requireAdmin()` | Nenhuma mudança |
 | E-2 `promoteUser` sucesso falso | Continua por resolver | `actions.ts:152-171` sem `.select()`/verificação de linhas | Nenhuma mudança |
 | E-3 Mudança de role sem confirmação | Continua por resolver | `PermissionsSection.tsx:158` `<select onChange>` dispara direto, sem `ConfirmDialog` | Nenhuma mudança |
 | E-4 `getUsers`/`getSubscriptions` limitados a 200 | Continua por resolver | `.limit(200)` em `queries.ts:101,155`, sem paginação/aviso | Nenhuma mudança |
 | E-5 Contador de urgência falso | Continua por resolver | `UrgencyBanner.tsx` reinicia para `START_SECONDS` sempre que chega a 0 | Nenhuma mudança |
-| E-6 Páginas legais placeholder | **Resolvido** | Commit `9d5b912` ("Legal Center — Termos, Privacidade e Cookies PT/EN/ES") substituiu os placeholders por conteúdo real, 950 chaves com paridade pt/en/es confirmada | Dados concretos do negócio (NIF/morada) continuam `[A PREENCHER]` em `lib/legal/business.ts`, por decisão deliberada registada no commit — não é um esquecimento |
+| E-6 Páginas legais placeholder | **WRITTEN — NOT VERIFIED** | Commit `9d5b912` ("Legal Center — Termos, Privacidade e Cookies PT/EN/ES") substituiu os placeholders por conteúdo real, 950 chaves com paridade pt/en/es confirmada | Dados concretos do negócio (NIF/morada) continuam `[A PREENCHER]` em `src/features/legal/lib/business.ts`, por decisão deliberada registada no commit — não é um esquecimento |
 | E-7 Links sem destino no "Método" | Continua por resolver | `page.tsx:600` ainda `href="#"` nos 4 cartões-pilar | Avaliado para correção mecânica nesta sessão; não há secções-âncora reais por pilar para ligar — requer decisão de conteúdo (ver "Não Corrigido" no relatório final) |
 | E-8 `LanguageSwitcher` duplicado em `MobileNav` | Continua por resolver | `MobileNav.tsx` mantém `FlagPT/FlagUK/FlagES` e `switchLocale` próprios | Nenhuma mudança |
 | F-1 Classe Tailwind dinâmica no skeleton | Continua por resolver | `SkeletonCard.tsx:24` mantém `` `w-${w}` `` interpolado | Nenhuma mudança |
@@ -37,7 +96,7 @@
 | F-4 Locale `pt` fixo nos redirects do admin | Continua por resolver | `admin/page.tsx:19` `redirect('/pt/login')`; `AccessDenied.tsx:33` `href="/pt/conta"` | Nenhuma mudança |
 | F-5 `BigOptionCard` sem `aria-pressed` | Continua por resolver | 0 ocorrências de `aria-pressed`/`aria-checked`/`role=` | Nenhuma mudança |
 | F-6 Sem gestão de foco entre passos do quiz | Continua por resolver | 0 ocorrências de `.focus()`/`tabIndex` em `QuizShell.tsx`/`SlideWrapper.tsx` | Nenhuma mudança |
-| F-7 `trackEvent` é stub | Continua por resolver | `lib/quiz/analytics.ts:12-16` só `console.debug` | Nenhuma mudança |
+| F-7 `trackEvent` é stub | Continua por resolver | `src/features/quiz/lib/analytics.ts:12-16` só `console.debug` | Nenhuma mudança |
 | F-8 Checkout Step18 é só toast | Continua por resolver | Mesma evidência de D-9 | Depende de D-9 |
 | F-9 Unsubscribe muda dados num GET | Continua por resolver | `unsubscribe/page.tsx:26-32` mutação direta no render da página | Nenhuma mudança |
 | F-10 Animações sem `prefers-reduced-motion` | Continua por resolver | 0 ocorrências em `globals.css` | Nenhuma mudança |
@@ -81,7 +140,7 @@ Nada disto bloqueia o desenvolvimento continuar, mas a ordem de prioridades deve
 
 **Routing:** `proxy.ts` (não `middleware.ts`, conforme a convenção do projeto) faz três coisas: (1) na raiz `/`, decide entre a página de escolha de idioma e um redirect por cookie; (2) para `/admin`, salta o `intlMiddleware` e só refresca a sessão; (3) para todas as rotas com locale, aplica `next-intl` e protege `/conta` (exige sessão) e `/login`+`/registo` (exige ausência de sessão).
 
-**Autenticação:** Supabase Auth com `getClaims()` (validação local do JWT) no servidor — nunca `getSession()`, conforme o comentário no próprio código. Suporta email/password, Google/Apple OAuth, verificação por código OTP de 6 dígitos, e recuperação de password. Mapeamento de erros do Supabase para chaves de tradução centralizado em `lib/auth/errors.ts` — nunca mostra `error.message` cru.
+**Autenticação:** Supabase Auth com `getClaims()` (validação local do JWT) no servidor — nunca `getSession()`, conforme o comentário no próprio código. Suporta email/password, Google/Apple OAuth, verificação por código OTP de 6 dígitos, e recuperação de password. Mapeamento de erros do Supabase para chaves de tradução centralizado em `src/features/auth/lib/errors.ts` — nunca mostra `error.message` cru.
 
 **Camada de dados:** três clientes Supabase distintos e bem separados — `client.ts` (browser), `server.ts` (Server Components/Actions, com cookies), `admin.ts` (service role, ignora RLS, só para crons/rotas sem sessão). Fronteira client/server está limpa: nenhum componente `"use client"` importa segredos de servidor.
 
@@ -97,21 +156,21 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 | Conceito | Onde vive |
 |---|---|
-| **auth** | `lib/auth/{actions,actionState,errors,password,useCooldown}.ts`, `components/auth/*`, `app/[locale]/{login,registo,recuperar-password,redefinir-password,verificar-email}/*`, `app/auth/callback/route.ts`, `proxy.ts` |
-| **account** | `app/[locale]/conta/page.tsx`, `components/conta/*`, `lib/account/actions.ts` |
-| **admin** | `app/admin/*`, `components/admin/*`, `lib/admin/{actions,queries,types}.ts` |
+| **auth** | `src/features/auth/lib/{actions,actionState,errors,password,useCooldown}.ts`, `src/features/auth/components/*`, `app/[locale]/{login,registo,recuperar-password,redefinir-password,verificar-email}/*`, `app/auth/callback/route.ts`, `proxy.ts` |
+| **account** | `app/[locale]/conta/page.tsx`, `src/features/conta/components/*`, `src/features/conta/lib/actions.ts` |
+| **admin** | `app/admin/*`, `src/features/admin/components/*`, `src/features/admin/lib/{actions,queries,types}.ts` |
 | **profile** | tabela `profiles` (não versionada), lida/escrita em `auth/actions.ts`, `account/actions.ts`, `admin/*`, `wheel/spin/route.ts`, `Navbar.tsx`, todos os crons |
-| **wheel / spin / roulette** | `components/wheel/*`, `lib/wheel/{config,pickOutcome,code,rateLimit,queries}.ts`, `app/api/wheel/spin/route.ts`, migração `0004_wheel_spins.sql` |
+| **wheel / spin / roulette** | `src/features/wheel/components/*`, `src/features/wheel/lib/{config,pickOutcome,code,rateLimit,queries}.ts`, `app/api/wheel/spin/route.ts`, migração `0004_wheel_spins.sql` |
 | **discount / coupon / voucher** | `wheel_spins.code`, `discountOffer.ts` (`ABANDONED_FUNNEL_PROMO_CODE` fixo — `[CONFIRMAR quando Stripe existir]`), `profiles.discount_offer_sent_at` |
-| **gdpr / marketing / consent** | migração `0001_marketing_consent.sql`, `components/conta/ConsentimentoToggle.tsx`, `lib/account/actions.ts`, `app/[locale]/unsubscribe/page.tsx`, `lib/email/unsubscribeToken.ts` |
+| **gdpr / marketing / consent** | migração `0001_marketing_consent.sql`, `src/features/conta/components/ConsentimentoToggle.tsx`, `src/features/conta/lib/actions.ts`, `app/[locale]/unsubscribe/page.tsx`, `src/lib/email/unsubscribeToken.ts` |
 | **stripe** | **não instalado.** Só comentários `[CONFIRMAR quando Stripe existir]` em 3 ficheiros e `profiles.has_active_subscription` (booleano manual) |
-| **resend** | `lib/email/client.ts` (wrapper único `sendEmail()`), `lib/email/templates/*`, `api/cron/*` |
-| **google / oauth** | `lib/auth/actions.ts` (`iniciarOAuth`), `lib/auth/oauth.ts` (`isOAuthOnlyUser`), `components/auth/SocialAuthButtons.tsx` |
-| **otp** | `verificarCodigoEmail`/`verificarCodigoRecuperacao` em `auth/actions.ts`, `components/auth/OtpCodeInput.tsx` |
+| **resend** | `src/lib/email/client.ts` (wrapper único `sendEmail()`), `src/lib/email/templates/*`, `api/cron/*` |
+| **google / oauth** | `src/features/auth/lib/actions.ts` (`iniciarOAuth`), `src/features/auth/lib/oauth.ts` (`isOAuthOnlyUser`), `src/features/auth/components/SocialAuthButtons.tsx` |
+| **otp** | `verificarCodigoEmail`/`verificarCodigoRecuperacao` em `auth/actions.ts`, `src/features/auth/components/OtpCodeInput.tsx` |
 | **server action** | `"use server"` em `lib/{auth,account,admin}/actions.ts` |
-| **supabase** | `lib/supabase/{client,server,admin,proxy}.ts`; migrações em `supabase/migrations/0001`–`0004` |
+| **supabase** | `src/lib/supabase/{client,server,admin,proxy}.ts`; migrações em `supabase/migrations/0001`–`0004` |
 
-**Descoberta relevante ao mapa:** `buildAIPayload()` (em `lib/quiz/buildPayload.ts`) e a tabela `quiz_responses` (usada pelo cron do funil abandonado) são os dois únicos pontos onde "IA" e "questionário completo" deviam encontrar-se — e não encontram. Não há nenhuma rota `/api/plan` ou equivalente.
+**Descoberta relevante ao mapa:** `buildAIPayload()` (em `src/features/quiz/lib/buildPayload.ts`) e a tabela `quiz_responses` (usada pelo cron do funil abandonado) são os dois únicos pontos onde "IA" e "questionário completo" deviam encontrar-se — e não encontram. Não há nenhuma rota `/api/plan` ou equivalente.
 
 ---
 
@@ -119,7 +178,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### D-1. Zero integração de IA — o produto central não existe
 **Severity:** Critical · **Priority:** P0 · **Category:** Architecture
-**File:** `src/lib/quiz/buildPayload.ts` (função `buildAIPayload`, nunca chamada); `src/components/quiz/steps/Step16Analise.tsx:1-117`; `src/components/quiz/steps/Step17Resultado.tsx:1-291`
+**File:** `src/features/quiz/lib/buildPayload.ts` (função `buildAIPayload`, nunca chamada); `src/features/quiz/components/steps/Step16Analise.tsx:1-117`; `src/features/quiz/components/steps/Step17Resultado.tsx:1-291`
 **Description:** `buildAIPayload()` monta os dados do questionário num formato pronto para um LLM, mas grep completo ao repositório por `buildAIPayload`, `anthropic`, `ANTHROPIC_API_KEY` só encontra a própria definição da função — nunca é invocada. Step16 ("A preparar…") é um temporizador fixo de 5200ms com uma lista de mensagens (`ITEM_DELAYS`), sem nenhuma chamada de rede. Step17 ("resultado") calcula um "score de prontidão" com uma fórmula aritmética local (`commitmentScore*0.5 + frequencyScore*0.5`) e preenche texto a partir de chaves de tradução por resposta — não é gerado por IA.
 **Impact:** A funcionalidade central do produto, tal como definida no `CLAUDE.md` ("IA que gera planos de treino personalizados"), não existe. Todo o funil de vendas promete algo que o produto ainda não entrega.
 **Recommended solution:** Construir a rota `/api/plan` (ou similar) que chama a API da Anthropic com `AIPayload`, e ligar o resultado real a Step16/Step17 antes de expor a qualquer utilizador real.
@@ -127,15 +186,15 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### D-2. Respostas do questionário e email nunca são guardados no servidor
 **Severity:** Critical · **Priority:** P0 · **Category:** Bug / Architecture
-**File:** `src/store/useQuizStore.ts` (todo o ficheiro); `src/components/quiz/steps/Step15Email.tsx:22-40`
-**Description:** `useQuizStore` persiste só em `localStorage` (confirmado — nenhuma chamada a `supabase`/`fetch` em todo `src/store/`, `src/components/quiz/`, `src/lib/quiz/`). Step15 captura o email do lead e chama `trackEvent('email_submitted', ...)`, que é `console.debug` (ver D-15) — não há inserção na base de dados.
+**File:** `src/features/quiz/store/useQuizStore.ts` (todo o ficheiro); `src/features/quiz/components/steps/Step15Email.tsx:22-40`
+**Description:** `useQuizStore` persiste só em `localStorage` (confirmado — nenhuma chamada a `supabase`/`fetch` em todo `store/`, `src/features/quiz/components/`, `src/features/quiz/lib/`). Step15 captura o email do lead e chama `trackEvent('email_submitted', ...)`, que é `console.debug` (ver D-15) — não há inserção na base de dados.
 **Impact:** Qualquer visitante que complete o questionário (mesmo até ao paywall) mas não crie conta é um **lead completamente perdido** — sem email, sem respostas, sem histórico. Isto também significa que o cron do funil abandonado (que só atua sobre `profiles` com conta) nunca alcança estes visitantes.
 **Recommended solution:** Persistir as respostas + email assim que o Step15 é submetido, numa tabela nova (ex: `quiz_leads`), independente de haver conta.
 **Estimated effort:** M
 
 ### D-3. Respostas do questionário desligadas da criação de conta
 **Severity:** Critical · **Priority:** P0 · **Category:** Architecture
-**File:** `src/app/[locale]/registo/RegistoForm.tsx` (todo o ficheiro); `src/lib/auth/actions.ts` (`registar()`)
+**File:** `src/app/[locale]/registo/RegistoForm.tsx` (todo o ficheiro); `src/features/auth/lib/actions.ts` (`registar()`)
 **Description:** `RegistoForm` nunca lê `useQuizStore`; `registar()` nunca recebe nem grava nenhuma resposta do questionário. Não há campo oculto, nem parâmetro de server action, nada a ligar a sessão do questionário à conta criada.
 **Impact:** Um utilizador que faz o questionário completo, vê um "resultado personalizado", e depois regista-se, fica com uma conta **sem plano e sem respostas guardadas** — o funil promete algo que a camada de conta nunca entrega.
 **Recommended solution:** No checkout do Step18 (ou na criação de conta), submeter o payload completo das respostas ligado ao `user.id` recém-criado.
@@ -143,7 +202,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### D-4. Sliders do questionário são 100% inacessíveis por teclado/leitor de ecrã
 **Severity:** Critical · **Priority:** P0 · **Category:** Accessibility
-**File:** `src/components/quiz/shared/ContinuousSlider.tsx:70-87` (e por extensão `DiscreteSlider.tsx`, `ScaleSelector.tsx` — mesmo padrão)
+**File:** `src/features/quiz/components/shared/ContinuousSlider.tsx:70-87` (e por extensão `DiscreteSlider.tsx`, `ScaleSelector.tsx` — mesmo padrão)
 **Description:** A track do slider é uma `<div>` simples controlada só por `onPointerDown`/`onPointerMove`. Sem `tabIndex`, `onKeyDown`, `role="slider"`, ou `aria-valuenow/min/max/label`. Grep a todos os 13 componentes partilhados do questionário por `tabIndex|onKeyDown|role="slider"|aria-valuenow` devolve **zero ocorrências**.
 **Impact:** Um utilizador que só usa teclado ou leitor de ecrã não consegue definir peso/altura/frequência/duração — fica bloqueado a meio do questionário. Falha total de WCAG 2.1 SC 2.1.1 (Keyboard) e 4.1.2 (Name, Role, Value).
 **Recommended solution:** Reconstruir como `<input type="range">` nativo estilizado para bater certo com o design, ou adicionar o padrão ARIA completo de slider com handlers de teclado (setas, Home/End, PageUp/Down).
@@ -151,7 +210,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### D-5. Testemunhos de clientes fabricados apresentados como reais
 **Severity:** Critical · **Priority:** P0 · **Category:** Business/Legal risk
-**File:** `src/components/landing/TestimonialsCarousel.tsx:5-27`; `src/components/landing/PlanosPage.tsx` (chaves `t1`/`t2`/`t3`); `messages/*.json`
+**File:** `components/landing/TestimonialsCarousel.tsx:5-27`; `components/landing/PlanosPage.tsx` (chaves `t1`/`t2`/`t3`); `messages/*.json`
 **Description:** Segundo o `CLAUDE.md`, o projeto está em "arranque". `TestimonialsCarousel` e a página de planos atribuem resultados específicos em primeira pessoa ("Perdi 12kg em 4 meses…") a pessoas nomeadas ("João M.") com 5 estrelas, sem qualquer aviso de "exemplo ilustrativo".
 **Impact:** Se não correspondem a clientes reais, isto cai nas práticas comerciais desleais listadas na Diretiva de Práticas Comerciais Desleais da UE (testemunhos falsos são uma prática "sempre proibida" — não depende de intenção). Risco legal real assim que o site tiver tráfego público, não só uma questão de UX.
 **Recommended solution:** Substituir por testemunhos reais assim que existirem, ou rotular claramente como exemplo/ilustrativo até lá.
@@ -159,15 +218,15 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### D-6. Toggles do admin ("modo de manutenção", "questionário ativo", etc.) não têm nenhum efeito real
 **Severity:** Critical · **Priority:** P0 · **Category:** Bug / Architecture
-**File:** `src/components/admin/sections/{DashboardSection,SettingsSection}.tsx`; `proxy.ts` (todo o ficheiro, para confirmar ausência)
-**Description:** `banner_active`, `quiz_active`, `plans_page_public`, `maintenance_mode`, `new_registrations` só são referenciados dentro de `lib/admin/*` e das duas secções de admin (confirmado por grep a `site_settings` em todo o `src/`). Ativar "Modo de manutenção" no painel atualiza a base de dados e mostra um toast de sucesso, mas não tem qualquer efeito — `proxy.ts` nunca verifica `maintenance_mode`, `/questionario` nunca verifica `quiz_active`, `/planos` nunca verifica `plans_page_public`.
+**File:** `src/features/admin/components/sections/{DashboardSection,SettingsSection}.tsx`; `proxy.ts` (todo o ficheiro, para confirmar ausência)
+**Description:** `banner_active`, `quiz_active`, `plans_page_public`, `maintenance_mode`, `new_registrations` só são referenciados dentro de `src/features/admin/lib/*` e das duas secções de admin (confirmado por grep a `site_settings` em todo o `src/`). Ativar "Modo de manutenção" no painel atualiza a base de dados e mostra um toast de sucesso, mas não tem qualquer efeito — `proxy.ts` nunca verifica `maintenance_mode`, `/questionario` nunca verifica `quiz_active`, `/planos` nunca verifica `plans_page_public`.
 **Impact:** O admin acredita que tem um "kill switch" de emergência e não tem. Numa situação real (precisar de ativar modo de manutenção às pressas) este controlo não faz nada.
 **Recommended solution:** Ligar estes valores ao `proxy.ts` (com uma camada de cache em memória/edge, para não consultar a base de dados em cada pedido), ou remover/relabelizar os toggles como "ainda não ligados" até serem implementados.
 **Estimated effort:** M (meio dia, incluindo a camada de cache necessária)
 
 ### D-7. Schema não versionado: `profiles` (base), `quiz_responses`, `subscriptions`, `site_settings`
 **Severity:** Critical · **Priority:** P0 · **Category:** Architecture / Technical Debt
-**File:** `supabase/migrations/` (ficheiros em falta); referenciado em `lib/admin/*`, `api/cron/abandoned-funnel/route.ts`
+**File:** `supabase/migrations/` (ficheiros em falta); referenciado em `src/features/admin/lib/*`, `api/cron/abandoned-funnel/route.ts`
 **Description:** Só existem 4 migrações no repositório (`0001` a `0004`), cobrindo apenas colunas adicionadas a `profiles` (consentimento, locale, funil) e as tabelas `wheel_spins`/`email_log`. A tabela `profiles` em si (incluindo colunas `role`, `status`, `avatar_url`, `email`, `full_name` e o trigger `handle_new_user` que a povoa no signup), e as tabelas `quiz_responses` e `subscriptions` e `site_settings`, foram criadas diretamente no painel do Supabase e não têm nenhum ficheiro de migração correspondente.
 **Impact:** Este repositório não pode, sozinho, recriar um segundo ambiente (staging, nova máquina de developer, ou recuperação de desastre). Não há como rever as políticas de RLS destas tabelas só pelo código.
 **Recommended solution:** Extrair o schema atual diretamente do Supabase (`supabase db dump` ou exportação manual do SQL Editor) e committar como uma migração de baseline `0000_baseline.sql`. **Não** reconstruir este SQL só por inferência do código (ver secção K) — arrisca omitir constraints/índices/triggers reais que já existem em produção.
@@ -175,7 +234,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### D-8. `removeUser` depende de uma política de RLS que o próprio código admite não estar confirmada
 **Severity:** Critical · **Priority:** P0 · **Category:** Security / Bug
-**File:** `src/lib/admin/actions.ts:64-91`
+**File:** `src/features/admin/lib/actions.ts:64-91`
 **Description:** O comentário no código diz literalmente que a remoção depende de uma política `profiles_delete_admin` cuja existência não está confirmada. A correção de uma sessão anterior já faz o código rebentar corretamente quando 0 linhas são apagadas (em vez de reportar sucesso falso), mas isto significa que a funcionalidade "Remover utilizador" pode estar **atualmente não-funcional em produção** se essa política nunca foi criada no Supabase.
 **Impact:** Admin tenta remover um utilizador e recebe um erro visível (comportamento correto agora), mas a funcionalidade continua bloqueada até a política ser confirmada/criada.
 **Recommended solution:** Confirmar/criar a política `profiles_delete_admin` (usando verificação de role via função security-definer, já que policies de RLS não podem chamar o admin client) na migração de baseline do D-7.
@@ -183,7 +242,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### D-9. Zero integração de pagamentos — Stripe não está instalado
 **Severity:** Critical · **Priority:** P0 · **Category:** Architecture
-**File:** `package.json` (sem `stripe` nas dependências); `src/components/quiz/steps/Step18Paywall.tsx:129-133,259-272`; `src/lib/admin/actions.ts` (`cancelSubscription`, ~L137-150)
+**File:** `package.json` (sem `stripe` nas dependências); `src/features/quiz/components/steps/Step18Paywall.tsx:129-133,259-272`; `src/features/admin/lib/actions.ts` (`cancelSubscription`, ~L137-150)
 **Description:** Não existe nenhum pacote Stripe instalado, nenhuma variável `STRIPE_SECRET_KEY` usada em código, nenhuma rota de checkout ou webhook. O botão de checkout no Step18 mostra um toast "pagamentos em breve" durante 3.5s. No admin, `cancelSubscription` só atualiza uma linha na base de dados — nunca chama a API da Stripe.
 **Impact:** Não existe nenhum caminho real de questionário → pagamento → subscrição ativa. `has_active_subscription` é hoje um booleano gerido manualmente, sem nenhuma fonte de verdade automática.
 **Recommended solution:** Instalar o SDK da Stripe, criar Checkout Session no Step18, webhook para atualizar `has_active_subscription`/`subscriptions`, e reescrever `cancelSubscription` para chamar a API da Stripe (o webhook deve ser a fonte de verdade, não a escrita direta na BD).
@@ -195,7 +254,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### E-1. `queries.ts` do admin nunca verifica o role — depende só de convenção
 **Severity:** High · **Priority:** P1 · **Category:** Security
-**File:** `src/lib/admin/queries.ts` (todas as funções, L35-273)
+**File:** `src/features/admin/lib/queries.ts` (todas as funções, L35-273)
 **Description:** Todas as funções em `actions.ts` chamam `requireAdmin()`/`requireSuperAdmin()` antes de tocar em dados. Nenhuma função de leitura em `queries.ts` (`getUsers`, `getSubscriptions`, `getSiteSettings`, `getQuizStats`, `getAdminUsers`, `getDashboardStats`) o faz — dependem inteiramente de quem as chama (`app/admin/page.tsx`) já ter verificado o role.
 **Impact:** Se uma futura rota/action importar estas funções sem repetir a verificação (erro fácil de cometer — parecem queries genéricas seguras), expõe email, nome, valor de subscrição e respostas do questionário de todos os utilizadores a um não-admin.
 **Recommended solution:** Adicionar a mesma guarda `requireAdmin()` no início de cada função de `queries.ts`, replicando o padrão de `actions.ts`.
@@ -203,7 +262,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### E-2. `promoteUser` reporta sucesso falso quando o email não corresponde a nenhuma linha
 **Severity:** High · **Priority:** P1 · **Category:** Bug
-**File:** `src/lib/admin/actions.ts:152-171`
+**File:** `src/features/admin/lib/actions.ts:152-171`
 **Description:** `.update({role}).eq('email', ...)` com zero linhas correspondentes não gera erro — ao contrário de `removeUser` (L70-78), não há aqui `.select()` + verificação de 0 linhas.
 **Impact:** Um super admin que promove um email com erro de escrita (typo) ou que ainda não tem conta recebe um toast verde de sucesso, mas nada mudou na base de dados — confusão de suporte mais tarde ("mas eu promovi-o!").
 **Recommended solution:** Aplicar o mesmo padrão `.select('id')` + verificação de tamanho usado em `removeUser`.
@@ -211,7 +270,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### E-3. Mudança de role sem confirmação, ao contrário de todas as outras ações destrutivas
 **Severity:** High · **Priority:** P1 · **Category:** UX / Security
-**File:** `src/components/admin/sections/PermissionsSection.tsx:155-166`
+**File:** `src/features/admin/components/sections/PermissionsSection.tsx:155-166`
 **Description:** Suspender, remover e revogar passam todos por `ConfirmDialog`. Mudar o role de um utilizador via `<select onChange={...}>` dispara imediatamente sem confirmação nenhuma.
 **Impact:** Um clique errado num trackpad concede/revoga instantaneamente `admin`/`super_admin`, sem nenhum passo de anulação visível (só um toast).
 **Recommended solution:** Passar a mudança do select por `ConfirmDialog` antes de chamar `updateUserRole`, consistente com o resto da secção.
@@ -219,7 +278,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### E-4. `getUsers`/`getSubscriptions` limitados a 200 linhas sem indicação de que há mais
 **Severity:** High · **Priority:** P1 · **Category:** Bug / Architecture
-**File:** `src/lib/admin/queries.ts:100-101,155`; consumido por `UsersSection.tsx`, `SubscriptionsSection.tsx`
+**File:** `src/features/admin/lib/queries.ts:100-101,155`; consumido por `UsersSection.tsx`, `SubscriptionsSection.tsx`
 **Description:** A pesquisa/filtro no lado do cliente em `UsersSection` opera só sobre as 200 linhas já truncadas pelo servidor. Passado esse limite, um admin a procurar um utilizador específico recebe "não encontrado" sem indicação de que a lista está incompleta.
 **Impact:** Bug silencioso de dados escondidos que piora à medida que a base de utilizadores cresce — diretamente relevante já que este é um produto cujo objetivo é crescer utilizadores.
 **Recommended solution:** Mover a pesquisa/filtro para o servidor (query paginada com `ilike` no email/nome) em vez de trazer 200 e filtrar no cliente.
@@ -227,7 +286,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### E-5. Contador de urgência falso que nunca expira (dark pattern)
 **Severity:** High · **Priority:** P1 · **Category:** UX
-**File:** `src/components/landing/UrgencyBanner.tsx:67-76`
+**File:** `components/landing/UrgencyBanner.tsx:67-76`
 **Description:** `START_SECONDS = 15*60`; o handler do intervalo faz `prev <= 0 ? START_SECONDS : prev - 1` — o contador reinicia silenciosamente para 15:00 para sempre, para todos os visitantes, sempre.
 **Impact:** Padrão de urgência manipulador clássico; se um utilizador reparar (atualiza a página, o contador volta a 15:00), destrói a confiança — o tipo de dark pattern cada vez mais sinalizado por reguladores.
 **Recommended solution:** Implementar um contador real (com âmbito de sessão ou de conta) ligado a uma oferta que expira de facto, ou remover.
@@ -251,7 +310,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### E-8. `LanguageSwitcher` duplicado byte-a-byte em `MobileNav`
 **Severity:** High · **Priority:** P2 · **Category:** Refactor / Technical Debt
-**File:** `src/components/landing/MobileNav.tsx:7-48,222-254`
+**File:** `components/landing/MobileNav.tsx:7-48,222-254`
 **Description:** `MobileNav` reimplementa `FlagPT`/`FlagUK`/`FlagES` e a lógica de `switchLocale`/cookie palavra por palavra em vez de reutilizar `src/components/ui/LanguageSwitcher.tsx` (mesmas flags, mesma lógica).
 **Impact:** Duas fontes de verdade para troca de idioma; uma mudança futura (adicionar um idioma) tem de ser feita duas vezes ou diverge silenciosamente.
 **Recommended solution:** Extrair um componente/hook partilhado `LocaleOptions`, agnóstico de layout, usado por ambos.
@@ -263,7 +322,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### F-1. Classe Tailwind dinâmica nunca gera CSS real — skeleton perde as barras de largura
 **Severity:** Medium · **Priority:** P2 · **Category:** Bug
-**File:** `src/components/admin/SkeletonCard.tsx:23-25`
+**File:** `src/features/admin/components/SkeletonCard.tsx:23-25`
 **Description:** `` className={`h-3 w-${w} rounded ...`} `` — o compilador do Tailwind escaneia tokens literais; uma classe interpolada por template literal nunca é detetada, por isso `w-40`/`w-24`/`w-20`/`w-16` nunca são geradas no CSS final.
 **Impact:** Cosmético (skeleton de loading), mas um bug de correção real e fácil de corrigir.
 **Recommended solution:** Substituir por um mapa de classes literais ou 4 `<div>`s explícitas.
@@ -282,12 +341,12 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 **File:** `ROLE_LABELS` em `AdminSidebar.tsx:72-77` e `AdminTopBar.tsx:12-17`; `formatDate` em `UserModal.tsx:20-25`, `UsersSection.tsx:21-28` e reimplementado ligeiramente diferente em `SubscriptionsSection.tsx:16-21`
 **Description:** Três sítios a atualizar se um label de role ou formato de data mudar; já há divergência visível.
 **Impact:** Risco de inconsistência a crescer.
-**Recommended solution:** Extrair `ROLE_LABELS` para `lib/admin/types.ts` (ou novo `constants.ts`) e `formatDate` para `lib/admin/format.ts`.
+**Recommended solution:** Extrair `ROLE_LABELS` para `src/features/admin/lib/types.ts` (ou novo `constants.ts`) e `formatDate` para `src/features/admin/lib/format.ts`.
 **Estimated effort:** S (1h)
 
 ### F-4. Locale `pt` fixo nos redirects do admin, ignorando o sistema de i18n
 **Severity:** Medium · **Priority:** P2 · **Category:** UX / Bug
-**File:** `src/app/admin/page.tsx:20` (`redirect('/pt/login')`); `src/components/admin/AccessDenied.tsx:33` (`href="/pt/conta"`)
+**File:** `src/app/admin/page.tsx:20` (`redirect('/pt/login')`); `src/features/admin/components/AccessDenied.tsx:33` (`href="/pt/conta"`)
 **Description:** Toda a restante rota protegida (`proxy.ts`, `conta/page.tsx`) redireciona usando o locale atual; o admin força sempre português.
 **Impact:** Um admin EN/ES sem acesso ou com sessão terminada acaba numa página em português.
 **Recommended solution:** Ler o cookie `NEXT_LOCALE` (mesmo padrão do tratamento da raiz em `proxy.ts`); usar `next/link` em vez de `<a>` (também resolve o erro de ESLint `no-html-link-for-pages` já existente nessa linha).
@@ -295,7 +354,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### F-5. Seleção do `BigOptionCard` não é exposta a tecnologia assistiva
 **Severity:** Medium · **Priority:** P2 · **Category:** Accessibility
-**File:** `src/components/quiz/shared/BigOptionCard.tsx:16-29`
+**File:** `src/features/quiz/components/shared/BigOptionCard.tsx:16-29`
 **Description:** A seleção só é transmitida por cor de borda/fundo + um `<span>` de visto dentro do botão; sem `aria-pressed` ou `aria-checked`.
 **Impact:** Utilizadores de leitor de ecrã a navegar por Tab não conseguem saber qual opção está atualmente selecionada.
 **Recommended solution:** Adicionar `aria-pressed={selected}` (ou converter o grupo para `role="radiogroup"`/`radio` se só uma opção pode ser selecionada).
@@ -303,7 +362,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### F-6. Sem gestão de foco nas transições entre passos do questionário
 **Severity:** Medium · **Priority:** P2 · **Category:** Accessibility
-**File:** `src/components/quiz/QuizShell.tsx`; `src/components/quiz/shared/SlideWrapper.tsx`
+**File:** `src/features/quiz/components/QuizShell.tsx`; `src/features/quiz/components/shared/SlideWrapper.tsx`
 **Description:** Nenhum dos dois move o foco para o título/primeiro controlo do novo passo depois de `nextStep()`/`prevStep()`. O foco fica onde estava (muitas vezes um botão agora invisível).
 **Impact:** Utilizadores de leitor de ecrã e teclado não recebem nenhum anúncio de que o "ecrã" mudou dentro deste fluxo tipo SPA.
 **Recommended solution:** Ao mudar de passo, focar programaticamente o `<h1>`/título do passo (`tabIndex={-1}` + `.focus()`).
@@ -311,7 +370,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### F-7. `trackEvent` é um stub — zero analytics real em todo o funil
 **Severity:** Medium · **Priority:** P2 · **Category:** Technical Debt
-**File:** `src/lib/quiz/analytics.ts:12-16`
+**File:** `src/features/quiz/lib/analytics.ts:12-16`
 **Description:** Toda chamada `trackEvent(...)` em todos os 18 passos faz só `console.debug`.
 **Impact:** Sem visibilidade sobre onde os utilizadores abandonam o questionário, nem taxa de conversão — a instrumentação mais importante para um produto de funil está totalmente ausente.
 **Recommended solution:** Ligar a um provedor real (o próprio comentário já sugere Vercel Analytics ou PostHog) antes do lançamento.
@@ -319,7 +378,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### F-8. Popup de "checkout" no Step18 é só um toast (gap já documentado, mas por acompanhar)
 **Severity:** Medium · **Priority:** P2 · **Category:** Incomplete Feature
-**File:** `src/components/quiz/steps/Step18Paywall.tsx:129-133,259-272`
+**File:** `src/features/quiz/components/steps/Step18Paywall.tsx:129-133,259-272`
 **Description:** `handleCheckout` mostra um toast "pagamentos em breve" durante 3.5s. Consistente com o Stripe não estar ligado (ver D-9) — sinalizado aqui para não ser esquecido como item de acompanhamento isolado.
 **Impact:** Não há caminho de conclusão do questionário até pagamento/subscrição real.
 **Recommended solution:** Ligar ao Checkout real da Stripe assim que o D-9 for implementado.
@@ -363,21 +422,21 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 ### G-1. Falta `role="table"` consistente e `scope="col"` nas tabelas do admin
 **Severity:** Low · **Priority:** P3 · **Category:** Accessibility
-**File:** `src/components/admin/sections/SubscriptionsSection.tsx`, `UsersSection.tsx`
+**File:** `src/features/admin/components/sections/SubscriptionsSection.tsx`, `UsersSection.tsx`
 **Description:** `role="table"` presente só numa das duas; nenhum `<th>` tem `scope="col"`.
 **Recommended solution:** Uniformizar `role="table"` e adicionar `scope="col"` em todos os cabeçalhos.
 **Estimated effort:** S
 
 ### G-2. `ToggleSwitch` não desativa toggles irmãos durante um save pendente
 **Severity:** Low · **Priority:** P3 · **Category:** UX
-**File:** `src/components/admin/ToggleSwitch.tsx`
+**File:** `src/features/admin/components/ToggleSwitch.tsx`
 **Description:** Risco baixo de race condition se um admin clicar rapidamente em dois toggles.
 **Recommended solution:** Desativar os restantes toggles da secção enquanto um pedido está pendente.
 **Estimated effort:** S
 
 ### G-3. Camadas de partículas sempre ativas no hero, sem `prefers-reduced-motion`
 **Severity:** Low · **Priority:** P3 · **Category:** Performance
-**File:** `src/components/landing/HeroParticles.tsx`
+**File:** `components/landing/HeroParticles.tsx`
 **Description:** 30 elementos animados individualmente (10 faíscas + 6 poeira + 4 brasas), várias com animações CSS infinitas, renderizados incondicionalmente em todo o load da landing page.
 **Impact:** Trabalho contínuo de composição em telemóveis fracos; consome bateria.
 **Recommended solution:** Respeitar `prefers-reduced-motion`; considerar reduzir a contagem de partículas em ecrãs estreitos.
@@ -412,7 +471,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 ## H. Dívida Técnica
 
 - **Schema de base de dados não versionado** (D-7) é a peça de dívida técnica mais importante — bloqueia recuperação de desastre e onboarding de um segundo developer.
-- **Autorização por convenção, não por guarda explícita** em `lib/admin/queries.ts` (E-1) — funciona hoje, mas é frágil a longo prazo.
+- **Autorização por convenção, não por guarda explícita** em `src/features/admin/lib/queries.ts` (E-1) — funciona hoje, mas é frágil a longo prazo.
 - **Duplicação de `LanguageSwitcher`** (E-8) e de **constantes/helpers do admin** (F-3) — nenhuma é urgente, mas ambas vão divergir silenciosamente se não forem unificadas.
 - **`trackEvent` como stub** (F-7) — falta de instrumentação vai dificultar qualquer decisão de produto sobre o funil.
 - **Estilo inline disperso nas páginas de marketing** (G-4) — não é urgente, mas vai ficar mais caro de corrigir quanto mais crescer.
@@ -425,7 +484,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 **Quando a Stripe for integrada:**
 - `cancelSubscription` no admin (D-9) tem de deixar de escrever diretamente na BD — o webhook da Stripe deve ser a fonte de verdade, ou o estado dessincroniza (BD diz "cancelado", Stripe continua a cobrar).
-- Os preços/IDs de plano estão hardcoded no cliente em `lib/quiz/constants.ts` (`PLAN_PRICES`) — vão precisar de ficar sincronizados manualmente com os Price IDs reais da Stripe; não há hoje uma única fonte de verdade.
+- Os preços/IDs de plano estão hardcoded no cliente em `src/features/quiz/lib/constants.ts` (`PLAN_PRICES`) — vão precisar de ficar sincronizados manualmente com os Price IDs reais da Stripe; não há hoje uma única fonte de verdade.
 - O desenho do payload de IA (D-1) e o schema de resposta têm de ser revistos em conjunto com o que o Step17 já promete ao utilizador (score, áreas de foco, método) — desenhar o prompt sem rever a cópia existente arrisca um desfasamento entre o que o marketing promete e o que o modelo realmente devolve.
 
 **Quando o Resend for expandido:** nada de crítico encontrado além do já auditado (assinatura HMAC + `timingSafeEqual` no unsubscribe já está bem feito).
@@ -436,7 +495,7 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 
 **Quando a app mobile for desenvolvida:**
 - `useQuizStore` só em `localStorage` (D-2) vai ter de se tornar uma sessão com backend de qualquer forma para a app mobile partilhar progresso do questionário com a web — vale a pena corrigir agora e não duas vezes.
-- `lib/admin/*` (queries/actions/types) já está bem separado da UI e reutilizável tal como está, se uma superfície de admin mobile for alguma vez precisa.
+- `src/features/admin/lib/*` (queries/actions/types) já está bem separado da UI e reutilizável tal como está, se uma superfície de admin mobile for alguma vez precisa.
 
 **Quando mais administradores forem adicionados:**
 - `PermissionsSection` já suporta bem os tiers `admin`/`super_admin`/`suporte`, mas `promoteUser` exige que o alvo já tenha conta (correspondência por email) — sem fluxo de convite. Está bem para escala pequena, vai precisar de um fluxo de convite por email a crescer a equipa.
@@ -448,13 +507,13 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 Lista consolidada (agrupada por prioridade), sem incluir alterações já feitas em sessões anteriores (roleta, `/conta`):
 
 **P0:**
-`src/lib/quiz/buildPayload.ts` (D-1), `src/store/useQuizStore.ts` + `Step15Email.tsx` (D-2), `RegistoForm.tsx` + `auth/actions.ts` (D-3), `ContinuousSlider.tsx`/`DiscreteSlider.tsx`/`ScaleSelector.tsx` (D-4), `TestimonialsCarousel.tsx` + `PlanosPage.tsx` (D-5), `DashboardSection.tsx`/`SettingsSection.tsx` + `proxy.ts` (D-6), migração de baseline nova (D-7), `lib/admin/actions.ts` (D-8), integração Stripe nova (D-9).
+`src/features/quiz/lib/buildPayload.ts` (D-1), `src/features/quiz/store/useQuizStore.ts` + `Step15Email.tsx` (D-2), `RegistoForm.tsx` + `auth/actions.ts` (D-3), `ContinuousSlider.tsx`/`DiscreteSlider.tsx`/`ScaleSelector.tsx` (D-4), `TestimonialsCarousel.tsx` + `PlanosPage.tsx` (D-5), `DashboardSection.tsx`/`SettingsSection.tsx` + `proxy.ts` (D-6), migração de baseline nova (D-7), `src/features/admin/lib/actions.ts` (D-8), integração Stripe nova (D-9).
 
 **P1:**
-`lib/admin/queries.ts` (E-1), `lib/admin/actions.ts` (E-2), `PermissionsSection.tsx` (E-3), `lib/admin/queries.ts` + `UsersSection.tsx`/`SubscriptionsSection.tsx` (E-4), `UrgencyBanner.tsx` (E-5), `termos/page.tsx` + `privacidade/page.tsx` (E-6).
+`src/features/admin/lib/queries.ts` (E-1), `src/features/admin/lib/actions.ts` (E-2), `PermissionsSection.tsx` (E-3), `src/features/admin/lib/queries.ts` + `UsersSection.tsx`/`SubscriptionsSection.tsx` (E-4), `UrgencyBanner.tsx` (E-5), `termos/page.tsx` + `privacidade/page.tsx` (E-6).
 
 **P2:**
-`page.tsx` landing (E-7), `MobileNav.tsx` (E-8), `SkeletonCard.tsx` (F-1), `app/admin/page.tsx` (F-2, F-4), `AdminSidebar.tsx`/`AdminTopBar.tsx`/`UserModal.tsx`/`UsersSection.tsx`/`SubscriptionsSection.tsx` (F-3), `AccessDenied.tsx` (F-4), `BigOptionCard.tsx` (F-5), `QuizShell.tsx`/`SlideWrapper.tsx` (F-6), `lib/quiz/analytics.ts` (F-7), `unsubscribe/page.tsx` (F-9), `globals.css` (F-10, F-11), `layout.tsx` raiz + novos `sitemap.ts`/`robots.ts` (F-12).
+`page.tsx` landing (E-7), `MobileNav.tsx` (E-8), `SkeletonCard.tsx` (F-1), `app/admin/page.tsx` (F-2, F-4), `AdminSidebar.tsx`/`AdminTopBar.tsx`/`UserModal.tsx`/`UsersSection.tsx`/`SubscriptionsSection.tsx` (F-3), `AccessDenied.tsx` (F-4), `BigOptionCard.tsx` (F-5), `QuizShell.tsx`/`SlideWrapper.tsx` (F-6), `src/features/quiz/lib/analytics.ts` (F-7), `unsubscribe/page.tsx` (F-9), `globals.css` (F-10, F-11), `layout.tsx` raiz + novos `sitemap.ts`/`robots.ts` (F-12).
 
 ---
 
@@ -520,9 +579,9 @@ Varredura funcional + correções mecânicas seguras (build/typecheck/lint reais
 
 **Corrigido (mecânico, sem alteração de comportamento):**
 - `i18n/request.ts` — import `Locale` não usado removido (aviso ESLint).
-- `src/components/admin/sections/QuizSection.tsx` — parâmetro `total` não usado removido de `StepBar`; `"use client"` removido (sem hooks/handlers próprios).
-- `src/components/admin/sections/DashboardSection.tsx` — `"use client"` removido (sem hooks/handlers próprios).
-- `src/components/admin/sections/SettingsSection.tsx` — `"use client"` removido (sem hooks/handlers próprios).
+- `src/features/admin/components/sections/QuizSection.tsx` — parâmetro `total` não usado removido de `StepBar`; `"use client"` removido (sem hooks/handlers próprios).
+- `src/features/admin/components/sections/DashboardSection.tsx` — `"use client"` removido (sem hooks/handlers próprios).
+- `src/features/admin/components/sections/SettingsSection.tsx` — `"use client"` removido (sem hooks/handlers próprios).
 
 Nota sobre a remoção de `"use client"`: os três ficheiros só compõem outros Client Components (`MetricCard`, `ToggleSwitch`) e não têm hooks/handlers/APIs de browser próprios — mecanicamente seguro. Como o componente pai direto (`AdminDashboard.tsx`) já é `"use client"`, isto não reduz o bundle nesta árvore específica; é limpeza de diretiva redundante, não uma otimização de performance real (ver F-2, que continua por resolver).
 
@@ -531,29 +590,30 @@ Nota sobre a remoção de `"use client"`: os três ficheiros só compõem outros
 - E-7 (cartões "Método" com `href="#"`) — não existem secções-âncora reais por pilar (calistenia/força/etc.) para ligar; decisão de conteúdo necessária antes de qualquer correção de código.
 - 15 erros de ESLint restantes (`react-hooks/immutability` em `document.cookie` × 3 ficheiros, `react/no-unescaped-entities` × 2 ficheiros, `react-hooks/set-state-in-effect` em `FAQPage.tsx`, `@next/next/no-html-link-for-pages` × 3 ficheiros) — nenhum destes cai nas categorias mecânicas autorizadas (não são chaves de tradução, imports/variáveis mortas, `use client`, alt/aria-label, `img`→`next/image`, links mortos ou hex de paleta). `npm run lint` continua a falhar (exit 1) por causa destes.
 
-Ficheiros alterados nesta sessão: `i18n/request.ts`, `src/components/admin/sections/QuizSection.tsx`, `src/components/admin/sections/DashboardSection.tsx`, `src/components/admin/sections/SettingsSection.tsx`. Nenhuma migração, RLS, variável de ambiente, dependência, Termos/Privacidade/Cookies, copy de marketing ou lógica de autenticação/pagamento foi tocada, conforme instruído.
+Ficheiros alterados nesta sessão: `i18n/request.ts`, `src/features/admin/components/sections/QuizSection.tsx`, `src/features/admin/components/sections/DashboardSection.tsx`, `src/features/admin/components/sections/SettingsSection.tsx`. Nenhuma migração, RLS, variável de ambiente, dependência, Termos/Privacidade/Cookies, copy de marketing ou lógica de autenticação/pagamento foi tocada, conforme instruído.
 
 ---
 
 ## Fase 0 — Tarefa 1 — 2026-07-24
 
-**D-5 Testemunhos de clientes fabricados apresentados como reais → Resolvido**
-- Removido por completo `src/components/landing/TestimonialsCarousel.tsx` (5 testemunhos fabricados por locale, nomes fictícios "João M."/"Ricardo S."/etc., resultado fabricado "Perdi 12kg em 4 meses", 5 estrelas fixas). Substituído por `src/components/landing/MethodCarousel.tsx` — mesmo widget visual/animação, conteúdo agora são frases sobre o método (personalização, disciplina, calistenia, evolução, consistência), sem nomes, sem estrelas, sem resultados numéricos.
-- Removida a secção "Atletas Reais. Resultados Reais." em `src/components/landing/PlanosPage.tsx` (badge/título + 3 testemunhos fabricados com nome/plano/estrelas: "Ricardo M.", "Ana S.", "Miguel F."). Substituída por secção "O Método" com 3 pilares (Personalização, Estrutura Semanal, Progressão Contínua), sem atribuição a clientes.
+**D-5 Testemunhos de clientes fabricados apresentados como reais → WRITTEN — NOT VERIFIED**
+(remoção feita em código; falta confirmar visualmente que não sobrou nenhum testemunho em nenhuma página)
+- Removido por completo `components/landing/TestimonialsCarousel.tsx` (5 testemunhos fabricados por locale, nomes fictícios "João M."/"Ricardo S."/etc., resultado fabricado "Perdi 12kg em 4 meses", 5 estrelas fixas). Substituído por `components/landing/MethodCarousel.tsx` — mesmo widget visual/animação, conteúdo agora são frases sobre o método (personalização, disciplina, calistenia, evolução, consistência), sem nomes, sem estrelas, sem resultados numéricos.
+- Removida a secção "Atletas Reais. Resultados Reais." em `components/landing/PlanosPage.tsx` (badge/título + 3 testemunhos fabricados com nome/plano/estrelas: "Ricardo M.", "Ana S.", "Miguel F."). Substituída por secção "O Método" com 3 pilares (Personalização, Estrutura Semanal, Progressão Contínua), sem atribuição a clientes.
 - Chaves `messages/{pt,en,es}.json` → `pricingPage.testimonials.*` substituídas por `pricingPage.methodPillars.*` (conteúdo honesto). Removidas chaves órfãs `cards.statsLabel`/`cards.statsRating` ("Atletas Transformados" / "Avaliação média 5.0") — não estavam a ser renderizadas em lado nenhum, mas eram um contador/rating fabricado morto no código.
-- Evidência de que ficou limpo: `grep -rniE "★|garantid|aprovad|certificad|recomendad|líder|atletas reais|resultados reais" src/components/landing/ src/app/[locale]/page.tsx` → 0 resultados.
+- Evidência de que ficou limpo: `grep -rniE "★|garantid|aprovad|certificad|recomendad|líder|atletas reais|resultados reais" components/landing/ src/app/[locale]/page.tsx` → 0 resultados.
 
-**E-5 Contador de urgência falso que nunca expira → Resolvido**
-- Removido `src/components/landing/UrgencyBanner.tsx` (contava 15:00 e reiniciava para sempre ao chegar a 0 — `prev <= 0 ? START_SECONDS : prev - 1`) e a sua utilização em `src/app/[locale]/planos/page.tsx`. `Navbar` voltou ao `topOffsetClassName` default (`top-0`), igual às restantes páginas.
+**E-5 Contador de urgência falso que nunca expira → WRITTEN — NOT VERIFIED**
+- Removido `components/landing/UrgencyBanner.tsx` (contava 15:00 e reiniciava para sempre ao chegar a 0 — `prev <= 0 ? START_SECONDS : prev - 1`) e a sua utilização em `src/app/[locale]/planos/page.tsx`. `Navbar` voltou ao `topOffsetClassName` default (`top-0`), igual às restantes páginas.
 - Removidas chaves órfãs `pricingPage.banner.label`/`.note` ("Oferta de Lançamento" / "Condições especiais atualmente disponíveis") de `messages/{pt,en,es}.json`, por ficarem sem consumidor após a remoção do banner.
 - Decisão tomada: remoção total (não um "contador real"), porque não existe hoje uma oferta com prazo real definido a que ligar um temporizador verdadeiro — está alinhado com a recomendação da auditoria original ("implementar um contador real... ou remover").
 
 **Build:** PASS · **TypeScript:** PASS (verificado após as alterações).
 
 **Ficheiros alterados/criados/removidos:**
-- Criado: `src/components/landing/MethodCarousel.tsx`
-- Removidos: `src/components/landing/TestimonialsCarousel.tsx`, `src/components/landing/UrgencyBanner.tsx`
-- Alterados: `src/app/[locale]/page.tsx`, `src/components/landing/PlanosPage.tsx`, `src/app/[locale]/planos/page.tsx`, `messages/pt.json`, `messages/en.json`, `messages/es.json`
+- Criado: `components/landing/MethodCarousel.tsx`
+- Removidos: `components/landing/TestimonialsCarousel.tsx`, `components/landing/UrgencyBanner.tsx`
+- Alterados: `src/app/[locale]/page.tsx`, `components/landing/PlanosPage.tsx`, `src/app/[locale]/planos/page.tsx`, `messages/pt.json`, `messages/en.json`, `messages/es.json`
 
 **Observado mas não corrigido (fora do âmbito da Tarefa 1):**
 - `PLANS` em `PlanosPage.tsx` mostra preços "riscados" (`monthlyOld`/`annualOld`, ex. "de €39,99 por €19,99") — não estava na lista de conteúdo a rever nesta tarefa e não é um testemunho/contador; é uma decisão de preços/negócio. Não alterado.
@@ -563,13 +623,14 @@ Ficheiros alterados nesta sessão: `i18n/request.ts`, `src/components/admin/sect
 
 ## Fase 0 — Tarefa 2 — 2026-07-24
 
-**D-2 Respostas do questionário e email nunca guardados no servidor → Resolvido** (pendente de ação do utilizador: aplicar a migração no Supabase — ver abaixo)
+**D-2 Respostas do questionário e email nunca guardados no servidor → WRITTEN — NOT VERIFIED**
+(a dependência de base de dados deixou de bloquear: a migração `0007_reconciliation.sql` foi APPLIED a 2026-07-26 e criou as colunas que a `0005` nunca chegou a criar. Falta percorrer o fluxo do questionário ponta a ponta para passar a VERIFIED.)
 
-- Nova tabela `public.quiz_responses` (migração `supabase/migrations/0005_quiz_responses.sql`) — reutiliza o nome/colunas (`completed`, `current_step`) já esperados por `lib/admin/queries.ts` (`getQuizStats`), que já lia desta tabela sem que ela alguma vez tivesse existido (D-7).
+- Nova tabela `public.quiz_responses` (migração `supabase/migrations/0005_quiz_responses.sql`) — reutiliza o nome/colunas (`completed`, `current_step`) já esperados por `src/features/admin/lib/queries.ts` (`getQuizStats`), que já lia desta tabela sem que ela alguma vez tivesse existido (D-7).
 - Nova rota `POST /api/quiz/save` (`src/app/api/quiz/save/route.ts`) — guarda o progresso a cada passo concluído (chamada a partir de `nextStep()` em `useQuizStore.ts`) e quando `selectedPlan` muda em `Step18Paywall.tsx`. Funciona para visitantes anónimos (sessão identificada por cookie HttpOnly `bf_quiz_sid`, UUID gerado sempre no servidor) e para utilizadores autenticados (identificados por `user_id`).
 - Estratégia escolhida: **A — guardar após cada passo** (não B — só no fim). Justificação: o próprio objetivo da tarefa ("nunca perder respostas de quem abandona antes do registo") só é cumprido se o progresso parcial for guardado incrementalmente; guardar só no fim não protege ninguém que abandone a meio, que é exactamente o cenário que esta tarefa existe para resolver.
 - Campos enquadráveis no Artigo 9.º RGPD (`objetivo`, `tipoCorpoAtual`, `tipoCorpoDesejado`, `limitacoes`, `motivacao`) vão para uma coluna separada (`sensitive_answers`) e só são persistidos com consentimento explícito e separado (checkbox novo em `Step15Email.tsx`, distinto do checkbox de RGPD/comunicações já existente). Recusar esse checkbox não bloqueia o quiz — só significa que esses campos ficam só em localStorage, como já acontecia antes desta tarefa.
-- Validação server-side completa em `src/lib/quiz/validate.ts` (tipos, enums, intervalos — reutiliza as constantes já existentes em `lib/quiz/constants.ts`, sem nova dependência).
+- Validação server-side completa em `src/features/quiz/lib/validate.ts` (tipos, enums, intervalos — reutiliza as constantes já existentes em `src/features/quiz/lib/constants.ts`, sem nova dependência).
 - RLS: visitante anónimo pode escrever mas nunca ler; utilizador autenticado só lê/atualiza a própria linha. Ver comentário de arquitetura completo na própria migração.
 
 **Build:** PASS · **TypeScript:** PASS.
@@ -578,44 +639,46 @@ Ficheiros alterados nesta sessão: `i18n/request.ts`, `src/components/admin/sect
 1. Aplicar `supabase/migrations/0005_quiz_responses.sql` no SQL Editor do Supabase — sem isto, `/api/quiz/save` falha (tabela inexistente) até ser corrido.
 2. Ver secção "Pontos para revisão jurídica" e o texto de consentimento no relatório entregue ao utilizador nesta sessão.
 
-Ficheiros criados: `supabase/migrations/0005_quiz_responses.sql`, `src/app/api/quiz/save/route.ts`, `src/lib/quiz/validate.ts`, `src/lib/quiz/persist.ts`.
-Ficheiros alterados: `src/store/useQuizStore.ts`, `src/components/quiz/steps/Step15Email.tsx`, `messages/pt.json`, `messages/en.json`, `messages/es.json`.
+Ficheiros criados: `supabase/migrations/0005_quiz_responses.sql`, `src/app/api/quiz/save/route.ts`, `src/features/quiz/lib/validate.ts`, `src/features/quiz/lib/persist.ts`.
+Ficheiros alterados: `src/features/quiz/store/useQuizStore.ts`, `src/features/quiz/components/steps/Step15Email.tsx`, `messages/pt.json`, `messages/en.json`, `messages/es.json`.
 
 ---
 
 ## Fase 0 — Tarefa 3 — 2026-07-24
 
-**D-3 Respostas do questionário desligadas da criação de conta → Resolvido** (depende da migração 0005 da Tarefa 2 estar aplicada)
+**D-3 Respostas do questionário desligadas da criação de conta → WRITTEN — NOT VERIFIED**
+(dependia da `0005`; hoje coberta pela `0007` APPLIED. Falta testar a associação anónimo→conta em login normal e em OAuth.)
 
-- Nova função `associateQuizSession(userId)` (`src/lib/quiz/associateSession.ts`), chamada nos três pontos onde uma sessão passa a existir: `login()` e `verificarCodigoEmail()` em `lib/auth/actions.ts`, e `GET /auth/callback` — este último cobre Google/Apple OAuth e qualquer provider futuro, porque todos os fluxos de login social passam pelo mesmo callback.
+- Nova função `associateQuizSession(userId)` (`src/features/quiz/lib/associateSession.ts`), chamada nos três pontos onde uma sessão passa a existir: `login()` e `verificarCodigoEmail()` em `src/features/auth/lib/actions.ts`, e `GET /auth/callback` — este último cobre Google/Apple OAuth e qualquer provider futuro, porque todos os fluxos de login social passam pelo mesmo callback.
 - Idempotente por construção: procura sempre por uma linha anónima ainda não associada (`session_id = cookie AND user_id IS NULL`); na segunda chamada com o mesmo cookie, essa procura já não encontra nada e a função não faz nada. Nunca elimina a sessão anónima em caso de erro — permite nova tentativa no próximo login.
 - **Utilizador com quiz existente**: se o `user_id` já tiver uma linha de `quiz_responses` (ex: já tinha feito o quiz autenticado antes), a associação da sessão anónima atual é **recusada silenciosamente** — não funde, não substitui, não apaga nada. Esta decisão (manter/substituir/fundir) fica explicitamente pendente de aprovação, conforme pedido na tarefa — ver "Questões pendentes" no relatório entregue nesta sessão.
-- Nova secção "O teu perfil de treino" em `/conta` (`src/components/conta/QuizProfileCard.tsx`, lida via `getOwnQuizResponse` em `lib/quiz/queries.ts`, usando o client normal + a policy `quiz_responses_self_select` da migração 0005). Mostra objetivo, experiência, dias/tempo disponíveis, onde treina e limitações — reutiliza as mesmas chaves de tradução já usadas nos passos do quiz (`quiz.step03`, `.step06`, `.step07`, `.step08.unit`, `.step09.unit`, `.step11`), sem duplicar rótulos. Campos sensíveis (objetivo, limitações) só aparecem se `special_consent = true`; caso contrário mostra uma mensagem explícita em vez do valor.
+- Nova secção "O teu perfil de treino" em `/conta` (`src/features/conta/components/QuizProfileCard.tsx`, lida via `getOwnQuizResponse` em `src/features/quiz/lib/queries.ts`, usando o client normal + a policy `quiz_responses_self_select` da migração 0005). Mostra objetivo, experiência, dias/tempo disponíveis, onde treina e limitações — reutiliza as mesmas chaves de tradução já usadas nos passos do quiz (`quiz.step03`, `.step06`, `.step07`, `.step08.unit`, `.step09.unit`, `.step11`), sem duplicar rótulos. Campos sensíveis (objetivo, limitações) só aparecem se `special_consent = true`; caso contrário mostra uma mensagem explícita em vez do valor.
 - Botão "Refazer questionário" (`RefazerQuestionarioButton.tsx`) reutiliza o `reset()` já existente em `useQuizStore.ts` e navega para `/questionario` — nenhum fluxo paralelo.
 - Estado vazio (nunca fez o quiz) e estado de erro (falha a ler a BD) tratados; não foi criado um skeleton de loading dedicado só para este cartão — a página `/conta` já busca todos os cartões num único `Promise.all` bloqueante, sem streaming/skeleton por cartão em nenhum dos existentes (`DiscountCard`, `ProfileCard`, `PreferencesCard`); um skeleton só para este cartão seria inconsistente com o resto da página e uma mudança de arquitetura maior do que o pedido desta tarefa.
 
 **Build:** PASS · **TypeScript:** PASS.
 
-Ficheiros criados: `src/lib/quiz/associateSession.ts`, `src/lib/quiz/queries.ts`, `src/components/conta/QuizProfileCard.tsx`, `src/components/conta/RefazerQuestionarioButton.tsx`.
-Ficheiros alterados: `src/lib/auth/actions.ts`, `src/app/auth/callback/route.ts`, `src/app/[locale]/conta/page.tsx`, `messages/pt.json`, `messages/en.json`, `messages/es.json`.
+Ficheiros criados: `src/features/quiz/lib/associateSession.ts`, `src/features/quiz/lib/queries.ts`, `src/features/conta/components/QuizProfileCard.tsx`, `src/features/conta/components/RefazerQuestionarioButton.tsx`.
+Ficheiros alterados: `src/features/auth/lib/actions.ts`, `src/app/auth/callback/route.ts`, `src/app/[locale]/conta/page.tsx`, `messages/pt.json`, `messages/en.json`, `messages/es.json`.
 
 ---
 
 ## Fase 0 — Tarefa 4 — 2026-07-24
 
-**D-4 Sliders do questionário inacessíveis por teclado/leitor de ecrã → Resolvido** (ver nota sobre teste manual em falta, abaixo)
+**D-4 Sliders do questionário inacessíveis por teclado/leitor de ecrã → WRITTEN — NOT VERIFIED**
+(nunca testado com teclado nem com leitor de ecrã reais)
 
 - Descoberta relevante da auditoria desta tarefa: dos 3 componentes partilhados, só `ContinuousSlider.tsx` (usado por Step08 dias/semana e Step09 tempo/sessão) era **totalmente** inoperável por teclado (era só uma `<div>` com `onPointerDown`/`onPointerMove`, zero elementos focáveis). `DiscreteSlider.tsx` (Step02 idade, Step12 água) e `ScaleSelector.tsx` (Step06 experiência) já usavam `<button>` reais por opção — já eram *parcialmente* operáveis por Tab+Enter/Espaço (semântica nativa do browser), só sem os atributos ARIA de valor/intervalo que o grep original da auditoria (por `tabIndex|onKeyDown|role="slider"|aria-valuenow`) não conseguia detetar por não procurar sinais de acessibilidade nativa.
 - Corrigido só nos 3 componentes partilhados (`ContinuousSlider.tsx`, `DiscreteSlider.tsx`, `ScaleSelector.tsx`), nunca nos 18 passos individuais — os 5 passos que os usam (`Step02Idade`, `Step06Experiencia`, `Step08Frequencia`, `Step09Duracao`, `Step12Agua`) só ganharam uma prop nova (`ariaLabel={t('title')}`) para dar nome acessível ao slider.
-- Padrão adotado: um único elemento com `role="slider"` + `tabIndex={0}` + `aria-valuemin/max/now/text` + `aria-label`, com teclado completo (setas, Home/End, Page Up/Down) via `src/components/quiz/shared/sliderKeyboard.ts` (novo, partilhado pelos 3 componentes — não duplicado). Nos sliders discretos, os antigos `<button>` por opção passaram a `<div>` só de rato/toque com `aria-hidden="true"` — a interação por teclado/leitor de ecrã passou a ser feita inteiramente pelo slider único, evitando N paragens de Tab redundantes para o mesmo controlo (o padrão ARIA APG de slider é um único ponto de foco, não N botões).
+- Padrão adotado: um único elemento com `role="slider"` + `tabIndex={0}` + `aria-valuemin/max/now/text` + `aria-label`, com teclado completo (setas, Home/End, Page Up/Down) via `src/features/quiz/components/shared/sliderKeyboard.ts` (novo, partilhado pelos 3 componentes — não duplicado). Nos sliders discretos, os antigos `<button>` por opção passaram a `<div>` só de rato/toque com `aria-hidden="true"` — a interação por teclado/leitor de ecrã passou a ser feita inteiramente pelo slider único, evitando N paragens de Tab redundantes para o mesmo controlo (o padrão ARIA APG de slider é um único ponto de foco, não N botões).
 - Visual: zero alterações — mesmas classes Tailwind, mesmo Framer Motion, mesmos elementos decorativos. Só foi adicionado `focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4` no track para foco visível, usando a mesma cor que os sliders já usavam para o estado ativo.
 
 **Build:** PASS · **TypeScript:** PASS · **Lint:** FAIL (12 erros — todos pré-existentes e não relacionados; ver relatório final entregue ao utilizador nesta sessão).
 
 **Teste manual "quiz completo só com teclado" — NÃO CONFIRMADO.** Este ambiente não tem uma ferramenta de automação de browser (Playwright ou equivalente) disponível, por isso não foi possível simular fisicamente Tab/setas/Enter num browser real. O que foi verificado: (1) o código dos 3 componentes foi revisto atributo a atributo contra o padrão ARIA APG "Slider"; (2) `npm run build`/`tsc` confirmam que o bundle compila sem erros com as novas props; (3) a ordem do DOM não foi alterada (só atributos adicionados aos elementos existentes), por isso a ordem de Tab através da página não deve ter mudado de forma inesperada. **Recomenda-se fortemente que o utilizador faça o teste manual descrito na tarefa (percorrer o quiz completo só com teclado) antes de considerar D-4 definitivamente fechado**, dado que a instrução original é explícita: nunca declarar sucesso sem conseguir terminar o teste.
 
-Ficheiros criados: `src/components/quiz/shared/sliderKeyboard.ts`.
-Ficheiros alterados: `src/components/quiz/shared/{ContinuousSlider,DiscreteSlider,ScaleSelector}.tsx`, `src/components/quiz/steps/{Step02Idade,Step06Experiencia,Step08Frequencia,Step09Duracao,Step12Agua}.tsx`.
+Ficheiros criados: `src/features/quiz/components/shared/sliderKeyboard.ts`.
+Ficheiros alterados: `src/features/quiz/components/shared/{ContinuousSlider,DiscreteSlider,ScaleSelector}.tsx`, `src/features/quiz/components/steps/{Step02Idade,Step06Experiencia,Step08Frequencia,Step09Duracao,Step12Agua}.tsx`.
 
 ---
 
@@ -623,27 +686,28 @@ Ficheiros alterados: `src/components/quiz/shared/{ContinuousSlider,DiscreteSlide
 
 Reconstrução do painel `/admin`: segurança em camadas, 6+ secções com dados reais, log de auditoria novo, toggles ligados a sério. Resolve D-6, D-8, E-1, E-2, E-3, E-4, F-2 e parte do F-3/F-4 da auditoria original.
 
-**D-8 removeUser depende de policy RLS não confirmada → Resolvido.** A policy `profiles_delete_admin` está agora escrita na migração `0006_admin_security.sql` (nunca confirmada como aplicada — ver SQL no relatório final). O código já reagia corretamente à ausência da policy (erro explícito, não silencioso) desde a sessão anterior; agora também regista a tentativa falhada no `admin_audit_log`. Adicionalmente corrigida uma falha nova encontrada: `removeUser` não impedia um admin de apagar a própria conta — agora bloqueado explicitamente antes de tocar na BD.
+**D-8 removeUser depende de policy RLS não confirmada → APPLIED — NOT VERIFIED.**
+(a policy `profiles_delete_admin` foi criada na base de dados real pela `0007`, APPLIED a 2026-07-26; falta exercitar uma remoção real para passar a VERIFIED.) A policy `profiles_delete_admin` está agora escrita na migração `0006_admin_security.sql` (nunca confirmada como aplicada — ver SQL no relatório final). O código já reagia corretamente à ausência da policy (erro explícito, não silencioso) desde a sessão anterior; agora também regista a tentativa falhada no `admin_audit_log`. Adicionalmente corrigida uma falha nova encontrada: `removeUser` não impedia um admin de apagar a própria conta — agora bloqueado explicitamente antes de tocar na BD.
 
-**E-1 queries.ts nunca verifica o role → Resolvido.** Todas as funções em `lib/admin/queries.ts` chamam `requireAdminContext()` (novo helper único, `lib/admin/auth.ts`) no primeiro passo — nunca dependem só de quem as chama já ter verificado.
+**E-1 queries.ts nunca verifica o role → WRITTEN — NOT VERIFIED.** Todas as funções em `src/features/admin/lib/queries.ts` chamam `requireAdminContext()` (novo helper único, `src/features/admin/lib/auth.ts`) no primeiro passo — nunca dependem só de quem as chama já ter verificado.
 
-**E-2 promoteUser sucesso falso → Resolvido.** Verifica `data.length === 0` e devolve erro explícito.
+**E-2 promoteUser sucesso falso → WRITTEN — NOT VERIFIED.** Verifica `data.length === 0` e devolve erro explícito.
 
-**E-3 Mudança de role sem confirmação → Resolvido.** Passa por `ConfirmDialog` tal como suspender/remover/revogar.
+**E-3 Mudança de role sem confirmação → WRITTEN — NOT VERIFIED.** Passa por `ConfirmDialog` tal como suspender/remover/revogar.
 
-**E-4 getUsers/getSubscriptions limitados a 200 sem paginação → Resolvido (utilizadores).** `getUsersPage()` faz paginação/pesquisa/filtro/ordenação no Supabase (`.range()`, `.ilike()`, `.order()`), nunca carrega todos. Subscrições não foi paginada porque a secção foi substituída por um placeholder honesto (ver abaixo) — sem Stripe, a tabela `subscriptions` está sempre vazia.
+**E-4 getUsers/getSubscriptions limitados a 200 sem paginação → WRITTEN — NOT VERIFIED (utilizadores).** `getUsersPage()` faz paginação/pesquisa/filtro/ordenação no Supabase (`.range()`, `.ilike()`, `.order()`), nunca carrega todos. Subscrições não foi paginada porque a secção foi substituída por um placeholder honesto (ver abaixo) — sem Stripe, a tabela `subscriptions` está sempre vazia.
 
-**D-6 Toggles sem efeito real → Resolvido para `maintenance_mode`, `quiz_active`, `wheel_active`, `plans_page_public`, `new_registrations`. `banner_active` removido** (controlava o `UrgencyBanner` já removido na Fase 0 — ficou órfão, decisão: remover, não religar).
+**D-6 Toggles sem efeito real → WRITTEN — NOT VERIFIED para `maintenance_mode`, `quiz_active`, `wheel_active`, `plans_page_public`, `new_registrations`. `banner_active` removido** (controlava o `UrgencyBanner` já removido na Fase 0 — ficou órfão, decisão: remover, não religar).
 - `maintenance_mode`: `proxy.ts` redireciona não-admins para `/{locale}/manutencao`; admins passam (verificação de role feita só quando o toggle está ativo, para não pagar o custo numa query extra em cada pedido).
 - `quiz_active`: `/questionario` mostra mensagem em vez do `QuizShell`.
 - `wheel_active`: `WheelAutoOpen` não monta o modal; `/api/wheel/spin` devolve 403.
 - `plans_page_public`: `/planos` mostra mensagem em vez dos preços.
 - `new_registrations`: `registar()` recusa e a página `/registo` mostra mensagem. **Limitação conhecida:** só cobre o registo por email/password — o registo por OAuth (Google/Apple) partilha o mesmo callback do login, e não há forma segura de distinguir "conta nova" de "sessão existente" antes da troca do código pela sessão sem infraestrutura adicional. Não implementado — documentado, não escondido.
-- Leitura via `src/lib/siteSettings.ts`, cache de 30s em memória, falha aberta (nunca bloqueia o site por um erro de leitura de definições).
+- Leitura via `lib/siteSettings.ts`, cache de 30s em memória, falha aberta (nunca bloqueia o site por um erro de leitura de definições).
 
-**F-2 Queries eager no arranque do admin → Resolvido.** `/admin` deixou de ser um único Client Component SPA que buscava os 6 conjuntos de dados de uma vez (`Promise.all` em `page.tsx`) — agora são rotas reais (`/admin`, `/admin/utilizadores`, `/admin/questionario`, `/admin/definicoes`, `/admin/permissoes`, `/admin/auditoria`, `/admin/subscricoes`, `/admin/emails`, `/admin/ia`), cada uma busca só os seus próprios dados, com deep-link e URL partilhável por secção/filtro/página. Loading skeleton existente (`src/app/admin/loading.tsx`) aplica-se automaticamente a todas.
+**F-2 Queries eager no arranque do admin → WRITTEN — NOT VERIFIED.** `/admin` deixou de ser um único Client Component SPA que buscava os 6 conjuntos de dados de uma vez (`Promise.all` em `page.tsx`) — agora são rotas reais (`/admin`, `/admin/utilizadores`, `/admin/questionario`, `/admin/definicoes`, `/admin/permissoes`, `/admin/auditoria`, `/admin/subscricoes`, `/admin/emails`, `/admin/ia`), cada uma busca só os seus próprios dados, com deep-link e URL partilhável por secção/filtro/página. Loading skeleton existente (`src/app/admin/loading.tsx`) aplica-se automaticamente a todas.
 
-**F-4 Locale `pt` fixo nos redirects do admin → Resolvido.** `requireAdminPage()` e `AccessDenied` leem o cookie `NEXT_LOCALE`, tal como o resto do site.
+**F-4 Locale `pt` fixo nos redirects do admin → WRITTEN — NOT VERIFIED.** `requireAdminPage()` e `AccessDenied` leem o cookie `NEXT_LOCALE`, tal como o resto do site.
 
 **Novo: log de auditoria (`admin_audit_log`).** Todas as ações de escrita do painel (suspender, reativar, remover, mudar role, promover, revogar, atualizar definição) passam por `logAdminAction()`, que escreve sempre via client admin (nunca a chave publishable) — a tabela só tem policy de SELECT para admins, nunca INSERT/UPDATE/DELETE via RLS, por isso um admin não consegue apagar o próprio rasto através da app.
 
