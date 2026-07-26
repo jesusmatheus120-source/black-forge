@@ -39,6 +39,7 @@ function logError(context: string, error: unknown) {
 interface QuizRow {
   id: string
   session_id: string
+  updated_at: string
   answers: unknown
   sensitive_answers: unknown
   special_consent: boolean
@@ -47,6 +48,7 @@ interface QuizRow {
 interface ActivePlanRow {
   id: string
   status: string
+  generated_at: string | null
   locked: boolean
   plan_version: number
   updated_at: string
@@ -117,7 +119,7 @@ async function runGeneration({ force }: { force: boolean }): Promise<PlanActionR
     // logout e continua igual depois de a linha ser associada a uma conta —
     // sem `.is('user_id', null)`, um visitante num computador partilhado
     // apanharia a linha de quem se autenticou antes dele.
-    const quizColumns = 'id, session_id, answers, sensitive_answers, special_consent'
+    const quizColumns = 'id, session_id, updated_at, answers, sensitive_answers, special_consent'
     const { data: quizData, error: quizError } = userId
       ? await admin.from('quiz_responses').select(quizColumns).eq('user_id', userId).maybeSingle()
       : await admin
@@ -156,13 +158,14 @@ async function runGeneration({ force }: { force: boolean }): Promise<PlanActionR
     // Estado atual, se existir. Mesma guarda de posse: um pedido anónimo
     // nunca pode encontrar — e muito menos marcar como superseded — o plano
     // ativo de alguém com conta.
-    const planColumns = 'id, status, locked, plan_version, updated_at'
+    const planColumns = 'id, status, locked, plan_version, updated_at, generated_at'
     const { data: existingData, error: existingError } = userId
       ? await admin
           .from('training_plans')
           .select(planColumns)
           .eq('user_id', userId)
           .is('superseded_at', null)
+          .is('archived_at', null)
           .maybeSingle()
       : await admin
           .from('training_plans')
@@ -170,6 +173,7 @@ async function runGeneration({ force }: { force: boolean }): Promise<PlanActionR
           .eq('session_id', sessionId)
           .is('user_id', null)
           .is('superseded_at', null)
+          .is('archived_at', null)
           .maybeSingle()
 
     if (existingError) {
@@ -185,8 +189,21 @@ async function runGeneration({ force }: { force: boolean }): Promise<PlanActionR
         existing.status === 'generating' &&
         Date.now() - new Date(existing.updated_at).getTime() > STALE_GENERATING_MS
 
-      // Já existe plano válido e não foi pedida regeneração: devolve-o.
-      if (!force && !staleGenerating && existing.status !== 'failed') {
+      // O utilizador refez o questionário depois de o plano ter sido gerado?
+      // Então o plano ativo já não corresponde às respostas dele e tem de dar
+      // lugar a uma versão nova. Sem isto, refazer o questionário não mudava
+      // nada — o plano antigo continuava a ser devolvido, e a funcionalidade
+      // "altera as respostas e gera outro plano" seria uma mentira.
+      //
+      // Comparação por timestamps que já existiam: quiz_responses.updated_at
+      // (escrito a cada passo gravado) contra training_plans.generated_at.
+      const answersChanged =
+        existing.generated_at !== null &&
+        new Date(quiz.updated_at).getTime() > new Date(existing.generated_at).getTime()
+
+      // Já existe plano válido, alinhado com as respostas atuais, e não foi
+      // pedida regeneração: devolve-o.
+      if (!force && !staleGenerating && !answersChanged && existing.status !== 'failed') {
         return { ok: true, status: existing.status as PlanStatus, locked: existing.locked }
       }
 
@@ -229,6 +246,7 @@ async function runGeneration({ force }: { force: boolean }): Promise<PlanActionR
               .select('status, locked')
               .eq('user_id', userId)
               .is('superseded_at', null)
+              .is('archived_at', null)
               .maybeSingle()
           : await admin
               .from('training_plans')
@@ -236,6 +254,7 @@ async function runGeneration({ force }: { force: boolean }): Promise<PlanActionR
               .eq('session_id', sessionId)
               .is('user_id', null)
               .is('superseded_at', null)
+              .is('archived_at', null)
               .maybeSingle()
 
         if (winner) {
