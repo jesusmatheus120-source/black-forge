@@ -42,7 +42,8 @@ export async function POST(request: NextRequest) {
     // Identificador da sessão anónima — sempre gerado/validado no servidor.
     // Nunca confia num id vindo do corpo do pedido.
     const cookieSessionId = request.cookies.get(SESSION_COOKIE)?.value ?? null;
-    const sessionId = cookieSessionId && UUID_PATTERN.test(cookieSessionId) ? cookieSessionId : randomUUID();
+    let sessionId = cookieSessionId && UUID_PATTERN.test(cookieSessionId) ? cookieSessionId : randomUUID();
+    let mustSetCookie = !cookieSessionId;
 
     if (isRateLimited(userId ?? sessionId)) {
       return NextResponse.json({ error: "rate_limited" }, { status: 429 });
@@ -65,19 +66,52 @@ export async function POST(request: NextRequest) {
     }
 
     // Utilizador autenticado: a linha é dele, identificada por user_id.
-    // Visitante anónimo: identificada só pelo session_id do cookie.
-    const matchColumn = userId ? "user_id" : "session_id";
-    const matchValue = userId ?? sessionId;
-
-    const { data: existing, error: selectError } = await admin
-      .from("quiz_responses")
-      .select("id, special_consent, sensitive_answers, answers")
-      .eq(matchColumn, matchValue)
-      .maybeSingle();
+    // Visitante anónimo: identificada pelo session_id do cookie E pela
+    // ausência de dono.
+    //
+    // GUARDA DE POSSE: o session_id sozinho não é suficiente. O cookie
+    // bf_quiz_sid dura 30 dias, não é limpo no logout, e continua igual
+    // depois de associateQuizSession() associar a linha a uma conta. Sem
+    // `.is("user_id", null)`, num computador partilhado o segundo visitante
+    // sobrescrevia as respostas de quem se autenticou antes dele — incluindo
+    // dados sensíveis. Mesmo padrão já usado em associateSession.ts.
+    const columns = "id, special_consent, sensitive_answers, answers";
+    const { data: existing, error: selectError } = userId
+      ? await admin.from("quiz_responses").select(columns).eq("user_id", userId).maybeSingle()
+      : await admin
+          .from("quiz_responses")
+          .select(columns)
+          .eq("session_id", sessionId)
+          .is("user_id", null)
+          .maybeSingle();
 
     if (selectError) {
       logSupabaseError("select existing", selectError);
       return NextResponse.json({ error: "save_failed" }, { status: 500 });
+    }
+
+    // Computador partilhado: o cookie pode apontar para uma sessão que já
+    // pertence a outra pessoa (ela fez o quiz, criou conta e saiu; o cookie
+    // ficou). A guarda acima impede que lhe toquemos — mas sem isto o
+    // visitante seguinte nunca conseguiria gravar nada, porque o índice
+    // único em session_id rejeitaria sempre o insert. Em silêncio.
+    //
+    // Solução: emitir uma sessão nova. Ninguém perde dados e o visitante
+    // novo começa do zero, como deve ser.
+    if (!userId && !existing) {
+      // ÚNICA query por session_id sem a guarda de posse, e de propósito: o
+      // objetivo é precisamente detetar que a linha é de outra pessoa. Só lê
+      // o id — nunca devolve, altera ou expõe dados da linha alheia.
+      const { data: taken } = await admin
+        .from("quiz_responses")
+        .select("id")
+        .eq("session_id", sessionId)
+        .maybeSingle();
+
+      if (taken) {
+        sessionId = randomUUID();
+        mustSetCookie = true;
+      }
     }
 
     const alreadyConsented = existing?.special_consent === true;
@@ -121,7 +155,14 @@ export async function POST(request: NextRequest) {
         if (insertError.code === UNIQUE_VIOLATION) {
           // Corrida entre dois pedidos em simultâneo — o outro já criou a
           // linha primeiro. Atualiza-a em vez de falhar (idempotente).
-          const { error: retryError } = await admin.from("quiz_responses").update(row).eq(matchColumn, matchValue);
+          // A guarda de posse aplica-se aqui pela mesma razão da leitura.
+          const { error: retryError } = userId
+            ? await admin.from("quiz_responses").update(row).eq("user_id", userId)
+            : await admin
+                .from("quiz_responses")
+                .update(row)
+                .eq("session_id", sessionId)
+                .is("user_id", null);
           if (retryError) {
             logSupabaseError("update after race", retryError);
             return NextResponse.json({ error: "save_failed" }, { status: 500 });
@@ -134,7 +175,7 @@ export async function POST(request: NextRequest) {
     }
 
     const response = NextResponse.json({ ok: true });
-    if (!cookieSessionId) {
+    if (mustSetCookie) {
       response.cookies.set(SESSION_COOKIE, sessionId, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
