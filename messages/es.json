@@ -357,11 +357,16 @@
       "decisionP3": "Ahora solo tienes que desbloquear el plan creado para ti.",
       "cta": "DESBLOQUEAR MI PLAN",
       "disclaimer": "Pago seguro · Cancela cuando quieras",
-      "toastPaymentsSoon": "🔒 Pagos disponibles próximamente — ¡gracias por tu interés!"
+      "toastPaymentsSoon": "🔒 Pagos disponibles próximamente — ¡gracias por tu interés!",
+      "refazerCta": "¿No es esto lo que buscas? Rehacer el cuestionario"
     },
     "unavailable": {
       "title": "Cuestionario no disponible.",
       "body": "El cuestionario está desactivado temporalmente. Vuelve a intentarlo en unos momentos."
+    },
+    "refazer": {
+      "confirmar": "Esto sustituirá tus respuestas actuales en cuanto termines el nuevo cuestionario. ¿Continuar?",
+      "erro": "No se pudo reiniciar el cuestionario. Inténtalo de nuevo."
     }
   },
   "howItWorks": {
