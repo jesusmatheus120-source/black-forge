@@ -1,10 +1,16 @@
 # Black Forge — Contexto do Projeto
 
-> **Documento de referência operacional:** `BF-EOS.md` (Engineering Operating
-> System) define modos de trabalho, vocabulário de estados, disciplina de git e
-> quality gates. Este ficheiro define **o que o projeto é**; o BF-EOS define
-> **como se trabalha nele**. Em caso de conflito entre os dois, ganha o
-> repositório, depois `AGENTS.md`, depois `AUDITORIA.md`, depois o BF-EOS.
+> **Documentos de referência operacional:**
+> - `BF-EOS.md` (Engineering Operating System) — modos de trabalho, vocabulário
+>   de estados, disciplina de git e quality gates. Governa **como se constrói**.
+> - `BFPD.md` (Product Director) — é um **modo**, não um ambiente permanente.
+>   Ativa-se para trabalho de produto (auditorias, UX, copy, conversão,
+>   roadmap). Define **o que merece ser construído**. Nunca sobrepõe as regras
+>   de segurança, acessibilidade ou integridade de dados do BF-EOS.
+>
+> Este ficheiro define **o que o projeto é**. Em caso de conflito, ganha o
+> repositório, depois `AGENTS.md`, depois `AUDITORIA.md`, depois o BF-EOS,
+> depois o BFPD.
 
 ## O que é
 
