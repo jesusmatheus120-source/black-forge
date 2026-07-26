@@ -365,7 +365,7 @@
       "body": "El cuestionario está desactivado temporalmente. Vuelve a intentarlo en unos momentos."
     },
     "refazer": {
-      "confirmar": "Esto sustituirá tus respuestas actuales en cuanto termines el nuevo cuestionario. ¿Continuar?",
+      "confirmar": "Esto sustituye ya tus respuestas actuales. Si ya tienes un plan, se mantiene activo hasta que termines el nuevo cuestionario. ¿Continuar?",
       "erro": "No se pudo reiniciar el cuestionario. Inténtalo de nuevo."
     }
   },

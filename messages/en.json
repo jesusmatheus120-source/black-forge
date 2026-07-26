@@ -365,7 +365,7 @@
       "body": "The quiz is temporarily disabled. Please check back shortly."
     },
     "refazer": {
-      "confirmar": "This will replace your current answers once you finish the new quiz. Continue?",
+      "confirmar": "This replaces your current answers right away. If you already have a plan, it stays active until you finish the new quiz. Continue?",
       "erro": "Could not restart the quiz. Please try again."
     }
   },

@@ -365,7 +365,7 @@
       "body": "O questionário está temporariamente desativado. Volta a tentar dentro de momentos."
     },
     "refazer": {
-      "confirmar": "Isto vai substituir as respostas atuais assim que concluíres o novo questionário. Continuar?",
+      "confirmar": "Isto substitui já as tuas respostas atuais. Se já tiveres um plano, mantém-se ativo até concluíres o questionário novo. Continuar?",
       "erro": "Não foi possível reiniciar o questionário. Tenta novamente."
     }
   },

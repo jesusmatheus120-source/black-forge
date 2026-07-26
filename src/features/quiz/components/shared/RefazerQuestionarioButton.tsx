@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useQuizStore } from '@/features/quiz/store/useQuizStore'
 import { resetQuizProgressAction } from '@/features/quiz/lib/actions'
@@ -25,9 +24,15 @@ const DEFAULT_CLASS =
  * primeiro, o QuizHydrator podia encontrar a linha antiga no servidor e
  * hidratar respostas que o utilizador já tinha decidido deixar para trás —
  * ver o comentário em quiz/lib/actions.ts.
+ *
+ * NAVEGAÇÃO A SÉRIO, NÃO router.push: de propósito, para não depender do
+ * Router Cache do Next (que pode reaproveitar uma versão de /questionario
+ * visitada há pouco por navegação client-side, com current_step/respostas de
+ * antes do reset). Um recarregamento completo pede sempre tudo de novo ao
+ * servidor — sem isso, a garantia de "nunca hidrata dados antigos" ficava
+ * dependente de um comportamento interno do Next que pode mudar.
  */
 export function RefazerQuestionarioButton({ label, confirm = true, className }: Props) {
-  const router = useRouter()
   const locale = useLocale()
   const t = useTranslations('quiz.refazer')
   const [pending, startTransition] = useTransition()
@@ -44,7 +49,7 @@ export function RefazerQuestionarioButton({ label, confirm = true, className }: 
         return
       }
       useQuizStore.getState().reset()
-      router.push(`/${locale}/questionario`)
+      window.location.href = `/${locale}/questionario`
     })
   }
 
