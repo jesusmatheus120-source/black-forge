@@ -104,7 +104,13 @@ Nenhuma migração de base de dados — `answers`/`sensitive_answers` (jsonb) e 
 
 ## 6. Commits
 
-Nenhum ainda. Alterações completas na árvore de trabalho de `feat/quiz-multiselect`, a aguardar autorização explícita para commit (CLAUDE.md: "Nunca commitar sem ser pedido").
+| Hash | Mensagem |
+|---|---|
+| `04b6533` | feat: multi-select for goal, training location and obstacle |
+| `d7f706a` | i18n: copy for multi-select goal/location/obstacle steps |
+| `da009dc` | docs: reports for quiz redo fix and multi-select audit/implementation |
+
+Todos empurrados para `origin/feat/quiz-multiselect`. PR ainda por abrir; sem merge para `main`.
 
 ## 7. Testes executados
 
@@ -152,7 +158,7 @@ Ambos os JSON completos foram inspecionados manualmente linha a linha durante o 
 
 - Testes manuais num browser real (checklist na secção 11) — nada foi clicado numa página real ainda.
 - `BodyTypeCard` (passos 4/5) e o markup de Step01Sexo continuam sem `aria-checked`/`role` — fora do âmbito desta tarefa (que nomeou só `BigOptionCard`/`MultiOptionCard`), mas é a mesma classe de lacuna.
-- Nenhum commit feito — a aguardar autorização.
+- PR ainda não aberto no GitHub (link já sugerido pelo `git push`, abertura e merge ficam com o dono).
 
 ## 11. Checklist de testes manuais
 
@@ -173,4 +179,4 @@ Ambos os JSON completos foram inspecionados manualmente linha a linha durante o 
 
 ## 12. Estado final
 
-**`WRITTEN`** — todo o código está no repositório e passa build/typecheck/lint, mas nada foi commitado, nada foi corrido contra o ambiente real além dos gates locais, e nenhum teste manual num browser foi feito. Não avança para `APPLIED` sem autorização de commit; não avança para `VERIFIED` sem a checklist da secção 11.
+**`APPLIED`** — código no repositório, build/typecheck/lint corridos, commits empurrados para `origin/feat/quiz-multiselect`. Não é ainda `VERIFIED` — falta a checklist de testes manuais da secção 11 num browser real. Sem merge para `main`.
