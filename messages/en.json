@@ -1140,6 +1140,46 @@
       "subject": "You won {percent}% off",
       "preheader": "Your code is ready to use.",
       "corpo": "You spun the wheel and won {percent}% off any Black Forge plan. The code is already yours — no need to spin again."
+    },
+    "funnelImmediate": {
+      "subject": "Your plan is being built",
+      "preheader": "We read your answers.",
+      "corpo": "We looked at your answers: {objetivo}, {dias} days a week, training {local}. This is what shapes your plan — not a generic one.",
+      "cta": "Continue"
+    },
+    "funnel1h": {
+      "subject": "Your plan is still waiting",
+      "preheader": "You haven't seen it yet.",
+      "corpo": "You finished the questionnaire an hour ago. The plan built from your answers is still where you left it.",
+      "cta": "See my plan"
+    },
+    "funnel24h": {
+      "subject": "How your plan was built",
+      "preheader": "It's not a generic plan.",
+      "corpo": "Your plan doesn't come from a fixed table. It comes straight from your answers — goal, experience, limitations, available days — and adjusts the prescription to that. Worth going back to see what's ready.",
+      "cta": "See my plan"
+    },
+    "funnel48h": {
+      "subject": "10% reserved for you",
+      "preheader": "The code is already yours.",
+      "corpo": "You haven't moved forward yet, so we reserved you a 10% discount code, valid for 24 hours.",
+      "codigoLabel": "Your code:",
+      "aviso": "Payments aren't connected yet at this stage — once they are, this is the code you'll use.",
+      "cta": "See the plans"
+    },
+    "funnel72h": {
+      "subject": "Your code expires in hours",
+      "preheader": "It won't be reissued after this.",
+      "corpo": "The 10% code we gave you 24 hours ago expires soon and won't be issued again.",
+      "codigoLabel": "Your code:",
+      "aviso": "Payments aren't connected yet at this stage — once they are, this is the code you'll use.",
+      "cta": "See the plans"
+    },
+    "funnel7d": {
+      "subject": "Last time we'll write about this",
+      "preheader": "After this, we'll leave it.",
+      "corpo": "A week has passed since you answered the questionnaire. We won't write about this again — but your plan stays saved, whenever you want to come back.",
+      "cta": "Back to my plan"
     }
   },
   "wheel": {

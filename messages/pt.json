@@ -1140,6 +1140,46 @@
       "subject": "Ganhaste {percent}% de desconto",
       "preheader": "O teu código está pronto a usar.",
       "corpo": "Rodaste a roleta e ganhaste {percent}% de desconto em qualquer plano do Black Forge. O código já é teu — não é preciso rodar outra vez."
+    },
+    "funnelImmediate": {
+      "subject": "O teu plano está a ser montado",
+      "preheader": "Analisámos as tuas respostas.",
+      "corpo": "Analisámos as tuas respostas: {objetivo}, {dias} dias por semana, a treinar {local}. É isto que molda o teu plano — não é um genérico.",
+      "cta": "Continuar"
+    },
+    "funnel1h": {
+      "subject": "O teu plano continua à espera",
+      "preheader": "Ainda não o foste ver.",
+      "corpo": "Fizeste o questionário há uma hora. O plano construído a partir das tuas respostas continua onde o deixaste.",
+      "cta": "Ver o meu plano"
+    },
+    "funnel24h": {
+      "subject": "Como o teu plano foi construído",
+      "preheader": "Não é um plano genérico.",
+      "corpo": "O teu plano não vem de uma tabela fixa. Sai diretamente das tuas respostas — objetivo, experiência, limitações, dias disponíveis — e ajusta a prescrição a isso. Vale a pena voltares a ver o que ficou pronto.",
+      "cta": "Ver o meu plano"
+    },
+    "funnel48h": {
+      "subject": "10% reservado para ti",
+      "preheader": "O código já é teu.",
+      "corpo": "Ainda não avançaste, por isso reservámos-te um código de 10% de desconto, válido durante 24 horas.",
+      "codigoLabel": "O teu código:",
+      "aviso": "Os pagamentos ainda não estão ligados nesta fase — quando estiverem, é este o código que usas.",
+      "cta": "Ver os planos"
+    },
+    "funnel72h": {
+      "subject": "O teu código expira dentro de horas",
+      "preheader": "Depois disto, não se renova.",
+      "corpo": "O código de 10% que te demos há 24 horas expira em breve e não volta a ser emitido.",
+      "codigoLabel": "O teu código:",
+      "aviso": "Os pagamentos ainda não estão ligados nesta fase — quando estiverem, é este o código que usas.",
+      "cta": "Ver os planos"
+    },
+    "funnel7d": {
+      "subject": "Última vez que te escrevemos sobre isto",
+      "preheader": "Depois disto, ficamos por aqui.",
+      "corpo": "Já passou uma semana desde que respondeste ao questionário. Não voltamos a escrever-te sobre isto — mas o teu plano continua guardado, sempre que quiseres voltar.",
+      "cta": "Voltar ao meu plano"
     }
   },
   "wheel": {

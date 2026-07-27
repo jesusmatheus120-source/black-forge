@@ -1140,6 +1140,46 @@
       "subject": "Ganaste {percent}% de descuento",
       "preheader": "Tu código ya está listo para usar.",
       "corpo": "Giraste la ruleta y ganaste {percent}% de descuento en cualquier plan de Black Forge. El código ya es tuyo — no hace falta girar otra vez."
+    },
+    "funnelImmediate": {
+      "subject": "Tu plan se está preparando",
+      "preheader": "Leímos tus respuestas.",
+      "corpo": "Analizamos tus respuestas: {objetivo}, {dias} días por semana, entrenando {local}. Esto es lo que moldea tu plan — no es uno genérico.",
+      "cta": "Continuar"
+    },
+    "funnel1h": {
+      "subject": "Tu plan sigue esperando",
+      "preheader": "Todavía no lo has visto.",
+      "corpo": "Terminaste el cuestionario hace una hora. El plan construido a partir de tus respuestas sigue donde lo dejaste.",
+      "cta": "Ver mi plan"
+    },
+    "funnel24h": {
+      "subject": "Cómo se construyó tu plan",
+      "preheader": "No es un plan genérico.",
+      "corpo": "Tu plan no sale de una tabla fija. Sale directamente de tus respuestas — objetivo, experiencia, limitaciones, días disponibles — y ajusta la prescripción a eso. Vale la pena volver a verlo.",
+      "cta": "Ver mi plan"
+    },
+    "funnel48h": {
+      "subject": "10% reservado para ti",
+      "preheader": "El código ya es tuyo.",
+      "corpo": "Todavía no avanzaste, así que te reservamos un código de 10% de descuento, válido durante 24 horas.",
+      "codigoLabel": "Tu código:",
+      "aviso": "Los pagos todavía no están conectados en esta fase — cuando lo estén, este es el código que usarás.",
+      "cta": "Ver los planes"
+    },
+    "funnel72h": {
+      "subject": "Tu código expira en horas",
+      "preheader": "No se renueva después de esto.",
+      "corpo": "El código de 10% que te dimos hace 24 horas expira pronto y no se volverá a emitir.",
+      "codigoLabel": "Tu código:",
+      "aviso": "Los pagos todavía no están conectados en esta fase — cuando lo estén, este es el código que usarás.",
+      "cta": "Ver los planes"
+    },
+    "funnel7d": {
+      "subject": "Última vez que te escribimos sobre esto",
+      "preheader": "Después de esto, lo dejamos aquí.",
+      "corpo": "Ya pasó una semana desde que respondiste el cuestionario. No volveremos a escribirte sobre esto — pero tu plan sigue guardado, siempre que quieras volver.",
+      "cta": "Volver a mi plan"
     }
   },
   "wheel": {
