@@ -48,7 +48,7 @@ export async function GET(request: Request) {
     // duplicado, outro corrida do job (ou este) já tratou este utilizador.
     const { error: logError } = await supabase
       .from("email_log")
-      .insert({ user_id: user.id, email_type: "weekly", cycle_key: cycleKey });
+      .insert({ user_id: user.id, email_type: "weekly", cycle_key: cycleKey, recipient_email: user.email });
 
     if (logError) {
       if (logError.code === UNIQUE_VIOLATION) {
