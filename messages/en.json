@@ -101,13 +101,18 @@
     },
     "step03": {
       "title": "What's your main goal?",
-      "subtitle": "Choose what motivates you most right now.",
+      "subtitle": "Choose what motivates you most right now — you can add a second goal.",
       "fat_loss": "Lose fat",
       "muscle_gain": "Gain muscle",
       "definition": "Muscle definition",
       "endurance": "Improve endurance",
       "military_aesthetics": "Military aesthetic",
-      "discipline": "Discipline and focus"
+      "discipline": "Discipline and focus",
+      "principalBadge": "Primary",
+      "secundarioBadge": "Secondary",
+      "tornarPrincipal": "Make primary",
+      "podeAcrescentar": "You can add a second goal, if you want.",
+      "limiteAtingido": "You've already picked 2 goals. Remove one first."
     },
     "step04": {
       "title": "How would you describe your body right now?",
@@ -137,7 +142,7 @@
     },
     "step07": {
       "title": "Where do you usually train?",
-      "subtitle": "We'll adapt the exercises to your space.",
+      "subtitle": "You can pick more than one — we'll adapt the exercises to each.",
       "home_no_equipment": "At home — no equipment",
       "home_equipment": "At home — with equipment",
       "outdoor": "Outdoors",
@@ -192,14 +197,15 @@
       "over3": "More than 3 litres"
     },
     "step13": {
-      "title": "What's your biggest obstacle to training?",
-      "subtitle": "We'll build specific strategies for it.",
+      "title": "What are your biggest obstacles to training?",
+      "subtitle": "You can pick up to two — we'll build specific strategies for them.",
       "no_time": "Lack of time",
       "no_energy": "Lack of energy",
       "dont_know_where": "Don't know where to start",
       "no_motivation": "I lose motivation",
       "pain_injury": "Pain or injuries",
-      "habit_difficulty": "Difficulty keeping habits"
+      "habit_difficulty": "Difficulty keeping habits",
+      "limiteAtingido": "You've already picked 2 obstacles. Remove one first."
     },
     "step14": {
       "title": "Are you willing to commit to your plan?",
@@ -219,8 +225,8 @@
       "cta": "See my plan",
       "errorEmail": "Enter a valid email.",
       "errorRgpd": "You need to agree to continue.",
-      "specialConsentLabel": "I agree that data about my physical goal, body type, and limitations/pain be stored to personalise my plan.",
-      "specialConsentExplain": "This data may be considered a special category under GDPR. It is only stored with this consent, separate from the Terms and Privacy Policy. You can withdraw it or request deletion of this data at any time, from your account or by contacting us."
+      "specialConsentLabel": "I allow my goal, body type and physical limitations to be used to generate my personalised training plan.",
+      "specialConsentExplain": "Without this permission we cannot generate a plan for you. Your goal defines the whole programme, and your limitations are what let us remove exercises that could hurt you — a safe plan isn't possible without both. This data may be considered a special category under GDPR, so we ask for this permission separately from the Terms and the Privacy Policy. You can withdraw it or request deletion at any time, from your account or by contacting us."
     },
     "step16": {
       "title": "Preparing your plan...",
@@ -357,11 +363,16 @@
       "decisionP3": "Now all you need to do is unlock the plan built for you.",
       "cta": "UNLOCK MY PLAN",
       "disclaimer": "Secure payment · Cancel anytime",
-      "toastPaymentsSoon": "🔒 Payments coming soon — thanks for your interest!"
+      "toastPaymentsSoon": "🔒 Payments coming soon — thanks for your interest!",
+      "refazerCta": "Not what you're looking for? Redo the quiz"
     },
     "unavailable": {
       "title": "Quiz unavailable.",
       "body": "The quiz is temporarily disabled. Please check back shortly."
+    },
+    "refazer": {
+      "confirmar": "This replaces your current answers right away. If you already have a plan, it stays active until you finish the new quiz. Continue?",
+      "erro": "Could not restart the quiz. Please try again."
     }
   },
   "howItWorks": {
@@ -1040,6 +1051,7 @@
       "quizProfile": {
         "titulo": "Your training profile",
         "objetivoLabel": "Goal",
+        "objetivoSecundarioLabel": "Secondary goal",
         "experienciaLabel": "Experience",
         "diasLabel": "Days available",
         "tempoLabel": "Time available",
@@ -1128,6 +1140,46 @@
       "subject": "You won {percent}% off",
       "preheader": "Your code is ready to use.",
       "corpo": "You spun the wheel and won {percent}% off any Black Forge plan. The code is already yours — no need to spin again."
+    },
+    "funnelImmediate": {
+      "subject": "Your plan is being built",
+      "preheader": "We read your answers.",
+      "corpo": "We looked at your answers: {objetivo}, {dias} days a week, training {local}. This is what shapes your plan — not a generic one.",
+      "cta": "Continue"
+    },
+    "funnel1h": {
+      "subject": "Your plan is still waiting",
+      "preheader": "You haven't seen it yet.",
+      "corpo": "You finished the questionnaire an hour ago. The plan built from your answers is still where you left it.",
+      "cta": "See my plan"
+    },
+    "funnel24h": {
+      "subject": "How your plan was built",
+      "preheader": "It's not a generic plan.",
+      "corpo": "Your plan doesn't come from a fixed table. It comes straight from your answers — goal, experience, limitations, available days — and adjusts the prescription to that. Worth going back to see what's ready.",
+      "cta": "See my plan"
+    },
+    "funnel48h": {
+      "subject": "10% reserved for you",
+      "preheader": "The code is already yours.",
+      "corpo": "You haven't moved forward yet, so we reserved you a 10% discount code, valid for 24 hours.",
+      "codigoLabel": "Your code:",
+      "aviso": "Payments aren't connected yet at this stage — once they are, this is the code you'll use.",
+      "cta": "See the plans"
+    },
+    "funnel72h": {
+      "subject": "Your code expires in hours",
+      "preheader": "It won't be reissued after this.",
+      "corpo": "The 10% code we gave you 24 hours ago expires soon and won't be issued again.",
+      "codigoLabel": "Your code:",
+      "aviso": "Payments aren't connected yet at this stage — once they are, this is the code you'll use.",
+      "cta": "See the plans"
+    },
+    "funnel7d": {
+      "subject": "Last time we'll write about this",
+      "preheader": "After this, we'll leave it.",
+      "corpo": "A week has passed since you answered the questionnaire. We won't write about this again — but your plan stays saved, whenever you want to come back.",
+      "cta": "Back to my plan"
     }
   },
   "wheel": {
@@ -1613,5 +1665,268 @@
   "maintenance": {
     "title": "Under maintenance.",
     "body": "We're making quick adjustments. Check back shortly — your training isn't going anywhere."
+  },
+  "plan": {
+    "dia": "Day {number}",
+    "seccoes": {
+      "recomendacoes": "Recommendations",
+      "habitos": "Habits",
+      "proximoPasso": "Next step"
+    },
+    "unidades": {
+      "minutos": "{value} min",
+      "seriesReps": "{sets}×{reps}",
+      "seriesTempo": "{sets}×{seconds}s",
+      "descanso": "Rest {seconds}s"
+    },
+    "card": {
+      "titulo": "Your training plan",
+      "vazioTitulo": "No plan yet",
+      "vazioDescricao": "Answer the questionnaire and we'll build your plan from your answers.",
+      "semConsentimentoTitulo": "One permission missing",
+      "semConsentimentoDescricao": "To build a safe plan we need your goal and your physical limitations — and that data is only stored with the specific consent in the questionnaire. Without it we won't generate a generic plan anyway: we'd rather give you nothing than something that doesn't fit you. Retake the questionnaire and accept that permission at the email step.",
+      "porGerarTitulo": "Ready to generate",
+      "porGerarDescricao": "We have everything we need. Build your plan whenever you want.",
+      "gerarCta": "Build my plan",
+      "aGerarTitulo": "Building your plan",
+      "aGerarDescricao": "It takes a few seconds. Refresh the page shortly.",
+      "falhouTitulo": "Generation failed",
+      "falhouDescricao": "We couldn't build the plan this time. Your answers are saved — you can try again.",
+      "tentarNovamente": "Try again",
+      "regerarCta": "Generate a new version",
+      "versaoLabel": "v{version}",
+      "resumo": "{days} sessions per week · {minutes} min per session · {exercises} exercises",
+      "adaptadoLimitacoes": "This plan was adapted to the physical limitations you reported. Risky exercises were removed.",
+      "avisoSaude": "This plan is not medical advice. Before starting any exercise programme, especially with a pre-existing condition or injury, consult a health professional. If an exercise hurts, stop."
+    },
+    "teaser": {
+      "titulo": "Your plan is ready",
+      "subtitulo": "Built from your answers, for {goal}.",
+      "statDias": "training days",
+      "statExercicios": "exercises",
+      "statMinutos": "per session",
+      "adaptado": "Adapted to the physical limitations you reported.",
+      "bloqueadoTitulo": "Create an account to unlock it",
+      "bloqueadoDescricao": "The full plan — exercises, sets and reps — lives in your account. It's free and takes under a minute.",
+      "bloqueadoCta": "Create account and see the plan",
+      "aGerarTitulo": "Building your plan",
+      "aGerarDescricao": "We're putting your training week together. It takes a few seconds.",
+      "subtituloSemObjetivo": "Built from your answers.",
+      "comSecundario": "+ {goal} as a secondary goal"
+    },
+    "erros": {
+      "aGerar": "Building…",
+      "no_quiz": "We couldn't find your answers. Take the questionnaire first.",
+      "missing_consent": "The permission to use your goal and limitations is missing.",
+      "incomplete": "Some questionnaire answers are missing. Complete it and try again.",
+      "rate_limited": "Too many requests in a row. Wait a moment.",
+      "failed": "Something went wrong. Try again shortly.",
+      "unauthenticated": "You need to be signed in to generate a new version."
+    },
+    "dayFocus": {
+      "full_body": "Full body",
+      "upper": "Upper body",
+      "lower": "Lower body",
+      "push": "Push",
+      "pull": "Pull",
+      "core_conditioning": "Core & conditioning",
+      "active_recovery": "Active recovery"
+    },
+    "recommendation": {
+      "progressive_overload": "When the last reps stop being hard, add something: one more rep, one more set, or a harder variation.",
+      "form_over_reps": "Form before numbers. Five clean reps beat fifteen rushed ones.",
+      "warmup_always": "Five minutes of warm-up before every session. Never start cold.",
+      "rest_between_sessions": "At this frequency, rest is part of the training. If you wake up wrecked two days running, take a day off.",
+      "hydration": "Drink water through the day, not just when training. Dehydration shows up first as lost strength.",
+      "protein_intake": "To build muscle, spread protein across your meals. Training is the stimulus; food is the material.",
+      "sleep": "Your body rebuilds while you sleep. Seven to eight hours matter more than any supplement.",
+      "consult_professional": "You reported a physical limitation. This plan avoids risky exercises, but it does not replace a medical or physiotherapy assessment.",
+      "limitation_adapted": "Exercises contraindicated by the limitations you reported were taken out of this plan — not hidden, removed.",
+      "start_conservative": "For the first two weeks, stop one rep short of failure. Build the habit before you build the effort.",
+      "track_sessions": "Write down what you did each session. What isn't measured doesn't improve."
+    },
+    "habit": {
+      "same_time_daily": "Train at the same time every day. The decision disappears once it becomes routine.",
+      "prepare_night_before": "Lay your kit out the night before. One less obstacle between you and the session.",
+      "two_minute_rule": "On bad days, commit to two minutes only. You'll almost always finish the whole session.",
+      "never_miss_twice": "Missing one day happens. Missing two in a row is how the habit dies.",
+      "weekly_review": "Once a week, review what went well and what hurt. Adjust before an injury shows up.",
+      "visible_streak": "Mark every completed session somewhere you see daily. The streak pulls you forward."
+    },
+    "nextStep": {
+      "first_session": "Do Day 1 within the next 48 hours. Stop planning — start.",
+      "schedule_week": "Put your training days in the calendar now. At this frequency, what isn't scheduled doesn't happen.",
+      "read_form_notes": "Read the form notes for each exercise before your first session. With a limitation, technique isn't a detail."
+    },
+    "exercise": {
+      "incline_pushup": {
+        "name": "Incline push-up",
+        "cue": "Hands on a raised surface. Body in a straight line from heels to head."
+      },
+      "knee_pushup": {
+        "name": "Knee push-up",
+        "cue": "Knees on the floor, hips in line with shoulders. Lower your chest, not your head."
+      },
+      "pushup": {
+        "name": "Push-up",
+        "cue": "Elbows about 45° from your body. Lower until your chest nearly touches the floor."
+      },
+      "diamond_pushup": {
+        "name": "Diamond push-up",
+        "cue": "Thumbs and index fingers forming a triangle. Elbows close to your body."
+      },
+      "pike_pushup": {
+        "name": "Pike push-up",
+        "cue": "Hips up in an inverted V. Lower your head between your hands."
+      },
+      "bench_dip": {
+        "name": "Bench dip",
+        "cue": "Hands on the edge behind you. Lower to 90° elbows without shrugging."
+      },
+      "parallel_bar_dip": {
+        "name": "Parallel bar dip",
+        "cue": "Chest slightly forward. Lower under control, press up without locking out."
+      },
+      "scapular_retraction": {
+        "name": "Scapular retraction",
+        "cue": "Squeeze your shoulder blades without bending your elbows. Hold one second."
+      },
+      "towel_row": {
+        "name": "Towel row",
+        "cue": "Towel around a closed door. Pull your chest toward your hands."
+      },
+      "band_row": {
+        "name": "Band row",
+        "cue": "Elbows close to your body. Pull until your hands reach your ribs."
+      },
+      "australian_row": {
+        "name": "Australian row",
+        "cue": "Bar at waist height, body in a plank. Pull your chest to the bar."
+      },
+      "inverted_row": {
+        "name": "Inverted row",
+        "cue": "Body straight under the bar or table. The more horizontal, the harder."
+      },
+      "pullup": {
+        "name": "Pull-up",
+        "cue": "Palms facing away. Pull until your chin clears the bar, lower under control."
+      },
+      "chinup": {
+        "name": "Chin-up",
+        "cue": "Palms facing you. Works the biceps more than the pull-up."
+      },
+      "glute_bridge": {
+        "name": "Glute bridge",
+        "cue": "Drive through your heels. Squeeze your glutes at the top without arching your back."
+      },
+      "box_squat": {
+        "name": "Box squat",
+        "cue": "Sit slowly onto a bench and stand back up. Always control the descent."
+      },
+      "wall_sit": {
+        "name": "Wall sit",
+        "cue": "Back against the wall, knees at 90°. Keep breathing, never hold your breath."
+      },
+      "calf_raise": {
+        "name": "Calf raise",
+        "cue": "Rise as high as you can. Lower slowly."
+      },
+      "bodyweight_squat": {
+        "name": "Bodyweight squat",
+        "cue": "Feet shoulder-width apart. Go as low as you control, knees tracking over your feet."
+      },
+      "reverse_lunge": {
+        "name": "Reverse lunge",
+        "cue": "Step backwards, not forwards — it's kinder on the knee."
+      },
+      "step_up": {
+        "name": "Step-up",
+        "cue": "Drive through the heel of the top leg. Don't push off with the bottom one."
+      },
+      "single_leg_deadlift": {
+        "name": "Single-leg deadlift",
+        "cue": "Hips back, back straight. The free leg extends behind as a counterweight."
+      },
+      "good_morning": {
+        "name": "Good morning",
+        "cue": "Hands behind your head, knees slightly bent. Hinge at the hips, back always straight."
+      },
+      "split_squat": {
+        "name": "Bulgarian split squat",
+        "cue": "Rear foot elevated. Drop straight down without forcing the front knee."
+      },
+      "dead_bug": {
+        "name": "Dead bug",
+        "cue": "Lower back pressed to the floor. Extend opposite arm and leg slowly."
+      },
+      "bird_dog": {
+        "name": "Bird dog",
+        "cue": "On all fours. Extend opposite arm and leg without rotating your hips."
+      },
+      "plank": {
+        "name": "Plank",
+        "cue": "Elbows under shoulders. Squeeze glutes and abs, don't let your hips drop."
+      },
+      "side_plank": {
+        "name": "Side plank",
+        "cue": "Elbow under shoulder. Hips high, body in line."
+      },
+      "mountain_climber": {
+        "name": "Mountain climber",
+        "cue": "Plank position. Drive your knees to your chest at a steady rhythm."
+      },
+      "hollow_hold": {
+        "name": "Hollow hold",
+        "cue": "Lower back glued to the floor. Arms and legs extended, slightly raised."
+      },
+      "leg_raise": {
+        "name": "Leg raise",
+        "cue": "Back flat on the floor. Only lower as far as your lower back stays down."
+      },
+      "march_in_place": {
+        "name": "March in place",
+        "cue": "Knees to hip height, arms swinging along. Steady rhythm."
+      },
+      "shadow_box": {
+        "name": "Shadow boxing",
+        "cue": "Punch the air with a high guard. Rotate your torso, not just your arms."
+      },
+      "jumping_jack": {
+        "name": "Jumping jack",
+        "cue": "Land with knees slightly bent, never locked."
+      },
+      "high_knees": {
+        "name": "High knees",
+        "cue": "Run in place bringing your knees above hip height."
+      },
+      "ruck_march": {
+        "name": "Ruck march",
+        "cue": "Backpack with moderate weight, firm pace. Start light and build over the weeks."
+      },
+      "burpee": {
+        "name": "Burpee",
+        "cue": "Drop to a plank, stand and jump. Always land softly."
+      },
+      "bear_crawl": {
+        "name": "Bear crawl",
+        "cue": "Knees a few centimetres off the floor. Move opposite arm and leg."
+      },
+      "cat_cow": {
+        "name": "Cat-cow",
+        "cue": "Alternate arching and rounding your back, following your breath."
+      },
+      "hip_flexor_stretch": {
+        "name": "Hip flexor stretch",
+        "cue": "One knee down, hips forward. You'll feel it at the front of the rear thigh."
+      },
+      "thoracic_rotation": {
+        "name": "Thoracic rotation",
+        "cue": "On your side, rotate the top arm opening your chest. Follow your hand with your eyes."
+      },
+      "hamstring_stretch": {
+        "name": "Hamstring stretch",
+        "cue": "Leg extended, hinge at the hip with a straight back."
+      }
+    }
   }
 }

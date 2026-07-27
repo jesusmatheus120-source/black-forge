@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useQuizStore } from '@/features/quiz/store/useQuizStore'
 import { StepTitle } from '../shared/StepTitle'
 import { MultiOptionCard } from '../shared/MultiOptionCard'
+import { handleOptionGroupKeyDown } from '../shared/optionGroupKeyNav'
 import { StepCTA } from '../shared/StepCTA'
 import { trackEvent } from '@/features/quiz/lib/analytics'
 import { useRandomMicrocopy } from '@/features/quiz/lib/microcopy'
@@ -46,7 +47,12 @@ export function Step11Limitacoes() {
   return (
     <div className="flex flex-col flex-1 px-5 pt-8">
       <StepTitle title={t('title')} subtitle={t('subtitle')} />
-      <div className="flex flex-row flex-wrap gap-3 flex-1 content-start">
+      <div
+        className="flex flex-row flex-wrap gap-3 flex-1 content-start"
+        role="group"
+        aria-label={t('title')}
+        onKeyDown={handleOptionGroupKeyDown}
+      >
         {LIMITATION_OPTIONS.map((id) => (
           <MultiOptionCard
             key={id}

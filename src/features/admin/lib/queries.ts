@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { toArray } from "@/features/quiz/lib/compat";
 import { requireAdminContext } from "./auth";
 import type {
   DashboardMetrics,
@@ -433,14 +434,24 @@ export async function getQuizResponseDetail(id: string): Promise<QuizResponseWit
   }
 }
 
-// Estatísticas agregadas por pergunta — distribuição de respostas para
-// campos de escolha simples. Campos numéricos/array/texto livre (email)
-// ficam de fora da distribuição por opção (não fazem sentido como
-// contagem de categorias), mas continuam refletidos no step abandonment.
-const QUESTION_FIELDS: { field: string; label: string; sensitive: boolean }[] = [
+// Estatísticas agregadas por pergunta — distribuição de respostas.
+// Campos numéricos/texto livre (email) ficam de fora (não fazem sentido
+// como contagem de categorias), mas continuam refletidos no step
+// abandonment. Campos array (incluindo os que agora são multi-select)
+// entram e contam CADA opção escolhida separadamente — ver
+// getQuizQuestionStats: uma pessoa com 2 objetivos conta uma vez em cada,
+// por isso a soma da distribuição pode exceder totalAnswered (o número de
+// pessoas, não de escolhas). A UI (QuizSection.tsx) assinala isso.
+//
+// `secondaryField`: só o objetivo tem isto. Fica gravado como dois campos
+// escalares (objetivo principal + objetivoSecundario), não como array — ver
+// a decisão de tipos em plan/lib/types.ts. Para a distribuição fazer
+// sentido ("quantas pessoas querem X, seja principal ou secundário"),
+// conta-se os dois campos juntos.
+const QUESTION_FIELDS: { field: string; label: string; sensitive: boolean; secondaryField?: string }[] = [
   { field: 'sexo', label: 'Sexo', sensitive: false },
   { field: 'idade', label: 'Idade', sensitive: false },
-  { field: 'objetivo', label: 'Objetivo', sensitive: true },
+  { field: 'objetivo', label: 'Objetivo', sensitive: true, secondaryField: 'objetivoSecundario' },
   { field: 'tipoCorpoAtual', label: 'Corpo Atual', sensitive: true },
   { field: 'tipoCorpoDesejado', label: 'Corpo Desejado', sensitive: true },
   { field: 'experiencia', label: 'Experiência', sensitive: false },
@@ -448,6 +459,8 @@ const QUESTION_FIELDS: { field: string; label: string; sensitive: boolean }[] = 
   { field: 'agua', label: 'Água', sensitive: false },
   { field: 'motivacao', label: 'Obstáculo', sensitive: true },
   { field: 'compromisso', label: 'Compromisso', sensitive: false },
+  { field: 'areasFoco', label: 'Áreas de Foco', sensitive: false },
+  { field: 'limitacoes', label: 'Limitações', sensitive: true },
 ];
 
 export async function getQuizQuestionStats(): Promise<QuizQuestionStat[]> {
@@ -458,18 +471,22 @@ export async function getQuizQuestionStats(): Promise<QuizQuestionStat[]> {
     if (error) throw error;
     const rows = data ?? [];
 
-    return QUESTION_FIELDS.map(({ field, label, sensitive }) => {
+    return QUESTION_FIELDS.map(({ field, label, sensitive, secondaryField }) => {
       const counts = new Map<string, number>();
       let totalAnswered = 0;
       for (const row of rows) {
         const bucket = sensitive
           ? (row.sensitive_answers as Record<string, unknown> | null)
           : (row.answers as Record<string, unknown> | null);
-        const value = bucket?.[field];
-        if (value === undefined || value === null || value === '') continue;
-        totalAnswered++;
-        const key = String(value);
-        counts.set(key, (counts.get(key) ?? 0) + 1);
+
+        const values = toArray<string>(bucket?.[field]);
+        if (secondaryField) values.push(...toArray<string>(bucket?.[secondaryField]));
+
+        if (values.length === 0) continue;
+        totalAnswered++; // conta a PESSOA, não cada opção — ver comentário acima
+        for (const v of values) {
+          counts.set(v, (counts.get(v) ?? 0) + 1);
+        }
       }
       const distribution = Array.from(counts.entries())
         .map(([value, count]) => ({ value, label: value, count }))

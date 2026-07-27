@@ -55,7 +55,7 @@ export async function associateQuizSession(userId: string): Promise<void> {
 
     const { data: anonymousRow, error: selectError } = await admin
       .from("quiz_responses")
-      .select("id")
+      .select("id, email, rgpd_consent")
       .eq("session_id", sessionId)
       .is("user_id", null)
       .maybeSingle();
@@ -76,8 +76,48 @@ export async function associateQuizSession(userId: string): Promise<void> {
       // Nunca elimina a sessão anónima em caso de falha — permite nova
       // tentativa no próximo login/registo.
       logError("update association", updateError);
+      return;
     }
+
+    await propagateMarketingConsent(admin, userId, anonymousRow.email, anonymousRow.rgpd_consent === true);
   } catch (error) {
     logError("unexpected", error);
   }
+}
+
+// O consentimento de marketing dado no quiz (passo 15, rgpd_consent) e o
+// dado no registo de conta (profiles.marketing_consent) são dois registos
+// separados. Ao associar a sessão a uma conta, o do quiz passa a valer
+// também para a conta — mas só para ligar (nunca para desligar: se a conta
+// já tiver cancelado explicitamente, ou o email estiver na lista de
+// supressão, isto nunca reativa nada).
+async function propagateMarketingConsent(
+  admin: ReturnType<typeof createAdminClient>,
+  userId: string,
+  leadEmail: string | null,
+  rgpdConsent: boolean
+): Promise<void> {
+  if (!rgpdConsent) return;
+
+  const { data: profile, error: profileError } = await admin
+    .from("profiles")
+    .select("marketing_consent")
+    .eq("id", userId)
+    .maybeSingle();
+  if (profileError || !profile || profile.marketing_consent === true) return;
+
+  if (leadEmail) {
+    const { data: suppressed } = await admin
+      .from("email_suppressions")
+      .select("email")
+      .eq("email", leadEmail)
+      .maybeSingle();
+    if (suppressed) return;
+  }
+
+  const { error: consentError } = await admin
+    .from("profiles")
+    .update({ marketing_consent: true, marketing_consent_at: new Date().toISOString() })
+    .eq("id", userId);
+  if (consentError) logError("propagate marketing consent", consentError);
 }

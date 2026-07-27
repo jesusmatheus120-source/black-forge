@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import { QuizShell } from '@/features/quiz/components/QuizShell'
+import { QuizHydrator } from '@/features/quiz/components/QuizHydrator'
+import { getSavedQuizProgress } from '@/features/quiz/lib/queries'
 import { isQuizActive } from '@/lib/siteSettings'
 
 // Resolve D-6: quiz_active em site_settings agora tem efeito real —
@@ -27,5 +29,13 @@ export default async function QuizPage() {
     )
   }
 
-  return <QuizShell />
+  // Reidrata as respostas guardadas no servidor quando o localStorage
+  // está vazio (outro dispositivo, outro browser, cache limpa).
+  const saved = await getSavedQuizProgress()
+
+  return (
+    <QuizHydrator saved={saved}>
+      <QuizShell />
+    </QuizHydrator>
+  )
 }

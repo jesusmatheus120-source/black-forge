@@ -101,13 +101,18 @@
     },
     "step03": {
       "title": "¿Cuál es tu objetivo principal?",
-      "subtitle": "Elige lo que más te motiva ahora.",
+      "subtitle": "Elige lo que más te motiva ahora — puedes añadir un segundo objetivo.",
       "fat_loss": "Perder grasa",
       "muscle_gain": "Ganar músculo",
       "definition": "Definición muscular",
       "endurance": "Mejorar la resistencia",
       "military_aesthetics": "Estética militar",
-      "discipline": "Disciplina y enfoque"
+      "discipline": "Disciplina y enfoque",
+      "principalBadge": "Principal",
+      "secundarioBadge": "Secundario",
+      "tornarPrincipal": "Hacer principal",
+      "podeAcrescentar": "Puedes añadir un segundo objetivo, si quieres.",
+      "limiteAtingido": "Ya elegiste 2 objetivos. Quita uno primero."
     },
     "step04": {
       "title": "¿Cómo describirías tu cuerpo ahora?",
@@ -137,7 +142,7 @@
     },
     "step07": {
       "title": "¿Dónde sueles entrenar?",
-      "subtitle": "Adaptaremos los ejercicios a tu espacio.",
+      "subtitle": "Puedes elegir más de uno — adaptaremos los ejercicios a cada uno.",
       "home_no_equipment": "En casa — sin equipo",
       "home_equipment": "En casa — con equipo",
       "outdoor": "Al aire libre",
@@ -192,14 +197,15 @@
       "over3": "Más de 3 litros"
     },
     "step13": {
-      "title": "¿Cuál es tu mayor obstáculo para entrenar?",
-      "subtitle": "Crearemos estrategias específicas para ello.",
+      "title": "¿Cuáles son tus mayores obstáculos para entrenar?",
+      "subtitle": "Puedes elegir hasta dos — crearemos estrategias específicas para ellos.",
       "no_time": "Falta de tiempo",
       "no_energy": "Falta de energía",
       "dont_know_where": "No sé por dónde empezar",
       "no_motivation": "Pierdo la motivación",
       "pain_injury": "Dolores o lesiones",
-      "habit_difficulty": "Dificultad para mantener hábitos"
+      "habit_difficulty": "Dificultad para mantener hábitos",
+      "limiteAtingido": "Ya elegiste 2 obstáculos. Quita uno primero."
     },
     "step14": {
       "title": "¿Estás dispuesto a comprometerte con tu plan?",
@@ -219,8 +225,8 @@
       "cta": "Ver mi plan",
       "errorEmail": "Introduce un email válido.",
       "errorRgpd": "Debes aceptar para continuar.",
-      "specialConsentLabel": "Acepto que los datos sobre mi objetivo físico, tipo de cuerpo y limitaciones/dolor se guarden para personalizar mi plan.",
-      "specialConsentExplain": "Estos datos pueden considerarse una categoría especial según el RGPD. Solo se guardan con este consentimiento, independiente de los Términos y la Política de Privacidad. Puedes retirarlo o solicitar la eliminación de estos datos en cualquier momento, desde tu cuenta o contactándonos."
+      "specialConsentLabel": "Autorizo el uso de mi objetivo, tipo de cuerpo y limitaciones físicas para generar mi plan de entrenamiento personalizado.",
+      "specialConsentExplain": "Sin esta autorización no podemos generarte un plan. El objetivo define todo el entrenamiento, y las limitaciones son lo que nos permite retirar los ejercicios que pueden hacerte daño — no es posible construir un plan seguro sin ambos. Estos datos pueden considerarse categoría especial según el RGPD, por eso te pedimos esta autorización aparte de los Términos y la Política de Privacidad. Puedes retirarla o solicitar su eliminación en cualquier momento, desde tu cuenta o contactándonos."
     },
     "step16": {
       "title": "Preparando tu plan...",
@@ -357,11 +363,16 @@
       "decisionP3": "Ahora solo tienes que desbloquear el plan creado para ti.",
       "cta": "DESBLOQUEAR MI PLAN",
       "disclaimer": "Pago seguro · Cancela cuando quieras",
-      "toastPaymentsSoon": "🔒 Pagos disponibles próximamente — ¡gracias por tu interés!"
+      "toastPaymentsSoon": "🔒 Pagos disponibles próximamente — ¡gracias por tu interés!",
+      "refazerCta": "¿No es esto lo que buscas? Rehacer el cuestionario"
     },
     "unavailable": {
       "title": "Cuestionario no disponible.",
       "body": "El cuestionario está desactivado temporalmente. Vuelve a intentarlo en unos momentos."
+    },
+    "refazer": {
+      "confirmar": "Esto sustituye ya tus respuestas actuales. Si ya tienes un plan, se mantiene activo hasta que termines el nuevo cuestionario. ¿Continuar?",
+      "erro": "No se pudo reiniciar el cuestionario. Inténtalo de nuevo."
     }
   },
   "howItWorks": {
@@ -1040,6 +1051,7 @@
       "quizProfile": {
         "titulo": "Tu perfil de entrenamiento",
         "objetivoLabel": "Objetivo",
+        "objetivoSecundarioLabel": "Objetivo secundario",
         "experienciaLabel": "Experiencia",
         "diasLabel": "Días disponibles",
         "tempoLabel": "Tiempo disponible",
@@ -1128,6 +1140,46 @@
       "subject": "Ganaste {percent}% de descuento",
       "preheader": "Tu código ya está listo para usar.",
       "corpo": "Giraste la ruleta y ganaste {percent}% de descuento en cualquier plan de Black Forge. El código ya es tuyo — no hace falta girar otra vez."
+    },
+    "funnelImmediate": {
+      "subject": "Tu plan se está preparando",
+      "preheader": "Leímos tus respuestas.",
+      "corpo": "Analizamos tus respuestas: {objetivo}, {dias} días por semana, entrenando {local}. Esto es lo que moldea tu plan — no es uno genérico.",
+      "cta": "Continuar"
+    },
+    "funnel1h": {
+      "subject": "Tu plan sigue esperando",
+      "preheader": "Todavía no lo has visto.",
+      "corpo": "Terminaste el cuestionario hace una hora. El plan construido a partir de tus respuestas sigue donde lo dejaste.",
+      "cta": "Ver mi plan"
+    },
+    "funnel24h": {
+      "subject": "Cómo se construyó tu plan",
+      "preheader": "No es un plan genérico.",
+      "corpo": "Tu plan no sale de una tabla fija. Sale directamente de tus respuestas — objetivo, experiencia, limitaciones, días disponibles — y ajusta la prescripción a eso. Vale la pena volver a verlo.",
+      "cta": "Ver mi plan"
+    },
+    "funnel48h": {
+      "subject": "10% reservado para ti",
+      "preheader": "El código ya es tuyo.",
+      "corpo": "Todavía no avanzaste, así que te reservamos un código de 10% de descuento, válido durante 24 horas.",
+      "codigoLabel": "Tu código:",
+      "aviso": "Los pagos todavía no están conectados en esta fase — cuando lo estén, este es el código que usarás.",
+      "cta": "Ver los planes"
+    },
+    "funnel72h": {
+      "subject": "Tu código expira en horas",
+      "preheader": "No se renueva después de esto.",
+      "corpo": "El código de 10% que te dimos hace 24 horas expira pronto y no se volverá a emitir.",
+      "codigoLabel": "Tu código:",
+      "aviso": "Los pagos todavía no están conectados en esta fase — cuando lo estén, este es el código que usarás.",
+      "cta": "Ver los planes"
+    },
+    "funnel7d": {
+      "subject": "Última vez que te escribimos sobre esto",
+      "preheader": "Después de esto, lo dejamos aquí.",
+      "corpo": "Ya pasó una semana desde que respondiste el cuestionario. No volveremos a escribirte sobre esto — pero tu plan sigue guardado, siempre que quieras volver.",
+      "cta": "Volver a mi plan"
     }
   },
   "wheel": {
@@ -1613,5 +1665,268 @@
   "maintenance": {
     "title": "En mantenimiento.",
     "body": "Estamos haciendo ajustes rápidos. Vuelve en unos momentos — tu entrenamiento no va a ninguna parte."
+  },
+  "plan": {
+    "dia": "Día {number}",
+    "seccoes": {
+      "recomendacoes": "Recomendaciones",
+      "habitos": "Hábitos",
+      "proximoPasso": "Próximo paso"
+    },
+    "unidades": {
+      "minutos": "{value} min",
+      "seriesReps": "{sets}×{reps}",
+      "seriesTempo": "{sets}×{seconds}s",
+      "descanso": "Descanso {seconds}s"
+    },
+    "card": {
+      "titulo": "Tu plan de entrenamiento",
+      "vazioTitulo": "Todavía no hay plan",
+      "vazioDescricao": "Responde al cuestionario y construiremos tu plan a partir de tus respuestas.",
+      "semConsentimentoTitulo": "Falta una autorización",
+      "semConsentimentoDescricao": "Para construir un plan seguro necesitamos tu objetivo y tus limitaciones físicas — y esos datos solo se guardan con el consentimiento específico del cuestionario. Sin ellos no generamos un plan genérico igualmente: preferimos no darte nada que darte algo que no te sirve. Rehaz el cuestionario y acepta esa autorización en el paso del email.",
+      "porGerarTitulo": "Listo para generar",
+      "porGerarDescricao": "Ya tenemos todo lo necesario. Construye tu plan cuando quieras.",
+      "gerarCta": "Construir mi plan",
+      "aGerarTitulo": "Construyendo tu plan",
+      "aGerarDescricao": "Tarda unos segundos. Actualiza la página en un momento.",
+      "falhouTitulo": "La generación falló",
+      "falhouDescricao": "No pudimos construir el plan esta vez. Tus respuestas están guardadas — puedes intentarlo de nuevo.",
+      "tentarNovamente": "Intentar de nuevo",
+      "regerarCta": "Generar una versión nueva",
+      "versaoLabel": "v{version}",
+      "resumo": "{days} entrenamientos por semana · {minutes} min por sesión · {exercises} ejercicios",
+      "adaptadoLimitacoes": "Este plan se adaptó a las limitaciones físicas que indicaste. Los ejercicios de riesgo se eliminaron.",
+      "avisoSaude": "Este plan no es consejo médico. Antes de iniciar cualquier programa de ejercicio, especialmente con una condición preexistente o lesión, consulta a un profesional de la salud. Si sientes dolor durante un ejercicio, para."
+    },
+    "teaser": {
+      "titulo": "Tu plan está listo",
+      "subtitulo": "Construido a partir de tus respuestas, para {goal}.",
+      "statDias": "días de entrenamiento",
+      "statExercicios": "ejercicios",
+      "statMinutos": "por sesión",
+      "adaptado": "Adaptado a las limitaciones físicas que indicaste.",
+      "bloqueadoTitulo": "Crea una cuenta para desbloquearlo",
+      "bloqueadoDescricao": "El plan completo — ejercicios, series y repeticiones — queda en tu cuenta. Es gratis y tarda menos de un minuto.",
+      "bloqueadoCta": "Crear cuenta y ver el plan",
+      "aGerarTitulo": "Construyendo tu plan",
+      "aGerarDescricao": "Estamos montando tu semana de entrenamiento. Tarda unos segundos.",
+      "subtituloSemObjetivo": "Construido a partir de tus respuestas.",
+      "comSecundario": "+ {goal} como objetivo secundario"
+    },
+    "erros": {
+      "aGerar": "Construyendo…",
+      "no_quiz": "No encontramos tus respuestas. Haz el cuestionario primero.",
+      "missing_consent": "Falta la autorización para usar tu objetivo y tus limitaciones.",
+      "incomplete": "Faltan respuestas en el cuestionario. Complétalo e inténtalo de nuevo.",
+      "rate_limited": "Demasiadas solicitudes seguidas. Espera un momento.",
+      "failed": "Algo salió mal. Inténtalo de nuevo en un momento.",
+      "unauthenticated": "Necesitas iniciar sesión para generar una versión nueva."
+    },
+    "dayFocus": {
+      "full_body": "Cuerpo completo",
+      "upper": "Tren superior",
+      "lower": "Tren inferior",
+      "push": "Empuje",
+      "pull": "Tracción",
+      "core_conditioning": "Core y acondicionamiento",
+      "active_recovery": "Recuperación activa"
+    },
+    "recommendation": {
+      "progressive_overload": "Cuando las últimas repeticiones dejen de costar, aumenta: una repetición más, una serie más, o una variación más difícil.",
+      "form_over_reps": "Técnica antes que número. Cinco repeticiones bien hechas valen más que quince apuradas.",
+      "warmup_always": "Cinco minutos de calentamiento antes de cada sesión. Nunca empieces en frío.",
+      "rest_between_sessions": "Con esta frecuencia, el descanso forma parte del entrenamiento. Si amaneces destrozado dos días seguidos, descansa uno.",
+      "hydration": "Bebe agua durante todo el día, no solo al entrenar. La deshidratación aparece primero como falta de fuerza.",
+      "protein_intake": "Para ganar músculo, reparte la proteína entre las comidas del día. El entrenamiento es el estímulo; la comida es el material.",
+      "sleep": "Es durmiendo que el cuerpo se reconstruye. Siete u ocho horas hacen más diferencia que cualquier suplemento.",
+      "consult_professional": "Indicaste una limitación física. Este plan evita los ejercicios de riesgo, pero no sustituye una evaluación médica o de fisioterapia.",
+      "limitation_adapted": "Los ejercicios contraindicados por las limitaciones que indicaste se han retirado de este plan — no están ocultos, se eliminaron.",
+      "start_conservative": "Las dos primeras semanas quédate una repetición por debajo del fallo. Construye el hábito antes que el esfuerzo.",
+      "track_sessions": "Apunta lo que hiciste en cada sesión. Lo que no se mide, no mejora."
+    },
+    "habit": {
+      "same_time_daily": "Entrena siempre a la misma hora. La decisión desaparece cuando se vuelve rutina.",
+      "prepare_night_before": "Deja la ropa lista la noche anterior. Un obstáculo menos entre tú y el entrenamiento.",
+      "two_minute_rule": "En los días malos, comprométete solo a dos minutos. Casi siempre acabas haciendo la sesión entera.",
+      "never_miss_twice": "Fallar un día pasa. Fallar dos seguidos es como se pierde el hábito.",
+      "weekly_review": "Una vez por semana, revisa qué fue bien y qué dolió. Ajusta antes de que aparezca la lesión.",
+      "visible_streak": "Marca cada entrenamiento hecho en un sitio que veas a diario. La racha tira de ti."
+    },
+    "nextStep": {
+      "first_session": "Haz el Día 1 en las próximas 48 horas. No planifiques más — empieza.",
+      "schedule_week": "Marca los días de entrenamiento en el calendario, ahora. Con esta frecuencia, lo que no está agendado no ocurre.",
+      "read_form_notes": "Lee las notas de ejecución de cada ejercicio antes del primer entrenamiento. Con una limitación, la técnica no es un detalle."
+    },
+    "exercise": {
+      "incline_pushup": {
+        "name": "Flexión inclinada",
+        "cue": "Manos en una superficie elevada. Cuerpo en línea recta de talones a cabeza."
+      },
+      "knee_pushup": {
+        "name": "Flexión de rodillas",
+        "cue": "Rodillas en el suelo, caderas alineadas con los hombros. Baja el pecho, no la cabeza."
+      },
+      "pushup": {
+        "name": "Flexión",
+        "cue": "Codos a unos 45° del cuerpo. Baja hasta que el pecho casi toque el suelo."
+      },
+      "diamond_pushup": {
+        "name": "Flexión diamante",
+        "cue": "Pulgares e índices formando un triángulo. Codos pegados al cuerpo."
+      },
+      "pike_pushup": {
+        "name": "Flexión pica",
+        "cue": "Caderas arriba en V invertida. Baja la cabeza entre las manos."
+      },
+      "bench_dip": {
+        "name": "Fondos en banco",
+        "cue": "Manos en el borde detrás de ti. Baja hasta 90° sin encoger los hombros."
+      },
+      "parallel_bar_dip": {
+        "name": "Fondos en paralelas",
+        "cue": "Pecho ligeramente adelante. Baja controlado, sube sin bloquear codos."
+      },
+      "scapular_retraction": {
+        "name": "Retracción escapular",
+        "cue": "Junta las escápulas sin doblar los codos. Mantén un segundo."
+      },
+      "towel_row": {
+        "name": "Remo con toalla",
+        "cue": "Toalla alrededor de una puerta cerrada. Lleva el pecho hacia las manos."
+      },
+      "band_row": {
+        "name": "Remo con banda",
+        "cue": "Codos pegados al cuerpo. Tira hasta que las manos lleguen a las costillas."
+      },
+      "australian_row": {
+        "name": "Remo australiano",
+        "cue": "Barra a la altura de la cintura, cuerpo en plancha. Lleva el pecho a la barra."
+      },
+      "inverted_row": {
+        "name": "Remo invertido",
+        "cue": "Cuerpo recto bajo la barra o mesa. Cuanto más horizontal, más difícil."
+      },
+      "pullup": {
+        "name": "Dominada pronada",
+        "cue": "Palmas hacia fuera. Sube hasta pasar la barbilla, baja controlado."
+      },
+      "chinup": {
+        "name": "Dominada supina",
+        "cue": "Palmas hacia ti. Trabaja más el bíceps que la pronada."
+      },
+      "glute_bridge": {
+        "name": "Puente de glúteos",
+        "cue": "Empuja con los talones. Aprieta los glúteos arriba sin arquear la espalda."
+      },
+      "box_squat": {
+        "name": "Sentadilla al cajón",
+        "cue": "Siéntate despacio en un banco y levántate. Controla siempre la bajada."
+      },
+      "wall_sit": {
+        "name": "Sentadilla isométrica",
+        "cue": "Espalda en la pared, rodillas a 90°. Respira, nunca aguantes el aire."
+      },
+      "calf_raise": {
+        "name": "Elevación de gemelos",
+        "cue": "Sube lo más alto posible. Baja despacio."
+      },
+      "bodyweight_squat": {
+        "name": "Sentadilla libre",
+        "cue": "Pies al ancho de hombros. Baja hasta donde controles, rodillas alineadas con los pies."
+      },
+      "reverse_lunge": {
+        "name": "Zancada atrás",
+        "cue": "Da el paso atrás, no adelante — protege más la rodilla."
+      },
+      "step_up": {
+        "name": "Subida al escalón",
+        "cue": "Empuja con el talón de la pierna de arriba. No te impulses con la de abajo."
+      },
+      "single_leg_deadlift": {
+        "name": "Peso muerto a una pierna",
+        "cue": "Cadera atrás, espalda recta. La pierna libre se extiende detrás como contrapeso."
+      },
+      "good_morning": {
+        "name": "Buenos días",
+        "cue": "Manos en la nuca, rodillas ligeramente flexionadas. Flexiona por la cadera, espalda recta."
+      },
+      "split_squat": {
+        "name": "Sentadilla búlgara",
+        "cue": "Pie trasero elevado. Baja recto, sin forzar la rodilla delantera."
+      },
+      "dead_bug": {
+        "name": "Dead bug",
+        "cue": "Espalda pegada al suelo. Extiende brazo y pierna opuestos despacio."
+      },
+      "bird_dog": {
+        "name": "Bird dog",
+        "cue": "A cuatro apoyos. Extiende brazo y pierna opuestos sin rotar la cadera."
+      },
+      "plank": {
+        "name": "Plancha",
+        "cue": "Codos bajo los hombros. Aprieta glúteos y abdomen, no dejes caer la cadera."
+      },
+      "side_plank": {
+        "name": "Plancha lateral",
+        "cue": "Codo bajo el hombro. Cadera alta, cuerpo en línea."
+      },
+      "mountain_climber": {
+        "name": "Escalador",
+        "cue": "Posición de plancha. Lleva las rodillas al pecho a ritmo constante."
+      },
+      "hollow_hold": {
+        "name": "Hollow hold",
+        "cue": "Lumbar pegada al suelo. Brazos y piernas extendidos, ligeramente elevados."
+      },
+      "leg_raise": {
+        "name": "Elevación de piernas",
+        "cue": "Espalda pegada al suelo. Baja solo hasta donde la lumbar no se despegue."
+      },
+      "march_in_place": {
+        "name": "Marcha en el sitio",
+        "cue": "Rodillas a la altura de la cadera, brazos acompañando. Ritmo constante."
+      },
+      "shadow_box": {
+        "name": "Shadow boxing",
+        "cue": "Golpes al aire en guardia alta. Gira el tronco, no solo los brazos."
+      },
+      "jumping_jack": {
+        "name": "Salto de tijera",
+        "cue": "Aterriza con las rodillas ligeramente flexionadas, nunca bloqueadas."
+      },
+      "high_knees": {
+        "name": "Rodillas altas",
+        "cue": "Carrera en el sitio llevando las rodillas por encima de la cadera."
+      },
+      "ruck_march": {
+        "name": "Marcha con carga",
+        "cue": "Mochila con peso moderado, paso firme. Empieza ligero y aumenta con las semanas."
+      },
+      "burpee": {
+        "name": "Burpee",
+        "cue": "Baja a plancha, sube y salta. Aterrizaje siempre suave."
+      },
+      "bear_crawl": {
+        "name": "Marcha del oso",
+        "cue": "Rodillas a pocos centímetros del suelo. Mueve brazo y pierna opuestos."
+      },
+      "cat_cow": {
+        "name": "Gato-camello",
+        "cue": "Alterna entre arquear y redondear la espalda, al ritmo de la respiración."
+      },
+      "hip_flexor_stretch": {
+        "name": "Estiramiento del psoas",
+        "cue": "Una rodilla en el suelo, cadera adelante. Lo notas al frente del muslo trasero."
+      },
+      "thoracic_rotation": {
+        "name": "Rotación torácica",
+        "cue": "De lado, gira el brazo de arriba abriendo el pecho. Sigue la mano con los ojos."
+      },
+      "hamstring_stretch": {
+        "name": "Estiramiento isquiotibiales",
+        "cue": "Pierna extendida, flexiona por la cadera con la espalda recta."
+      }
+    }
   }
 }

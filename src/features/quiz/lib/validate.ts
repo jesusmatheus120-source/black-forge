@@ -14,7 +14,9 @@ import {
   DURATION_MIN,
   DURATION_MAX,
   TOTAL_STEPS,
+  MAX_OBSTACLES,
 } from './constants'
+import { toArray } from './compat'
 import type { QuizAnswers, SexoId, IdadeId } from './types'
 
 // Campos potencialmente enquadráveis no Artigo 9.º RGPD (dados relativos à
@@ -23,6 +25,7 @@ import type { QuizAnswers, SexoId, IdadeId } from './types'
 // Ver "Pontos para revisão jurídica" no relatório da Tarefa 2.
 export const SENSITIVE_KEYS = [
   'objetivo',
+  'objetivoSecundario',
   'tipoCorpoAtual',
   'tipoCorpoDesejado',
   'limitacoes',
@@ -30,6 +33,11 @@ export const SENSITIVE_KEYS = [
 ] as const
 
 export const SPECIAL_CONSENT_VERSION = '2026-07-24-v1'
+
+// Versão do texto do checkbox de marketing (Step15Email.tsx, chave
+// quiz.step15.rgpd) — separada da versão do consentimento de dados
+// sensíveis. Sobe sempre que a copy desse checkbox mudar.
+export const MARKETING_CONSENT_VERSION = '2026-07-27-v1'
 
 const SEXO_OPTIONS: SexoId[] = ['male', 'female']
 const IDADE_OPTIONS: IdadeId[] = ['18-29', '30-39', '40-49', '50+']
@@ -86,6 +94,13 @@ export function validateQuizSavePayload(raw: unknown): ValidationResult {
     if (!isEnum(a.objetivo, GOAL_OPTIONS)) return { ok: false, error: 'objetivo inválido' }
     answers.objetivo = a.objetivo
   }
+  if (a.objetivoSecundario !== undefined && a.objetivoSecundario !== null) {
+    if (!isEnum(a.objetivoSecundario, GOAL_OPTIONS)) return { ok: false, error: 'objetivoSecundario inválido' }
+    if (a.objetivo !== undefined && a.objetivo === a.objetivoSecundario) {
+      return { ok: false, error: 'objetivoSecundario tem de ser diferente do principal' }
+    }
+    answers.objetivoSecundario = a.objetivoSecundario
+  }
   if (a.tipoCorpoAtual !== undefined && a.tipoCorpoAtual !== null) {
     if (!isEnum(a.tipoCorpoAtual, BODY_TYPE_OPTIONS)) return { ok: false, error: 'tipoCorpoAtual inválido' }
     answers.tipoCorpoAtual = a.tipoCorpoAtual
@@ -99,8 +114,11 @@ export function validateQuizSavePayload(raw: unknown): ValidationResult {
     answers.experiencia = a.experiencia
   }
   if (a.localTreino !== undefined && a.localTreino !== null) {
-    if (!isEnum(a.localTreino, LOCATION_OPTIONS)) return { ok: false, error: 'localTreino inválido' }
-    answers.localTreino = a.localTreino
+    // Aceita string única (cliente ainda a correr uma bundle antiga em cache)
+    // e array (formato atual) — normaliza sempre para array antes de validar.
+    const localTreino = toArray<string>(a.localTreino)
+    if (!isEnumArray(localTreino, LOCATION_OPTIONS)) return { ok: false, error: 'localTreino inválido' }
+    answers.localTreino = localTreino
   }
   if (a.diasSemana !== undefined && a.diasSemana !== null) {
     if (typeof a.diasSemana !== 'number' || a.diasSemana < FREQUENCY_MIN || a.diasSemana > FREQUENCY_MAX) {
@@ -127,8 +145,10 @@ export function validateQuizSavePayload(raw: unknown): ValidationResult {
     answers.agua = a.agua
   }
   if (a.motivacao !== undefined && a.motivacao !== null) {
-    if (!isEnum(a.motivacao, OBSTACLE_OPTIONS)) return { ok: false, error: 'motivacao inválida' }
-    answers.motivacao = a.motivacao
+    const motivacao = toArray<string>(a.motivacao)
+    if (!isEnumArray(motivacao, OBSTACLE_OPTIONS)) return { ok: false, error: 'motivacao inválida' }
+    if (motivacao.length > MAX_OBSTACLES) return { ok: false, error: 'motivacao tem opções a mais' }
+    answers.motivacao = motivacao
   }
   if (a.compromisso !== undefined && a.compromisso !== null) {
     if (!isEnum(a.compromisso, COMMITMENT_OPTIONS)) return { ok: false, error: 'compromisso inválido' }

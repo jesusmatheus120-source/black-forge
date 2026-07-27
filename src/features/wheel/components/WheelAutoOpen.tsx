@@ -1,10 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { isWheelActive } from "@/lib/siteSettings";
+import { hasFunnelDiscount } from "@/lib/email/funnelDiscountCode";
 import { AutoOpenWheelModal } from "./AutoOpenWheelModal";
 
 // Só para utilizadores autenticados que ainda não têm nenhum desconto
-// ativo (nem da roleta, nem do funil abandonado) — visitantes anónimos
-// já não veem este popup automático, ao contrário da versão anterior por
+// ativo (nem da roleta, nem do funil de email) — visitantes anónimos já
+// não veem este popup automático, ao contrário da versão anterior por
 // exit-intent.
 export async function WheelAutoOpen() {
   // Resolve D-6: wheel_active em site_settings agora tem efeito real —
@@ -16,13 +18,12 @@ export async function WheelAutoOpen() {
 
   if (!data?.claims) return null;
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("discount_offer_sent_at")
-    .eq("id", data.claims.sub as string)
-    .single();
+  const userId = data.claims.sub as string;
 
-  if (profile?.discount_offer_sent_at) return null;
+  // funnel_discount_codes só tem policy de leitura para admin — usa o
+  // client admin aqui (Server Component, nunca um Client Component, ver
+  // CLAUDE.md) só para esta verificação pontual.
+  if (await hasFunnelDiscount(createAdminClient(), userId)) return null;
 
   return <AutoOpenWheelModal />;
 }

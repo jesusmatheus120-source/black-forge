@@ -25,7 +25,7 @@ export async function buildWheelResultEmail({
     ? t("common.saudacaoComNome", { nome: escapeHtml(nome) })
     : t("common.saudacaoSemNome");
   const ctaUrl = `${getAppUrl()}/${locale}/planos?promo=${encodeURIComponent(code)}`;
-  const unsubscribeUrl = buildUnsubscribeUrl(locale, userId);
+  const unsubscribeUrl = buildUnsubscribeUrl(locale, { type: "user", id: userId });
 
   const bodyHtml = `<p style="margin:0 0 16px;">${escapeHtml(saudacao)}</p>
 <p style="margin:0 0 16px;">${escapeHtml(t("wheelResult.corpo", { percent }))}</p>

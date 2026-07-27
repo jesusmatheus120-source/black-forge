@@ -91,29 +91,38 @@ export function QuizSection({ stats, questionStats, data, completion, associatio
       <div className="rounded-2xl border border-aco/20 bg-onix p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">Distribuição de Respostas por Pergunta</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {questionStats.map((q) => (
-            <div key={q.field} className="rounded-xl border border-aco/10 p-3">
-              <p className="text-xs font-bold text-branco-cinza mb-2">{q.label} ({q.totalAnswered})</p>
-              {q.distribution.length === 0 ? (
-                <p className="text-xs text-aco">Sem respostas ainda.</p>
-              ) : (
-                <div className="space-y-1.5">
-                  {q.distribution.slice(0, 6).map((d) => {
-                    const pct = q.totalAnswered > 0 ? Math.round((d.count / q.totalAnswered) * 100) : 0;
-                    return (
-                      <div key={d.value} className="flex items-center gap-2">
-                        <span className="w-24 shrink-0 text-[11px] text-aco truncate">{d.label}</span>
-                        <div className="flex-1 h-1.5 rounded-full bg-aco/15 overflow-hidden">
-                          <div className="h-full rounded-full bg-dourado" style={{ width: `${pct}%` }} />
+          {questionStats.map((q) => {
+            const sumCounts = q.distribution.reduce((acc, d) => acc + d.count, 0);
+            const canExceed = sumCounts > q.totalAnswered;
+            return (
+              <div key={q.field} className="rounded-xl border border-aco/10 p-3">
+                <p className="text-xs font-bold text-branco-cinza mb-1">{q.label} ({q.totalAnswered})</p>
+                {canExceed && (
+                  <p className="mb-2 text-[10px] italic text-aco">
+                    Permite mais que uma escolha — a soma pode exceder o total de respostas.
+                  </p>
+                )}
+                {q.distribution.length === 0 ? (
+                  <p className="text-xs text-aco">Sem respostas ainda.</p>
+                ) : (
+                  <div className="space-y-1.5">
+                    {q.distribution.slice(0, 6).map((d) => {
+                      const pct = q.totalAnswered > 0 ? Math.min(100, Math.round((d.count / q.totalAnswered) * 100)) : 0;
+                      return (
+                        <div key={d.value} className="flex items-center gap-2">
+                          <span className="w-24 shrink-0 text-[11px] text-aco truncate">{d.label}</span>
+                          <div className="flex-1 h-1.5 rounded-full bg-aco/15 overflow-hidden">
+                            <div className="h-full rounded-full bg-dourado" style={{ width: `${pct}%` }} />
+                          </div>
+                          <span className="w-8 shrink-0 text-right text-[11px] text-aco">{d.count}</span>
                         </div>
-                        <span className="w-8 shrink-0 text-right text-[11px] text-aco">{d.count}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          ))}
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 

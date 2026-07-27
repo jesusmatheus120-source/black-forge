@@ -7,6 +7,7 @@ import { getAuthErrorKey } from "./errors";
 import { isPasswordValid } from "./password";
 import type { ActionState } from "./actionState";
 import { associateQuizSession } from "@/features/quiz/lib/associateSession";
+import { associatePlanSession } from "@/features/plan/lib/associatePlan";
 import { areNewRegistrationsOpen } from "@/lib/siteSettings";
 
 // Deriva a origem do pedido a partir dos headers — evita depender de uma
@@ -40,6 +41,7 @@ export async function login(
   if (data.user) {
     await supabase.from("profiles").update({ locale }).eq("id", data.user.id);
     await associateQuizSession(data.user.id);
+    await associatePlanSession(data.user.id);
   }
 
   redirect(`/${locale}`);
@@ -132,6 +134,7 @@ export async function verificarCodigoEmail(
       })
       .eq("id", userData.user.id);
     await associateQuizSession(userData.user.id);
+    await associatePlanSession(userData.user.id);
   }
 
   redirect(`/${locale}`);

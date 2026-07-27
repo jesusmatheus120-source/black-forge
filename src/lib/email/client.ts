@@ -5,10 +5,8 @@ import { Resend } from "resend";
 // fornecedor trocável (só este ficheiro muda se um dia sairmos do Resend).
 let resendClient: Resend | null = null;
 
-function getResend(): Resend {
+function getResend(apiKey: string): Resend {
   if (!resendClient) {
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey) throw new Error("RESEND_API_KEY não está definido.");
     resendClient = new Resend(apiKey);
   }
   return resendClient;
@@ -30,9 +28,18 @@ export interface SendEmailResult {
   error?: string;
 }
 
+// Sentinela de primeira classe (não uma mensagem de exceção genérica) para
+// quem chama distinguir "sem provedor configurado" de uma falha real de
+// envio — o cron do funil mapeia isto para email_log.status = 'not_sent_no_provider'
+// sem nunca precisar de saber que o provedor é o Resend.
+export const NO_PROVIDER_ERROR = "no_provider";
+
 export async function sendEmail({ to, subject, html, text }: SendEmailInput): Promise<SendEmailResult> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return { success: false, error: NO_PROVIDER_ERROR };
+
   try {
-    const { error } = await getResend().emails.send({
+    const { error } = await getResend(apiKey).emails.send({
       from: FROM_ADDRESS,
       to,
       subject,

@@ -71,6 +71,10 @@ export const OBSTACLE_OPTIONS: ObstacleId[] = [
 export const COMMITMENT_OPTIONS: CommitmentId[] = ['yes', 'maybe', 'doubts']
 export const PLAN_OPTIONS: PlanId[] = ['monthly', 'quarterly', 'yearly']
 
+// Limites de seleção múltipla — o primeiro escolhido é sempre o principal.
+export const MAX_GOALS = 2
+export const MAX_OBSTACLES = 2
+
 // Preços em cêntimos. Poupança calculada vs plano mensal.
 export const PLAN_PRICES = {
   monthly:   { amount: 999,  perMonth: 999,  perDay: 33,  savingPct: null },

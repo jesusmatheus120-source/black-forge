@@ -74,6 +74,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/admin/utilizadores", label: "Utilizadores",  icon: <IconUser /> },
   { href: "/admin/subscricoes",  label: "Subscrições",   icon: <IconStar /> },
   { href: "/admin/questionario", label: "Questionário",  icon: <IconFile /> },
+  { href: "/admin/planos",       label: "Planos",        icon: <IconFile /> },
   { href: "/admin/emails",       label: "Emails",        icon: <IconFile /> },
   { href: "/admin/ia",           label: "Uso de IA",     icon: <IconFile /> },
   { href: "/admin/definicoes",   label: "Definições",    icon: <IconSettings /> },
