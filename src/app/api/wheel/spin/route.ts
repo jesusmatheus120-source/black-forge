@@ -7,6 +7,7 @@ import { pickWheelOutcome } from "@/features/wheel/lib/pickOutcome";
 import { generateWheelCode } from "@/features/wheel/lib/code";
 import { isRateLimited } from "@/features/wheel/lib/rateLimit";
 import { isWheelActive } from "@/lib/siteSettings";
+import { hasFunnelDiscount } from "@/lib/email/funnelDiscountCode";
 
 const UNIQUE_VIOLATION = "23505";
 
@@ -71,11 +72,9 @@ export async function POST() {
       });
     }
 
-    // Regra de "um desconto ativo de cada vez": se o funil abandonado já
-    // mandou o código de 10% fixo (Parte 4), não deixa também ganhar na roleta.
     const { data: profile, error: profileError } = await admin
       .from("profiles")
-      .select("email, full_name, locale, discount_offer_sent_at")
+      .select("email, full_name, locale")
       .eq("id", userId)
       .single();
 
@@ -83,7 +82,10 @@ export async function POST() {
       logSupabaseError("select profile", profileError);
       return NextResponse.json({ error: "profile_not_found" }, { status: 404 });
     }
-    if (profile.discount_offer_sent_at) {
+
+    // Regra de "um desconto ativo de cada vez": se o funil de email já deu
+    // um código a este utilizador, não deixa também ganhar na roleta.
+    if (await hasFunnelDiscount(admin, userId)) {
       return NextResponse.json({ error: "already_has_discount" }, { status: 409 });
     }
 
@@ -109,16 +111,6 @@ export async function POST() {
       }
       logSupabaseError("insert spin", insertError);
       return NextResponse.json({ error: "spin_failed" }, { status: 500 });
-    }
-
-    // Marca a oferta do funil como "coberta" — o cron da Parte 4 não manda
-    // o desconto fixo a quem já ganhou na roleta.
-    const { error: updateError } = await admin
-      .from("profiles")
-      .update({ discount_offer_sent_at: spunAt })
-      .eq("id", userId);
-    if (updateError) {
-      logSupabaseError("update discount_offer_sent_at", updateError);
     }
 
     const email = await buildWheelResultEmail({
