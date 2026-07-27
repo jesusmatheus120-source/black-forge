@@ -116,18 +116,18 @@ messages/{pt,en,es}.json                     — +6 chaves de email
 
 | Peça | Estado |
 |---|---|
-| Migração `0011` | `WRITTEN` — por aplicar manualmente |
-| `rgpd_consent*` em `/api/quiz/save` | `WRITTEN` — depende da migração para ter onde gravar |
-| Cron do funil (`abandoned-funnel` reescrito) | `WRITTEN` — depende da migração; agendamento horário só fica `APPLIED` no próximo deploy Vercel |
-| Templates dos 6 emails (PT/EN/ES) | `WRITTEN` |
-| Unsubscribe generalizado + supressão | `WRITTEN` — depende da migração |
-| Colisão roleta ↔ desconto do funil | `WRITTEN` — depende da migração |
-| `/admin/emails` | `WRITTEN` — depende da migração para mostrar dados reais |
-| `sendEmail()` com sentinel `no_provider` | `WRITTEN`, comportamento inalterado para chamadores existentes |
+| Migração `0011` | `APPLIED` — corrida pelo dono no SQL Editor do Supabase (2026-07-27) |
+| `rgpd_consent*` em `/api/quiz/save` | `APPLIED` — colunas já existem; falta `VERIFIED` (ver checklist) |
+| Cron do funil (`abandoned-funnel` reescrito) | `APPLIED` no código; agendamento horário (`vercel.json`) só fica `APPLIED` no próximo deploy Vercel — até lá continua a correr no schedule antigo |
+| Templates dos 6 emails (PT/EN/ES) | `WRITTEN` — por `VERIFIED` no primeiro envio real |
+| Unsubscribe generalizado + supressão | `APPLIED` no código; por `VERIFIED` |
+| Colisão roleta ↔ desconto do funil | `APPLIED` no código; por `VERIFIED` |
+| `/admin/emails` | `APPLIED` — já pode mostrar dados reais |
+| `sendEmail()` com sentinel `no_provider` | `APPLIED`, comportamento inalterado para chamadores existentes |
 | `npm run build` | `VERIFIED` — PASS |
 | `npx tsc --noEmit` | `VERIFIED` — PASS |
 | `npm run lint` | `VERIFIED` — 13 erros pré-existentes, 0 introduzidos por este trabalho |
-| Checklist de testes manuais (secção 10) | `BLOCKED(on dono)` — precisa da migração aplicada em ambiente real primeiro |
+| Checklist de testes manuais (secção 10) | `BLOCKED(on dono)` — migração já aplicada, falta correr o checklist em ambiente real (inclui confirmar o deploy do `vercel.json` novo) |
 
 ## 12. Gates
 
