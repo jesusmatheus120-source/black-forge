@@ -21,16 +21,46 @@ export default async function UnsubscribePage({
   const { token } = await searchParams;
   const t = await getTranslations({ locale, namespace: "unsubscribe" });
 
-  const userId = token ? verifyUnsubscribeToken(token) : null;
+  const subject = token ? verifyUnsubscribeToken(token) : null;
   let sucesso = false;
 
-  if (userId) {
+  if (subject) {
     const supabase = createAdminClient();
-    const { error } = await supabase
-      .from("profiles")
-      .update({ marketing_consent: false, marketing_consent_at: new Date().toISOString() })
-      .eq("id", userId);
-    sucesso = !error;
+    const withdrawnAt = new Date().toISOString();
+
+    if (subject.type === "user") {
+      // marketing_consent_at nunca é tocado aqui — é a prova de "quando
+      // aceitou"; withdrawn_at é a prova separada de "quando cancelou".
+      const { data: profile, error } = await supabase
+        .from("profiles")
+        .update({ marketing_consent: false, marketing_consent_withdrawn_at: withdrawnAt })
+        .eq("id", subject.id)
+        .select("email")
+        .maybeSingle();
+      sucesso = !error;
+      if (profile?.email) {
+        await supabase
+          .from("email_suppressions")
+          .upsert({ email: profile.email.toLowerCase(), source: "email_link" }, { onConflict: "email" });
+      }
+    } else {
+      const { data: lead, error } = await supabase
+        .from("quiz_responses")
+        .update({
+          rgpd_consent: false,
+          rgpd_consent_withdrawn_at: withdrawnAt,
+          funnel_state: "unsubscribed",
+        })
+        .eq("id", subject.id)
+        .select("email")
+        .maybeSingle();
+      sucesso = !error;
+      if (lead?.email) {
+        await supabase
+          .from("email_suppressions")
+          .upsert({ email: lead.email.toLowerCase(), source: "email_link" }, { onConflict: "email" });
+      }
+    }
   }
 
   return (
