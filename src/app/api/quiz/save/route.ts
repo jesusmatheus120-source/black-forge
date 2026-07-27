@@ -3,7 +3,12 @@ import { randomUUID } from "crypto";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isRateLimited } from "@/features/wheel/lib/rateLimit";
-import { validateQuizSavePayload, SENSITIVE_KEYS, SPECIAL_CONSENT_VERSION } from "@/features/quiz/lib/validate";
+import {
+  validateQuizSavePayload,
+  SENSITIVE_KEYS,
+  SPECIAL_CONSENT_VERSION,
+  MARKETING_CONSENT_VERSION,
+} from "@/features/quiz/lib/validate";
 
 const SESSION_COOKIE = "bf_quiz_sid";
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -75,7 +80,7 @@ export async function POST(request: NextRequest) {
     // `.is("user_id", null)`, num computador partilhado o segundo visitante
     // sobrescrevia as respostas de quem se autenticou antes dele — incluindo
     // dados sensíveis. Mesmo padrão já usado em associateSession.ts.
-    const columns = "id, special_consent, sensitive_answers, answers";
+    const columns = "id, special_consent, sensitive_answers, answers, rgpd_consent, email";
     const { data: existing, error: selectError } = userId
       ? await admin.from("quiz_responses").select(columns).eq("user_id", userId).maybeSingle()
       : await admin
@@ -118,6 +123,21 @@ export async function POST(request: NextRequest) {
     const grantingNow = specialConsent && !alreadyConsented;
     const consentActive = alreadyConsented || grantingNow;
 
+    // Consentimento de marketing (funil de email) — separado do consentimento
+    // de dados sensíveis acima. Mesmo padrão: só grava a primeira vez que
+    // passa a true, nunca reescreve rgpd_consent_at numa submissão seguinte.
+    const alreadyConsentedMarketing = existing?.rgpd_consent === true;
+    const grantingMarketingNow = standardAnswers.rgpd === true && !alreadyConsentedMarketing;
+
+    // Email normalizado (minúsculas, sem espaços) — é o que o índice único
+    // do funil (quiz_responses_funnel_email_key) e a lista de supressão
+    // (email_suppressions) usam para identificar a mesma pessoa em duas
+    // sessões anónimas diferentes. Nunca apaga um email já gravado.
+    const normalizedEmail =
+      typeof standardAnswers.email === "string" && standardAnswers.email.trim() !== ""
+        ? standardAnswers.email.trim().toLowerCase()
+        : null;
+
     const mergedAnswers = {
       ...((existing?.answers as Record<string, unknown> | null) ?? {}),
       ...standardAnswers,
@@ -135,12 +155,20 @@ export async function POST(request: NextRequest) {
       updated_at: new Date().toISOString(),
     };
     if (userId) row.user_id = userId;
+    if (normalizedEmail) row.email = normalizedEmail;
     if (grantingNow) {
       row.special_consent = true;
       row.special_consent_at = new Date().toISOString();
       row.special_consent_version = SPECIAL_CONSENT_VERSION;
       row.special_consent_locale = locale;
       row.special_consent_origin = "quiz";
+    }
+    if (grantingMarketingNow) {
+      row.rgpd_consent = true;
+      row.rgpd_consent_at = new Date().toISOString();
+      row.rgpd_consent_version = MARKETING_CONSENT_VERSION;
+      row.rgpd_consent_locale = locale;
+      row.rgpd_consent_origin = "quiz";
     }
 
     if (existing) {

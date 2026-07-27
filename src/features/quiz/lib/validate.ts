@@ -34,6 +34,11 @@ export const SENSITIVE_KEYS = [
 
 export const SPECIAL_CONSENT_VERSION = '2026-07-24-v1'
 
+// Versão do texto do checkbox de marketing (Step15Email.tsx, chave
+// quiz.step15.rgpd) — separada da versão do consentimento de dados
+// sensíveis. Sobe sempre que a copy desse checkbox mudar.
+export const MARKETING_CONSENT_VERSION = '2026-07-27-v1'
+
 const SEXO_OPTIONS: SexoId[] = ['male', 'female']
 const IDADE_OPTIONS: IdadeId[] = ['18-29', '30-39', '40-49', '50+']
 const SUPPORTED_LOCALES = ['pt', 'en', 'es'] as const
