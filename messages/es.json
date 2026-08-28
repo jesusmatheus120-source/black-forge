@@ -1184,7 +1184,7 @@
     },
     "common": {
       "lastUpdatedLabel": "Última actualización",
-      "lastUpdatedDate": "18 de julio de 2026",
+      "lastUpdatedDate": "28 de agosto de 2026",
       "tableOfContents": "Índice",
       "backToTop": "Volver arriba",
       "contactTitle": "Contacto",
@@ -1360,7 +1360,8 @@
           "id": "dados-recolhidos",
           "title": "2. Qué Datos Recogemos y Por Qué",
           "body": [
-            "Recogemos solo los datos descritos en la tabla siguiente — nada más que esto es recogido por la aplicación hoy."
+            "La tabla siguiente describe los datos que recogemos directamente de ti.",
+            "Además de estos, la plataforma guarda registros operativos necesarios para su funcionamiento: el historial de correos automáticos que se te enviaron (destinatario, tipo y resultado del envío), la lista de direcciones que pidieron no volver a ser contactadas, los códigos de descuento asignados, los planes de entrenamiento generados a partir de tus respuestas, y el registro de cuándo y en qué idioma diste cada consentimiento. Los accesos de nuestro equipo de administración al panel interno también quedan registrados, por razones de seguridad."
           ]
         },
         {
@@ -1374,8 +1375,9 @@
           "id": "questionario",
           "title": "4. Respuestas del Cuestionario",
           "body": [
-            "Las respuestas al cuestionario inicial (objetivo, experiencia, lugar de entrenamiento, limitaciones físicas, entre otras) se guardan solo en el almacenamiento local de tu navegador (localStorage), para que puedas continuar el cuestionario más tarde sin perder el progreso.",
-            "Actualmente, estas respuestas no se envían ni se guardan en nuestros servidores mientras navegas por el cuestionario — solo el email que indicas y los datos de cuenta (nombre, email, contraseña) llegan al servidor, a través del registro. Esto está señalado internamente como algo a revisar técnicamente (para que tus respuestas puedan llegar a alimentar un plan real), y esta política se actualizará en cuanto eso cambie."
+            "Las respuestas al cuestionario inicial (objetivo, experiencia, lugar de entrenamiento, días y duración del entrenamiento, entre otras) se guardan en dos capas: en el almacenamiento local de tu navegador, para que puedas continuar más tarde sin perder el progreso, y en nuestros servidores, a medida que avanzas de paso.",
+            "El guardado en el servidor es lo que permite construir tu plan de entrenamiento y recuperarlo en otro dispositivo después de crear cuenta. Si respondes sin cuenta, las respuestas quedan asociadas a un identificador de sesión guardado en una cookie técnica (bf_quiz_sid), no a tu identidad; cuando creas cuenta, esa sesión pasa a estar vinculada a tu perfil.",
+            "Las respuestas más sensibles — objetivo, limitaciones físicas, motivación y tipo de cuerpo — se tratan aparte de las demás, en un campo propio, y solo se guardan si das el consentimiento específico para ello. Ver la sección \"Datos de Salud\"."
           ]
         },
         {
@@ -1427,7 +1429,10 @@
           "title": "11. Datos de Salud",
           "body": [
             "El cuestionario pregunta si tienes alguna limitación física (por ejemplo, rodilla, hombro, espalda o tobillo). Esta información puede considerarse un dato relativo a la salud, una categoría especial de datos conforme al artículo 9 del RGPD.",
-            "Hoy, esta respuesta se guarda solo en tu navegador y no llega a nuestros servidores (ver sección 4). Aun así, señalamos este punto para revisión legal antes de cualquier cambio que envíe esta información a nuestros servidores."
+            "Estos datos se guardan en nuestros servidores, en un campo separado de las demás respuestas, y solo si das tu consentimiento explícito para ese tratamiento específico — es el fundamento previsto en el artículo 9, apartado 2, letra a) del RGPD. El consentimiento se registra con la fecha y la versión en que fue dado.",
+            "Si no das ese consentimiento, estas respuestas no se guardan y no se genera ningún plan de entrenamiento: preferimos no construir un plan a construirlo sin conocer tus limitaciones.",
+            "La finalidad es una sola: excluir de tu plan los ejercicios que puedan agravar la limitación que indicaste. Estos datos nunca se usan para publicidad ni se comparten con terceros para ese fin.",
+            "[Señalado para revisión legal: confirmar la redacción de la solicitud de consentimiento en el cuestionario.]"
           ]
         },
         {
@@ -1490,56 +1495,63 @@
             "Registro de cuenta",
             "Autenticación, comunicación sobre la cuenta y (con consentimiento) emails de marketing",
             "Contrato / Consentimiento",
-            "{{RETENCAO}}"
+            "Mientras exista la cuenta, más {{RETENCAO}} después de la eliminación"
           ],
           [
             "Nombre",
             "Registro de cuenta",
             "Personalizar el saludo y las comunicaciones",
             "Contrato",
-            "{{RETENCAO}}"
+            "Mientras exista la cuenta, más {{RETENCAO}} después de la eliminación"
           ],
           [
             "Contraseña",
             "Registro de cuenta",
             "Autenticación — gestionada y encriptada por Supabase Auth, nunca vista en texto plano por nuestro equipo",
             "Contrato",
-            "{{RETENCAO}}"
+            "Mientras exista la cuenta, más {{RETENCAO}} después de la eliminación"
           ],
           [
             "Idioma preferido",
             "Automático (idioma del sitio) o selector de idioma",
             "Mostrar el sitio y enviar emails automáticos en el idioma correcto",
             "Interés legítimo",
-            "{{RETENCAO}}"
+            "Mientras exista la cuenta, más {{RETENCAO}} después de la eliminación"
           ],
           [
             "Consentimiento de marketing + fecha",
             "Registro o página \"Mi Cuenta\"",
             "Saber si podemos enviar emails de marketing y probar cuándo se dio el consentimiento",
             "Consentimiento",
-            "{{RETENCAO}}"
+            "Mientras exista la cuenta, más {{RETENCAO}} después de la eliminación"
           ],
           [
             "Resultado de la ruleta de descuento (porcentaje, código, fecha)",
             "Al girar la ruleta en \"Mi Cuenta\"",
             "Otorgar y mostrar permanentemente el descuento ganado",
             "Interés legítimo",
-            "{{RETENCAO}}"
+            "Mientras exista la cuenta, más {{RETENCAO}} después de la eliminación"
           ],
           [
-            "Respuestas del cuestionario (objetivo, experiencia, limitaciones físicas, etc.)",
+            "Respuestas del cuestionario (objetivo, experiencia, lugar, días, duración)",
             "Cuestionario inicial",
-            "Personalizar recomendaciones — guardadas solo en tu navegador, no en el servidor (ver sección 4)",
-            "Consentimiento implícito en el uso de la función",
-            "Hasta que borres los datos del navegador"
+            "Construir tu plan de entrenamiento personalizado y permitir retomar el cuestionario",
+            "Ejecución del contrato / Consentimiento",
+            "Mientras exista la cuenta. Sesiones anónimas: identificador válido durante 30 días"
+          ],
+          [
+            "Respuestas sensibles (objetivo, limitaciones físicas, motivación, tipo de cuerpo)",
+            "Cuestionario inicial, con consentimiento específico",
+            "Excluir del plan ejercicios que puedan agravar una limitación",
+            "Consentimiento explícito (art. 9, apdo. 2, a)",
+            "Mientras exista la cuenta, o hasta que retires el consentimiento"
           ]
         ]
       }
     },
     "cookies": {
       "metaTitle": "Política de Cookies — Black Forge",
-      "metaDescription": "La lista completa y real de las cookies y el almacenamiento local usados por Black Forge — sin analítica, sin publicidad, sin tracking.",
+      "metaDescription": "Lista completa de las cookies y del almacenamiento local usados por Black Forge — sin analytics, sin publicidad, sin tracking de terceros.",
       "heroTitle": "Política de Cookies",
       "heroSubtitle": "La lista completa de lo que guardamos en tu navegador — nada más que esto.",
       "sections": [
@@ -1620,6 +1632,14 @@
             "Mientras la sesión esté activa, según la configuración de Supabase Auth",
             "Sí",
             "Necesaria para la autenticación"
+          ],
+          [
+            "bf_quiz_sid",
+            "Vincula las respuestas del cuestionario a tu sesión, para que puedas retomarlo y para que el plan se pueda construir. No se usa para publicidad ni se comparte.",
+            "Black Forge (propia)",
+            "30 días",
+            "Sí",
+            "Necesaria para el funcionamiento de la funcionalidad que solicitaste"
           ]
         ]
       },

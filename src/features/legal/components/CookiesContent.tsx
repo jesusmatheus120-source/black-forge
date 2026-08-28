@@ -13,7 +13,7 @@ import { LegalTable } from "./LegalTable";
 
 export async function CookiesContent({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "legal" });
-  const sections = resolveLegalSections(t.raw("cookies.sections") as LegalSectionData[]);
+  const sections = resolveLegalSections(t.raw("cookies.sections") as LegalSectionData[], locale);
   const cookieTable = t.raw("cookies.cookieTable") as LegalTableData;
   const storageTable = t.raw("cookies.storageTable") as LegalTableData;
 
@@ -34,7 +34,7 @@ export async function CookiesContent({ locale }: { locale: Locale }) {
           key={section.id}
           id={section.id}
           title={section.title}
-          body={resolveLegalParagraphs(section.body)}
+          body={resolveLegalParagraphs(section.body, locale)}
           bullets={section.bullets}
         >
           {section.id === "cookies-tabela" && (

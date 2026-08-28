@@ -12,7 +12,7 @@ import { LegalSection } from "./LegalSection";
 
 export async function TermsContent({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "legal" });
-  const sections = resolveLegalSections(t.raw("terms.sections") as LegalSectionData[]);
+  const sections = resolveLegalSections(t.raw("terms.sections") as LegalSectionData[], locale);
 
   return (
     <LegalPageShell
@@ -31,7 +31,7 @@ export async function TermsContent({ locale }: { locale: Locale }) {
           key={section.id}
           id={section.id}
           title={section.title}
-          body={resolveLegalParagraphs(section.body)}
+          body={resolveLegalParagraphs(section.body, locale)}
           bullets={section.bullets}
         />
       ))}

@@ -1184,7 +1184,7 @@
     },
     "common": {
       "lastUpdatedLabel": "Last updated",
-      "lastUpdatedDate": "July 18, 2026",
+      "lastUpdatedDate": "28 August 2026",
       "tableOfContents": "Table of Contents",
       "backToTop": "Back to top",
       "contactTitle": "Contact",
@@ -1360,7 +1360,8 @@
           "id": "dados-recolhidos",
           "title": "2. What Data We Collect and Why",
           "body": [
-            "We only collect the data described in the table below — nothing beyond this is collected by the application today."
+            "The table below describes the data we collect directly from you.",
+            "In addition to these, the platform keeps operational records necessary for it to function: the history of automated emails sent to you (recipient, type and delivery result), the list of addresses that asked not to be contacted again, the discount codes assigned, the training plans generated from your answers, and a record of when and in which language you gave each consent. Access by our administration team to the internal panel is also logged, for security reasons."
           ]
         },
         {
@@ -1374,8 +1375,9 @@
           "id": "questionario",
           "title": "4. Questionnaire Answers",
           "body": [
-            "Answers to the initial questionnaire (goal, experience, training location, physical limitations, among others) are stored only in your browser's local storage, so you can resume the questionnaire later without losing progress.",
-            "Today, these answers are not sent to or stored on our servers while you go through the questionnaire — only the email you provide and account data (name, email, password) reach the server, through registration. This is flagged internally as something to revisit technically (so your answers can eventually feed a real plan), and this policy will be updated once that changes."
+            "Your answers to the initial questionnaire (goal, experience, training location, training days and session length, among others) are stored in two layers: in your browser’s local storage, so you can continue later without losing progress, and on our servers, as you move through the steps.",
+            "Storing them on the server is what allows us to build your training plan and recover it on another device once you create an account. If you answer without an account, the answers are linked to a session identifier held in a technical cookie (bf_quiz_sid), not to your identity; when you create an account, that session becomes linked to your profile.",
+            "The most sensitive answers — goal, physical limitations, motivation and body type — are handled separately from the rest, in a dedicated field, and are only stored if you give specific consent for it. See the \"Health Data\" section."
           ]
         },
         {
@@ -1426,8 +1428,11 @@
           "id": "dados-saude",
           "title": "11. Health Data",
           "body": [
-            "The questionnaire asks whether you have any physical limitation (for example, knee, shoulder, back, or ankle). This information may be considered health-related data, a special category of data under Article 9 of GDPR.",
-            "Today, this answer is stored only in your browser and never reaches our servers (see section 4). We still flag this point for legal review before any change that would send this information to our servers."
+            "The questionnaire asks whether you have any physical limitation (for example, knee, shoulder, back or ankle). This information may be considered health data, a special category of data under Article 9 of the GDPR.",
+            "This data is stored on our servers, in a field separate from the remaining answers, and only if you give your explicit consent to that specific processing — the basis set out in Article 9(2)(a) of the GDPR. The consent is recorded together with the date and the version under which it was given.",
+            "If you do not give that consent, these answers are not stored and no training plan is generated: we would rather not build a plan than build one without knowing your limitations.",
+            "There is a single purpose: to exclude from your plan the exercises that could aggravate the limitation you reported. This data is never used for advertising nor shared with third parties for that purpose.",
+            "[Flagged for legal review: confirm the wording of the consent request in the questionnaire.]"
           ]
         },
         {
@@ -1490,56 +1495,63 @@
             "Account registration",
             "Authentication, account-related communication, and (with consent) marketing emails",
             "Contract / Consent",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
             "Name",
             "Account registration",
             "Personalizing the greeting and communications",
             "Contract",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
             "Password",
             "Account registration",
             "Authentication — managed and encrypted by Supabase Auth, never seen in plain text by our team",
             "Contract",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
             "Preferred language",
             "Automatic (site language) or language switcher",
             "Showing the site and sending automated emails in the correct language",
             "Legitimate interest",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
             "Marketing consent + timestamp",
             "Registration or \"My Account\" page",
             "Knowing whether we can send marketing emails, and proving when consent was given",
             "Consent",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
             "Discount wheel result (percentage, code, date)",
             "Spinning the wheel in \"My Account\"",
             "Awarding and permanently displaying the discount you won",
             "Legitimate interest",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
-            "Questionnaire answers (goal, experience, physical limitations, etc.)",
+            "Questionnaire answers (goal, experience, location, days, duration)",
             "Initial questionnaire",
-            "Personalizing recommendations — stored only in your browser, not on the server (see section 4)",
-            "Consent implicit in using the feature",
-            "Until you clear your browser data"
+            "Build your personalised training plan and let you resume the questionnaire",
+            "Performance of the contract / Consent",
+            "For as long as the account exists. Anonymous sessions: identifier valid for 30 days"
+          ],
+          [
+            "Sensitive answers (goal, physical limitations, motivation, body type)",
+            "Initial questionnaire, with specific consent",
+            "Exclude from the plan exercises that could aggravate a limitation",
+            "Explicit consent (Art. 9(2)(a))",
+            "For as long as the account exists, or until you withdraw consent"
           ]
         ]
       }
     },
     "cookies": {
       "metaTitle": "Cookie Policy — Black Forge",
-      "metaDescription": "The complete, real list of cookies and local storage used by Black Forge — no analytics, no advertising, no tracking.",
+      "metaDescription": "Complete list of the cookies and local storage used by Black Forge — no analytics, no advertising, no third-party tracking.",
       "heroTitle": "Cookie Policy",
       "heroSubtitle": "The complete list of what we store in your browser — nothing more than this.",
       "sections": [
@@ -1620,6 +1632,14 @@
             "While the session is active, per Supabase Auth's configuration",
             "Yes",
             "Necessary for authentication"
+          ],
+          [
+            "bf_quiz_sid",
+            "Links your questionnaire answers to your session, so you can resume it and so your plan can be built. Not used for advertising and not shared.",
+            "Black Forge (first party)",
+            "30 days",
+            "Yes",
+            "Necessary to operate the feature you requested"
           ]
         ]
       },
