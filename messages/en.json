@@ -19,7 +19,7 @@
     "valueProp": "A calisthenics & military training method to transform body and mind.",
     "slogan1": "Build the body,",
     "slogan2": "Forge the mind.",
-    "descBase": "Personalised workouts, built by experts, to develop",
+    "descBase": "Personalised training, built from your answers, to develop",
     "descStrength": "physical strength",
     "descDiscipline": "mental discipline",
     "descAnd": "and",
@@ -51,7 +51,7 @@
     "s2Label": "Train",
     "s2Desc": "Follow the plan. Give your best.",
     "s3Label": "Evolve",
-    "s3Desc": "The method adjusts. You conquer."
+    "s3Desc": "Retake the questionnaire and generate a new plan."
   },
   "method": {
     "label": "The Four Pillars",
@@ -316,55 +316,57 @@
     "step18": {
       "badge": "BLACK FORGE",
       "title": "Your plan is ready.",
-      "subtitle": "Unlock full access to the Black Forge Method.",
+      "subtitle": "One plan. Everything included. Just pick how often you pay.",
       "personalization": "Based on your answers, this plan was recommended for your profile.",
       "plans": {
         "monthly": {
           "label": "Monthly",
           "period": "/ month",
-          "badge": "Most Popular",
-          "psychology": "Invest less than €0.33 a day in your progress."
+          "psychology": "Billed every month."
         },
         "quarterly": {
           "label": "Quarterly",
           "period": "/ 3 months",
-          "badge": "Best Value",
-          "psychology": "Lower cost than the monthly plan."
+          "psychology": "Billed every 3 months."
         },
         "yearly": {
           "label": "Yearly",
           "period": "/ year",
-          "badge": "🏆 MOST CHOSEN",
-          "psychology": "Maximum value at the lowest monthly cost."
+          "psychology": "Billed once a year."
         }
       },
-      "benefitsTitle": "Everything included",
-      "benefits": {
-        "b1": "Plan personalised to your profile",
-        "b2": "Full Black Forge Method",
-        "b3": "Continuous week-by-week evolution",
-        "b4": "Future plan adjustments",
-        "b5": "Strategy adapted to your goal",
-        "b6": "Immediate access after activation",
-        "b7": "New features included",
-        "b8": "Community (coming soon)",
-        "b9": "Updates at no extra cost"
-      },
-      "reassuranceTitle": "Buy with confidence",
+      "reassuranceTitle": "Before you decide",
       "reassurance": {
-        "r1": "Secure payment",
-        "r2": "Easy cancellation",
-        "r3": "No hidden commitments",
-        "r4": "Immediate access after activation"
+        "r1": "Payments are not connected yet",
+        "r2": "There will be no minimum terms",
+        "r3": "No hidden costs",
+        "r4": "The same product on all three schedules"
       },
       "decisionTitle": "In 30 days, will you still be in the same place, or will you have started building your progress?",
       "decisionP1": "The difference between intention and results is execution.",
       "decisionP2": "The first step has already been taken.",
       "decisionP3": "Now all you need to do is unlock the plan built for you.",
-      "cta": "UNLOCK MY PLAN",
-      "disclaimer": "Secure payment · Cancel anytime",
+      "cta": "PAYMENTS COMING SOON",
+      "disclaimer": "Payment is not possible yet — your plan stays saved in your account.",
       "toastPaymentsSoon": "🔒 Payments coming soon — thanks for your interest!",
-      "refazerCta": "Not what you're looking for? Redo the quiz"
+      "refazerCta": "Not what you're looking for? Redo the quiz",
+      "savingBadge": "Save {percent}%",
+      "includedTitle": "Included from day one",
+      "included": {
+        "f1": "Plan tailored to your profile",
+        "f2": "Risky exercises excluded by your limitations",
+        "f3": "Retake the questionnaire and generate a new version",
+        "f4": "Platform in Portuguese, English and Spanish"
+      },
+      "soonTitle": "In development",
+      "soon": {
+        "d1": "Conversational AI coach",
+        "d2": "Food logging",
+        "d3": "Progress dashboard"
+      },
+      "soonNote": "These do not exist yet. They are a launch requirement and are included at the same price.",
+      "perMonthShort": "month",
+      "perDayShort": "day"
     },
     "unavailable": {
       "title": "Quiz unavailable.",
@@ -432,7 +434,7 @@
       "step3P2": "Just execution.",
       "step4Title": "EVOLVE",
       "step4Body": "Evolution doesn't end with the first plan.",
-      "step4P1": "The method tracks your progress.",
+      "step4P1": "Whenever your reality changes, you retake the questionnaire and the plan follows.",
       "step4P2": "The goal is to ensure you keep advancing. No stagnation. No losing direction."
     },
     "includes": {
@@ -440,12 +442,12 @@
       "title": "Everything you get",
       "i1": "Personalised Plan",
       "i2": "Black Forge Method",
-      "i3": "Continuous Progression",
+      "i3": "Retake the Questionnaire",
       "i4": "No Gym Required",
-      "i5": "Intelligent Coaching",
+      "i5": "AI Coach (soon)",
       "i6": "Multi-language",
       "i7": "Future Updates",
-      "i8": "Community (coming soon)"
+      "i8": "Food Logging (soon)"
     },
     "forWho": {
       "badge": "WHO IT'S FOR",
@@ -499,7 +501,7 @@
       "q4": "How long does the questionnaire take?",
       "a4": "Less than 3 minutes. Simple and direct questions about you — goals, availability and context.",
       "q5": "Does the plan adapt to my progress?",
-      "a5": "Yes. The method is designed to progress with you. As you evolve, the plan evolves.",
+      "a5": "You can retake the questionnaire whenever you want and generate a new version of the plan. Automatic progression from completed sessions is in development.",
       "q6": "Can I use it in any country?",
       "a6": "Yes. The platform is available in Portuguese, English and Spanish. It works on any device with internet access.",
       "q7": "Does it work on mobile?",
@@ -525,59 +527,15 @@
     "hero": {
       "title": "Your Plan. Your Evolution.",
       "subtitle1": "Progress begins when a decision exists.",
-      "subtitle2": "Choose how you want to evolve.",
-      "toggleMonthly": "Monthly",
-      "toggleAnnual": "Annual",
-      "toggleSaveBadge": "Save 30%"
+      "subtitle2": "One plan. Everything included. Just pick how often you pay."
     },
     "plans": {
       "perMonth": "/ month",
       "daily": "less than {value} a day",
-      "noContract": "No contracts · Cancel whenever you want",
-      "recruta": {
-        "name": "Recruit",
-        "headline": "Start your mission.",
-        "description": "For those taking the first step and wanting a solid foundation.",
-        "cta": "Start Mission",
-        "f1": "Personalized training plan",
-        "f2": "Weekly progression",
-        "f3": "Platform access",
-        "f4": "Email support",
-        "x1": "Video workouts",
-        "x2": "Nutrition plan",
-        "x3": "Exclusive community"
-      },
-      "elite": {
-        "name": "Elite",
-        "badge": "Most Chosen",
-        "discountBadge": "-50% Launch",
-        "headline": "Raise your level.",
-        "description": "For those who want a complete plan with real direction and progression.",
-        "cta": "Choose Elite",
-        "f1": "Personalized training plan",
-        "f2": "Weekly progression",
-        "f3": "Platform access",
-        "f4": "Email support",
-        "f5": "HD video workouts",
-        "f6": "Personalized nutrition plan",
-        "x1": "Exclusive community"
-      },
-      "comando": {
-        "name": "Command",
-        "badge": "Full Access",
-        "discountBadge": "-50% Launch",
-        "headline": "No limits. No excuses.",
-        "description": "For those who demand the maximum and accept nothing less.",
-        "cta": "Become Command",
-        "f1": "Personalized training plan",
-        "f2": "Weekly progression",
-        "f3": "Platform access",
-        "f4": "Priority 24/7 support",
-        "f5": "HD video workouts",
-        "f6": "Personalized nutrition plan",
-        "f7": "Exclusive Black Forge community",
-        "f8": "Monthly session with a coach"
-      }
+      "equivalent": "≈ {value} / month",
+      "savingBadge": "Save {percent}%",
+      "noContract": "When payments open, there will be no contracts and no minimum terms.",
+      "cta": "Build my plan"
     },
     "whyFail": {
       "badge": "THE PROBLEM",
@@ -596,29 +554,11 @@
       "l8": "But through direction, consistency and progression."
     },
     "anchor": {
-      "title1": "Most of our athletes choose the Elite plan.",
-      "title2": "It's the balance between investment and structured evolution.",
-      "t1": "Structure built to promote consistency",
-      "t2": "Method built for progressive evolution",
-      "t3": "Simple cancellation, no bureaucracy"
-    },
-    "comparisonTable": {
-      "badge": "COMPARE PLANS",
-      "title": "Compare the Plans in Detail",
-      "colFeature": "Feature",
-      "colRecruta": "Recruit",
-      "colElite": "Elite",
-      "colComando": "Command",
-      "row1": "Personalized training plan",
-      "row2": "Automatic weekly progression",
-      "row3": "Platform access",
-      "row4": "HD video workouts",
-      "row5": "Personalized nutrition plan",
-      "row6": "Email support",
-      "row7": "Priority 24/7 support",
-      "row8": "Exclusive Black Forge community",
-      "row9": "Monthly session with a coach",
-      "row10": "Cancel anytime"
+      "title1": "A single plan, because a method that works is not sold in pieces.",
+      "title2": "You pay on whatever schedule suits you. The product is the same.",
+      "t1": "Structure built to encourage consistency",
+      "t2": "A plan built from your answers, not from a generic catalogue",
+      "t3": "No tiers, no extras charged separately"
     },
     "methodPillars": {
       "badge": "THE METHOD",
@@ -634,15 +574,15 @@
       "badge": "QUESTIONS",
       "title": "Have Questions? We Have Answers.",
       "q1": "Can I cancel at any time?",
-      "a1": "Yes, no contracts or penalties. Cancel whenever you want directly from your client area.",
-      "q2": "How is my personalized plan created?",
-      "a2": "After completing the questionnaire, we analyze your goals, experience, availability and training context to recommend the strategy best suited to your profile.",
+      "a1": "Payments are not connected yet, so there is nothing to cancel. When they open there will be no contracts and no minimum terms — and this page will be updated with the exact process before any charge is made.",
+      "q2": "How is my personalised plan created?",
+      "a2": "Once you complete the questionnaire, a rules engine combines your goal, experience, training location, available days and session length, and builds your training week from a catalogue of calisthenics and military-style exercises. If you report a physical limitation, risky exercises are excluded.",
       "q3": "Do I need a gym or equipment?",
       "a3": "No. The Black Forge Method was created to be practiced anywhere — at home, outdoors or at the gym.",
       "q4": "When will I start feeling a difference?",
       "a4": "It depends on your starting point and your consistency. What we know is that following a structured plan is always more effective than training without direction.",
-      "q5": "Can I change plans later?",
-      "a5": "Yes. You can upgrade or downgrade at any time through your client area."
+      "q5": "Do all three billing periods give the same access?",
+      "a5": "Yes. There is only one product, with everything included. The three periods differ only in total price and billing frequency."
     },
     "finalCta": {
       "title": "The Mission Starts Now.",
@@ -656,6 +596,44 @@
     "unavailable": {
       "title": "Plans unavailable.",
       "body": "The plans page is temporarily unavailable. Please check back shortly."
+    },
+    "product": {
+      "name": "Black Forge",
+      "headline": "One plan. Everything included.",
+      "description": "No tiers, no add-ons. Everyone gets the same complete method — only the billing frequency changes."
+    },
+    "periods": {
+      "monthly": {
+        "label": "Monthly",
+        "period": "/ month",
+        "note": "Billed every month."
+      },
+      "quarterly": {
+        "label": "Quarterly",
+        "period": "/ 3 months",
+        "note": "Billed every 3 months."
+      },
+      "yearly": {
+        "label": "Yearly",
+        "period": "/ year",
+        "note": "Billed once a year."
+      }
+    },
+    "included": {
+      "badge": "WHAT ALREADY WORKS",
+      "title": "Included from day one",
+      "f1": "Training plan tailored to your goal, experience, location, days and session length",
+      "f2": "Risky exercises excluded based on the physical limitations you report",
+      "f3": "Retake the questionnaire and generate a new version of your plan whenever you want",
+      "f4": "Platform in Portuguese, English and Spanish"
+    },
+    "soon": {
+      "badge": "IN DEVELOPMENT",
+      "title": "Coming before launch",
+      "d1": "Conversational AI coach, to answer questions and adjust your plan",
+      "d2": "Food logging",
+      "d3": "Progress dashboard with weight and measurements",
+      "note": "These three features do not exist yet. They are a launch requirement — Black Forge only opens to the public once they are ready, and they are included at the same price."
     }
   },
   "stories": {
@@ -783,7 +761,7 @@
       "q4": "What if I've tried many times and failed?",
       "a4": "That doesn't mean you're not capable. It means the previous plans weren't built for your reality. A method you can't follow isn't your method.",
       "q5": "Will the plan change as I evolve?",
-      "a5": "Yes. Progression is a central part of the method. The goal is not to give you a static plan — it's to create continuous evolution.",
+      "a5": "You can retake the questionnaire whenever your reality changes and generate a new version of the plan. The goal is not to hand you a static plan.",
       "q6": "How long until I start feeling a difference?",
       "a6": "We don't promise timelines. We promise structure. With a clear plan and consistency, the difference appears — and it's sustainable."
     },
@@ -807,19 +785,19 @@
     "heroSub": "Every doubt answered honestly. No marketing. No empty promises.",
     "beforeTitle": "Before you start reading",
     "b1": "We don't promise transformations in 30 days.",
-    "b2": "The plan is AI-generated, but validated by real training principles.",
+    "b2": "The plan is built by a rules engine grounded in real training principles.",
     "b3": "You can cancel anytime. No penalties.",
     "b4": "The method works if you do. There is no other way.",
     "navMethod": "The Method",
     "navResults": "Results",
     "navPlan": "The Plan",
     "navPayment": "Payment",
-    "navAI": "AI Coach",
+    "navAI": "AI Coach (soon)",
     "navStart": "Getting Started",
     "catMethodTitle": "The Method",
     "catMethodBadge": "FUNDAMENTALS",
-    "m1q": "What exactly is the Black Forge Method?",
-    "m1a": "It's a personalized training system based on calisthenics and military principles. Not a generic exercise app. It's a plan built from your answers — your level, your goals, your available time, your training space. The AI builds the plan. You execute.",
+    "m1q": "What is Black Forge?",
+    "m1a": "It is a personalised training system based on calisthenics and military principles. It is not a generic exercise app. A rules engine combines your answers — your level, your goals, your available time, your training space — and builds the plan from there. You execute.",
     "m2q": "Is calisthenics only for people already in shape?",
     "m2a": "No. Calisthenics is the most scalable training method that exists — it starts with movements anyone can do and progresses to exercises few can master. Your plan starts where you are, not where you think you should be.",
     "m3q": "Why 'military style'? Do I have to do something extreme?",
@@ -827,17 +805,17 @@
     "m4q": "Does it work for women?",
     "m4a": "Yes. The method has no gender. The goals are different, the progression is different, the plan is different — but the principles are the same. Strength, consistency, evolution.",
     "m5q": "What's the difference between Black Forge and a normal fitness app?",
-    "m5a": "A normal app gives you a catalogue of exercises or generic plans. Black Forge analyzes your specific reality and builds a plan for you. Then it tracks your progression and adjusts. It's not a library — it's a coach.",
+    "m5a": "A normal app gives you an exercise catalogue or generic plans. Black Forge starts from your specific reality and builds a plan for you, excluding movements that could aggravate any limitation you reported. You can retake the questionnaire whenever your reality changes and generate a new version.",
     "catResultsTitle": "Results",
     "catResultsBadge": "REAL EXPECTATIONS",
     "r1q": "How long until I see results?",
     "r1a": "The right question is: how long until you build the habit? In the first 2-3 weeks you'll feel a difference in energy and clarity. Visible body changes start between 6 to 10 weeks of real consistency. We don't promise timelines — we promise structure that works if you follow it.",
     "r2q": "What if I don't get results?",
-    "r2a": "First: define what results mean to you. More strength? Better posture? Less tiredness? Most people who don't get results are either not being consistent, or have misaligned expectations. The AI is available to adjust your plan if something isn't working.",
+    "r2a": "First: define what results mean to you. More strength? Better posture? Less fatigue? Most people who see no results are either not being consistent or have misaligned expectations. If the plan is not serving you, you can retake the questionnaire and generate another.",
     "r3q": "Do you promise I'll lose X pounds or gain X muscle?",
     "r3a": "No. Nobody should promise that without knowing your biology, your sleep, your nutrition, your stress. What we promise is a solid training method. Results depend on your life as a whole — training is one part, not the whole.",
     "r4q": "I've tried many things and nothing worked. Why would this be different?",
-    "r4a": "Because a plan you can't follow isn't your plan. What failed before was probably the lack of personalization, the lack of structured progression, or the lack of support when you got stuck. Here you have all three.",
+    "r4a": "Because a plan you cannot follow is not your plan. What failed before was probably a lack of personalisation or structured progression. Here the plan is built from your answers and your real limitations.",
     "catPlanTitle": "The Plan",
     "catPlanBadge": "HOW IT WORKS",
     "p1q": "Do I need a gym or special equipment?",
@@ -845,39 +823,39 @@
     "p2q": "How many days per week do I need to train?",
     "p2a": "It depends on what you chose in the questionnaire. You can start with 3 days per week — it's enough to create real progression. More days bring more results, but 3-day consistency beats 6-day inconsistency.",
     "p3q": "Are the sessions very long?",
-    "p3a": "No. The plan respects the time you indicated. A well-structured 30-minute session is more effective than an unfocused hour. The AI eliminates waste and maintains intensity.",
-    "p4q": "Does the plan change over time?",
-    "p4a": "Yes. Progression is automatic. As you complete sessions, the plan advances gradually. When something is too difficult, it can adjust back. It's not a static 12-week plan — it's a living system.",
+    "p3a": "No. The plan respects the time you specified. A well-structured 30-minute session is more effective than an unfocused hour — the plan is built to fit the time you have.",
+    "p4q": "Does the plan evolve with me?",
+    "p4a": "Today you can retake the questionnaire at any time and generate a new version of the plan, adapted to your current answers. Automatic progression based on sessions you mark as complete does not exist yet — it is one of the features in development.",
     "p5q": "I have an injury. Can the plan adapt?",
-    "p5a": "Yes. The questionnaire asks about injuries or physical limitations. The plan avoids movements that could harm you and uses alternatives that work the same muscle groups without risk. If the situation changes, you can communicate with the AI Coach and it will adjust.",
+    "p5a": "Yes. The questionnaire asks about injuries or physical limitations, and the plan excludes movements that could hurt you, using alternatives that work the same muscle groups. If your situation changes, you can retake the questionnaire and generate a new plan.",
     "catPaymentTitle": "Payment",
     "catPaymentBadge": "PRICING AND CONDITIONS",
-    "pay1q": "How much does it cost and what's included?",
-    "pay1a": "There are two plans: monthly and annual (with discount). Both include full access to the personalized plan, AI coaching, and automatic training updates. Prices are on the Plans page.",
+    "pay1q": "How much does it cost?",
+    "pay1a": "There is a single product, with everything included, on three billing periods: monthly, quarterly and yearly. No tiers, no extras charged separately. Prices are on the Plans page.",
     "pay2q": "Can I cancel at any time?",
-    "pay2a": "Yes. No penalties, no minimum periods, no retention calls. You cancel through the dashboard, access remains until the end of the paid period and is not renewed.",
-    "pay3q": "Is there a free trial period?",
-    "pay3a": "There's a preview of your personalized plan — the first week of training — that you can see before paying. This lets you verify the method adapts to your reality before any financial commitment.",
-    "pay4q": "Are payments secure?",
-    "pay4a": "Yes. Payment processing is done by Stripe — the same system used by most serious digital platforms. Black Forge never sees or stores your card details.",
-    "catAITitle": "AI Coach",
+    "pay2a": "Payments are not connected yet, so there is nothing to cancel. When they open there will be no penalties, no minimum terms and no retention calls — and we will explain the exact process before any charge is made.",
+    "pay3q": "Do I see anything before paying?",
+    "pay3a": "Yes. At the end of the questionnaire we show a summary of the plan built for you — how many training days it has, how many exercises and how many minutes per session. The full content (exercises, sets and reps) is available in your account, which is free.",
+    "pay4q": "Will payments be secure?",
+    "pay4a": "There is no active payment processor on the platform yet, and no card data is collected or stored today. The plan is to integrate Stripe, which handles processing without Black Forge seeing your card details. This answer will be updated once it is connected.",
+    "catAITitle": "AI Coach (in development)",
     "catAIBadge": "COACHING",
-    "ai1q": "What exactly is the AI Coach?",
-    "ai1a": "It's an assistant available 24/7 that knows your plan, your goals, and your training history. You can ask how to do an exercise, what to do when a session was too heavy, how to adjust the plan if your week changed, or simply have someone hold you accountable.",
-    "ai2q": "Is it actually useful or is it a generic chatbot?",
-    "ai2a": "It has full context of your profile and plan. It's not a chatbot that answers questions without knowing who you are. It knows your level, your goals, and the exercises in your plan. Responses are relevant to your situation, not generic.",
-    "ai3q": "Does it replace a human personal trainer?",
-    "ai3a": "It doesn't try to. A human trainer watches you train and corrects your form in real time. The AI Coach does what a human trainer rarely can: be available at 11pm when you decide to train, remember everything you said in the questionnaire, and never forget your progression.",
-    "ai4q": "Can I talk to the AI Coach about nutrition?",
-    "ai4a": "It can give general nutrition guidance that supports your training. It's not a nutritionist and doesn't replace medical advice. If you have specific nutritional needs or health conditions, consult a professional.",
+    "ai1q": "What will the AI Coach be?",
+    "ai1a": "It does not exist yet — it is in development and is one of our launch requirements. It will be an assistant with context on your plan, your goals and your history, which you will be able to ask how to perform an exercise, what to do when a session was too hard, or how to adjust the plan if your week changed.",
+    "ai2q": "Will it actually be useful or just a generic chatbot?",
+    "ai2a": "The intention is for it to have context on your profile and plan, so answers are relevant to your situation rather than generic. Since it is not built yet, we will not promise exact behaviour — this answer will be updated once it exists.",
+    "ai3q": "Will it replace a human trainer?",
+    "ai3a": "No, and that is not the intention. A human trainer watches you train and corrects your form in real time. What the AI Coach will be able to do is be available whenever you decide to train, and keep in mind what you answered in the questionnaire.",
+    "ai4q": "Will I be able to talk to the AI Coach about nutrition?",
+    "ai4a": "The idea is that it will be able to give general nutrition guidance that supports your training. It will not be a nutritionist and does not replace medical advice. If you have specific nutritional needs or health conditions, consult a professional.",
     "catStartTitle": "Getting Started",
     "catStartBadge": "FIRST STEPS",
     "s1q": "How does the process to start work?",
-    "s1a": "You answer the questionnaire (takes 3-4 minutes). You create an account. You see the preview of your personalized plan — the first week of training. If it makes sense for you, you choose a plan and get immediate access to the full plan and AI Coach.",
+    "s1a": "You answer the questionnaire (takes 3-4 minutes). You see a summary of the plan built for you. You create an account — free, under a minute — and get access to the full plan, with exercises, sets and reps.",
     "s2q": "Is the questionnaire mandatory?",
     "s2a": "Yes. Without the questionnaire there's no personalization. It's the foundation of everything — your level, your goals, your space and available time. That's what makes the plan yours and nobody else's.",
-    "s3q": "What happens if I change my mind after starting?",
-    "s3a": "You can update your preferences and the AI Coach adjusts the plan. If your goals changed, if your available time changed, if you moved — the plan adapts to your new reality.",
+    "s3q": "What if my goals change?",
+    "s3a": "You retake the questionnaire and generate a new version of the plan. Previous versions stay in your history — nothing is deleted.",
     "s4q": "What's the first concrete step?",
     "s4a": "Click the 'Start' button and answer the questionnaire. It takes less time than a warm-up set. The only thing you can lose is one more day without structure.",
     "mythTitle": "Myths that hold you back.",
@@ -888,8 +866,8 @@
     "myth2real": "The athletes with the most muscular control in the world train calisthenics. The challenge is progressive — there's always a level above.",
     "myth3myth": "I need to train every day to see results",
     "myth3real": "3 consistent sessions per week beat 7 erratic ones. Consistency beats frequency.",
-    "myth4myth": "AI doesn't understand real training",
-    "myth4real": "The AI is instructed with validated training principles. It doesn't improvise — it applies structured methodology to your specific profile.",
+    "myth4myth": "A plan generated by software cannot be serious",
+    "myth4real": "The plan is assembled by a rules engine built on validated training principles — progression by level, volume matched to the goal, and exclusion of movements incompatible with your limitations. It does not improvise: it applies methodology consistently.",
     "myth5myth": "I've tried and failed — I'm not disciplined",
     "myth5real": "You failed in a system not built for you. Discipline grows with structure. A plan you can follow is the foundation of discipline.",
     "myth6myth": "It only works for young people",
@@ -907,11 +885,11 @@
     "tl3body": "Your body starts adapting. The session that was hard becomes normal. Progression becomes visible to you.",
     "tl4week": "Week 9-12",
     "tl4title": "The installed habit",
-    "tl4body": "Training stops being a decision — it's part of your week. The AI Coach adjusts the plan for the next cycle. This is where the real game begins.",
+    "tl4body": "Training stops being a decision — it is part of your week. This is where the real game begins.",
     "stuckTitle": "What if you get stuck?",
     "stuckBadge": "OBSTACLES",
-    "stuckBody": "Everyone gets stuck at some point. A bad week, a trip, an injury, loss of motivation. The AI Coach is available 24/7 to help you get back on track — no judgment, no starting from zero. Consistency isn't perfection. It's always coming back.",
-    "stuckCta": "Talk to the AI Coach",
+    "stuckBody": "Everyone gets stuck at some point. A bad week, a trip, an injury, lost motivation. Consistency is not perfection — it is always coming back. The first step is having a plan built for your reality.",
+    "stuckCta": "Start the questionnaire",
     "ctaTitle": "Doubt doesn't disappear by waiting.",
     "ctaBody": "It disappears when you start. Fill in the questionnaire — it takes 3 minutes and your plan is ready.",
     "ctaCta": "START NOW",
@@ -950,7 +928,7 @@
       "eLabel": "and the",
       "privacidadeLink": "Privacy Policy",
       "marketingLabel": "I want to receive tips and offers by email",
-      "porqueConta": "We need your account to save your plan, your progress and your conversation with the AI Coach — always available to you.",
+      "porqueConta": "We need your account to save your training plan and your preferences.",
       "temConta": "Already have an account?",
       "loginLink": "Sign in here",
       "requisitos": {
@@ -1132,14 +1110,15 @@
     "discountOffer": {
       "subject": "10% off all of Black Forge — just for you",
       "preheader": "Your offer is waiting.",
-      "corpo": "We noticed you answered the questionnaire but haven't gone ahead yet. Here's 10% off any plan, so you can start with no excuses.",
+      "corpo": "We noticed you answered the questionnaire but have not moved forward. Here is a 10% discount code, for when payments open.",
       "codigoLabel": "Your code:",
-      "cta": "Use my discount"
+      "cta": "See the plans"
     },
     "wheelResult": {
       "subject": "You won {percent}% off",
       "preheader": "Your code is ready to use.",
-      "corpo": "You spun the wheel and won {percent}% off any Black Forge plan. The code is already yours — no need to spin again."
+      "corpo": "You spun the wheel and won {percent}% off Black Forge. The code is yours — no need to spin again.",
+      "aviso": "Payments are not connected at this stage — when they are, this is the code you use."
     },
     "funnelImmediate": {
       "subject": "Your plan is being built",
@@ -1184,14 +1163,13 @@
   },
   "wheel": {
     "titulo": "Spin and win a discount",
-    "subtitulo": "One spin per account. The discount is real and it's yours.",
+    "subtitulo": "One spin per account. The code stays saved in your account.",
     "rodar": "Spin the wheel",
     "aRodar": "Spinning…",
     "fechar": "Close",
     "aSpinnar": "Spinning the wheel…",
     "ganhaste": "You won {percent}% off!",
     "codigoLabel": "Your code",
-    "usarDesconto": "Use the discount",
     "jaTemDesconto": "You already have an active discount on your account.",
     "precisaConta": "Create an account or sign in to spin and claim the discount.",
     "criarConta": "Create account",
@@ -1206,12 +1184,13 @@
     },
     "common": {
       "lastUpdatedLabel": "Last updated",
-      "lastUpdatedDate": "July 18, 2026",
+      "lastUpdatedDate": "28 August 2026",
       "tableOfContents": "Table of Contents",
       "backToTop": "Back to top",
       "contactTitle": "Contact",
       "contactBody": "For any question about this document, write to {{EMAIL_GERAL}}.",
-      "heroEyebrow": "Legal document"
+      "heroEyebrow": "Legal document",
+      "incompleteNotice": "Document in preparation. The legal identification of the responsible entity (name, VAT number, address and contact addresses) is not published yet, so the passages that depend on it are not shown. The remaining content describes how the platform actually works."
     },
     "terms": {
       "metaTitle": "Terms of Use — Black Forge",
@@ -1381,7 +1360,8 @@
           "id": "dados-recolhidos",
           "title": "2. What Data We Collect and Why",
           "body": [
-            "We only collect the data described in the table below — nothing beyond this is collected by the application today."
+            "The table below describes the data we collect directly from you.",
+            "In addition to these, the platform keeps operational records necessary for it to function: the history of automated emails sent to you (recipient, type and delivery result), the list of addresses that asked not to be contacted again, the discount codes assigned, the training plans generated from your answers, and a record of when and in which language you gave each consent. Access by our administration team to the internal panel is also logged, for security reasons."
           ]
         },
         {
@@ -1395,8 +1375,9 @@
           "id": "questionario",
           "title": "4. Questionnaire Answers",
           "body": [
-            "Answers to the initial questionnaire (goal, experience, training location, physical limitations, among others) are stored only in your browser's local storage, so you can resume the questionnaire later without losing progress.",
-            "Today, these answers are not sent to or stored on our servers while you go through the questionnaire — only the email you provide and account data (name, email, password) reach the server, through registration. This is flagged internally as something to revisit technically (so your answers can eventually feed a real plan), and this policy will be updated once that changes."
+            "Your answers to the initial questionnaire (goal, experience, training location, training days and session length, among others) are stored in two layers: in your browser’s local storage, so you can continue later without losing progress, and on our servers, as you move through the steps.",
+            "Storing them on the server is what allows us to build your training plan and recover it on another device once you create an account. If you answer without an account, the answers are linked to a session identifier held in a technical cookie (bf_quiz_sid), not to your identity; when you create an account, that session becomes linked to your profile.",
+            "The most sensitive answers — goal, physical limitations, motivation and body type — are handled separately from the rest, in a dedicated field, and are only stored if you give specific consent for it. See the \"Health Data\" section."
           ]
         },
         {
@@ -1447,8 +1428,11 @@
           "id": "dados-saude",
           "title": "11. Health Data",
           "body": [
-            "The questionnaire asks whether you have any physical limitation (for example, knee, shoulder, back, or ankle). This information may be considered health-related data, a special category of data under Article 9 of GDPR.",
-            "Today, this answer is stored only in your browser and never reaches our servers (see section 4). We still flag this point for legal review before any change that would send this information to our servers."
+            "The questionnaire asks whether you have any physical limitation (for example, knee, shoulder, back or ankle). This information may be considered health data, a special category of data under Article 9 of the GDPR.",
+            "This data is stored on our servers, in a field separate from the remaining answers, and only if you give your explicit consent to that specific processing — the basis set out in Article 9(2)(a) of the GDPR. The consent is recorded together with the date and the version under which it was given.",
+            "If you do not give that consent, these answers are not stored and no training plan is generated: we would rather not build a plan than build one without knowing your limitations.",
+            "There is a single purpose: to exclude from your plan the exercises that could aggravate the limitation you reported. This data is never used for advertising nor shared with third parties for that purpose.",
+            "[Flagged for legal review: confirm the wording of the consent request in the questionnaire.]"
           ]
         },
         {
@@ -1511,56 +1495,63 @@
             "Account registration",
             "Authentication, account-related communication, and (with consent) marketing emails",
             "Contract / Consent",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
             "Name",
             "Account registration",
             "Personalizing the greeting and communications",
             "Contract",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
             "Password",
             "Account registration",
             "Authentication — managed and encrypted by Supabase Auth, never seen in plain text by our team",
             "Contract",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
             "Preferred language",
             "Automatic (site language) or language switcher",
             "Showing the site and sending automated emails in the correct language",
             "Legitimate interest",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
             "Marketing consent + timestamp",
             "Registration or \"My Account\" page",
             "Knowing whether we can send marketing emails, and proving when consent was given",
             "Consent",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
             "Discount wheel result (percentage, code, date)",
             "Spinning the wheel in \"My Account\"",
             "Awarding and permanently displaying the discount you won",
             "Legitimate interest",
-            "{{RETENCAO}}"
+            "For as long as the account exists, plus {{RETENCAO}} after deletion"
           ],
           [
-            "Questionnaire answers (goal, experience, physical limitations, etc.)",
+            "Questionnaire answers (goal, experience, location, days, duration)",
             "Initial questionnaire",
-            "Personalizing recommendations — stored only in your browser, not on the server (see section 4)",
-            "Consent implicit in using the feature",
-            "Until you clear your browser data"
+            "Build your personalised training plan and let you resume the questionnaire",
+            "Performance of the contract / Consent",
+            "For as long as the account exists. Anonymous sessions: identifier valid for 30 days"
+          ],
+          [
+            "Sensitive answers (goal, physical limitations, motivation, body type)",
+            "Initial questionnaire, with specific consent",
+            "Exclude from the plan exercises that could aggravate a limitation",
+            "Explicit consent (Art. 9(2)(a))",
+            "For as long as the account exists, or until you withdraw consent"
           ]
         ]
       }
     },
     "cookies": {
       "metaTitle": "Cookie Policy — Black Forge",
-      "metaDescription": "The complete, real list of cookies and local storage used by Black Forge — no analytics, no advertising, no tracking.",
+      "metaDescription": "Complete list of the cookies and local storage used by Black Forge — no analytics, no advertising, no third-party tracking.",
       "heroTitle": "Cookie Policy",
       "heroSubtitle": "The complete list of what we store in your browser — nothing more than this.",
       "sections": [
@@ -1641,6 +1632,14 @@
             "While the session is active, per Supabase Auth's configuration",
             "Yes",
             "Necessary for authentication"
+          ],
+          [
+            "bf_quiz_sid",
+            "Links your questionnaire answers to your session, so you can resume it and so your plan can be built. Not used for advertising and not shared.",
+            "Black Forge (first party)",
+            "30 days",
+            "Yes",
+            "Necessary to operate the feature you requested"
           ]
         ]
       },

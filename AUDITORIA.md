@@ -719,3 +719,61 @@ Reconstrução do painel `/admin`: segurança em camadas, 6+ secções com dados
 1. Aplicar `supabase/migrations/0006_admin_security.sql` no Supabase — sem isto, `removeUser`/atualizações de outros perfis continuam bloqueadas por RLS, e o log de auditoria/leitura pública de `site_settings` não existem.
 2. Confirmar se `rafaelferreira2811@gmail.com` e `jesusmatheus120@gmail.com` devem mesmo ser `super_admin` (decisão tomada por serem os únicos 2 admins no arranque — sem isso ninguém consegue promover mais ninguém pela UI).
 3. Decidir se `SubscriptionsSection.tsx` deve ser apagado (ficou sem uso).
+
+---
+
+## Sessão 2026-08-28 — Reconciliação de copy
+
+Branch `fix/reconciliacao-copy`. Origem: `docs/ANALISE-2026-08-28.md`.
+Relatórios: `docs/2026-08-28-reconciliacao-fase1-levantamento.md`,
+`docs/2026-08-28-reconciliacao-fase2-implementacao.md`,
+`docs/2026-08-28-legal-antes-depois.md`.
+
+**E-6 Páginas legais → parcialmente resolvido.** O conteúdo deixou de ser
+falso: a Política de Privacidade descrevia as respostas do questionário
+(incluindo limitações físicas, Art. 9.º RGPD) como "guardadas apenas no teu
+navegador" — chegavam ao servidor desde a migração `0005` (24/07). Corrigido
+nos três idiomas, com base legal real (consentimento explícito, Art. 9.º/2 a).
+Política de Cookies passou a listar o `bf_quiz_sid`. Os campos
+`[A PREENCHER]` deixaram de ser impressos no ecrã. **Continua `BLOCKED`** nos
+9 campos de identificação da entidade — ver abaixo.
+
+**E-7 Links sem destino no "Método" → continua por resolver.** `page.tsx:600`
+ainda `href="#"` nos 4 cartões. Avaliado nesta sessão e deliberadamente não
+tocado: é estrutura/UX, não uma alegação falsa, e continua sem existir uma
+secção-âncora real por pilar para onde ligar.
+
+### Itens novos
+
+**H-1 `subscriptions.plan` usa os escalões eliminados → `BLOCKED(on dono)`.**
+`src/features/admin/lib/types.ts:3` define `Plan = 'recruta' | 'elite' | 'comando'`,
+e `queries.ts:84-86` + `DashboardSection.tsx:71-73` contam e mostram
+subscrições por esses escalões. Os escalões deixaram de existir como produto
+a 28/08 — passou a haver **um produto com tudo incluído em três
+periodicidades** (`src/lib/pricing.ts`). Hoje é inofensivo (zero subscrições,
+sem Stripe), mas a coluna `subscriptions.plan` tem valores de escalão e
+mudá-la exige migração, que nenhum agente pode aplicar.
+**Tem de ser o PRIMEIRO item da sessão do Stripe, antes de existir qualquer
+subscrição gravada** — depois disso passa a ser uma migração de dados, não de
+schema. Agrava-se com o D-7: `subscriptions` continua sem `CREATE TABLE`
+versionado, portanto o schema real desta tabela não é verificável a partir do
+repositório.
+
+**H-2 Identificação legal da entidade → `BLOCKED(on dono)`.** 9 dos 11 campos
+de `src/features/legal/lib/business.ts` continuam vazios: `legalName`,
+`legalStatus`, `vatNumber`, `address`, `generalEmail`, `privacyEmail`,
+`applicableLaw`, `competentCourt`, `refundPolicy`. Preenchidos a 28/08:
+`minimumAge` = "18" (coerente com o escalão mais baixo do questionário) e
+`retentionPeriod` = 30 dias. Enquanto os 9 faltarem, as páginas legais
+escondem as secções que dependem deles (Termos 16/19, Privacidade 13/16,
+Cookies 6/7) e mostram um aviso no topo. **Não há endereço para onde um
+titular de dados possa exercer os seus direitos** — é o bloqueador de
+compliance mais alto que resta.
+
+**H-3 Retenção de 30 dias declarada sem mecanismo que a garanta →
+`WRITTEN — NOT VERIFIED`.** A Política de Privacidade passa a declarar 30
+dias de retenção após eliminação da conta. Não existe nenhuma eliminação
+automática nem self-service; o único caminho é o procedimento manual em
+`docs/2026-08-28-procedimento-eliminacao-conta.md`, que nunca foi corrido.
+Enquanto não for `VERIFIED` pelo menos uma vez, este prazo é uma promessa por
+cumprir. Se deixar de ser praticável, muda-se o prazo — nunca o contrário.
