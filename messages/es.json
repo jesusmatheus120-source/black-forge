@@ -19,7 +19,7 @@
     "valueProp": "Un método de calistenia y entrenamiento militar para transformar cuerpo y mente.",
     "slogan1": "Construye el cuerpo,",
     "slogan2": "Forja la mente.",
-    "descBase": "Entrenamientos personalizados, creados por especialistas, para desarrollar",
+    "descBase": "Entrenamientos personalizados, construidos a partir de tus respuestas, para desarrollar",
     "descStrength": "fuerza física",
     "descDiscipline": "disciplina mental",
     "descAnd": "y",
@@ -51,7 +51,7 @@
     "s2Label": "Entrena",
     "s2Desc": "Sigue el plan. Da lo mejor.",
     "s3Label": "Evoluciona",
-    "s3Desc": "El método ajusta. Tú superas."
+    "s3Desc": "Rehaz el cuestionario y genera un plan nuevo."
   },
   "method": {
     "label": "Los Cuatro Pilares",
@@ -316,55 +316,57 @@
     "step18": {
       "badge": "BLACK FORGE",
       "title": "Tu plan está listo.",
-      "subtitle": "Desbloquea el acceso completo al Método Black Forge.",
+      "subtitle": "Un plan. Todo incluido. Solo eliges la periodicidad.",
       "personalization": "Según tus respuestas, este plan fue recomendado para tu perfil.",
       "plans": {
         "monthly": {
           "label": "Mensual",
           "period": "/ mes",
-          "badge": "Más Popular",
-          "psychology": "Invierte menos de 0,33 € al día en tu progreso."
+          "psychology": "Se cobra todos los meses."
         },
         "quarterly": {
           "label": "Trimestral",
           "period": "/ 3 meses",
-          "badge": "Mejor Valor",
-          "psychology": "Menor costo frente al plan mensual."
+          "psychology": "Se cobra cada 3 meses."
         },
         "yearly": {
           "label": "Anual",
           "period": "/ año",
-          "badge": "🏆 MÁS ELEGIDO",
-          "psychology": "Máximo valor al menor costo mensual."
+          "psychology": "Se cobra una vez al año."
         }
       },
-      "benefitsTitle": "Todo lo que incluye",
-      "benefits": {
-        "b1": "Plan personalizado a tu perfil",
-        "b2": "Método Black Forge completo",
-        "b3": "Evolución continua semana a semana",
-        "b4": "Ajustes futuros del plan",
-        "b5": "Estrategia adaptada a tu objetivo",
-        "b6": "Acceso inmediato tras la activación",
-        "b7": "Nuevas funciones incluidas",
-        "b8": "Comunidad (próximamente)",
-        "b9": "Actualizaciones sin costo adicional"
-      },
-      "reassuranceTitle": "Compra con confianza",
+      "reassuranceTitle": "Antes de decidir",
       "reassurance": {
-        "r1": "Pago seguro",
-        "r2": "Cancelación sencilla",
-        "r3": "Sin compromisos ocultos",
-        "r4": "Acceso inmediato tras la activación"
+        "r1": "Los pagos todavía no están activos",
+        "r2": "No habrá permanencias",
+        "r3": "Sin costes ocultos",
+        "r4": "El mismo producto en las tres periodicidades"
       },
       "decisionTitle": "¿Dentro de 30 días seguirás en el mismo punto o habrás empezado a construir tu progreso?",
       "decisionP1": "La diferencia entre la intención y el resultado es la ejecución.",
       "decisionP2": "El primer paso ya está dado.",
       "decisionP3": "Ahora solo tienes que desbloquear el plan creado para ti.",
-      "cta": "DESBLOQUEAR MI PLAN",
-      "disclaimer": "Pago seguro · Cancela cuando quieras",
+      "cta": "PAGOS PRÓXIMAMENTE",
+      "disclaimer": "Todavía no es posible pagar — tu plan queda guardado en tu cuenta.",
       "toastPaymentsSoon": "🔒 Pagos disponibles próximamente — ¡gracias por tu interés!",
-      "refazerCta": "¿No es esto lo que buscas? Rehacer el cuestionario"
+      "refazerCta": "¿No es esto lo que buscas? Rehacer el cuestionario",
+      "savingBadge": "Ahorra {percent}%",
+      "includedTitle": "Incluido desde el primer día",
+      "included": {
+        "f1": "Plan adaptado a tu perfil",
+        "f2": "Ejercicios de riesgo excluidos por tus limitaciones",
+        "f3": "Rehacer el cuestionario y generar una versión nueva",
+        "f4": "Plataforma en portugués, inglés y español"
+      },
+      "soonTitle": "En desarrollo",
+      "soon": {
+        "d1": "Coach de IA conversacional",
+        "d2": "Registro de alimentación",
+        "d3": "Panel de evolución"
+      },
+      "soonNote": "Todavía no existen. Son condición de lanzamiento y se incluyen en el mismo precio.",
+      "perMonthShort": "mes",
+      "perDayShort": "día"
     },
     "unavailable": {
       "title": "Cuestionario no disponible.",
@@ -432,7 +434,7 @@
       "step3P2": "Solo ejecución.",
       "step4Title": "EVOLUCIONA",
       "step4Body": "La evolución no termina con el primer plan.",
-      "step4P1": "El método sigue tu progreso.",
+      "step4P1": "Siempre que tu realidad cambie, rehaces el cuestionario y el plan te acompaña.",
       "step4P2": "El objetivo es garantizar que sigues avanzando. Sin estancamiento. Sin perder dirección."
     },
     "includes": {
@@ -440,12 +442,12 @@
       "title": "Todo lo que recibes",
       "i1": "Plan Personalizado",
       "i2": "Método Black Forge",
-      "i3": "Progresión Continua",
+      "i3": "Rehacer el Cuestionario",
       "i4": "Entrena Sin Gimnasio",
-      "i5": "Seguimiento Inteligente",
+      "i5": "Coach de IA (pronto)",
       "i6": "Multiidioma",
       "i7": "Actualizaciones Futuras",
-      "i8": "Comunidad (próximamente)"
+      "i8": "Registro de Alimentación (pronto)"
     },
     "forWho": {
       "badge": "PARA QUIÉN",
@@ -499,7 +501,7 @@
       "q4": "¿Cuánto tarda el cuestionario?",
       "a4": "Menos de 3 minutos. Preguntas simples y directas sobre ti — objetivos, disponibilidad y contexto.",
       "q5": "¿El plan se adapta a mi evolución?",
-      "a5": "Sí. El método está diseñado para progresar contigo. A medida que evolucionas, el plan evoluciona.",
+      "a5": "Puedes rehacer el cuestionario siempre que quieras y generar una versión nueva del plan. La progresión automática a partir de las sesiones completadas está en desarrollo.",
       "q6": "¿Puedo usarlo en cualquier país?",
       "a6": "Sí. La plataforma está disponible en Portugués, Inglés y Español. Funciona en cualquier dispositivo con acceso a internet.",
       "q7": "¿Funciona en móvil?",
@@ -525,59 +527,15 @@
     "hero": {
       "title": "Tu Plan. Tu Evolución.",
       "subtitle1": "El progreso empieza cuando existe una decisión.",
-      "subtitle2": "Elige la forma en que quieres evolucionar.",
-      "toggleMonthly": "Mensual",
-      "toggleAnnual": "Anual",
-      "toggleSaveBadge": "Ahorra 30%"
+      "subtitle2": "Un plan. Todo incluido. Solo eliges la periodicidad."
     },
     "plans": {
       "perMonth": "/ mes",
       "daily": "menos de {value} al día",
-      "noContract": "Sin contratos · Cancela cuando quieras",
-      "recruta": {
-        "name": "Recluta",
-        "headline": "Empieza tu misión.",
-        "description": "Para quien da el primer paso y quiere una base sólida.",
-        "cta": "Iniciar Misión",
-        "f1": "Plan de entrenamiento personalizado",
-        "f2": "Progresión semanal",
-        "f3": "Acceso a la plataforma",
-        "f4": "Soporte por email",
-        "x1": "Entrenamientos en vídeo",
-        "x2": "Plan nutricional",
-        "x3": "Comunidad exclusiva"
-      },
-      "elite": {
-        "name": "Elite",
-        "badge": "Más Elegido",
-        "discountBadge": "-50% Lanzamiento",
-        "headline": "Eleva tu nivel.",
-        "description": "Para quien quiere un plan completo con dirección y progresión real.",
-        "cta": "Elegir Elite",
-        "f1": "Plan de entrenamiento personalizado",
-        "f2": "Progresión semanal",
-        "f3": "Acceso a la plataforma",
-        "f4": "Soporte por email",
-        "f5": "Entrenamientos en vídeo HD",
-        "f6": "Plan nutricional personalizado",
-        "x1": "Comunidad exclusiva"
-      },
-      "comando": {
-        "name": "Comando",
-        "badge": "Acceso Total",
-        "discountBadge": "-50% Lanzamiento",
-        "headline": "Sin límites. Sin excusas.",
-        "description": "Para quien exige el máximo y no acepta menos.",
-        "cta": "Convertirme en Comando",
-        "f1": "Plan de entrenamiento personalizado",
-        "f2": "Progresión semanal",
-        "f3": "Acceso a la plataforma",
-        "f4": "Soporte prioritario 24/7",
-        "f5": "Entrenamientos en vídeo HD",
-        "f6": "Plan nutricional personalizado",
-        "f7": "Comunidad exclusiva Black Forge",
-        "f8": "Sesión mensual con un entrenador"
-      }
+      "equivalent": "≈ {value} / mes",
+      "savingBadge": "Ahorra {percent}%",
+      "noContract": "Cuando se activen los pagos, no habrá contratos ni permanencias.",
+      "cta": "Crear mi plan"
     },
     "whyFail": {
       "badge": "EL PROBLEMA",
@@ -596,29 +554,11 @@
       "l8": "Sino mediante dirección, constancia y progresión."
     },
     "anchor": {
-      "title1": "La mayoría de nuestros atletas elige el plan Elite.",
-      "title2": "Es el equilibrio entre inversión y evolución estructurada.",
-      "t1": "Estructura creada para promover la constancia",
-      "t2": "Método construido para una evolución progresiva",
-      "t3": "Cancelación simple, sin burocracia"
-    },
-    "comparisonTable": {
-      "badge": "COMPARA LOS PLANES",
-      "title": "Compara los Planes en Detalle",
-      "colFeature": "Funcionalidad",
-      "colRecruta": "Recluta",
-      "colElite": "Elite",
-      "colComando": "Comando",
-      "row1": "Plan de entrenamiento personalizado",
-      "row2": "Progresión semanal automática",
-      "row3": "Acceso a la plataforma",
-      "row4": "Entrenamientos en vídeo HD",
-      "row5": "Plan nutricional personalizado",
-      "row6": "Soporte por email",
-      "row7": "Soporte prioritario 24/7",
-      "row8": "Comunidad exclusiva Black Forge",
-      "row9": "Sesión mensual con un entrenador",
-      "row10": "Cancelación en cualquier momento"
+      "title1": "Un solo plan, porque un método que funciona no se vende a trozos.",
+      "title2": "Pagas con la periodicidad que te venga mejor. El producto es el mismo.",
+      "t1": "Estructura creada para favorecer la consistencia",
+      "t2": "Plan construido a partir de tus respuestas, no de un catálogo genérico",
+      "t3": "Sin niveles, sin extras que se pagan aparte"
     },
     "methodPillars": {
       "badge": "EL MÉTODO",
@@ -634,15 +574,15 @@
       "badge": "DUDAS",
       "title": "¿Tienes Dudas? Te Respondemos.",
       "q1": "¿Puedo cancelar en cualquier momento?",
-      "a1": "Sí, sin contratos ni penalizaciones. Cancelas cuando quieras directamente en tu área de cliente.",
+      "a1": "Los pagos todavía no están activos, así que no hay nada que cancelar. Cuando se activen no habrá contratos ni permanencias — y esta página se actualizará con el proceso exacto antes de cualquier cobro.",
       "q2": "¿Cómo se crea mi plan personalizado?",
-      "a2": "Después de completar el cuestionario, analizamos tus objetivos, experiencia, disponibilidad y contexto de entrenamiento para recomendar la estrategia más adecuada a tu perfil.",
+      "a2": "Cuando completas el cuestionario, un motor de reglas cruza tu objetivo, experiencia, lugar de entrenamiento, días disponibles y duración de cada sesión, y construye tu semana de entrenamiento a partir de un catálogo de ejercicios de calistenia y estilo militar. Si indicas una limitación física, los ejercicios de riesgo se excluyen.",
       "q3": "¿Necesito gimnasio o equipamiento?",
       "a3": "No. El Método Black Forge fue creado para practicarse en cualquier lugar — en casa, al aire libre o en el gimnasio.",
       "q4": "¿Cuándo empiezo a notar la diferencia?",
       "a4": "Depende de tu punto de partida y de tu constancia. Lo que sabemos es que seguir un plan estructurado siempre es más eficaz que entrenar sin dirección.",
-      "q5": "¿Puedo cambiar de plan después?",
-      "a5": "Sí. Puedes hacer upgrade o downgrade en cualquier momento a través de tu área de cliente."
+      "q5": "¿Las tres periodicidades dan el mismo acceso?",
+      "a5": "Sí. Solo existe un producto, con todo incluido. Las tres periodicidades se diferencian únicamente en el precio total y en la frecuencia del cobro."
     },
     "finalCta": {
       "title": "La Misión Empieza Ahora.",
@@ -656,6 +596,44 @@
     "unavailable": {
       "title": "Planes no disponibles.",
       "body": "La página de planes no está disponible temporalmente. Vuelve a intentarlo en unos momentos."
+    },
+    "product": {
+      "name": "Black Forge",
+      "headline": "Un plan. Todo incluido.",
+      "description": "No hay niveles ni extras. Todo el mundo recibe el mismo método completo — solo cambia cada cuánto pagas."
+    },
+    "periods": {
+      "monthly": {
+        "label": "Mensual",
+        "period": "/ mes",
+        "note": "Se cobra todos los meses."
+      },
+      "quarterly": {
+        "label": "Trimestral",
+        "period": "/ 3 meses",
+        "note": "Se cobra cada 3 meses."
+      },
+      "yearly": {
+        "label": "Anual",
+        "period": "/ año",
+        "note": "Se cobra una vez al año."
+      }
+    },
+    "included": {
+      "badge": "LO QUE YA FUNCIONA",
+      "title": "Incluido desde el primer día",
+      "f1": "Plan de entrenamiento adaptado a tu objetivo, experiencia, lugar, días y duración",
+      "f2": "Ejercicios de riesgo excluidos según las limitaciones físicas que indiques",
+      "f3": "Rehacer el cuestionario y generar una versión nueva del plan cuando quieras",
+      "f4": "Plataforma en portugués, inglés y español"
+    },
+    "soon": {
+      "badge": "EN DESARROLLO",
+      "title": "En camino antes del lanzamiento",
+      "d1": "Coach de IA conversacional, para resolver dudas y ajustar el plan",
+      "d2": "Registro de alimentación",
+      "d3": "Panel de evolución con peso y medidas",
+      "note": "Estas tres funcionalidades todavía no existen. Son condición de lanzamiento — Black Forge solo abre al público cuando estén listas, y se incluyen en el mismo precio."
     }
   },
   "stories": {
@@ -783,7 +761,7 @@
       "q4": "¿Y si ya lo he intentado muchas veces y he fallado?",
       "a4": "Eso no significa que no seas capaz. Significa que los planes anteriores no fueron construidos para tu realidad. Un método que no puedes seguir no es tu método.",
       "q5": "¿El plan cambiará a medida que evolucione?",
-      "a5": "Sí. La progresión es parte central del método. El objetivo no es darte un plan estático — es crear evolución continua.",
+      "a5": "Puedes rehacer el cuestionario siempre que tu realidad cambie y generar una versión nueva del plan. El objetivo no es darte un plan estático.",
       "q6": "¿Cuánto tiempo hasta empezar a notar la diferencia?",
       "a6": "No prometemos plazos. Prometemos estructura. Con un plan claro y constancia, la diferencia aparece — y es sostenible."
     },
@@ -807,19 +785,19 @@
     "heroSub": "Cada pregunta respondida con honestidad. Sin marketing. Sin promesas vacías.",
     "beforeTitle": "Antes de empezar a leer",
     "b1": "No prometemos transformaciones en 30 días.",
-    "b2": "El plan es generado por IA, pero validado por principios de entrenamiento reales.",
+    "b2": "El plan lo construye un motor de reglas asentado en principios de entrenamiento reales.",
     "b3": "Puedes cancelar cuando quieras. Sin penalizaciones.",
     "b4": "El método funciona si tú trabajas. No existe otro camino.",
     "navMethod": "El Método",
     "navResults": "Resultados",
     "navPlan": "El Plan",
     "navPayment": "Pago",
-    "navAI": "IA Coach",
+    "navAI": "Coach de IA (pronto)",
     "navStart": "Empezar",
     "catMethodTitle": "El Método",
     "catMethodBadge": "FUNDAMENTOS",
-    "m1q": "¿Qué es exactamente el Método Black Forge?",
-    "m1a": "Es un sistema de entrenamiento personalizado basado en calistenia y principios militares. No es una app de ejercicios genéricos. Es un plan construido en base a tus respuestas — tu nivel, tus objetivos, tu tiempo disponible, tu espacio de entrenamiento. La IA genera el plan. Tú ejecutas.",
+    "m1q": "¿Qué es Black Forge?",
+    "m1a": "Es un sistema de entrenamiento personalizado basado en calistenia y principios militares. No es una app de ejercicios genéricos. Un motor de reglas cruza tus respuestas — tu nivel, tus objetivos, tu tiempo disponible, tu espacio de entrenamiento — y construye el plan a partir de ahí. Tú ejecutas.",
     "m2q": "¿La calistenia es solo para quienes ya están en forma?",
     "m2a": "No. La calistenia es el método de entrenamiento más escalable que existe — empieza con movimientos que cualquier persona puede hacer y progresa hasta ejercicios que pocos pueden dominar. Tu plan empieza donde estás tú, no donde crees que deberías estar.",
     "m3q": "¿Por qué 'estilo militar'? ¿Tengo que hacer algo extremo?",
@@ -827,17 +805,17 @@
     "m4q": "¿Funciona para mujeres?",
     "m4a": "Sí. El método no tiene género. Los objetivos son diferentes, la progresión es diferente, el plan es diferente — pero los principios son los mismos. Fuerza, constancia, evolución.",
     "m5q": "¿Cuál es la diferencia entre Black Forge y una app de entrenamiento normal?",
-    "m5a": "Una app normal te da un catálogo de ejercicios o planes genéricos. Black Forge analiza tu realidad específica y genera un plan para ti. Luego sigue tu progresión y ajusta. No es una biblioteca — es un entrenador.",
+    "m5a": "Una app normal te da un catálogo de ejercicios o planes genéricos. Black Forge parte de tu realidad específica y construye un plan para ti, excluyendo los movimientos que puedan agravar una limitación que hayas indicado. Puedes rehacer el cuestionario siempre que tu realidad cambie y generar una versión nueva.",
     "catResultsTitle": "Resultados",
     "catResultsBadge": "EXPECTATIVAS REALES",
     "r1q": "¿Cuánto tiempo hasta ver resultados?",
     "r1a": "La pregunta correcta es: ¿cuánto tiempo hasta crear el hábito? En las primeras 2-3 semanas sentirás diferencia en energía y claridad. Los cambios visibles en el cuerpo empiezan entre 6 y 10 semanas de constancia real. No prometemos plazos — prometemos estructura que funciona si la sigues.",
     "r2q": "¿Y si no obtengo resultados?",
-    "r2a": "Primero: define qué son resultados para ti. ¿Más fuerza? ¿Mejor postura? ¿Menos cansancio? La mayoría de las personas que no tienen resultados o no están siendo constantes, o tienen expectativas desalineadas. La IA está disponible para ajustar tu plan si algo no está funcionando.",
+    "r2a": "Primero: define qué son resultados para ti. ¿Más fuerza? ¿Mejor postura? ¿Menos cansancio? La mayoría de las personas que no tienen resultados o no están siendo consistentes, o tienen expectativas desalineadas. Si el plan no te está sirviendo, puedes rehacer el cuestionario y generar otro.",
     "r3q": "¿Prometen que voy a perder X kilos o ganar X músculo?",
     "r3a": "No. Nadie debería prometer eso sin conocer tu biología, tu sueño, tu alimentación, tu estrés. Lo que prometemos es un método de entrenamiento sólido. Los resultados dependen de tu vida en conjunto — el entrenamiento es una parte, no la totalidad.",
     "r4q": "Ya lo he intentado muchas veces y he fallado. ¿Por qué esto sería diferente?",
-    "r4a": "Porque un plan que no puedes seguir no es tu plan. Lo que falló antes fue probablemente la falta de personalización, la falta de progresión estructurada o la falta de acompañamiento cuando te quedaste atascado. Aquí tienes los tres.",
+    "r4a": "Porque un plan que no puedes seguir no es tu plan. Lo que falló antes fue probablemente la falta de personalización o de progresión estructurada. Aquí el plan se construye a partir de tus respuestas y de tus limitaciones reales.",
     "catPlanTitle": "El Plan",
     "catPlanBadge": "CÓMO FUNCIONA",
     "p1q": "¿Necesito gimnasio o equipamiento especial?",
@@ -845,39 +823,39 @@
     "p2q": "¿Cuántos días a la semana tengo que entrenar?",
     "p2a": "Depende de lo que elegiste en el cuestionario. Puedes empezar con 3 días a la semana — es suficiente para crear progresión real. Más días traen más resultados, pero la constancia a 3 días supera la inconsistencia a 6.",
     "p3q": "¿Las sesiones son muy largas?",
-    "p3a": "No. El plan respeta el tiempo que indicaste. Una sesión de 30 minutos bien estructurada es más eficaz que una hora sin foco. La IA elimina el desperdicio y mantiene la intensidad.",
-    "p4q": "¿El plan cambia con el tiempo?",
-    "p4a": "Sí. La progresión es automática. A medida que completas sesiones, el plan avanza gradualmente. Cuando algo es demasiado difícil, puede retroceder. No es un plan estático de 12 semanas — es un sistema vivo.",
+    "p3a": "No. El plan respeta el tiempo que indicaste. Una sesión de 30 minutos bien estructurada es más eficaz que una hora de entrenamiento sin foco — el plan se monta para caber en el tiempo que tienes.",
+    "p4q": "¿El plan evoluciona conmigo?",
+    "p4a": "Hoy puedes rehacer el cuestionario en cualquier momento y generar una versión nueva del plan, adaptada a tus respuestas actuales. La progresión automática a partir de las sesiones que marcas como completadas todavía no existe — es una de las funcionalidades en desarrollo.",
     "p5q": "Tengo una lesión. ¿El plan puede adaptarse?",
-    "p5a": "Sí. En el cuestionario preguntas sobre lesiones o limitaciones físicas. El plan evita los movimientos que pueden hacerte daño y usa alternativas que trabajan los mismos grupos musculares sin riesgo. Si la situación cambia, puedes comunicárselo al IA Coach y él ajusta.",
+    "p5a": "Sí. En el cuestionario preguntamos sobre lesiones o limitaciones físicas, y el plan excluye los movimientos que te pueden hacer daño, usando alternativas que trabajan los mismos grupos musculares. Si la situación cambia, puedes rehacer el cuestionario y generar un plan nuevo.",
     "catPaymentTitle": "Pago",
     "catPaymentBadge": "PRECIOS Y CONDICIONES",
-    "pay1q": "¿Cuánto cuesta y qué incluye?",
-    "pay1a": "Hay dos planes: mensual y anual (con descuento). Ambos incluyen acceso completo al plan personalizado, acompañamiento por IA y actualizaciones automáticas del entrenamiento. Los precios están en la página de Planes.",
+    "pay1q": "¿Cuánto cuesta?",
+    "pay1a": "Hay un solo producto, con todo incluido, en tres periodicidades: mensual, trimestral y anual. No hay niveles ni extras que se paguen aparte. Los precios están en la página de Planes.",
     "pay2q": "¿Puedo cancelar en cualquier momento?",
-    "pay2a": "Sí. Sin penalizaciones, sin períodos mínimos, sin llamadas de retención. Cancelas desde el panel, el acceso se mantiene hasta el final del período pagado y no se renueva.",
-    "pay3q": "¿Hay período de prueba gratuito?",
-    "pay3a": "Hay un preview de tu plan personalizado — la primera semana de entrenamiento — que puedes ver antes de pagar. Esto te permite verificar que el método se adapta a tu realidad antes de cualquier compromiso financiero.",
-    "pay4q": "¿Los pagos son seguros?",
-    "pay4a": "Sí. El procesamiento de pagos lo hace Stripe — el mismo sistema usado por la mayoría de las plataformas digitales serias. Black Forge nunca ve ni almacena los datos de tu tarjeta.",
-    "catAITitle": "IA Coach",
+    "pay2a": "Los pagos todavía no están activos, así que no hay nada que cancelar. Cuando se activen no habrá penalizaciones, permanencias ni llamadas de retención — y explicaremos el proceso exacto antes de cualquier cobro.",
+    "pay3q": "¿Veo algo antes de pagar?",
+    "pay3a": "Sí. Al final del cuestionario mostramos un resumen del plan construido para ti — cuántos días de entrenamiento tiene, cuántos ejercicios y cuántos minutos por sesión. El contenido completo (ejercicios, series y repeticiones) está disponible en tu cuenta, que es gratuita.",
+    "pay4q": "¿Los pagos van a ser seguros?",
+    "pay4a": "Todavía no existe ningún procesador de pagos activo en la plataforma, y hoy no se recoge ni almacena ningún dato de tarjeta. El plan es integrar Stripe, que se encarga del procesamiento sin que Black Forge vea los datos de tu tarjeta. Esta respuesta se actualizará cuando esté conectado.",
+    "catAITitle": "Coach de IA (en desarrollo)",
     "catAIBadge": "ACOMPAÑAMIENTO",
-    "ai1q": "¿Qué es exactamente el IA Coach?",
-    "ai1a": "Es un asistente disponible 24/7 que conoce tu plan, tus objetivos y tu historial de entrenamiento. Puedes preguntar cómo hacer un ejercicio, qué hacer cuando una sesión fue demasiado pesada, cómo ajustar el plan si tu semana cambió, o simplemente tener a alguien que te haga responsable.",
-    "ai2q": "¿Es realmente útil o es un chatbot genérico?",
-    "ai2a": "Tiene contexto completo de tu perfil y plan. No es un chatbot que responde a lo que le preguntas sin saber quién eres. Conoce tu nivel, tus objetivos y los ejercicios de tu plan. Las respuestas son relevantes para tu situación, no genéricas.",
-    "ai3q": "¿Sustituye a un entrenador personal humano?",
-    "ai3a": "No lo pretende. Un entrenador humano te ve entrenar y corrige la postura en tiempo real. El IA Coach hace lo que un entrenador humano raramente puede: estar disponible a las 23h cuando decides entrenar, recordar todo lo que dijiste en el cuestionario y nunca olvidar tu progresión.",
-    "ai4q": "¿Puedo hablar con el IA Coach sobre nutrición?",
-    "ai4a": "Puede dar orientaciones generales de nutrición que apoyen tu entrenamiento. No es un nutricionista y no sustituye el consejo médico. Si tienes necesidades nutricionales específicas o condiciones de salud, consulta a un profesional.",
+    "ai1q": "¿Qué va a ser el Coach de IA?",
+    "ai1a": "Todavía no existe — está en desarrollo y es una de las condiciones para el lanzamiento. Será un asistente con contexto de tu plan, tus objetivos y tu historial, al que podrás preguntar cómo ejecutar un ejercicio, qué hacer cuando una sesión fue demasiado dura, o cómo ajustar el plan si tu semana cambió.",
+    "ai2q": "¿Va a ser útil de verdad o es solo un chatbot genérico?",
+    "ai2a": "La intención es que tenga contexto de tu perfil y de tu plan, para que las respuestas sean relevantes para tu situación en lugar de genéricas. Como todavía no está construido, no vamos a prometer el comportamiento exacto — esta respuesta se actualizará cuando exista.",
+    "ai3q": "¿Va a sustituir a un entrenador humano?",
+    "ai3a": "No, y esa no es la intención. Un entrenador humano te ve entrenar y corrige la postura en tiempo real. Lo que el Coach de IA podrá hacer es estar disponible cuando decidas entrenar y tener presente lo que respondiste en el cuestionario.",
+    "ai4q": "¿Podré hablar con el Coach de IA sobre nutrición?",
+    "ai4a": "La idea es que pueda dar orientaciones generales de nutrición que apoyen tu entrenamiento. No será un nutricionista ni sustituye el consejo médico. Si tienes necesidades nutricionales específicas o condiciones de salud, consulta a un profesional.",
     "catStartTitle": "Empezar",
     "catStartBadge": "PRIMEROS PASOS",
     "s1q": "¿Cómo funciona el proceso para empezar?",
-    "s1a": "Respondes el cuestionario (toma 3-4 minutos). Creas cuenta. Ves el preview de tu plan personalizado — la primera semana de entrenamiento. Si tiene sentido para ti, eliges un plan y tienes acceso inmediato al plan completo y al IA Coach.",
+    "s1a": "Respondes al cuestionario (lleva 3-4 minutos). Ves un resumen del plan construido para ti. Creas cuenta — es gratis y lleva menos de un minuto — y obtienes acceso al plan completo, con ejercicios, series y repeticiones.",
     "s2q": "¿El cuestionario es obligatorio?",
     "s2a": "Sí. Sin el cuestionario no hay personalización. Es la base de todo — tu nivel, tus objetivos, tu espacio y tiempo disponible. Es lo que hace que el plan sea tuyo y no de nadie más.",
-    "s3q": "¿Qué pasa si cambio de opinión después de empezar?",
-    "s3a": "Puedes actualizar tus preferencias y el IA Coach ajusta el plan. Si tus objetivos cambiaron, si tu tiempo disponible cambió, si te mudaste — el plan se adapta a tu nueva realidad.",
+    "s3q": "¿Y si mis objetivos cambian?",
+    "s3a": "Rehaces el cuestionario y generas una versión nueva del plan. El historial de las versiones anteriores queda guardado — no se borra nada.",
     "s4q": "¿Cuál es el primer paso concreto?",
     "s4a": "Hacer clic en el botón 'Empezar' y responder el cuestionario. Toma menos tiempo que una serie de calentamiento. Lo único que puedes perder es un día más sin estructura.",
     "mythTitle": "Mitos que te frenan.",
@@ -888,8 +866,8 @@
     "myth2real": "Los atletas con mayor control muscular del mundo entrenan calistenia. El desafío es progresivo — siempre hay un nivel superior.",
     "myth3myth": "Tengo que entrenar todos los días para ver resultados",
     "myth3real": "3 sesiones constantes a la semana superan 7 sesiones erráticas. La constancia supera la frecuencia.",
-    "myth4myth": "La IA no entiende el entrenamiento real",
-    "myth4real": "La IA está instruida con principios de entrenamiento validados. No improvisa — aplica metodología estructurada a tu perfil específico.",
+    "myth4myth": "Un plan generado por software no puede ser serio",
+    "myth4real": "El plan lo monta un motor de reglas construido sobre principios de entrenamiento validados — progresión por nivel, volumen adecuado al objetivo, y exclusión de movimientos incompatibles con tus limitaciones. No improvisa: aplica metodología de forma consistente.",
     "myth5myth": "Lo he intentado y he fallado — no soy disciplinado",
     "myth5real": "Fallaste en un sistema que no fue construido para ti. La disciplina crece con estructura. Un plan que puedes seguir es la base de la disciplina.",
     "myth6myth": "Solo funciona para jóvenes",
@@ -907,11 +885,11 @@
     "tl3body": "El cuerpo empieza a adaptarse. La sesión que antes era difícil se vuelve normal. La progresión se vuelve visible para ti.",
     "tl4week": "Semana 9-12",
     "tl4title": "El hábito instalado",
-    "tl4body": "Entrenar deja de ser una decisión — es parte de tu semana. El IA Coach ajusta el plan para el próximo ciclo. Es aquí donde empieza el juego real.",
+    "tl4body": "Entrenar deja de ser una decisión — es parte de tu semana. Aquí empieza el juego real.",
     "stuckTitle": "¿Y si te quedas atascado?",
     "stuckBadge": "BLOQUEOS",
-    "stuckBody": "Todo el mundo se queda atascado en algún momento. Una semana mala, un viaje, una lesión, pérdida de motivación. El IA Coach está disponible 24/7 para ayudarte a volver al camino — sin juicios, sin empezar de cero. La constancia no es perfección. Es volver siempre.",
-    "stuckCta": "Hablar con el IA Coach",
+    "stuckBody": "Todo el mundo se atasca en algún momento. Una mala semana, un viaje, una lesión, pérdida de motivación. La consistencia no es perfección — es volver siempre. El primer paso es tener un plan construido para tu realidad.",
+    "stuckCta": "Empezar el cuestionario",
     "ctaTitle": "La duda no desaparece esperando.",
     "ctaBody": "Desaparece cuando empiezas. Rellena el cuestionario — toma 3 minutos y tu plan está listo.",
     "ctaCta": "EMPEZAR AHORA",
@@ -950,7 +928,7 @@
       "eLabel": "y la",
       "privacidadeLink": "Política de Privacidad",
       "marketingLabel": "Quiero recibir consejos y ofertas por email",
-      "porqueConta": "Necesitamos tu cuenta para guardar tu plan, tu progreso y tu conversación con el IA Coach — siempre disponible para ti.",
+      "porqueConta": "Necesitamos tu cuenta para guardar tu plan de entrenamiento y tus preferencias.",
       "temConta": "¿Ya tienes cuenta?",
       "loginLink": "Inicia sesión aquí",
       "requisitos": {
@@ -1132,14 +1110,15 @@
     "discountOffer": {
       "subject": "10% en todo Black Forge — solo para ti",
       "preheader": "Tu oferta te está esperando.",
-      "corpo": "Vimos que respondiste al cuestionario pero aún no avanzaste. Aquí tienes 10% de descuento en cualquier plan, para empezar sin excusas.",
+      "corpo": "Vimos que respondiste al cuestionario pero todavía no has avanzado. Aquí tienes un código de 10% de descuento, para cuando se activen los pagos.",
       "codigoLabel": "Tu código:",
-      "cta": "Usar mi descuento"
+      "cta": "Ver los planes"
     },
     "wheelResult": {
       "subject": "Ganaste {percent}% de descuento",
       "preheader": "Tu código ya está listo para usar.",
-      "corpo": "Giraste la ruleta y ganaste {percent}% de descuento en cualquier plan de Black Forge. El código ya es tuyo — no hace falta girar otra vez."
+      "corpo": "Giraste la ruleta y ganaste un {percent}% de descuento en Black Forge. El código ya es tuyo — no hace falta girar otra vez.",
+      "aviso": "Los pagos todavía no están activos en esta fase — cuando lo estén, este es el código que usas."
     },
     "funnelImmediate": {
       "subject": "Tu plan se está preparando",
@@ -1184,14 +1163,13 @@
   },
   "wheel": {
     "titulo": "Gira y gana un descuento",
-    "subtitulo": "Una vuelta por cuenta. El descuento es real y ya es tuyo.",
+    "subtitulo": "Una tirada por cuenta. El código queda guardado en tu cuenta.",
     "rodar": "Girar la ruleta",
     "aRodar": "Girando…",
     "fechar": "Cerrar",
     "aSpinnar": "Girando la ruleta…",
     "ganhaste": "¡Ganaste {percent}% de descuento!",
     "codigoLabel": "Tu código",
-    "usarDesconto": "Usar el descuento",
     "jaTemDesconto": "Ya tienes un descuento activo en tu cuenta.",
     "precisaConta": "Crea una cuenta o inicia sesión para girar y reclamar el descuento.",
     "criarConta": "Crear cuenta",
@@ -1211,7 +1189,8 @@
       "backToTop": "Volver arriba",
       "contactTitle": "Contacto",
       "contactBody": "Para cualquier duda sobre este documento, escribe a {{EMAIL_GERAL}}.",
-      "heroEyebrow": "Documento legal"
+      "heroEyebrow": "Documento legal",
+      "incompleteNotice": "Documento en preparación. La identificación legal de la entidad responsable (nombre, NIF, dirección y direcciones de contacto) todavía no está publicada, por lo que los pasajes que dependen de esos datos no se muestran. El resto del contenido describe el funcionamiento real de la plataforma."
     },
     "terms": {
       "metaTitle": "Términos de Uso — Black Forge",

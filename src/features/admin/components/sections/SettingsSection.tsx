@@ -1,5 +1,6 @@
 import { ToggleSwitch } from "../ToggleSwitch";
 import type { SiteSetting, SettingKey } from "@/features/admin/lib/types";
+import { PLAN_PRICING_LIST, formatPriceCents } from '@/lib/pricing';
 
 interface Props {
   settings: SiteSetting[];
@@ -39,26 +40,14 @@ const SETTING_TOGGLES: {
   },
 ];
 
-const PLAN_PRICES = [
-  {
-    name: 'Recruta',
-    monthly: '9,99€/mês',
-    annual: '6,99€/mês (anual)',
-    color: 'text-branco-cinza',
-  },
-  {
-    name: 'Elite',
-    monthly: '19,99€/mês',
-    annual: '13,99€/mês (anual)',
-    color: 'text-dourado',
-  },
-  {
-    name: 'Comando',
-    monthly: '29,99€/mês',
-    annual: '20,99€/mês (anual)',
-    color: 'text-brasa',
-  },
-];
+// Lê do mesmo módulo que a página /planos e o paywall do passo 18 — este
+// painel mostrava um quarto preçário, com os escalões antigos, e afirmava
+// que os preços eram geridos pelo Stripe (não são: o Stripe não existe).
+const PERIOD_LABELS: Record<string, string> = {
+  monthly: 'Mensal',
+  quarterly: 'Trimestral',
+  yearly: 'Anual',
+};
 
 export function SettingsSection({ settings }: Props) {
   const settingsMap = Object.fromEntries(settings.map((s) => [s.key, s.value]));
@@ -118,20 +107,27 @@ export function SettingsSection({ settings }: Props) {
           Preços Ativos
         </p>
         <div className="divide-y divide-aco/10">
-          {PLAN_PRICES.map((plan) => (
-            <div key={plan.name} className="flex items-center justify-between py-3">
-              <span className={`text-sm font-bold uppercase tracking-wide ${plan.color}`}>
-                {plan.name}
+          {PLAN_PRICING_LIST.map((period) => (
+            <div key={period.id} className="flex items-center justify-between py-3">
+              <span className="text-sm font-bold uppercase tracking-wide text-branco-cinza">
+                {PERIOD_LABELS[period.id]}
               </span>
               <div className="text-right">
-                <p className="text-sm font-semibold text-branco-cinza">{plan.monthly}</p>
-                <p className="text-xs text-aco">{plan.annual}</p>
+                <p className="text-sm font-semibold text-branco-cinza">
+                  {formatPriceCents(period.amountCents, 'pt')}
+                </p>
+                <p className="text-xs text-aco">
+                  ≈ {formatPriceCents(period.perMonthCents, 'pt')}/mês
+                  {period.savingPct !== null ? ` · poupa ${period.savingPct}%` : ''}
+                </p>
               </div>
             </div>
           ))}
         </div>
         <p className="mt-3 text-xs text-aco">
-          Preços geridos via Stripe. Alterações requerem atualização no painel Stripe.
+          Um produto, tudo incluído, três periodicidades. Fonte de verdade:
+          <code className="mx-1 text-dourado">src/lib/pricing.ts</code>.
+          Ainda não existe processador de pagamentos — estes preços não cobram nada.
         </p>
       </div>
 

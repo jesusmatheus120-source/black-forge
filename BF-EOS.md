@@ -91,6 +91,23 @@ A migration you wrote is `WRITTEN`, not done. Say explicitly:
 `AUDITORIA.md` entries must carry these statuses. Never mark a finding
 resolved while its migration or config step is pending.
 
+### Copy follows the status vocabulary
+
+Nothing enters `messages/*.json` in the present tense before its execution
+path is `VERIFIED`. Planned features are described in the future or
+conditional. No CTA points at a feature that does not exist. Prices and plan
+contents live in a single source of truth.
+
+Rationale (2026-08-28): every one of the worst findings in
+`docs/ANALISE-2026-08-28.md` came from copy written for an aspirational
+product and left behind when the code went another way — an "AI Coach"
+described as available 24/7, Stripe named as the active processor, paid
+tiers listing video/nutrition/community that were never built, a "-50%"
+badge against a price never charged, and a Privacy Policy stating that
+health-adjacent answers never reach the server. The code was honest in every
+one of those cases. Copy is what the user and the regulator actually read,
+so it is the version of the product that exists for the world.
+
 ---
 
 ## GIT DISCIPLINE (mandatory)

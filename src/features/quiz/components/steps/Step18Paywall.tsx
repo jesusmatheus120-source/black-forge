@@ -1,25 +1,26 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useQuizStore } from '@/features/quiz/store/useQuizStore'
-import { PLAN_PRICES } from '@/features/quiz/lib/constants'
+import {
+  PLAN_PRICING,
+  formatPriceCents,
+  INCLUDED_FEATURES,
+  IN_DEVELOPMENT_FEATURES,
+} from '@/lib/pricing'
 import { trackEvent } from '@/features/quiz/lib/analytics'
 import { RefazerQuestionarioButton } from '../shared/RefazerQuestionarioButton'
 import type { PlanId } from '@/features/quiz/lib/types'
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-function fmtEur(cents: number): string {
-  return (cents / 100).toFixed(2).replace('.', ',') + ' €'
-}
-
 // ── Constantes ────────────────────────────────────────────────────────────────
 
+// Preços e poupanças vêm de @/lib/pricing — a mesma fonte que a página
+// /planos usa. Antes da reconciliação de 28/08 este ecrã tinha um preçário
+// próprio que não batia certo com o da página de preços.
 const PLAN_ORDER: PlanId[] = ['monthly', 'quarterly', 'yearly']
 
-const BENEFITS_KEYS = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'] as const
 const REASSURANCE_KEYS = ['r1', 'r2', 'r3', 'r4'] as const
 const REASSURANCE_ICONS = ['🔒', '↩️', '👁️', '⚡'] as const
 
@@ -29,17 +30,16 @@ function PlanCard({
   id,
   selected,
   onSelect,
+  locale,
 }: {
   id: PlanId
   selected: boolean
   onSelect: () => void
+  locale: string
 }) {
   const t = useTranslations('quiz.step18')
-  const prices = PLAN_PRICES[id]
+  const prices = PLAN_PRICING[id]
   const isYearly = id === 'yearly'
-
-  const badge = t(`plans.${id}.badge`)
-  const hasBadge = !!badge && badge !== 'null'
 
   return (
     <motion.button
@@ -56,25 +56,19 @@ function PlanCard({
             : 'border-[#1E1E1E] bg-[#0B0B0B]',
       ].join(' ')}
     >
-      {/* Badge "MAIS ESCOLHIDO" no topo */}
-      {hasBadge && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#D4A017] text-[#050505] text-[10px] font-black px-3 py-1 rounded-full tracking-[0.1em] uppercase whitespace-nowrap"
-          style={{ boxShadow: '0 0 20px rgba(212,160,23,0.4)' }}
-        >
-          {badge}
-        </span>
-      )}
-
       <div className="flex items-start justify-between gap-3">
-        {/* Lado esquerdo: nome, poupança, psicologia */}
+        {/* Lado esquerdo: nome, poupança calculada, cadência de cobrança */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
             <p className={`font-bold text-[15px] leading-none ${selected ? 'text-[#F5F5F5]' : 'text-[#B8B8B8]'}`}>
               {t(`plans.${id}.label`)}
             </p>
-            {prices.savingPct && (
+            {/* Único badge: a poupança, derivada do preço em @/lib/pricing.
+                Os badges de popularidade ("Mais Escolhido") foram removidos —
+                alegavam escolhas de clientes que não existem. */}
+            {prices.savingPct !== null && (
               <span className="text-[10px] font-black border px-2 py-0.5 rounded-full tracking-[0.05em] border-[#D4A017]/40 bg-[#D4A017]/10 text-[#D4A017]">
-                Poupa {prices.savingPct}%
+                {t('savingBadge', { percent: prices.savingPct })}
               </span>
             )}
           </div>
@@ -82,11 +76,10 @@ function PlanCard({
           {/* Equivalência mensal/diária */}
           <p className="text-xs text-[#4A4A4D] mt-1">
             {id !== 'monthly'
-              ? `≈ ${fmtEur(prices.perMonth)} / mês`
-              : `≈ ${fmtEur(prices.perDay)} / dia`}
+              ? `≈ ${formatPriceCents(prices.perMonthCents, locale)} / ${t('perMonthShort')}`
+              : `≈ ${formatPriceCents(prices.perDayCents, locale)} / ${t('perDayShort')}`}
           </p>
 
-          {/* Texto psicológico de valor */}
           <p className={`text-xs mt-2 leading-snug ${selected ? 'text-[#8A8A8A]' : 'text-[#3A3A3A]'}`}>
             {t(`plans.${id}.psychology`)}
           </p>
@@ -95,12 +88,9 @@ function PlanCard({
         {/* Lado direito: preço total */}
         <div className="text-right flex-shrink-0 pt-0.5">
           <p className={`font-black text-[1.4rem] leading-none ${selected ? 'text-[#D4A017]' : 'text-[#4A4A4D]'}`}>
-            {fmtEur(prices.amount)}
+            {formatPriceCents(prices.amountCents, locale)}
           </p>
           <p className="text-[11px] text-[#3A3A3A] mt-1.5">{t(`plans.${id}.period`)}</p>
-          {id !== 'monthly' && (
-            <p className="text-[10px] text-[#2E2E2E] mt-0.5">{fmtEur(prices.perDay)} /dia</p>
-          )}
         </div>
       </div>
 
@@ -119,6 +109,7 @@ function PlanCard({
 
 export function Step18Paywall() {
   const t = useTranslations('quiz.step18')
+  const locale = useLocale()
   const { selectedPlan, setField } = useQuizStore()
   const [showToast, setShowToast] = useState(false)
 
@@ -184,20 +175,21 @@ export function Step18Paywall() {
             id={id}
             selected={(selectedPlan ?? 'yearly') === id}
             onSelect={() => setField('selectedPlan', id)}
+            locale={locale}
           />
         ))}
       </motion.div>
 
-      {/* ── Benefícios ── */}
+      {/* ── O que já funciona ── */}
       <motion.div {...anim(0.2)} className="mb-8">
         <p className="text-[10px] text-[#4A4A4D] uppercase tracking-[0.2em] font-semibold mb-4">
-          {t('benefitsTitle')}
+          {t('includedTitle')}
         </p>
         <div className="flex flex-col gap-3">
-          {BENEFITS_KEYS.map((key) => (
+          {INCLUDED_FEATURES.map((key) => (
             <div key={key} className="flex items-center gap-3">
               <span className="flex-shrink-0 w-5 h-5 rounded-full border border-[#D4A017]/40 bg-[#D4A017]/8 flex items-center justify-center">
-                <svg width="9" height="7" viewBox="0 0 10 8" fill="none">
+                <svg width="9" height="7" viewBox="0 0 10 8" fill="none" aria-hidden="true">
                   <path
                     d="M1 4L3.5 6.5L9 1"
                     stroke="#D4A017"
@@ -207,10 +199,34 @@ export function Step18Paywall() {
                   />
                 </svg>
               </span>
-              <span className="text-[#B8B8B8] text-sm leading-snug">{t(`benefits.${key}`)}</span>
+              <span className="text-[#B8B8B8] text-sm leading-snug">{t(`included.${key}`)}</span>
             </div>
           ))}
         </div>
+      </motion.div>
+
+      {/* ── Em desenvolvimento ──
+          Lista separada, com ícone e cor distintos do "incluído": estas três
+          funcionalidades ainda não existem e nunca podem parecer entregues. */}
+      <motion.div {...anim(0.25)} className="mb-8">
+        <p className="text-[10px] text-[#3A3A3A] uppercase tracking-[0.2em] font-semibold mb-4">
+          {t('soonTitle')}
+        </p>
+        <div className="flex flex-col gap-3">
+          {IN_DEVELOPMENT_FEATURES.map((key) => (
+            <div key={key} className="flex items-center gap-3">
+              <span className="flex-shrink-0 w-5 h-5 rounded-full border border-[#2E2E2E] flex items-center justify-center">
+                <svg width="8" height="8" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <circle cx="5" cy="5" r="2" fill="#4A4A4D" />
+                </svg>
+              </span>
+              <span className="text-[#6A6A6D] text-sm leading-snug">{t(`soon.${key}`)}</span>
+            </div>
+          ))}
+        </div>
+        <p className="text-[11px] text-[#4A4A4D] leading-relaxed mt-4 pl-4 border-l-2 border-[#D4A017]/25">
+          {t('soonNote')}
+        </p>
       </motion.div>
 
       {/* ── Compra com confiança ── */}
