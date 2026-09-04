@@ -144,7 +144,7 @@ export function AdminSidebar({ adminProfile }: Props) {
               {adminProfile.full_name ?? adminProfile.email.split("@")[0]}
             </p>
             <p className="text-xs text-aco truncate">{adminProfile.email}</p>
-            <span className="inline-flex mt-0.5 rounded-full bg-brasa/10 border border-brasa/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brasa">
+            <span className="inline-flex mt-0.5 rounded-full bg-brasa/10 border border-brasa/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brasa-texto">
               {ROLE_LABELS[adminProfile.role]}
             </span>
           </div>
@@ -152,7 +152,7 @@ export function AdminSidebar({ adminProfile }: Props) {
         <form action={adminLogout}>
           <button
             type="submit"
-            className="w-full flex items-center justify-center gap-2 rounded-xl border border-aco/20 px-4 py-2.5 text-sm font-semibold text-aco transition-colors hover:border-brasa/40 hover:text-brasa focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+            className="w-full flex items-center justify-center gap-2 rounded-xl border border-aco/20 px-4 py-2.5 text-sm font-semibold text-aco transition-colors hover:border-brasa/40 hover:text-brasa-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
           >
             <IconLogout />
             Terminar sessão

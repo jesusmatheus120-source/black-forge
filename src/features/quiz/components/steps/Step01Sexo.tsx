@@ -60,7 +60,7 @@ export function Step01Sexo() {
                 : 'border-[#1E1E1E] bg-[#0B0B0B]',
             ].join(' ')}
           >
-            <span className={`transition-colors ${sexo === id ? 'text-[#D4A017]' : 'text-[#4A4A4D]'}`}>
+            <span className={`transition-colors ${sexo === id ? 'text-[#D4A017]' : 'text-aco'}`}>
               {id === 'male' ? <MaleIcon /> : <FemaleIcon />}
             </span>
             <span

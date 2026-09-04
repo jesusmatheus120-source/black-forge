@@ -33,7 +33,7 @@ export function BigOptionCard({ id, label, description, icon, selected, onClick 
     >
       {icon && (
         <span
-          className={`text-xl flex-shrink-0 transition-colors ${selected ? 'text-[#D4A017]' : 'text-[#4A4A4D]'}`}
+          className={`text-xl flex-shrink-0 transition-colors ${selected ? 'text-[#D4A017]' : 'text-aco'}`}
         >
           {icon}
         </span>

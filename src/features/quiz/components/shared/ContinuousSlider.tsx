@@ -98,8 +98,8 @@ export function ContinuousSlider({
       </div>
 
       <div className="flex justify-between mt-2">
-        <span className="text-[11px] text-[#4A4A4D] font-medium">{minLabel}</span>
-        <span className="text-[11px] text-[#4A4A4D] font-medium">{maxLabel}</span>
+        <span className="text-[11px] text-aco font-medium">{minLabel}</span>
+        <span className="text-[11px] text-aco font-medium">{maxLabel}</span>
       </div>
 
       {contextMessage && (

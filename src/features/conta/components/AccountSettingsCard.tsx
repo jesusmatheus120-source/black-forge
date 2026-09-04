@@ -21,7 +21,7 @@ export async function AccountSettingsCard({ logoutAction }: Props) {
       <form action={logoutAction} className="mt-4">
         <button
           type="submit"
-          className="w-full rounded-2xl border border-brasa/40 py-3 text-sm font-bold uppercase tracking-[0.06em] text-brasa transition-colors hover:bg-brasa/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brasa"
+          className="w-full rounded-2xl border border-brasa/40 py-3 text-sm font-bold uppercase tracking-[0.06em] text-brasa-texto transition-colors hover:bg-brasa/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brasa"
         >
           {t("logout")}
         </button>

@@ -159,7 +159,7 @@ export function PlanDetailModal({ planId, onClose }: Props) {
 
         <div className="px-5 py-4">
           {loading && <p className="text-xs text-aco">A carregar…</p>}
-          {!loading && !detail && <p className="text-xs text-brasa">Plano não encontrado.</p>}
+          {!loading && !detail && <p className="text-xs text-brasa-texto">Plano não encontrado.</p>}
 
           {detail && tab === "resumo" && (
             <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-xs">
@@ -200,7 +200,7 @@ export function PlanDetailModal({ planId, onClose }: Props) {
           {detail && tab === "conteudo" && (
             <div>
               {detail.plan === null && (
-                <p className="mb-2 rounded border border-brasa/40 bg-brasa/5 px-3 py-2 text-[11px] text-brasa">
+                <p className="mb-2 rounded border border-brasa/40 bg-brasa/5 px-3 py-2 text-[11px] text-brasa-texto">
                   O conteúdo guardado não passa na validação. Podes corrigi-lo aqui.
                 </p>
               )}
@@ -216,7 +216,7 @@ export function PlanDetailModal({ planId, onClose }: Props) {
                 className="mt-1 w-full rounded-lg border border-[#2a2a2e] bg-[#141416] p-3 font-mono text-[11px] leading-relaxed text-branco-cinza focus:border-dourado/50 focus:outline-none"
               />
               {erro && (
-                <p role="alert" className="mt-2 text-[11px] text-brasa">
+                <p role="alert" className="mt-2 text-[11px] text-brasa-texto">
                   {erro}
                 </p>
               )}

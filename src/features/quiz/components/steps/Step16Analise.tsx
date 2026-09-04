@@ -125,7 +125,7 @@ export function Step16Analise() {
       {/* Barra de progresso */}
       <div className="relative z-10 mt-10">
         <div className="flex justify-between mb-2">
-          <span className="text-xs text-[#4A4A4D] uppercase tracking-widest">A preparar...</span>
+          <span className="text-xs text-aco uppercase tracking-widest">A preparar...</span>
           <span className="text-xs text-[#D4A017] font-semibold">{Math.round(progress)}%</span>
         </div>
         <div className="h-1.5 bg-[#151515] rounded-full overflow-hidden">

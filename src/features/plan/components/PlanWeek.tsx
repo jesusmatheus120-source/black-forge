@@ -46,7 +46,7 @@ export async function PlanWeek({ plan }: { plan: TrainingPlan }) {
       </Section>
 
       <div className="rounded border border-brasa/30 bg-brasa/5 px-3 py-2.5">
-        <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-brasa">
+        <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-brasa-texto">
           {t('seccoes.proximoPasso')}
         </p>
         <p className="mt-1 text-xs leading-relaxed text-branco-cinza">{t(`nextStep.${plan.nextStep}`)}</p>
@@ -97,7 +97,7 @@ async function Exercise({ exercise }: { exercise: PlanExercise }) {
       <p className="mt-0.5 text-[11px] leading-relaxed text-aco">
         {t(`exercise.${exercise.exercise}.cue`)}
       </p>
-      <p className="mt-0.5 text-[10px] text-aco/70">
+      <p className="mt-0.5 text-[10px] text-aco">
         {t('unidades.descanso', { seconds: exercise.restSeconds })}
       </p>
     </li>

@@ -31,7 +31,7 @@ export async function Footer() {
             {t("footer.tagline")}
           </p>
 
-          <p className="text-xs tracking-wide" style={{ color: "#4a4a52" }}>
+          <p className="text-xs tracking-wide text-aco">
             © {new Date().getFullYear()} Black Forge
           </p>
         </div>
@@ -41,8 +41,7 @@ export async function Footer() {
             <a
               key={doc}
               href={getLegalPath(doc, locale as Locale)}
-              className="text-xs tracking-wide transition-colors duration-200 hover:text-dourado"
-              style={{ color: "#6a6a72" }}
+              className="text-xs tracking-wide transition-colors duration-200 hover:text-dourado text-aco"
             >
               {tLegal(doc)}
             </a>

@@ -45,8 +45,8 @@ export function QuizProgress() {
           )}
         </div>
 
-        <span className="flex-1 text-center text-xs text-[#4A4A4D] tracking-widest uppercase font-medium">
-          {currentStep} <span className="text-[#2A2A2D]">/</span> {TOTAL_STEPS}
+        <span className="flex-1 text-center text-xs text-aco tracking-widest uppercase font-medium">
+          {currentStep} <span className="text-aco">/</span> {TOTAL_STEPS}
         </span>
 
         <span className="w-7 text-right text-xs font-semibold text-[#D4A017]">
@@ -71,7 +71,7 @@ export function QuizProgress() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2 }}
-            className="text-[11px] text-[#6A6A6D] tracking-wide"
+            className="text-[11px] text-aco tracking-wide"
           >
             {t(messageKey)}
           </motion.p>

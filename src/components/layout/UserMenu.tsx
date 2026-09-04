@@ -147,7 +147,7 @@ export function UserMenu({ user, isAdmin, locale }: UserMenuProps) {
                 type="submit"
                 role="menuitem"
                 tabIndex={-1}
-                className="block w-full px-4 py-2.5 text-left text-sm text-brasa transition-colors duration-150 hover:bg-brasa/10 focus:bg-brasa/10 focus:outline-none"
+                className="block w-full px-4 py-2.5 text-left text-sm text-brasa-texto transition-colors duration-150 hover:bg-brasa/10 focus:bg-brasa/10 focus:outline-none"
               >
                 {t("sair")}
               </button>

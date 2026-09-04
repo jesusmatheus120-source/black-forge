@@ -45,7 +45,7 @@ export function AdminTopBar({ adminProfile }: Props) {
         <span className="text-sm font-semibold text-aco">
           {adminProfile.full_name ?? adminProfile.email.split("@")[0]}
         </span>
-        <span className="rounded-full bg-brasa/10 border border-brasa/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-brasa">
+        <span className="rounded-full bg-brasa/10 border border-brasa/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-brasa-texto">
           {ROLE_LABELS[adminProfile.role]}
         </span>
       </div>

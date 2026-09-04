@@ -24,7 +24,7 @@ export function StepCTA({ label, disabled = false, onClick, variant = 'gold' }: 
           variant === 'red'
             ? 'bg-[#E53935] text-white active:bg-[#C62828]'
             : disabled
-              ? 'bg-[#1A1A1A] text-[#3A3A3A] cursor-not-allowed'
+              ? 'bg-[#1A1A1A] text-aco cursor-not-allowed'
               : 'bg-[#D4A017] text-[#050505] active:bg-[#B88A12]',
         ].join(' ')}
       >

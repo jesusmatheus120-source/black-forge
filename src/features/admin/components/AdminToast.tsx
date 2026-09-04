@@ -14,7 +14,7 @@ const TOAST_STYLES: Record<ToastItem['type'], { bg: string; border: string; icon
     bg: 'bg-[#1A0B0B]',
     border: 'border-brasa/30',
     icon: '✕',
-    iconColor: 'text-brasa',
+    iconColor: 'text-brasa-texto',
   },
   warning: {
     bg: 'bg-[#1A140B]',

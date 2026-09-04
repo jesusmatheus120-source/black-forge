@@ -74,23 +74,23 @@ function PlanCard({
           </div>
 
           {/* Equivalência mensal/diária */}
-          <p className="text-xs text-[#4A4A4D] mt-1">
+          <p className="text-xs text-aco mt-1">
             {id !== 'monthly'
               ? `≈ ${formatPriceCents(prices.perMonthCents, locale)} / ${t('perMonthShort')}`
               : `≈ ${formatPriceCents(prices.perDayCents, locale)} / ${t('perDayShort')}`}
           </p>
 
-          <p className={`text-xs mt-2 leading-snug ${selected ? 'text-[#8A8A8A]' : 'text-[#3A3A3A]'}`}>
+          <p className={`text-xs mt-2 leading-snug ${selected ? 'text-aco-claro' : 'text-aco'}`}>
             {t(`plans.${id}.psychology`)}
           </p>
         </div>
 
         {/* Lado direito: preço total */}
         <div className="text-right flex-shrink-0 pt-0.5">
-          <p className={`font-black text-[1.4rem] leading-none ${selected ? 'text-[#D4A017]' : 'text-[#4A4A4D]'}`}>
+          <p className={`font-black text-[1.4rem] leading-none ${selected ? 'text-[#D4A017]' : 'text-aco'}`}>
             {formatPriceCents(prices.amountCents, locale)}
           </p>
-          <p className="text-[11px] text-[#3A3A3A] mt-1.5">{t(`plans.${id}.period`)}</p>
+          <p className="text-[11px] text-aco mt-1.5">{t(`plans.${id}.period`)}</p>
         </div>
       </div>
 
@@ -162,7 +162,7 @@ export function Step18Paywall() {
         <div className="mt-3">
           <RefazerQuestionarioButton
             label={t('refazerCta')}
-            className="text-xs font-semibold text-[#8A8A8A] underline underline-offset-2 hover:text-[#D4A017] transition-colors"
+            className="text-xs font-semibold text-aco-claro underline underline-offset-2 hover:text-[#D4A017] transition-colors"
           />
         </div>
       </motion.div>
@@ -182,7 +182,7 @@ export function Step18Paywall() {
 
       {/* ── O que já funciona ── */}
       <motion.div {...anim(0.2)} className="mb-8">
-        <p className="text-[10px] text-[#4A4A4D] uppercase tracking-[0.2em] font-semibold mb-4">
+        <p className="text-[10px] text-aco uppercase tracking-[0.2em] font-semibold mb-4">
           {t('includedTitle')}
         </p>
         <div className="flex flex-col gap-3">
@@ -209,7 +209,7 @@ export function Step18Paywall() {
           Lista separada, com ícone e cor distintos do "incluído": estas três
           funcionalidades ainda não existem e nunca podem parecer entregues. */}
       <motion.div {...anim(0.25)} className="mb-8">
-        <p className="text-[10px] text-[#3A3A3A] uppercase tracking-[0.2em] font-semibold mb-4">
+        <p className="text-[10px] text-aco uppercase tracking-[0.2em] font-semibold mb-4">
           {t('soonTitle')}
         </p>
         <div className="flex flex-col gap-3">
@@ -217,14 +217,14 @@ export function Step18Paywall() {
             <div key={key} className="flex items-center gap-3">
               <span className="flex-shrink-0 w-5 h-5 rounded-full border border-[#2E2E2E] flex items-center justify-center">
                 <svg width="8" height="8" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                  <circle cx="5" cy="5" r="2" fill="#4A4A4D" />
+                  <circle cx="5" cy="5" r="2" fill="#8A8A8F" />
                 </svg>
               </span>
-              <span className="text-[#6A6A6D] text-sm leading-snug">{t(`soon.${key}`)}</span>
+              <span className="text-aco text-sm leading-snug">{t(`soon.${key}`)}</span>
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-[#4A4A4D] leading-relaxed mt-4 pl-4 border-l-2 border-[#D4A017]/25">
+        <p className="text-[11px] text-aco leading-relaxed mt-4 pl-4 border-l-2 border-[#D4A017]/25">
           {t('soonNote')}
         </p>
       </motion.div>
@@ -258,7 +258,7 @@ export function Step18Paywall() {
             {t('decisionTitle')}
           </h3>
           <div className="flex flex-col gap-2">
-            <p className="text-[#7A7A7D] text-sm leading-relaxed">{t('decisionP1')}</p>
+            <p className="text-aco-claro text-sm leading-relaxed">{t('decisionP1')}</p>
             <p className="text-[#D4D0C8] text-sm font-semibold leading-relaxed">
               {t('decisionP2')}
             </p>
@@ -278,7 +278,7 @@ export function Step18Paywall() {
         >
           {t('cta')}
         </motion.button>
-        <p className="text-center text-[11px] text-[#3A3A3A] mt-2.5 tracking-wide">
+        <p className="text-center text-[11px] text-aco mt-2.5 tracking-wide">
           {t('disclaimer')}
         </p>
       </div>

@@ -314,7 +314,7 @@ export default async function LandingPage({
             </div>
 
             {/* Descrição */}
-            <p className="max-w-md text-sm leading-relaxed" style={{ color: "#9a9aa2" }}>
+            <p className="max-w-md text-sm leading-relaxed text-aco-claro">
               {t("hero.descBase")}{" "}
               <span style={{ color: "#d6d4cd" }}>{t("hero.descStrength")}</span>
               ,{" "}
@@ -373,7 +373,7 @@ export default async function LandingPage({
                   >
                     {item.titulo}
                   </span>
-                  <span className="text-xs leading-snug" style={{ color: "#8e8e96" }}>{item.desc}</span>
+                  <span className="text-xs leading-snug text-aco-claro">{item.desc}</span>
                 </div>
               ))}
             </div>
@@ -435,21 +435,21 @@ export default async function LandingPage({
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconAI /></span>
                 <div>
                   <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>{t("cards.c0Title")}</p>
-                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c0Desc")}</p>
+                  <p className="text-xs leading-snug text-aco-claro">{t("cards.c0Desc")}</p>
                 </div>
               </div>
               <div className="card-forge red">
                 <span className="card-icon" style={{ color: "#D62828", flexShrink: 0 }}><IconEvolve /></span>
                 <div>
                   <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#F4F2EC", letterSpacing: "0.1em" }}>{t("cards.c1Title")}</p>
-                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c1Desc")}</p>
+                  <p className="text-xs leading-snug text-aco-claro">{t("cards.c1Desc")}</p>
                 </div>
               </div>
               <div className="card-forge gold">
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconOutdoor /></span>
                 <div>
                   <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>{t("cards.c2Title")}</p>
-                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c2Desc")}</p>
+                  <p className="text-xs leading-snug text-aco-claro">{t("cards.c2Desc")}</p>
                 </div>
               </div>
             </div>
@@ -460,21 +460,21 @@ export default async function LandingPage({
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconAI /></span>
                 <div>
                   <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>{t("cards.c0Title")}</p>
-                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c0Desc")}</p>
+                  <p className="text-xs leading-snug text-aco-claro">{t("cards.c0Desc")}</p>
                 </div>
               </div>
               <div className="card-forge red">
                 <span className="card-icon" style={{ color: "#D62828", flexShrink: 0 }}><IconEvolve /></span>
                 <div>
                   <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#F4F2EC", letterSpacing: "0.1em" }}>{t("cards.c1Title")}</p>
-                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c1Desc")}</p>
+                  <p className="text-xs leading-snug text-aco-claro">{t("cards.c1Desc")}</p>
                 </div>
               </div>
               <div className="card-forge gold">
                 <span className="card-icon" style={{ color: "#D4A12A", flexShrink: 0 }}><IconOutdoor /></span>
                 <div>
                   <p className="text-xs font-black uppercase mb-0.5" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D4A12A", letterSpacing: "0.1em" }}>{t("cards.c2Title")}</p>
-                  <p className="text-xs leading-snug" style={{ color: "#9a9aa2" }}>{t("cards.c2Desc")}</p>
+                  <p className="text-xs leading-snug text-aco-claro">{t("cards.c2Desc")}</p>
                 </div>
               </div>
             </div>
@@ -537,8 +537,8 @@ export default async function LandingPage({
                     {passo.icon}
                   </div>
                   <p
-                    className="font-black text-xs tracking-[0.22em] mb-1.5"
-                    style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", color: "#D62828" }}
+                    className="font-black text-xs tracking-[0.22em] mb-1.5 text-brasa-texto"
+                    style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
                   >
                     {passo.num}
                   </p>

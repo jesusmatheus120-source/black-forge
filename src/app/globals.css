@@ -3,10 +3,23 @@
 /* Paleta de cores da marca Black Forge */
 @theme inline {
   --color-onix: #0E0E10;
+  /* Cor de acao da marca: botoes, bordas, fundos, icones e o titulo do
+     hero. Fica como esta — 4.07:1, suficiente para texto grande e para os
+     3:1 que a WCAG 1.4.11 pede a graficos. */
   --color-brasa: #D62828;
+  /* O mesmo vermelho, mas legivel em corpo de texto pequeno (5.42:1 na
+     pagina, 4.62:1 no cartao mais claro). Usar em mensagens de erro,
+     badges de estado e botoes de texto — nunca em fundos nem bordas. */
+  --color-brasa-texto: #EF4444;
   --color-dourado: #D4A12A;
   --color-branco-cinza: #F4F2EC;
-  --color-aco: #4A4A4D;
+  /* Texto secundario. Subiu de #4A4A4D (2.31:1 — reprovava WCAG AA em
+     qualquer fundo) para #8A8A8F (5.90:1 na pagina, 5.04:1 no cartao mais
+     claro). Ver docs/2026-08-29-contraste-levantamento.md. */
+  --color-aco: #8A8A8F;
+  /* Segundo nivel de cinzento, para o texto secundario que precisa de se
+     destacar do resto. Colapsa os seis tons entre #7A7A7D e #8E8E96. */
+  --color-aco-claro: #9A9AA2;
 }
 
 :root {

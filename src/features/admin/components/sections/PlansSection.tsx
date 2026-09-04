@@ -30,7 +30,7 @@ type Pending =
 const STATUS_STYLE: Record<string, string> = {
   ready: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
   generating: "border-dourado/40 bg-dourado/10 text-dourado",
-  failed: "border-brasa/40 bg-brasa/10 text-brasa",
+  failed: "border-brasa/40 bg-brasa/10 text-brasa-texto",
 };
 
 /**
@@ -116,7 +116,7 @@ export function PlansSection({ data, search, status, archived }: Props) {
               if (e.key === "Enter") updateParams({ search: termo });
             }}
             placeholder="Email, nome ou session_id"
-            className="mt-1 w-full rounded-lg border border-[#2a2a2e] bg-[#141416] px-3 py-2 text-sm text-branco-cinza placeholder:text-aco/60 focus:border-dourado/50 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-[#2a2a2e] bg-[#141416] px-3 py-2 text-sm text-branco-cinza placeholder:text-aco focus:border-dourado/50 focus:outline-none"
           />
         </div>
 
@@ -290,7 +290,7 @@ function Action({ label, onClick, danger }: { label: string; onClick: () => void
       onClick={onClick}
       className={`rounded border px-2 py-1 text-[10px] font-bold uppercase tracking-[0.06em] transition-colors focus-visible:outline-none focus-visible:ring-2 ${
         danger
-          ? "border-brasa/40 text-brasa hover:bg-brasa/10 focus-visible:ring-brasa/50"
+          ? "border-brasa/40 text-brasa-texto hover:bg-brasa/10 focus-visible:ring-brasa/50"
           : "border-[#2a2a2e] text-aco hover:border-dourado/40 hover:text-dourado focus-visible:ring-dourado/50"
       }`}
     >

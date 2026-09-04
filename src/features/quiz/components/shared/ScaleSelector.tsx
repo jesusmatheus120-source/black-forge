@@ -66,7 +66,7 @@ export function ScaleSelector<T extends string>({
                   'flex items-center justify-center w-11 h-11 rounded-full border-2 font-bold text-sm transition-all duration-150',
                   filled
                     ? 'border-[#D4A017] bg-[#D4A017] text-[#050505] shadow-[0_0_16px_rgba(212,160,23,0.4)]'
-                    : 'border-[#333333] bg-[#0B0B0B] text-[#4A4A4D]',
+                    : 'border-[#333333] bg-[#0B0B0B] text-aco',
                 ].join(' ')}
               >
                 {i + 1}
@@ -77,10 +77,10 @@ export function ScaleSelector<T extends string>({
       </div>
 
       <div className="flex justify-between mt-2 px-1">
-        <span className="text-[11px] text-[#4A4A4D] uppercase tracking-[0.12em] font-medium">
+        <span className="text-[11px] text-aco uppercase tracking-[0.12em] font-medium">
           {minLabel}
         </span>
-        <span className="text-[11px] text-[#4A4A4D] uppercase tracking-[0.12em] font-medium">
+        <span className="text-[11px] text-aco uppercase tracking-[0.12em] font-medium">
           {maxLabel}
         </span>
       </div>
@@ -99,7 +99,7 @@ export function ScaleSelector<T extends string>({
             )}
           </motion.div>
         ) : (
-          <p className="text-sm text-[#4A4A4D]">{placeholder}</p>
+          <p className="text-sm text-aco">{placeholder}</p>
         )}
       </div>
     </div>

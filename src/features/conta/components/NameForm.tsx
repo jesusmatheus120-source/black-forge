@@ -22,7 +22,7 @@ export function NameForm({ nomeAtual }: Props) {
       <AuthButton loadingLabel={t("aGuardarNome")}>{t("guardarNome")}</AuthButton>
       {state.success && <p className="text-xs text-dourado">{t("nomeGuardado")}</p>}
       {state.error && (
-        <p className="text-xs text-brasa" role="alert">
+        <p className="text-xs text-brasa-texto" role="alert">
           {tErros(state.error)}
         </p>
       )}

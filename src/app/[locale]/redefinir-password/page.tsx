@@ -33,8 +33,8 @@ export default async function RedefinirPasswordPage({
           <div className="text-center">
             <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-aco/30 bg-aco/10">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" stroke="#4A4A4D" strokeWidth="1.6" />
-                <path d="M12 7v5l3.5 2" stroke="#4A4A4D" strokeWidth="1.6" strokeLinecap="round" />
+                <circle cx="12" cy="12" r="9" stroke="#8A8A8F" strokeWidth="1.6" />
+                <path d="M12 7v5l3.5 2" stroke="#8A8A8F" strokeWidth="1.6" strokeLinecap="round" />
               </svg>
             </div>
             <h2 className="text-xl font-bold text-branco-cinza">{t("redefinirPassword.expiredTitle")}</h2>

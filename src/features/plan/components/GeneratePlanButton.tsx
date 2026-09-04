@@ -55,7 +55,7 @@ export function GeneratePlanButton({ label, regenerate = false }: Props) {
       </button>
 
       {error && (
-        <p role="alert" className="mt-2 text-[11px] leading-relaxed text-brasa">
+        <p role="alert" className="mt-2 text-[11px] leading-relaxed text-brasa-texto">
           {error}
         </p>
       )}

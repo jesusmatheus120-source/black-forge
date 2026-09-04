@@ -18,7 +18,7 @@ interface Props {
 const ROLE_CONFIG: Record<UserRole, { label: string; classes: string; description: string }> = {
   super_admin: {
     label: 'Super Admin',
-    classes: 'bg-brasa/10 border-brasa/25 text-brasa',
+    classes: 'bg-brasa/10 border-brasa/25 text-brasa-texto',
     description: 'Acesso total — pode alterar roles e definições críticas',
   },
   admin: {

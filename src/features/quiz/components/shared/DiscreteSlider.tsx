@@ -127,7 +127,7 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
         {options.map((opt) => (
           <span
             key={opt.id}
-            className="text-[11px] text-[#4A4A4D] font-medium text-center"
+            className="text-[11px] text-aco font-medium text-center"
             style={{ width: `${100 / stops}%` }}
           >
             {opt.display}

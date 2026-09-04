@@ -10,7 +10,7 @@ export function MetricCard({ label, value, sub, gold, red }: Props) {
   const valueColor = gold
     ? 'text-dourado'
     : red
-    ? 'text-brasa'
+    ? 'text-brasa-texto'
     : 'text-branco-cinza';
 
   const borderColor = gold

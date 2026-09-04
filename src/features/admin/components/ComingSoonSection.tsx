@@ -21,7 +21,7 @@ export function ComingSoonSection({ title, description, dependency }: Props) {
         {title}
       </h2>
       <p className="max-w-md text-sm text-aco leading-relaxed">{description}</p>
-      <p className="mt-4 text-xs text-aco/70">Depende de: {dependency}</p>
+      <p className="mt-4 text-xs text-aco">Depende de: {dependency}</p>
     </div>
   );
 }
