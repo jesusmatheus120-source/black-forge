@@ -1,7 +1,7 @@
 # Correção de contraste — relatório completo
 
 **Data:** 2026-09-04
-**Branch:** `fix/contraste-tokens` (2 commits, por fazer merge)
+**Branch:** `fix/contraste-tokens` (3 commits, por fazer merge)
 **Base:** `main` em `027675b`
 **Tarefa:** #1 do levantamento `docs/2026-08-29-contraste-levantamento.md`
 **Modo:** BF-EOS — execução com quality gates
@@ -31,7 +31,7 @@ na secção 5.
 
 Estado, no vocabulário do `CLAUDE.md`: **`VERIFIED`** para tudo o que build,
 typecheck e script conseguem provar. **Não verificado visualmente** — ver
-secção 9.
+secção 10.
 
 ---
 
@@ -422,5 +422,6 @@ Como o `CLAUDE.md` exige, para handover:
 |---|---|
 | `289ab19` | `fix: raise text contrast to WCAG AA across the app` |
 | `5d8cd36` | `docs: contrast fix report, with three corrections to the audit` |
+| `c15995d` | `docs: expand the contrast report to cover the whole intervention` |
 
 Branch `fix/contraste-tokens`, por fazer merge. Não houve push para `main`.
