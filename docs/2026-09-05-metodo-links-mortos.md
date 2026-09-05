@@ -159,17 +159,16 @@ o HTML que o servidor devolveu:
 
 ---
 
-## 6. O que NÃO verifiquei
+## 6. Verificação visual
 
-**Não há screenshot.** Esta máquina não tem Chromium, Chrome nem Playwright
-instalados — confirmei, não assumi. A verificação é ao nível do DOM e do CSS,
-não do pixel.
+**Não há screenshot da minha parte.** Esta máquina não tem Chromium, Chrome nem
+Playwright instalados — confirmei, não assumi. A minha verificação é ao nível
+do DOM e do CSS, não do pixel.
 
-O que isto significa na prática: sei com certeza que os cartões já não são
-links e que as regras de hover deixaram de existir. **Vale a pena abrires a
-landing e passares o rato pelos 4 cartões** para confirmares que o aspeto em
-repouso te agrada agora que a animação desapareceu — os cartões ficam
-visualmente estáticos, e essa é uma escolha estética que é tua, não minha.
+**O dono verificou visualmente a landing e o paywall a 2026-09-05 e aprovou.**
+É essa verificação, e não a minha, que fecha o item — os cartões ficam
+visualmente estáticos sem a animação, e essa era uma escolha estética que lhe
+cabia a ele.
 
 Se achares que ficaram mortos de mais, há um meio-termo que não reintroduz o
 problema: manter uma animação subtil apenas decorativa (por exemplo o zoom
@@ -189,13 +188,13 @@ leva, no total:
 | `5d8cd36` | Relatório de contraste + 3 correções à auditoria |
 | `c15995d` | Relatório alargado a toda a intervenção |
 | `fbfc678` | Correção de contagem de commits no relatório |
-| *(por commitar)* | **E-7 — links mortos do "Método"** |
+| `4bd6a76` | **E-7 — links mortos do "Método"** |
 
 Detalhe completo da parte de contraste em `docs/2026-09-04-contraste-correcao.md`.
 
-**Ainda não commitei.** Como manda o `CLAUDE.md`, anuncio primeiro: os ficheiros
-a entrar seriam `src/app/[locale]/page.tsx`, `src/app/globals.css` e
-`AUDITORIA.md`, mais este relatório. Diz e faço o commit.
+Commitado em `4bd6a76` com os quatro ficheiros anunciados:
+`src/app/[locale]/page.tsx`, `src/app/globals.css`, `AUDITORIA.md` e este
+relatório.
 
 ---
 

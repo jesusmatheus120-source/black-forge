@@ -1,7 +1,7 @@
 # Correção de contraste — relatório completo
 
 **Data:** 2026-09-04
-**Branch:** `fix/contraste-tokens` (3 commits, por fazer merge)
+**Branch:** `fix/contraste-tokens` — ver secção 13 para a lista de commits
 **Base:** `main` em `027675b`
 **Tarefa:** #1 do levantamento `docs/2026-08-29-contraste-levantamento.md`
 **Modo:** BF-EOS — execução com quality gates
@@ -423,5 +423,13 @@ Como o `CLAUDE.md` exige, para handover:
 | `289ab19` | `fix: raise text contrast to WCAG AA across the app` |
 | `5d8cd36` | `docs: contrast fix report, with three corrections to the audit` |
 | `c15995d` | `docs: expand the contrast report to cover the whole intervention` |
+| `fbfc678` | `docs: fix stale commit count and cross-reference in the report` |
 
-Branch `fix/contraste-tokens`, por fazer merge. Não houve push para `main`.
+A branch levou depois mais um commit de código não relacionado com contraste
+— `4bd6a76`, a correção E-7 dos cartões "Método" — documentado em
+`docs/2026-09-05-metodo-links-mortos.md`.
+
+**Nota de método:** as duas versões anteriores desta secção ficaram
+desatualizadas no instante em que foram escritas, porque o próprio commit que
+corrigia a contagem passava a ser mais um commit. Deixou de haver contagem no
+cabeçalho por essa razão.
