@@ -185,19 +185,6 @@ body {
 }
 
 /* Method section */
-.method-card-overlay {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  background: linear-gradient(to top, rgba(212,161,42,0.09) 0%, rgba(212,161,42,0.02) 40%, transparent 70%);
-  pointer-events: none;
-}
-
-.group:hover .method-card-overlay {
-  opacity: 1;
-}
-
 .method-card-number {
   position: absolute;
   bottom: 3.5rem;
@@ -208,52 +195,19 @@ body {
   letter-spacing: -0.05em;
   color: rgba(212,161,42,0.09);
   pointer-events: none;
-  transition: color 0.4s ease;
   font-family: var(--font-barlow-condensed), sans-serif;
 }
 
-.group:hover .method-card-number {
-  color: rgba(212,161,42,0.14);
-}
-
-/* Imagem do pilar — escala e filtro no hover */
+/* Imagem do pilar — escurecida para o título ler por cima */
 .method-card-image {
-  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease;
   filter: brightness(0.65) saturate(0.85);
 }
 
-.group:hover .method-card-image {
-  transform: scale(1.06);
-  filter: brightness(0.75) saturate(1);
-}
-
-/* Linha inferior animada */
-.method-card-line {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  width: 0;
-  background: linear-gradient(to right, #D4A12A, rgba(212,161,42,0.2));
-  transition: width 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  pointer-events: none;
-}
-
-.group:hover .method-card-line {
-  width: 100%;
-}
-
-/* Barra de título — animação de cor no hover */
+/* Barra de título */
 .method-card-bar {
   height: 2px;
   width: 2rem;
   background: #D62828;
-  transition: width 0.4s ease, background-color 0.3s ease;
-}
-
-.group:hover .method-card-bar {
-  width: 3.5rem;
-  background: #D4A12A;
 }
 
 /* ── Mobile: card-forge em coluna (sem hover translate em touch) ── */
