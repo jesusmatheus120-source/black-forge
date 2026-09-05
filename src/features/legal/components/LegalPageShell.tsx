@@ -98,7 +98,7 @@ export function LegalPageShell({
             {title}
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-aco sm:text-base">{subtitle}</p>
-          <p className="mt-6 text-xs uppercase tracking-[0.08em] text-aco/80">
+          <p className="mt-6 text-xs uppercase tracking-[0.08em] text-aco">
             {lastUpdatedLabel}: {lastUpdatedDate}
           </p>
         </motion.div>

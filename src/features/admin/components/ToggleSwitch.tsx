@@ -49,7 +49,7 @@ export function ToggleSwitch({ settingKey, initialValue, label, description, war
         <span className="text-sm font-semibold text-branco-cinza flex items-center gap-2">
           {label}
           {warning && enabled && (
-            <span className="text-xs font-bold text-brasa">⚠ ATIVO</span>
+            <span className="text-xs font-bold text-brasa-texto">⚠ ATIVO</span>
           )}
         </span>
         {description && (

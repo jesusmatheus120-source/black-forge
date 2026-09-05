@@ -76,7 +76,7 @@ export function QuizPlanTeaser() {
           {teaser.goal ? t('subtitulo', { goal: tGoal(teaser.goal) }) : t('subtituloSemObjetivo')}
         </p>
         {teaser.secondaryGoal && (
-          <p className="mt-0.5 text-[10px] leading-relaxed text-aco/80">
+          <p className="mt-0.5 text-[10px] leading-relaxed text-aco">
             {t('comSecundario', { goal: tGoal(teaser.secondaryGoal) })}
           </p>
         )}

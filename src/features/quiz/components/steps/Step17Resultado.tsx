@@ -30,7 +30,7 @@ function ProfileCard({
   return (
     <div className="flex flex-col gap-2 p-4 rounded-2xl bg-[#0B0B0B] border border-[#D4A017]/12">
       <span className="text-xl leading-none">{icon}</span>
-      <span className="text-[10px] text-[#4A4A4D] uppercase tracking-[0.15em] font-semibold leading-none">
+      <span className="text-[10px] text-aco uppercase tracking-[0.15em] font-semibold leading-none">
         {label}
       </span>
       <span className="text-[#F5F5F5] font-semibold text-[15px] leading-snug">{value}</span>
@@ -172,7 +172,7 @@ export function Step17Resultado() {
 
       {/* ── Cards de perfil ── */}
       <motion.div {...anim(0.1)} className="mb-8">
-        <p className="text-[10px] text-[#4A4A4D] uppercase tracking-[0.2em] font-semibold mb-3">
+        <p className="text-[10px] text-aco uppercase tracking-[0.2em] font-semibold mb-3">
           {t('profileLabel')}
         </p>
         <div className="grid grid-cols-2 gap-2.5">
@@ -182,7 +182,7 @@ export function Step17Resultado() {
           {/* Foco — linha completa */}
           <div className="col-span-2 flex flex-col gap-2 p-4 rounded-2xl bg-[#0B0B0B] border border-[#D4A017]/12">
             <span className="text-xl leading-none">💪</span>
-            <span className="text-[10px] text-[#4A4A4D] uppercase tracking-[0.15em] font-semibold leading-none">
+            <span className="text-[10px] text-aco uppercase tracking-[0.15em] font-semibold leading-none">
               {t('sections.focus')}
             </span>
             <span className="text-[#F5F5F5] font-semibold text-[15px] leading-snug">
@@ -201,7 +201,7 @@ export function Step17Resultado() {
           <p className="text-[#D4D0C8] text-sm leading-relaxed">{t('strengthText')}</p>
         </div>
         <div className="rounded-2xl bg-[#0B0B0B] border border-[#1C1C1C] p-4">
-          <p className="text-[10px] text-[#7A7A7D] uppercase tracking-[0.15em] font-bold mb-1.5">
+          <p className="text-[10px] text-aco-claro uppercase tracking-[0.15em] font-bold mb-1.5">
             {t('challengeLabel')}
           </p>
           <p className="text-[#D4D0C8] text-sm leading-relaxed">{t('challengeText')}</p>
@@ -230,8 +230,8 @@ export function Step17Resultado() {
         <div className="rounded-2xl bg-[#080808] border border-[#1C1C1C] p-5">
           <h2 className="text-[#F5F5F5] font-bold text-[15px] mb-4">{t('opportunityTitle')}</h2>
           <div className="flex flex-col gap-3">
-            <p className="text-[#7A7A7D] text-sm leading-relaxed italic">{t('opportunityP1')}</p>
-            <p className="text-[#7A7A7D] text-sm leading-relaxed italic">{t('opportunityP2')}</p>
+            <p className="text-aco-claro text-sm leading-relaxed italic">{t('opportunityP1')}</p>
+            <p className="text-aco-claro text-sm leading-relaxed italic">{t('opportunityP2')}</p>
             <p className="text-[#D4D0C8] text-sm leading-relaxed">
               {t('opportunityP3')}{' '}
               <strong className="text-[#D4A017] font-semibold not-italic">

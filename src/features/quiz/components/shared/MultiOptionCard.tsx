@@ -32,7 +32,7 @@ export function MultiOptionCard({ id, label, icon, selected, onClick }: Props) {
     >
       {icon && (
         <span
-          className={`text-lg flex-shrink-0 transition-colors ${selected ? 'text-[#D4A017]' : 'text-[#4A4A4D]'}`}
+          className={`text-lg flex-shrink-0 transition-colors ${selected ? 'text-[#D4A017]' : 'text-aco'}`}
         >
           {icon}
         </span>

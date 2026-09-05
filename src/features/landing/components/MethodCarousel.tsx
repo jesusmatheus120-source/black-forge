@@ -188,10 +188,9 @@ export function MethodCarousel() {
         </div>
 
         <span
-          className="pt-3"
+          className="pt-3 text-aco"
           style={{
             fontSize: "0.58rem",
-            color: "#6a6a72",
             letterSpacing: "0.12em",
             fontFamily: "var(--font-barlow-condensed), sans-serif",
             fontWeight: 700,

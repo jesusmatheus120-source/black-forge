@@ -28,7 +28,7 @@ export default async function ManutencaoPage() {
       >
         {t("title")}
       </h1>
-      <p className="mt-4 max-w-md text-sm sm:text-base" style={{ color: "#4A4A4D" }}>
+      <p className="mt-4 max-w-md text-sm sm:text-base text-aco">
         {t("body")}
       </p>
     </div>

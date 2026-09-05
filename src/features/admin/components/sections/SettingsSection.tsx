@@ -94,7 +94,7 @@ export function SettingsSection({ settings }: Props) {
               <line x1="12" y1="9" x2="12" y2="13" />
               <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg>
-            <p className="text-xs text-brasa leading-relaxed">
+            <p className="text-xs text-brasa-texto leading-relaxed">
               O modo de manutenção está <strong>ativo</strong>. Os utilizadores não conseguem aceder ao site.
             </p>
           </div>
@@ -142,7 +142,7 @@ export function SettingsSection({ settings }: Props) {
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-bold border ${
                 isProd
-                  ? 'bg-brasa/10 border-brasa/25 text-brasa'
+                  ? 'bg-brasa/10 border-brasa/25 text-brasa-texto'
                   : 'bg-[#0D1F0D] border-[#22c55e]/25 text-[#22c55e]'
               }`}
             >

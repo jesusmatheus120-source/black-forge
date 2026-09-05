@@ -65,7 +65,7 @@ export function PasswordForm() {
 
       {state.success && <p className="text-xs text-dourado">{t("passwordAtualizada")}</p>}
       {state.error && (
-        <p className="text-xs text-brasa" role="alert">
+        <p className="text-xs text-brasa-texto" role="alert">
           {tErros(state.error)}
         </p>
       )}

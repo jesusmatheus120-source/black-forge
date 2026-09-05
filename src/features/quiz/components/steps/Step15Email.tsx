@@ -63,7 +63,7 @@ export function Step15Email() {
 
       <div className="mb-5 rounded-2xl border border-[#D4A017]/15 bg-[#0B0900] px-4 py-4">
         <p className="text-sm text-[#D4D0C8] leading-relaxed">{t('contextLine1')}</p>
-        <p className="mt-2 text-sm text-[#8A8A8A] leading-relaxed">{t('contextLine2')}</p>
+        <p className="mt-2 text-sm text-aco-claro leading-relaxed">{t('contextLine2')}</p>
       </div>
 
       <div className="flex flex-col gap-4 flex-1">
@@ -109,7 +109,7 @@ export function Step15Email() {
           </div>
           <span className="text-sm text-[#B8B8B8] leading-relaxed">{t('rgpd')}</span>
         </label>
-        {rgpdError && <p className="text-sm text-[#E53935] -mt-2">{rgpdError}</p>}
+        {rgpdError && <p className="text-sm text-brasa-texto -mt-2">{rgpdError}</p>}
 
         {/* Consentimento explícito e separado — nunca reutiliza o rgpd acima. */}
         <label className="flex items-start gap-3 cursor-pointer">
@@ -141,7 +141,7 @@ export function Step15Email() {
           </div>
           <span className="text-sm text-[#B8B8B8] leading-relaxed">
             {t('specialConsentLabel')}
-            <span className="block mt-1 text-xs text-[#6a6a70]">{t('specialConsentExplain')}</span>
+            <span className="block mt-1 text-xs text-aco">{t('specialConsentExplain')}</span>
           </span>
         </label>
       </div>

@@ -32,7 +32,7 @@ export function ConsentimentoToggle({ consentimentoAtual }: Props) {
       </label>
 
       {state.success && <p className="mt-2 text-xs text-dourado">{t("consentimentoGuardado")}</p>}
-      {state.error && <p className="mt-2 text-xs text-brasa">{t("consentimentoErro")}</p>}
+      {state.error && <p className="mt-2 text-xs text-brasa-texto">{t("consentimentoErro")}</p>}
 
       <AuthButton className="mt-4" loadingLabel={t("consentimentoGuardarLoading")}>
         {t("consentimentoGuardar")}

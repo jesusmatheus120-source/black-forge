@@ -109,8 +109,8 @@ function HeroStories() {
 
         <motion.p
           {...anim(0.25)}
-          className="max-w-2xl mx-auto mb-12 text-base sm:text-lg"
-          style={{ color: '#7a7a82', lineHeight: 1.8 }}
+          className="max-w-2xl mx-auto mb-12 text-base sm:text-lg text-aco-claro"
+          style={{ lineHeight: 1.8 }}
         >
           {t('subtitle')}
         </motion.p>
@@ -197,15 +197,15 @@ function EmotionalIntro() {
           <span style={{ color: '#C9A84C' }}>{t('title2')}</span>
         </motion.h2>
 
-        <motion.p {...anim(0.18)} className="text-base sm:text-lg mb-3" style={{ color: '#7a7a82', lineHeight: 1.75 }}>
+        <motion.p {...anim(0.18)} className="text-base sm:text-lg mb-3 text-aco-claro" style={{ lineHeight: 1.75 }}>
           {t('p1')}
         </motion.p>
-        <motion.p {...anim(0.22)} className="text-base sm:text-lg mb-12" style={{ color: '#7a7a82', lineHeight: 1.75 }}>
+        <motion.p {...anim(0.22)} className="text-base sm:text-lg mb-12 text-aco-claro" style={{ lineHeight: 1.75 }}>
           {t('p2')}
         </motion.p>
 
         {/* Three pain lines */}
-        <motion.div {...anim(0.28)} className="flex flex-col gap-2 mb-12" style={{ color: '#42424a' }}>
+        <motion.div {...anim(0.28)} className="flex flex-col gap-2 mb-12 text-aco">
           <p className="text-lg italic">{t('p3')}</p>
           <p className="text-lg italic">{t('p4')}</p>
           <p className="text-lg italic">{t('p5')}</p>
@@ -299,8 +299,8 @@ function ProfileCard({ card, index }: { card: ProfileCardData; index: number }) 
 
       {/* First-person monologue */}
       <p
-        className="text-sm leading-relaxed mb-5 pl-4 italic"
-        style={{ color: '#8a8a92', lineHeight: 1.8 }}
+        className="text-sm leading-relaxed mb-5 pl-4 italic text-aco-claro"
+        style={{ lineHeight: 1.8 }}
       >
         {card.body}
       </p>
@@ -453,9 +453,9 @@ function MethodSection() {
         </motion.p>
 
         <motion.div {...anim(0.2)} className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-base mb-1.5" style={{ color: '#7a7a82', lineHeight: 1.75 }}>{t('p1')}</p>
-          <p className="text-base mb-1.5" style={{ color: '#7a7a82', lineHeight: 1.75 }}>{t('p2')}</p>
-          <p className="text-base" style={{ color: '#7a7a82', lineHeight: 1.75 }}>{t('p3')}</p>
+          <p className="text-base mb-1.5 text-aco-claro" style={{ lineHeight: 1.75 }}>{t('p1')}</p>
+          <p className="text-base mb-1.5 text-aco-claro" style={{ lineHeight: 1.75 }}>{t('p2')}</p>
+          <p className="text-base text-aco-claro" style={{ lineHeight: 1.75 }}>{t('p3')}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -502,7 +502,7 @@ function MethodSection() {
                   >
                     {pillar.title}
                   </h3>
-                  <p className="text-sm" style={{ color: '#7a7a82', lineHeight: 1.75 }}>
+                  <p className="text-sm text-aco-claro" style={{ lineHeight: 1.75 }}>
                     {pillar.body}
                   </p>
                 </div>
@@ -569,8 +569,7 @@ function FoundingMembers() {
 
         <motion.div
           {...anim(0.2)}
-          className="flex flex-col gap-2.5 mb-8"
-          style={{ color: '#7a7a82' }}
+          className="flex flex-col gap-2.5 mb-8 text-aco-claro"
         >
           <p className="text-base" style={{ lineHeight: 1.75 }}>{t('p1')}</p>
           <p className="text-base" style={{ lineHeight: 1.75 }}>{t('p2')}</p>
@@ -609,7 +608,7 @@ function FoundingMembers() {
           >
             {t('cta')}
           </a>
-          <p className="text-xs" style={{ color: '#4a4a52', letterSpacing: '0.1em' }}>
+          <p className="text-xs text-aco" style={{ letterSpacing: '0.1em' }}>
             {t('sub')}
           </p>
         </motion.div>
@@ -733,7 +732,7 @@ function ValuesCards() {
                   {item.title}
                 </h3>
               </div>
-              <p className="text-sm pl-8" style={{ color: '#6a6a72', lineHeight: 1.65 }}>
+              <p className="text-sm pl-8 text-aco" style={{ lineHeight: 1.65 }}>
                 {item.body}
               </p>
             </motion.div>
@@ -823,7 +822,7 @@ function ForgePrinciples() {
               >
                 {p.title}
               </h3>
-              <p className="text-sm relative z-10" style={{ color: '#7a7a82', lineHeight: 1.75 }}>
+              <p className="text-sm relative z-10 text-aco-claro" style={{ lineHeight: 1.75 }}>
                 {p.body}
               </p>
             </motion.div>
@@ -891,7 +890,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
             transition={{ duration: 0.3, ease: 'easeInOut' }}
             style={{ overflow: 'hidden' }}
           >
-            <p className="pb-5 text-sm" style={{ color: '#7a7a82', lineHeight: 1.8 }}>
+            <p className="pb-5 text-sm text-aco-claro" style={{ lineHeight: 1.8 }}>
               {answer}
             </p>
           </motion.div>
@@ -1003,7 +1002,7 @@ function FinalCTA() {
         </motion.p>
 
         <motion.div {...anim(0.2)} className="flex flex-col gap-2 mb-12">
-          <p className="text-base" style={{ color: '#7a7a82', lineHeight: 1.75 }}>{t('p1')}</p>
+          <p className="text-base text-aco-claro" style={{ lineHeight: 1.75 }}>{t('p1')}</p>
           <p className="text-base font-semibold" style={{ color: '#b8b6b0', lineHeight: 1.75 }}>{t('p2')}</p>
         </motion.div>
 
@@ -1030,13 +1029,13 @@ function FinalCTA() {
           {(['sub1', 'sub2', 'sub3'] as const).map((key, i) => (
             <span key={key} className="flex items-center gap-3 sm:gap-5">
               <span
-                className="text-[10px] font-bold uppercase tracking-[0.18em]"
-                style={{ color: '#3a3a42', fontFamily: 'var(--font-barlow-condensed)' }}
+                className="text-[10px] font-bold uppercase tracking-[0.18em] text-aco"
+                style={{ fontFamily: 'var(--font-barlow-condensed)' }}
               >
                 {t(key)}
               </span>
               {i < 2 && (
-                <span style={{ color: '#2a2a32', fontSize: '0.5rem' }}>●</span>
+                <span className="text-aco" style={{ fontSize: '0.5rem' }}>●</span>
               )}
             </span>
           ))}

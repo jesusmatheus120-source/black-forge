@@ -68,8 +68,8 @@ function CheckIcon({ size = 18 }: { size?: number }) {
 function XIcon({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
-      <circle cx="10" cy="10" r="9" stroke="#3A3A3D" strokeWidth="1.2" fill="rgba(255,255,255,0.02)" />
-      <path d="M7 7L13 13M13 7L7 13" stroke="#3A3A3D" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="10" cy="10" r="9" stroke="#8A8A8F" strokeWidth="1.2" fill="rgba(255,255,255,0.02)" />
+      <path d="M7 7L13 13M13 7L7 13" stroke="#8A8A8F" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   )
 }
@@ -149,7 +149,7 @@ function HeroVisual() {
                 />
               </div>
               <span
-                className="text-[#3A3A3D] text-[9px] font-bold tracking-widest whitespace-nowrap text-right"
+                className="text-aco text-[9px] font-bold tracking-widest whitespace-nowrap text-right"
                 style={{ fontFamily: 'var(--font-barlow-condensed)' }}
               >
                 {p.label}
@@ -163,7 +163,7 @@ function HeroVisual() {
 
         {/* Status */}
         <div className="flex items-center justify-between w-full">
-          <span className="text-[#2A2A2D] text-[9px] uppercase tracking-widest">MÉTODO ATIVO</span>
+          <span className="text-aco text-[9px] uppercase tracking-widest">MÉTODO ATIVO</span>
           <span className="text-[#D4A017] text-[9px] font-black uppercase tracking-widest opacity-60">■ ONLINE</span>
         </div>
       </div>
@@ -278,7 +278,7 @@ export function HowItWorksPage() {
 
           <motion.div {...anim(0.1)} className="flex flex-col gap-5">
             {(['p1', 'p2', 'p3'] as const).map((k) => (
-              <p key={k} className="text-[#5A5A5D] text-base sm:text-lg leading-relaxed italic text-center">
+              <p key={k} className="text-aco text-base sm:text-lg leading-relaxed italic text-center">
                 {t(`reality.${k}`)}
               </p>
             ))}
@@ -315,11 +315,11 @@ export function HowItWorksPage() {
               <SectionLabel text={t('whatIs.badge')} />
               <SectionTitle text={t('whatIs.title')} />
               <div className="mt-8 flex flex-col gap-4">
-                <p className="text-[#5A5A5D] text-base leading-relaxed italic">{t('whatIs.p1')}</p>
+                <p className="text-aco text-base leading-relaxed italic">{t('whatIs.p1')}</p>
                 <p className="text-[#D4D0C8] text-base leading-relaxed font-semibold">{t('whatIs.p2')}</p>
                 <p className="text-[#B3B3B3] text-base leading-relaxed">{t('whatIs.p3')}</p>
                 <div className="h-px" style={{ background: 'rgba(212,160,23,0.08)' }} />
-                <p className="text-[#5A5A5D] text-base leading-relaxed">{t('whatIs.p4')}</p>
+                <p className="text-aco text-base leading-relaxed">{t('whatIs.p4')}</p>
                 <p className="text-[#D4A017] font-bold text-base leading-relaxed">{t('whatIs.p5')}</p>
               </div>
             </motion.div>
@@ -360,7 +360,7 @@ export function HowItWorksPage() {
           <motion.div {...anim(0)} className="text-center mb-14">
             <SectionLabel text={t('process.badge')} center />
             <SectionTitle text={t('process.title')} center />
-            <p className="text-[#5A5A5D] mt-3 text-base">{t('process.subtitle')}</p>
+            <p className="text-aco mt-3 text-base">{t('process.subtitle')}</p>
           </motion.div>
 
           <div className="flex flex-col gap-0">
@@ -390,7 +390,7 @@ export function HowItWorksPage() {
                     </h3>
                     <p className="text-[#D4A017] font-semibold text-sm leading-relaxed">{step.body}</p>
                     <p className="text-[#B3B3B3] text-sm leading-relaxed">{step.p1}</p>
-                    <p className="text-[#5A5A5D] text-sm leading-relaxed">{step.p2}</p>
+                    <p className="text-aco text-sm leading-relaxed">{step.p2}</p>
                   </div>
 
                   {/* Visual */}
@@ -490,7 +490,7 @@ export function HowItWorksPage() {
             <table className="w-full min-w-[400px]" style={{ borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid rgba(212,160,23,0.12)' }}>
-                  <th className="text-left py-3 px-4 text-[10px] text-[#4A4A4D] font-black uppercase tracking-widest w-1/2">
+                  <th className="text-left py-3 px-4 text-[10px] text-aco font-black uppercase tracking-widest w-1/2">
                     {t('comparison.col1')}
                   </th>
                   <th className="py-3 px-4 text-center text-[10px] font-black uppercase tracking-widest w-1/4">
@@ -501,7 +501,7 @@ export function HowItWorksPage() {
                       {t('comparison.col2')}
                     </span>
                   </th>
-                  <th className="py-3 px-4 text-center text-[10px] text-[#4A4A4D] font-black uppercase tracking-widest w-1/4">
+                  <th className="py-3 px-4 text-center text-[10px] text-aco font-black uppercase tracking-widest w-1/4">
                     {t('comparison.col3')}
                   </th>
                 </tr>
@@ -547,8 +547,8 @@ export function HowItWorksPage() {
           </motion.div>
 
           <motion.div {...anim(0.1)} className="flex flex-col gap-4 mb-8">
-            <p className="text-[#5A5A5D] text-base leading-relaxed">{t('ninetyDays.p1')}</p>
-            <p className="text-[#5A5A5D] text-base leading-relaxed">{t('ninetyDays.p2')}</p>
+            <p className="text-aco text-base leading-relaxed">{t('ninetyDays.p1')}</p>
+            <p className="text-aco text-base leading-relaxed">{t('ninetyDays.p2')}</p>
             <p className="text-[#B3B3B3] text-base leading-relaxed font-semibold">{t('ninetyDays.p3')}</p>
           </motion.div>
 
@@ -675,8 +675,8 @@ export function HowItWorksPage() {
           </motion.div>
 
           <motion.div {...anim(0.1)} className="flex flex-col gap-2 mb-10">
-            <p className="text-[#5A5A5D] text-base leading-relaxed">{t('finalCta.p1')}</p>
-            <p className="text-[#5A5A5D] text-base leading-relaxed">{t('finalCta.p2')}</p>
+            <p className="text-aco text-base leading-relaxed">{t('finalCta.p1')}</p>
+            <p className="text-aco text-base leading-relaxed">{t('finalCta.p2')}</p>
             <p className="text-[#D4D0C8] font-semibold text-base leading-relaxed">{t('finalCta.p3')}</p>
             <p className="text-[#F5F5F5] font-bold text-base leading-relaxed">{t('finalCta.p4')}</p>
           </motion.div>
@@ -694,7 +694,7 @@ export function HowItWorksPage() {
             >
               {t('finalCta.cta')}
             </a>
-            <p className="text-[#3A3A3D] text-xs tracking-widest uppercase">{t('finalCta.sub')}</p>
+            <p className="text-aco text-xs tracking-widest uppercase">{t('finalCta.sub')}</p>
           </motion.div>
         </div>
       </section>

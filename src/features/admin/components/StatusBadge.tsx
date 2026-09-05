@@ -11,7 +11,7 @@ const STATUS_MAP: Record<UserStatus, { label: string; classes: string }> = {
   },
   cancelled: {
     label: 'Cancelado',
-    classes: 'bg-[#1A0B0B] text-brasa border border-brasa/25',
+    classes: 'bg-[#1A0B0B] text-brasa-texto border border-brasa/25',
   },
 };
 

@@ -70,7 +70,7 @@ export function PasswordInput({ label, error, showToggleLabel, className, ...inp
         </button>
       </div>
       {error && (
-        <p id={`${id}-erro`} className="mt-1.5 text-sm text-brasa" role="alert">
+        <p id={`${id}-erro`} className="mt-1.5 text-sm text-brasa-texto" role="alert">
           {error}
         </p>
       )}

@@ -65,7 +65,7 @@ export function BodyDiagram({ selected, backLabel, glutesLabel }: Props) {
             'px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors duration-150',
             has('back')
               ? 'border-[#D4A017] bg-[#D4A017]/10 text-[#D4A017]'
-              : 'border-[#1E1E1E] text-[#4A4A4D]',
+              : 'border-[#1E1E1E] text-aco',
           ].join(' ')}
         >
           {backLabel}
@@ -75,7 +75,7 @@ export function BodyDiagram({ selected, backLabel, glutesLabel }: Props) {
             'px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors duration-150',
             has('glutes')
               ? 'border-[#D4A017] bg-[#D4A017]/10 text-[#D4A017]'
-              : 'border-[#1E1E1E] text-[#4A4A4D]',
+              : 'border-[#1E1E1E] text-aco',
           ].join(' ')}
         >
           {glutesLabel}

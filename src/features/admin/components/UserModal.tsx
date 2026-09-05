@@ -117,7 +117,7 @@ export function UserModal({ userId, onClose, onUserUpdated, onUserRemoved }: Pro
 
       {!loading && error && (
         <div className="rounded-xl border border-brasa/20 bg-brasa/5 p-4 text-center">
-          <p className="text-sm text-brasa">Não foi possível carregar os detalhes deste utilizador.</p>
+          <p className="text-sm text-brasa-texto">Não foi possível carregar os detalhes deste utilizador.</p>
         </div>
       )}
 
@@ -242,14 +242,14 @@ export function UserModal({ userId, onClose, onUserUpdated, onUserRemoved }: Pro
                 type="button"
                 onClick={() => setConfirmRemove(true)}
                 disabled={!!pending}
-                className="flex-1 rounded-xl border border-brasa/30 px-4 py-2 text-sm font-semibold text-brasa transition-colors hover:bg-brasa/10 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brasa/50"
+                className="flex-1 rounded-xl border border-brasa/30 px-4 py-2 text-sm font-semibold text-brasa-texto transition-colors hover:bg-brasa/10 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brasa/50"
               >
                 Remover
               </button>
             </div>
           ) : (
             <div className="pt-4 border-t border-aco/15 space-y-3">
-              <p className="text-sm text-brasa">
+              <p className="text-sm text-brasa-texto">
                 Ação permanente. Escreve <strong>{user.email}</strong> para confirmar a remoção.
               </p>
               <input

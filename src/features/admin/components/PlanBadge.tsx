@@ -11,7 +11,7 @@ const PLAN_MAP: Record<Plan, { label: string; classes: string }> = {
   },
   comando: {
     label: 'Comando',
-    classes: 'bg-[#1A0B0B] text-brasa border border-brasa/25',
+    classes: 'bg-[#1A0B0B] text-brasa-texto border border-brasa/25',
   },
 };
 

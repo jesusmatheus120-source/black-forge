@@ -26,7 +26,7 @@ const STATE_STYLE: Record<FunnelState, string> = {
   discount_offered: "border-dourado/40 bg-dourado/10 text-dourado",
   expired: "border-aco/30 bg-aco/10 text-aco",
   converted: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
-  unsubscribed: "border-brasa/40 bg-brasa/10 text-brasa",
+  unsubscribed: "border-brasa/40 bg-brasa/10 text-brasa-texto",
 };
 
 const EMAIL_TYPE_LABELS: Record<string, string> = {
@@ -41,7 +41,7 @@ const EMAIL_TYPE_LABELS: Record<string, string> = {
 const EMAIL_STATUS_STYLE: Record<string, string> = {
   sent: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
   pending: "border-aco/30 bg-aco/10 text-aco",
-  failed: "border-brasa/40 bg-brasa/10 text-brasa",
+  failed: "border-brasa/40 bg-brasa/10 text-brasa-texto",
   not_sent_no_provider: "border-dourado/40 bg-dourado/10 text-dourado",
 };
 
@@ -122,7 +122,7 @@ export function EmailFunnelSection({ overview, leadsPage, state, selectedLeadId,
                   <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${EMAIL_STATUS_STYLE[entry.status] ?? "border-aco/30 text-aco"}`}>
                     {entry.status}
                   </span>
-                  {entry.errorMessage && <span className="text-xs text-brasa">{entry.errorMessage}</span>}
+                  {entry.errorMessage && <span className="text-xs text-brasa-texto">{entry.errorMessage}</span>}
                 </li>
               ))}
             </ul>

@@ -289,11 +289,10 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
                 <button
                   type="submit"
                   onClick={close}
-                  className="flex items-center justify-center w-full py-4 font-black uppercase text-sm transition-all duration-200 hover:bg-brasa/10"
+                  className="flex items-center justify-center w-full py-4 font-black uppercase text-sm transition-all duration-200 hover:bg-brasa/10 text-brasa-texto"
                   style={{
                     fontFamily: "var(--font-barlow-condensed), sans-serif",
                     letterSpacing: "0.18em",
-                    color: "#D62828",
                     border: "1px solid rgba(214,40,40,0.45)",
                   }}
                 >

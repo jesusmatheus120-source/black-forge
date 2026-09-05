@@ -62,7 +62,7 @@ export function BodyTypeCard({ id, label, selected, onClick }: Props) {
       ].join(' ')}
     >
       <div
-        className={`w-16 h-32 transition-colors ${selected ? 'text-[#D4A017]' : 'text-[#3A3A3A]'}`}
+        className={`w-16 h-32 transition-colors ${selected ? 'text-[#D4A017]' : 'text-aco'}`}
       >
         <Silhouette type={id} />
       </div>

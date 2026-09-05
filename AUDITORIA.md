@@ -88,7 +88,7 @@ dado como resolvido enquanto a migração de que dependia nunca tinha corrido.
 | E-4 `getUsers`/`getSubscriptions` limitados a 200 | Continua por resolver | `.limit(200)` em `queries.ts:101,155`, sem paginação/aviso | Nenhuma mudança |
 | E-5 Contador de urgência falso | Continua por resolver | `UrgencyBanner.tsx` reinicia para `START_SECONDS` sempre que chega a 0 | Nenhuma mudança |
 | E-6 Páginas legais placeholder | **WRITTEN — NOT VERIFIED** | Commit `9d5b912` ("Legal Center — Termos, Privacidade e Cookies PT/EN/ES") substituiu os placeholders por conteúdo real, 950 chaves com paridade pt/en/es confirmada | Dados concretos do negócio (NIF/morada) continuam `[A PREENCHER]` em `src/features/legal/lib/business.ts`, por decisão deliberada registada no commit — não é um esquecimento |
-| E-7 Links sem destino no "Método" | Continua por resolver | `page.tsx:600` ainda `href="#"` nos 4 cartões-pilar | Avaliado para correção mecânica nesta sessão; não há secções-âncora reais por pilar para ligar — requer decisão de conteúdo (ver "Não Corrigido" no relatório final) |
+| E-7 Links sem destino no "Método" | **RESOLVIDO (2026-09-05)** | Os 4 cartões-pilar passaram de `<a href="#">` a `<div>`; hover e cursor removidos | Escolhida a opção "cartão informativo" em vez de criar âncoras — criar secções por pilar exigiria conteúdo novo em 3 idiomas. Ver `docs/2026-09-05-metodo-links-mortos.md` |
 | E-8 `LanguageSwitcher` duplicado em `MobileNav` | Continua por resolver | `MobileNav.tsx` mantém `FlagPT/FlagUK/FlagES` e `switchLocale` próprios | Nenhuma mudança |
 | F-1 Classe Tailwind dinâmica no skeleton | Continua por resolver | `SkeletonCard.tsx:24` mantém `` `w-${w}` `` interpolado | Nenhuma mudança |
 | F-2 6 datasets do admin eagerly | Continua por resolver | `admin/page.tsx:36-43` mantém `Promise.all` com as 6 queries | Nenhuma mudança |
@@ -307,6 +307,9 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 **Impact:** Utilizador clica num cartão aparentemente interativo e volta ao topo da mesma página sem feedback — parece quebrado.
 **Recommended solution:** Ligar a secções âncora reais, ou remover a interatividade/hover se de facto não há destino ainda.
 **Estimated effort:** S
+**Estado (2026-09-05):** RESOLVIDO pela segunda via — os cartões deixaram de ser
+links e passaram a cartões informativos estáticos. Ver
+`docs/2026-09-05-metodo-links-mortos.md`.
 
 ### E-8. `LanguageSwitcher` duplicado byte-a-byte em `MobileNav`
 **Severity:** High · **Priority:** P2 · **Category:** Refactor / Technical Debt
@@ -587,7 +590,7 @@ Nota sobre a remoção de `"use client"`: os três ficheiros só compõem outros
 
 **Avaliado e propositadamente não corrigido nesta sessão** (fora do âmbito mecânico/seguro definido, ou dependente de decisão de conteúdo/negócio):
 - G-4 (hex da paleta fora dos tokens Tailwind) — âmbito real descoberto é muito maior que o estimado (100+ ocorrências adicionais em `style={{}}`, atributos SVG `stroke`/`fill`, e classes Tailwind arbitrárias `text-[#D4A12A]` em dezenas de ficheiros). Não é um "hex ligeiramente errado" isolado — é o padrão dominante do projeto. Convertê-lo em massa sem verificação visual página a página arrisca regressão; mantido como item de refactor dedicado (esforço L, conforme já estimado na auditoria original).
-- E-7 (cartões "Método" com `href="#"`) — não existem secções-âncora reais por pilar (calistenia/força/etc.) para ligar; decisão de conteúdo necessária antes de qualquer correção de código.
+- ~~E-7 (cartões "Método" com `href="#"`)~~ — **resolvido a 2026-09-05**, removendo a interatividade em vez de criar âncoras. Ver `docs/2026-09-05-metodo-links-mortos.md`.
 - 15 erros de ESLint restantes (`react-hooks/immutability` em `document.cookie` × 3 ficheiros, `react/no-unescaped-entities` × 2 ficheiros, `react-hooks/set-state-in-effect` em `FAQPage.tsx`, `@next/next/no-html-link-for-pages` × 3 ficheiros) — nenhum destes cai nas categorias mecânicas autorizadas (não são chaves de tradução, imports/variáveis mortas, `use client`, alt/aria-label, `img`→`next/image`, links mortos ou hex de paleta). `npm run lint` continua a falhar (exit 1) por causa destes.
 
 Ficheiros alterados nesta sessão: `i18n/request.ts`, `src/features/admin/components/sections/QuizSection.tsx`, `src/features/admin/components/sections/DashboardSection.tsx`, `src/features/admin/components/sections/SettingsSection.tsx`. Nenhuma migração, RLS, variável de ambiente, dependência, Termos/Privacidade/Cookies, copy de marketing ou lógica de autenticação/pagamento foi tocada, conforme instruído.
@@ -738,10 +741,11 @@ Política de Cookies passou a listar o `bf_quiz_sid`. Os campos
 `[A PREENCHER]` deixaram de ser impressos no ecrã. **Continua `BLOCKED`** nos
 9 campos de identificação da entidade — ver abaixo.
 
-**E-7 Links sem destino no "Método" → continua por resolver.** `page.tsx:600`
-ainda `href="#"` nos 4 cartões. Avaliado nesta sessão e deliberadamente não
-tocado: é estrutura/UX, não uma alegação falsa, e continua sem existir uma
-secção-âncora real por pilar para onde ligar.
+**E-7 Links sem destino no "Método" → RESOLVIDO a 2026-09-05.** Os 4 cartões
+deixaram de ser `<a href="#">` e passaram a `<div>` informativos, com o hover e
+o cursor de link removidos. A alternativa (criar uma secção-âncora por pilar)
+foi descartada por exigir conteúdo novo em três idiomas. Ver
+`docs/2026-09-05-metodo-links-mortos.md`.
 
 ### Itens novos
 

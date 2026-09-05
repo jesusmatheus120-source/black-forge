@@ -455,7 +455,7 @@ function MythCards() {
                 className="px-5 py-4"
                 style={{ background: 'rgba(214,40,40,0.06)', borderBottom: '1px solid rgba(214,40,40,0.15)' }}
               >
-                <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: '#D62828' }}>
+                <p className="text-xs font-bold uppercase tracking-wider mb-1 text-brasa-texto">
                   Mito
                 </p>
                 <p className="text-sm leading-snug" style={{ color: '#c8c8d0' }}>
@@ -640,7 +640,7 @@ function FAQCTA() {
         >
           {t('ctaCta')}
         </motion.a>
-        <p className="mt-4 text-xs" style={{ color: '#4A4A4D' }}>
+        <p className="mt-4 text-xs text-aco">
           {t('ctaSub')}
         </p>
       </motion.div>

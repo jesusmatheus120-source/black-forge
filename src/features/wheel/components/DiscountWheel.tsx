@@ -182,7 +182,7 @@ export function DiscountWheel({ onClose }: Props) {
           </div>
         </div>
       )}
-      {status === "error" && <p className="mt-5 text-sm text-brasa">{t("erro")}</p>}
+      {status === "error" && <p className="mt-5 text-sm text-brasa-texto">{t("erro")}</p>}
     </div>
   );
 }

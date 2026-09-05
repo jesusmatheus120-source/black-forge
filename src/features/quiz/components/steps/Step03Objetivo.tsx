@@ -104,7 +104,7 @@ export function Step03Objetivo() {
           {objetivoSecundario && (
             <div className="flex items-center justify-between rounded-xl border border-[#1E1E1E] bg-[#0B0B0B] px-4 py-2.5">
               <span className="text-xs text-[#B8B8B8]">
-                <span className="mr-2 text-[10px] font-bold uppercase tracking-wide text-[#8A8A8A]">
+                <span className="mr-2 text-[10px] font-bold uppercase tracking-wide text-aco-claro">
                   {t('secundarioBadge')}
                 </span>
                 {t(objetivoSecundario)}
@@ -119,7 +119,7 @@ export function Step03Objetivo() {
             </div>
           )}
           {selected.length < MAX_GOALS && (
-            <p className="px-1 text-[11px] leading-relaxed text-[#4A4A4D]">{t('podeAcrescentar')}</p>
+            <p className="px-1 text-[11px] leading-relaxed text-aco">{t('podeAcrescentar')}</p>
           )}
         </div>
       )}

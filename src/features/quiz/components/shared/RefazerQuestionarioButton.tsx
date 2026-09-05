@@ -65,7 +65,7 @@ export function RefazerQuestionarioButton({ label, confirm = true, className }: 
         {label}
       </button>
       {error && (
-        <p role="alert" className="mt-2 text-[11px] leading-relaxed text-brasa">
+        <p role="alert" className="mt-2 text-[11px] leading-relaxed text-brasa-texto">
           {t('erro')}
         </p>
       )}

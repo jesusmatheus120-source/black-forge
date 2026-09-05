@@ -71,8 +71,8 @@ function CheckIcon({ size = 18 }: { size?: number }) {
 function XIcon({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
-      <circle cx="10" cy="10" r="9" stroke="#3A3A3D" strokeWidth="1.2" fill="rgba(255,255,255,0.02)" />
-      <path d="M7 7L13 13M13 7L7 13" stroke="#3A3A3D" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="10" cy="10" r="9" stroke="#8A8A8F" strokeWidth="1.2" fill="rgba(255,255,255,0.02)" />
+      <path d="M7 7L13 13M13 7L7 13" stroke="#8A8A8F" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   )
 }
@@ -117,7 +117,7 @@ function PeriodCard({ period, locale, questionarioHref, delay }: {
       >
         {t(`periods.${period.id}.label`)}
       </h3>
-      <p className="text-sm mb-6" style={{ color: '#9a9aa2' }}>
+      <p className="text-sm mb-6 text-aco-claro">
         {t(`periods.${period.id}.note`)}
       </p>
 
@@ -128,10 +128,10 @@ function PeriodCard({ period, locale, questionarioHref, delay }: {
         >
           {formatPriceCents(period.amountCents, locale)}
         </span>
-        <span className="text-sm ml-1" style={{ color: '#6a6a70' }}>
+        <span className="text-sm ml-1 text-aco">
           {t(`periods.${period.id}.period`)}
         </span>
-        <p className="text-xs mt-1" style={{ color: '#6a6a70' }}>
+        <p className="text-xs mt-1 text-aco">
           {period.id === 'monthly'
             ? t('plans.daily', { value: formatPriceCents(period.perDayCents, locale) })
             : t('plans.equivalent', { value: formatPriceCents(period.perMonthCents, locale) })}
@@ -218,7 +218,7 @@ export function PlanosPage() {
             <p className="text-base sm:text-lg font-bold" style={{ color: '#D4A12A' }}>{tHero('subtitle2')}</p>
           </motion.div>
 
-          <motion.p {...anim(0.2)} className="text-sm sm:text-base max-w-xl" style={{ color: '#9a9aa2' }}>
+          <motion.p {...anim(0.2)} className="text-sm sm:text-base max-w-xl text-aco-claro">
             {tProduct('description')}
           </motion.p>
         </div>
@@ -237,7 +237,7 @@ export function PlanosPage() {
             />
           ))}
         </div>
-        <p className="text-center text-xs mt-8 max-w-xl mx-auto" style={{ color: '#5A5A5D' }}>
+        <p className="text-center text-xs mt-8 max-w-xl mx-auto text-aco">
           {tPlans('noContract')}
         </p>
       </section>
@@ -324,8 +324,8 @@ export function PlanosPage() {
           <motion.div {...anim(0.12)}>
             <SectionLabel text={tSoon('badge')} />
             <h2
-              className="font-black uppercase leading-tight mb-6"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(1.4rem, 3vw, 2rem)', color: '#9a9aa2' }}
+              className="font-black uppercase leading-tight mb-6 text-aco-claro"
+              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}
             >
               {tSoon('title')}
             </h2>
@@ -333,13 +333,13 @@ export function PlanosPage() {
               {IN_DEVELOPMENT_FEATURES.map((k) => (
                 <li key={k} className="flex items-start gap-3">
                   <XIcon size={18} />
-                  <span className="text-sm leading-snug" style={{ color: '#8a8a90' }}>{tSoon(k)}</span>
+                  <span className="text-sm leading-snug text-aco-claro">{tSoon(k)}</span>
                 </li>
               ))}
             </ul>
             <p
-              className="text-xs leading-relaxed mt-6 pl-4"
-              style={{ color: '#6a6a70', borderLeft: '2px solid rgba(212,161,42,0.3)' }}
+              className="text-xs leading-relaxed mt-6 pl-4 text-aco"
+              style={{ borderLeft: '2px solid rgba(212,161,42,0.3)' }}
             >
               {tSoon('note')}
             </p>
@@ -433,7 +433,7 @@ export function PlanosPage() {
           </motion.h2>
 
           <motion.div {...anim(0.1)} className="flex flex-col gap-2 mb-10">
-            <p className="text-base" style={{ color: '#9a9aa2' }}>{tFinal('p1')}</p>
+            <p className="text-base text-aco-claro">{tFinal('p1')}</p>
             <p className="text-base font-semibold" style={{ color: '#D4D0C8' }}>{tFinal('p2')}</p>
           </motion.div>
 
@@ -449,7 +449,7 @@ export function PlanosPage() {
 
           <div className="flex flex-col gap-1 mt-8">
             {['l1', 'l2', 'l3'].map((k, i) => (
-              <motion.p key={k} {...anim(0.3 + i * 0.08)} className="text-xs uppercase tracking-widest" style={{ color: '#5A5A5D' }}>
+              <motion.p key={k} {...anim(0.3 + i * 0.08)} className="text-xs uppercase tracking-widest text-aco">
                 {tFinal(k)}
               </motion.p>
             ))}

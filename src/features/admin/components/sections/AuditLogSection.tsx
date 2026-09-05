@@ -108,7 +108,7 @@ export function AuditLogSection({ data, actorEmail, action }: Props) {
                   <td className="px-4 py-3 text-sm text-branco-cinza">{ACTION_LABELS[entry.action] ?? entry.action}</td>
                   <td className="px-4 py-3 text-sm text-aco">{entry.target_label ?? entry.target_id ?? "—"}</td>
                   <td className="px-4 py-3">
-                    <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${entry.success ? "bg-[#0D1F0D] border-[#22c55e]/25 text-[#22c55e]" : "bg-brasa/10 border-brasa/25 text-brasa"}`}>
+                    <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${entry.success ? "bg-[#0D1F0D] border-[#22c55e]/25 text-[#22c55e]" : "bg-brasa/10 border-brasa/25 text-brasa-texto"}`}>
                       {entry.success ? "Sucesso" : "Falhou"}
                     </span>
                   </td>
@@ -119,16 +119,16 @@ export function AuditLogSection({ data, actorEmail, action }: Props) {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div>
                           <p className="font-bold text-aco mb-1">Antes</p>
-                          <pre className="whitespace-pre-wrap text-aco/80">{entry.before ? JSON.stringify(entry.before, null, 2) : "—"}</pre>
+                          <pre className="whitespace-pre-wrap text-aco">{entry.before ? JSON.stringify(entry.before, null, 2) : "—"}</pre>
                         </div>
                         <div>
                           <p className="font-bold text-aco mb-1">Depois</p>
-                          <pre className="whitespace-pre-wrap text-aco/80">{entry.after ? JSON.stringify(entry.after, null, 2) : "—"}</pre>
+                          <pre className="whitespace-pre-wrap text-aco">{entry.after ? JSON.stringify(entry.after, null, 2) : "—"}</pre>
                         </div>
                         {entry.error_message && (
                           <div className="sm:col-span-2">
-                            <p className="font-bold text-brasa mb-1">Erro</p>
-                            <p className="text-brasa/90">{entry.error_message}</p>
+                            <p className="font-bold text-brasa-texto mb-1">Erro</p>
+                            <p className="text-brasa-texto/90">{entry.error_message}</p>
                           </div>
                         )}
                       </div>
