@@ -88,7 +88,7 @@ dado como resolvido enquanto a migração de que dependia nunca tinha corrido.
 | E-4 `getUsers`/`getSubscriptions` limitados a 200 | Continua por resolver | `.limit(200)` em `queries.ts:101,155`, sem paginação/aviso | Nenhuma mudança |
 | E-5 Contador de urgência falso | Continua por resolver | `UrgencyBanner.tsx` reinicia para `START_SECONDS` sempre que chega a 0 | Nenhuma mudança |
 | E-6 Páginas legais placeholder | **WRITTEN — NOT VERIFIED** | Commit `9d5b912` ("Legal Center — Termos, Privacidade e Cookies PT/EN/ES") substituiu os placeholders por conteúdo real, 950 chaves com paridade pt/en/es confirmada | Dados concretos do negócio (NIF/morada) continuam `[A PREENCHER]` em `src/features/legal/lib/business.ts`, por decisão deliberada registada no commit — não é um esquecimento |
-| E-7 Links sem destino no "Método" | **RESOLVIDO (2026-09-05)** | Os 4 cartões-pilar passaram de `<a href="#">` a `<div>`; hover e cursor removidos | Escolhida a opção "cartão informativo" em vez de criar âncoras — criar secções por pilar exigiria conteúdo novo em 3 idiomas. Ver `docs/2026-09-05-metodo-links-mortos.md` |
+| E-7 Links sem destino no "Método" | **APPLIED (2026-09-05)** — merged em `main` via PR #11 | Os 4 cartões-pilar passaram de `<a href="#">` a `<div>`; hover e cursor removidos | Escolhida a opção "cartão informativo" em vez de criar âncoras — criar secções por pilar exigiria conteúdo novo em 3 idiomas. Ver `docs/2026-09-05-metodo-links-mortos.md` |
 | E-8 `LanguageSwitcher` duplicado em `MobileNav` | Continua por resolver | `MobileNav.tsx` mantém `FlagPT/FlagUK/FlagES` e `switchLocale` próprios | Nenhuma mudança |
 | F-1 Classe Tailwind dinâmica no skeleton | Continua por resolver | `SkeletonCard.tsx:24` mantém `` `w-${w}` `` interpolado | Nenhuma mudança |
 | F-2 6 datasets do admin eagerly | Continua por resolver | `admin/page.tsx:36-43` mantém `Promise.all` com as 6 queries | Nenhuma mudança |
@@ -307,9 +307,10 @@ Agrupado pelos termos pedidos, com onde cada conceito vive no código:
 **Impact:** Utilizador clica num cartão aparentemente interativo e volta ao topo da mesma página sem feedback — parece quebrado.
 **Recommended solution:** Ligar a secções âncora reais, ou remover a interatividade/hover se de facto não há destino ainda.
 **Estimated effort:** S
-**Estado (2026-09-05):** RESOLVIDO pela segunda via — os cartões deixaram de ser
-links e passaram a cartões informativos estáticos. Ver
-`docs/2026-09-05-metodo-links-mortos.md`.
+**Estado (2026-09-05): `APPLIED`.** Resolvido pela segunda via — os cartões
+deixaram de ser links e passaram a cartões informativos estáticos. Merged em
+`main` no PR #11 (commit `4bd6a76`). Verificação visual da landing feita pelo
+dono a 2026-09-05. Ver `docs/2026-09-05-metodo-links-mortos.md`.
 
 ### E-8. `LanguageSwitcher` duplicado byte-a-byte em `MobileNav`
 **Severity:** High · **Priority:** P2 · **Category:** Refactor / Technical Debt
@@ -590,7 +591,7 @@ Nota sobre a remoção de `"use client"`: os três ficheiros só compõem outros
 
 **Avaliado e propositadamente não corrigido nesta sessão** (fora do âmbito mecânico/seguro definido, ou dependente de decisão de conteúdo/negócio):
 - G-4 (hex da paleta fora dos tokens Tailwind) — âmbito real descoberto é muito maior que o estimado (100+ ocorrências adicionais em `style={{}}`, atributos SVG `stroke`/`fill`, e classes Tailwind arbitrárias `text-[#D4A12A]` em dezenas de ficheiros). Não é um "hex ligeiramente errado" isolado — é o padrão dominante do projeto. Convertê-lo em massa sem verificação visual página a página arrisca regressão; mantido como item de refactor dedicado (esforço L, conforme já estimado na auditoria original).
-- ~~E-7 (cartões "Método" com `href="#"`)~~ — **resolvido a 2026-09-05**, removendo a interatividade em vez de criar âncoras. Ver `docs/2026-09-05-metodo-links-mortos.md`.
+- ~~E-7 (cartões "Método" com `href="#"`)~~ — **`APPLIED` a 2026-09-05**, removendo a interatividade em vez de criar âncoras. Ver `docs/2026-09-05-metodo-links-mortos.md`.
 - 15 erros de ESLint restantes (`react-hooks/immutability` em `document.cookie` × 3 ficheiros, `react/no-unescaped-entities` × 2 ficheiros, `react-hooks/set-state-in-effect` em `FAQPage.tsx`, `@next/next/no-html-link-for-pages` × 3 ficheiros) — nenhum destes cai nas categorias mecânicas autorizadas (não são chaves de tradução, imports/variáveis mortas, `use client`, alt/aria-label, `img`→`next/image`, links mortos ou hex de paleta). `npm run lint` continua a falhar (exit 1) por causa destes.
 
 Ficheiros alterados nesta sessão: `i18n/request.ts`, `src/features/admin/components/sections/QuizSection.tsx`, `src/features/admin/components/sections/DashboardSection.tsx`, `src/features/admin/components/sections/SettingsSection.tsx`. Nenhuma migração, RLS, variável de ambiente, dependência, Termos/Privacidade/Cookies, copy de marketing ou lógica de autenticação/pagamento foi tocada, conforme instruído.
@@ -741,7 +742,7 @@ Política de Cookies passou a listar o `bf_quiz_sid`. Os campos
 `[A PREENCHER]` deixaram de ser impressos no ecrã. **Continua `BLOCKED`** nos
 9 campos de identificação da entidade — ver abaixo.
 
-**E-7 Links sem destino no "Método" → RESOLVIDO a 2026-09-05.** Os 4 cartões
+**E-7 Links sem destino no "Método" → `APPLIED` a 2026-09-05.** Os 4 cartões
 deixaram de ser `<a href="#">` e passaram a `<div>` informativos, com o hover e
 o cursor de link removidos. A alternativa (criar uma secção-âncora por pilar)
 foi descartada por exigir conteúdo novo em três idiomas. Ver
@@ -781,3 +782,101 @@ automática nem self-service; o único caminho é o procedimento manual em
 `docs/2026-08-28-procedimento-eliminacao-conta.md`, que nunca foi corrido.
 Enquanto não for `VERIFIED` pelo menos uma vez, este prazo é uma promessa por
 cumprir. Se deixar de ser praticável, muda-se o prazo — nunca o contrário.
+
+---
+
+## Sessão 2026-09-05 — Contraste WCAG AA + links mortos do "Método"
+
+Merged em `main` pelo PR #11 (merge commit `9832020`), com autorização
+explícita do dono. Branch `fix/contraste-tokens`, 6 commits.
+
+### Tarefa #1 do levantamento de contraste → `APPLIED`
+
+**Estado: `APPLIED` (2026-09-05).** Não é só `WRITTEN`: está merged em `main`,
+e o dono **verificou visualmente a landing e o paywall a 2026-09-05 e
+aprovou**. É essa verificação humana que fecha o item — a máquina de
+desenvolvimento não tem browser instalado, portanto nenhum agente produziu
+screenshot.
+
+O token `--color-aco`, designado no `CLAUDE.md` como "texto secundário",
+estava a `#4A4A4D` — **2.31:1**, cerca de metade do mínimo AA de 4.5:1, em 271
+usos. À sua volta tinham derivado mais 19 cinzentos avulsos, entre 1.42:1 e
+6.27:1.
+
+| | Antes | Depois |
+|---|---:|---:|
+| Cores de texto a reprovar AA | 20 | **0** |
+| Usos afetados | 379 | **0** |
+| Cinzentos distintos na paleta | 20 | **2** |
+| Pior rácio em texto de corpo | 1.42:1 | **4.62:1** |
+
+Mudanças de paleta, para handover:
+
+- `--color-aco` mudou de **valor**: `#4A4A4D` → `#8A8A8F`. Não é um rename —
+  qualquer branch em curso que use `text-aco` vê a cor mudar sem erro de
+  compilação a avisar.
+- `--color-aco-claro` (`#9A9AA2`) é **novo**, para texto secundário que precisa
+  de se destacar do restante texto secundário.
+- `--color-brasa-texto` (`#EF4444`) é **novo**, e é agora a classe para texto de
+  erro. `text-brasa` (`#D62828`) fica reservado a ícones, botões, bordas e
+  texto ≥24px.
+- **Não usar modificadores de opacidade em cores de texto** (`text-aco/70` e
+  afins) — reprovam contraste mesmo com o token correto.
+
+`scripts/contraste.mjs` (novo) recalcula o rácio de cada cor de texto contra os
+três fundos reais e sai com código diferente de zero se alguma reprovar AA. Os
+7 usos restantes abaixo de 4.5:1 são todos `#D62828` e estão verificados um a
+um no output do script (texto grande, ou SVG `aria-hidden` decorativo, ou
+ícone funcional sob o SC 1.4.11, que pede 3:1 e não 4.5:1).
+
+Relatório: `docs/2026-09-04-contraste-correcao.md`.
+
+### E-7 — links mortos nos cartões "Método" → `APPLIED`
+
+Ver a ficha do E-7 na secção E. Resumo: os 4 cartões-pilar deixaram de ser
+`<a href="#">` e passaram a `<div>` informativos, com hover e cursor de link
+removidos, e o CSS órfão limpo (−48 linhas). A alternativa — criar uma
+secção-âncora por pilar — foi descartada por exigir escrever conteúdo de
+produto novo em pt/en/es.
+
+Relatório: `docs/2026-09-05-metodo-links-mortos.md`.
+
+### Item novo em aberto
+
+**H-4 15 cores em hex literal fora da paleta → `aberto`.**
+Restam 15 cores como hex literal inline, em 10 ficheiros:
+
+`#F4F2EC` ×26, `#C9A84C` ×24, `#D4A12A` ×19, `#A8A8B0` ×7, `#F5F5F5` ×6,
+`#D4D0C8` ×6, `#D62828` ×4, `#D6D4CD` ×3, `#B8B6B0` ×3, `#C8C8D0` ×2,
+`#C8C6C0` ×2, `#050505` ×2, `#E2E0DA` ×1, `#D4A017` ×1, `#A0A0A8` ×1.
+
+**Todas passam AA — não é um problema de acessibilidade.** Convertê-las a
+classes obrigaria a inventar tokens para cores que a paleta da marca não
+define (`#C9A84C` dourado-claro, `#A8A8B0` cinzento-azulado, `#C8C8D0`), o que
+é uma decisão de paleta e não de contraste.
+
+**Fica para a sessão futura do tom + `/planos`**, para ser decidido em conjunto
+com o resto do trabalho de marca, e não isoladamente. Relaciona-se com o G-4,
+que continua por resolver e é o mesmo problema visto de outro ângulo.
+
+### Gates no momento do merge
+
+| Gate | Resultado |
+|---|---|
+| `npm run build` | ✅ compila |
+| `npx tsc --noEmit` | ✅ limpo |
+| `npm run lint` | ⚠️ 13 erros — **contagem idêntica em `main` antes do merge, delta 0** |
+| `node scripts/contraste.mjs` | ✅ exit 0, zero reprovações |
+| `grep -rn 'href="#"' src/` | ✅ zero |
+
+Os 13 erros de ESLint são pré-existentes e continuam fora do âmbito, conforme
+já registado. Não há suite de testes automatizados no projeto, portanto estes
+gates mais a verificação visual do dono são toda a cobertura que existe.
+
+### Nota de processo
+
+O `CLAUDE.md` e o `BF-EOS.md` (linha 115) proíbem push para `main` — o merge é
+do dono. Nesta sessão o dono autorizou explicitamente, por escrito e duas
+vezes, que o agente abrisse o PR e fizesse o merge. A regra mantém-se em vigor
+para sessões futuras; esta foi uma exceção autorizada caso a caso, não uma
+mudança de política.
