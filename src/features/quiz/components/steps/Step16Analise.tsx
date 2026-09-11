@@ -73,17 +73,17 @@ export function Step16Analise() {
   }, [nextStep])
 
   return (
-    <div className="relative flex flex-col min-h-[100dvh] bg-[#050505] px-6 pt-16 pb-10 overflow-hidden">
+    <div className="relative flex flex-col min-h-[100dvh] bg-fundo px-6 pt-16 pb-10 overflow-hidden">
       <div className="absolute inset-0 z-0">
         <AnalysisEmbers />
       </div>
 
       {/* Logo / marca */}
       <div className="relative z-10 text-center mb-12">
-        <span className="text-[#D4A017] text-xs tracking-[0.3em] uppercase font-bold">
+        <span className="text-dourado text-xs tracking-[0.3em] uppercase font-bold">
           BLACK FORGE
         </span>
-        <h1 className="mt-4 text-[#F5F5F5] text-2xl font-bold leading-snug">
+        <h1 className="mt-4 text-branco-cinza text-2xl font-bold leading-snug">
           {t('title')}
         </h1>
       </div>
@@ -103,19 +103,19 @@ export function Step16Analise() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 0.15, type: 'spring', stiffness: 260, damping: 18 }}
-                  className="w-6 h-6 rounded-full bg-[#D4A017] flex items-center justify-center flex-shrink-0"
+                  className="w-6 h-6 rounded-full bg-dourado flex items-center justify-center flex-shrink-0"
                 >
                   <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
                     <path
                       d="M1 4L3.5 6.5L9 1"
-                      stroke="#050505"
+                      className="stroke-fundo"
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
                   </svg>
                 </motion.div>
-                <span className="text-[#F5F5F5] text-base font-medium">{t(`items.${key}`)}</span>
+                <span className="text-branco-cinza text-base font-medium">{t(`items.${key}`)}</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -126,11 +126,11 @@ export function Step16Analise() {
       <div className="relative z-10 mt-10">
         <div className="flex justify-between mb-2">
           <span className="text-xs text-aco uppercase tracking-widest">A preparar...</span>
-          <span className="text-xs text-[#D4A017] font-semibold">{Math.round(progress)}%</span>
+          <span className="text-xs text-dourado font-semibold">{Math.round(progress)}%</span>
         </div>
-        <div className="h-1.5 bg-[#151515] rounded-full overflow-hidden">
+        <div className="h-1.5 bg-superficie-alta rounded-full overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#D4A017] to-[#E5691A] transition-none"
+            className="h-full rounded-full bg-dourado transition-none"
             style={{ width: `${progress}%` }}
           />
         </div>

@@ -61,11 +61,7 @@ export function QuizShell() {
 
   return (
     <div
-      className="h-[100dvh] flex flex-col overflow-hidden"
-      style={{
-        background:
-          'radial-gradient(ellipse 90% 50% at 50% 0%, rgba(212,160,23,0.06) 0%, transparent 55%), #050505',
-      }}
+      className="h-[100dvh] flex flex-col overflow-hidden bg-fundo"
     >
       {showProgress && <QuizProgress />}
       <div className="flex-1 flex flex-col overflow-y-auto">

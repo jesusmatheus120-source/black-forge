@@ -25,7 +25,7 @@ export function ScoreGauge({ percent, label }: Props) {
             cy={SIZE / 2}
             r={RADIUS}
             fill="none"
-            stroke="#1A1A1A"
+            className="stroke-superficie-alta"
             strokeWidth={STROKE}
           />
           <motion.circle
@@ -33,21 +33,20 @@ export function ScoreGauge({ percent, label }: Props) {
             cy={SIZE / 2}
             r={RADIUS}
             fill="none"
-            stroke="#D4A017"
+            className="stroke-dourado"
             strokeWidth={STROKE}
             strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}
             initial={{ strokeDashoffset: CIRCUMFERENCE }}
             animate={{ strokeDashoffset: offset }}
             transition={{ duration: 1.1, ease: 'easeOut', delay: 0.2 }}
-            style={{ filter: 'drop-shadow(0 0 8px rgba(212,160,23,0.5))' }}
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-black text-[#F5F5F5] leading-none">{Math.round(clamped)}%</span>
+          <span className="text-3xl font-black text-branco-cinza leading-none">{Math.round(clamped)}%</span>
         </div>
       </div>
-      <span className="mt-3 text-[11px] text-[#B8B8B8] uppercase tracking-[0.15em] font-semibold text-center">
+      <span className="mt-3 text-[11px] text-aco uppercase tracking-[0.15em] font-semibold text-center">
         {label}
       </span>
     </div>

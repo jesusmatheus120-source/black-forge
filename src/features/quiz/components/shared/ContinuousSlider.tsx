@@ -61,11 +61,11 @@ export function ContinuousSlider({
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18 }}
-          className="block text-5xl font-black text-[#D4A017] leading-none tracking-tight"
+          className="block text-5xl font-black text-dourado leading-none tracking-tight"
         >
           {value}
         </motion.span>
-        <span className="block mt-3 text-sm text-[#B8B8B8] uppercase tracking-[0.15em] font-medium">
+        <span className="block mt-3 text-sm text-aco uppercase tracking-[0.15em] font-medium">
           {unit}
         </span>
       </div>
@@ -82,16 +82,16 @@ export function ContinuousSlider({
         aria-valuenow={value}
         aria-valuetext={`${value} ${unit}`}
         aria-label={ariaLabel ?? unit}
-        className="relative h-14 flex items-center cursor-pointer touch-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505]"
+        className="relative h-14 flex items-center cursor-pointer touch-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado focus-visible:ring-offset-4 focus-visible:ring-offset-fundo"
       >
-        <div className="absolute left-0 right-0 h-[3px] rounded-full bg-[#1E1E1E]" />
+        <div className="absolute left-0 right-0 h-[3px] rounded-full bg-superficie-alta" />
         <motion.div
-          className="absolute left-0 h-[3px] rounded-full bg-gradient-to-r from-[#D4A017] to-[#E5691A]"
+          className="absolute left-0 h-[3px] rounded-full bg-dourado"
           animate={{ width: `${percent}%` }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         />
         <motion.div
-          className="absolute w-5 h-5 rounded-full bg-[#D4A017] shadow-[0_0_16px_rgba(212,160,23,0.5)]"
+          className="absolute w-5 h-5 rounded-full bg-dourado shadow-[0_0_16px_rgba(212,160,23,0.5)]"
           animate={{ left: `calc(${percent}% - 10px)` }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         />
@@ -108,7 +108,7 @@ export function ContinuousSlider({
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18 }}
-          className="mt-6 text-center text-sm text-[#B8B8B8]"
+          className="mt-6 text-center text-sm text-aco"
         >
           {contextMessage}
         </motion.p>

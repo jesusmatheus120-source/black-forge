@@ -121,7 +121,7 @@ function HeroStories() {
         >
           <a
             href={`/${locale}/questionario`}
-            className="cta-primary w-full sm:w-auto text-center px-10 py-4 bg-brasa font-black uppercase text-branco-cinza text-sm"
+            className="cta-primary w-full sm:w-auto text-center px-10 py-4 bg-brasa font-black uppercase text-white text-sm"
             style={{
               fontFamily: 'var(--font-barlow-condensed)',
               letterSpacing: '0.18em',
@@ -598,7 +598,7 @@ function FoundingMembers() {
         <motion.div {...anim(0.36)} className="flex flex-col items-center gap-3">
           <a
             href={`/${locale}/questionario`}
-            className="cta-primary inline-block px-10 py-4 bg-brasa font-black uppercase text-branco-cinza text-sm"
+            className="cta-primary inline-block px-10 py-4 bg-brasa font-black uppercase text-white text-sm"
             style={{
               fontFamily: 'var(--font-barlow-condensed)',
               letterSpacing: '0.18em',
@@ -1009,7 +1009,7 @@ function FinalCTA() {
         <motion.div {...anim(0.28)} className="mb-10">
           <a
             href={`/${locale}/questionario`}
-            className="cta-primary inline-block px-12 py-4 bg-brasa font-black uppercase text-branco-cinza text-sm"
+            className="cta-primary inline-block px-12 py-4 bg-brasa font-black uppercase text-white text-sm"
             style={{
               fontFamily: 'var(--font-barlow-condensed)',
               letterSpacing: '0.18em',

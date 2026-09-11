@@ -108,7 +108,7 @@ export function UserMenu({ user, isAdmin, locale }: UserMenuProps) {
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-dourado/15 bg-[#0B0B0D] py-2 shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
+            className="absolute right-0 top-full mt-2 w-56 rounded-superficie border border-dourado/15 bg-superficie py-2 shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
           >
             <p className="truncate px-4 py-2 text-xs text-aco" role="presentation">
               {user.email}

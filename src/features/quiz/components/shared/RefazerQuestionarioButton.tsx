@@ -13,7 +13,7 @@ interface Props {
 }
 
 const DEFAULT_CLASS =
-  'mt-4 w-full rounded-xl border border-dourado/40 bg-dourado/10 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-dourado transition-colors hover:bg-dourado/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50 disabled:cursor-not-allowed disabled:opacity-60'
+  'mt-4 w-full rounded-superficie border border-dourado/40 bg-dourado/10 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-dourado transition-colors hover:bg-dourado/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50 disabled:cursor-not-allowed disabled:opacity-60'
 
 /**
  * Reinicia o questionário — usado em /conta (perfil de treino) e no passo 18

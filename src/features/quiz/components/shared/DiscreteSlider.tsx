@@ -65,12 +65,12 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18 }}
-          className="block text-5xl font-black text-[#D4A017] leading-none tracking-tight"
+          className="block text-5xl font-black text-dourado leading-none tracking-tight"
         >
           {active.display}
         </motion.span>
         {active.unit && (
-          <span className="block mt-3 text-sm text-[#B8B8B8] uppercase tracking-[0.15em] font-medium">
+          <span className="block mt-3 text-sm text-aco uppercase tracking-[0.15em] font-medium">
             {active.unit}
           </span>
         )}
@@ -88,11 +88,11 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
         aria-valuenow={activeIndex}
         aria-valuetext={active.unit ? `${active.display} ${active.unit}` : active.display}
         aria-label={ariaLabel}
-        className="relative h-14 flex items-center cursor-pointer touch-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505]"
+        className="relative h-14 flex items-center cursor-pointer touch-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado focus-visible:ring-offset-4 focus-visible:ring-offset-fundo"
       >
-        <div className="absolute left-0 right-0 h-[3px] rounded-full bg-[#1E1E1E]" />
+        <div className="absolute left-0 right-0 h-[3px] rounded-full bg-superficie-alta" />
         <motion.div
-          className="absolute left-0 h-[3px] rounded-full bg-gradient-to-r from-[#D4A017] to-[#E5691A]"
+          className="absolute left-0 h-[3px] rounded-full bg-dourado"
           animate={{ width: `${percent}%` }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         />
@@ -112,7 +112,7 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
               <span
                 className={[
                   'block rounded-full transition-all duration-150',
-                  i <= activeIndex ? 'bg-[#D4A017]' : 'bg-[#333333]',
+                  i <= activeIndex ? 'bg-dourado' : 'bg-superficie-alta',
                   i === activeIndex
                     ? 'w-5 h-5 shadow-[0_0_16px_rgba(212,160,23,0.5)]'
                     : 'w-2.5 h-2.5',

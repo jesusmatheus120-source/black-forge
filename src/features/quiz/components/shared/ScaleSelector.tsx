@@ -44,7 +44,7 @@ export function ScaleSelector<T extends string>({
         aria-valuenow={activeIndex}
         aria-valuetext={selected ? selected.label : placeholder}
         aria-label={ariaLabel}
-        className="flex items-center justify-between rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505]"
+        className="flex items-center justify-between rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado focus-visible:ring-offset-4 focus-visible:ring-offset-fundo"
       >
         {options.map((opt, i) => {
           const filled = selectedIndex >= 0 && i <= selectedIndex
@@ -65,8 +65,8 @@ export function ScaleSelector<T extends string>({
                 className={[
                   'flex items-center justify-center w-11 h-11 rounded-full border-2 font-bold text-sm transition-all duration-150',
                   filled
-                    ? 'border-[#D4A017] bg-[#D4A017] text-[#050505] shadow-[0_0_16px_rgba(212,160,23,0.4)]'
-                    : 'border-[#333333] bg-[#0B0B0B] text-aco',
+                    ? 'border-branco-cinza bg-branco-cinza text-fundo'
+                    : 'border-linha-forte bg-superficie text-aco',
                 ].join(' ')}
               >
                 {i + 1}
@@ -85,7 +85,7 @@ export function ScaleSelector<T extends string>({
         </span>
       </div>
 
-      <div className="mt-8 min-h-[4.5rem] rounded-2xl border border-[#1E1E1E] bg-[#0B0B0B] px-5 py-4">
+      <div className="mt-8 min-h-[4.5rem] rounded-superficie border border-linha bg-superficie px-5 py-4">
         {selected ? (
           <motion.div
             key={selected.id}
@@ -93,9 +93,9 @@ export function ScaleSelector<T extends string>({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.18 }}
           >
-            <p className="text-base font-semibold text-[#F5F5F5]">{selected.label}</p>
+            <p className="text-base font-semibold text-branco-cinza">{selected.label}</p>
             {selected.description && (
-              <p className="mt-1 text-sm text-[#B8B8B8] leading-snug">{selected.description}</p>
+              <p className="mt-1 text-sm text-aco leading-snug">{selected.description}</p>
             )}
           </motion.div>
         ) : (

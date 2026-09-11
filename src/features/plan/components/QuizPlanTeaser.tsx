@@ -110,7 +110,7 @@ export function QuizPlanTeaser() {
           <button
             type="button"
             onClick={() => router.push(`/${locale}/registo`)}
-            className="mt-4 w-full rounded-xl bg-brasa py-3 text-xs font-bold uppercase tracking-[0.08em] text-branco-cinza transition-colors hover:bg-brasa/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brasa/50"
+            className="mt-4 w-full rounded-xl bg-brasa py-3 text-xs font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-brasa/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brasa/50"
           >
             {t('bloqueadoCta')}
           </button>

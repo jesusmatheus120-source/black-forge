@@ -8,30 +8,21 @@ export async function Footer() {
   const tLegal = await getTranslations("legal.nav");
 
   return (
-    <footer
-      className="py-7 px-4 sm:px-6 md:px-12"
-      style={{ background: "#050507", borderTop: "1px solid rgba(212,161,42,0.08)" }}
-    >
+    <footer className="border-t border-linha bg-fundo px-4 py-8 sm:px-6 md:px-12">
       <div className="max-w-7xl mx-auto flex flex-col gap-5">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center gap-2">
             <Image src="/logo.png" alt="Black Forge" width={26} height={26} className="object-contain" />
-            <span
-              className="font-black tracking-widest uppercase text-branco-cinza text-sm"
-              style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.22em" }}
-            >
+            <span className="display text-sm text-branco-cinza" style={{ letterSpacing: "0.1em" }}>
               Black Forge
             </span>
           </div>
 
-          <p
-            className="text-dourado text-xs font-bold tracking-widest uppercase italic order-last sm:order-none"
-            style={{ letterSpacing: "0.15em" }}
-          >
+          <p className="order-last text-[0.8125rem] text-aco-claro sm:order-none">
             {t("footer.tagline")}
           </p>
 
-          <p className="text-xs tracking-wide text-aco">
+          <p className="text-xs text-aco">
             © {new Date().getFullYear()} Black Forge
           </p>
         </div>
@@ -41,7 +32,7 @@ export async function Footer() {
             <a
               key={doc}
               href={getLegalPath(doc, locale as Locale)}
-              className="text-xs tracking-wide transition-colors duration-200 hover:text-dourado text-aco"
+              className="text-xs text-aco transition-colors duration-200 hover:text-branco-cinza"
             >
               {tLegal(doc)}
             </a>

@@ -9,9 +9,9 @@ interface Props {
   glutesLabel: string
 }
 
-const ACTIVE_FILL = 'rgba(212,160,23,0.55)'
+const ACTIVE_FILL = 'rgba(212,161,42,0.55)'
 const IDLE_FILL = 'rgba(255,255,255,0.04)'
-const STROKE = '#2A2A2A'
+const STROKE = 'rgba(255,255,255,0.14)'  // = --color-linha-forte
 
 function Zone({ d, active }: { d: string; active: boolean }) {
   return (
@@ -21,7 +21,6 @@ function Zone({ d, active }: { d: string; active: boolean }) {
       strokeWidth={0.6}
       animate={{ fill: active ? ACTIVE_FILL : IDLE_FILL }}
       transition={{ duration: 0.25 }}
-      style={active ? { filter: 'drop-shadow(0 0 4px rgba(212,160,23,0.6))' } : undefined}
     />
   )
 }
@@ -64,8 +63,8 @@ export function BodyDiagram({ selected, backLabel, glutesLabel }: Props) {
           className={[
             'px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors duration-150',
             has('back')
-              ? 'border-[#D4A017] bg-[#D4A017]/10 text-[#D4A017]'
-              : 'border-[#1E1E1E] text-aco',
+              ? 'border-dourado bg-dourado/10 text-dourado'
+              : 'border-linha text-aco',
           ].join(' ')}
         >
           {backLabel}
@@ -74,8 +73,8 @@ export function BodyDiagram({ selected, backLabel, glutesLabel }: Props) {
           className={[
             'px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors duration-150',
             has('glutes')
-              ? 'border-[#D4A017] bg-[#D4A017]/10 text-[#D4A017]'
-              : 'border-[#1E1E1E] text-aco',
+              ? 'border-dourado bg-dourado/10 text-dourado'
+              : 'border-linha text-aco',
           ].join(' ')}
         >
           {glutesLabel}

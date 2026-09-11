@@ -1,40 +1,293 @@
 @import "tailwindcss";
 
-/* Paleta de cores da marca Black Forge */
+/* ═══════════════════════════════════════════════════════════════════════
+   BLACK FORGE — SISTEMA VISUAL
+   ═══════════════════════════════════════════════════════════════════════
+
+   Regra única: nenhuma cor nova entra em `src/` como hex literal. Se uma
+   cor é precisa, ou já está aqui, ou entra aqui primeiro.
+
+   Antes desta fase havia 77 hex distintos em src/ — oito dourados, dezoito
+   quase-pretos, cinco vermelhos. Ver docs/2026-09-11-redesenho-fase-a.md §5.
+
+   Todos os rácios abaixo são WCAG 2.1 calculados, não estimados, e
+   `node scripts/contraste.mjs` falha o build se algum regredir.
+   ═══════════════════════════════════════════════════════════════════════ */
+
 @theme inline {
+  /* ── Superfícies: a escada de elevação ──────────────────────────────────
+     A profundidade faz-se com luminosidade, não com brilho colorido. Três
+     níveis e mais nenhum.
+
+     TETO MEDIDO: a escada não pode passar de #1B1B21. Um degrau acima
+     (#22222A) põe --color-brasa-texto a 4.20:1 e reprova AA. Não subir. */
+  --color-fundo: #0A0A0C;
+  --color-superficie: #121216;
+  --color-superficie-alta: #1B1B21;
+
+  /* Fios de 1px. Substituem as dezenas de #1E1E1E / #1C1C1C / #333333. */
+  --color-linha: rgba(255, 255, 255, 0.07);
+  --color-linha-forte: rgba(255, 255, 255, 0.14);
+
+  /* Legado: `bg-onix` e `text-onix` ainda vivem em /conta, no admin e nas
+     páginas legais, que esta fase não toca. Sai na Fase E. Nada novo o usa. */
   --color-onix: #0E0E10;
-  /* Cor de acao da marca: botoes, bordas, fundos, icones e o titulo do
-     hero. Fica como esta — 4.07:1, suficiente para texto grande e para os
-     3:1 que a WCAG 1.4.11 pede a graficos. */
+
+  /* ── Texto ────────────────────────────────────────────────────────────
+     Três níveis, e chega. Os 15 cinzentos avulsos (#B8B8B8, #B3B3B3,
+     #A8A8B0, #D4D0C8, #F5F5F5…) colapsam nestes. */
+  --color-branco-cinza: #F4F2EC;   /* 17.67:1 no fundo · 15.31:1 no topo da escada */
+  --color-aco-claro: #9A9AA2;      /*  7.08:1 ·  6.14:1 */
+  --color-aco: #8A8A8F;            /*  5.76:1 ·  4.99:1 — o mínimo da escada */
+
+  /* ── Ação ─────────────────────────────────────────────────────────────
+     Brasa é a cor de ação: um botão primário por ecrã, e mais nada. */
   --color-brasa: #D62828;
-  /* O mesmo vermelho, mas legivel em corpo de texto pequeno (5.42:1 na
-     pagina, 4.62:1 no cartao mais claro). Usar em mensagens de erro,
-     badges de estado e botoes de texto — nunca em fundos nem bordas. */
+  /* Hover ESCURECE, não clareia. Medido: branco sobre #E03535 dá 4.44:1 e
+     reprova; sobre #BE2020 dá 6.15:1. Um hover mais claro parte o botão. */
+  --color-brasa-hover: #BE2020;
+  /* O mesmo vermelho, legível em corpo de texto pequeno (4.55:1 no pior
+     fundo). Mensagens de erro e badges — nunca fundos nem bordas. */
   --color-brasa-texto: #EF4444;
+
+  /* ── Recompensa ───────────────────────────────────────────────────────
+     O dourado desceu de posto na Fase B. Marca o que foi CONQUISTADO ou
+     DESBLOQUEADO — roleta, código de desconto, plano desbloqueado, selo de
+     poupança. Não é o acento por defeito da interface: quando tudo é
+     dourado, nada é precioso. Ver docs/2026-09-11-redesenho-fase-a.md §3.3. */
   --color-dourado: #D4A12A;
-  --color-branco-cinza: #F4F2EC;
-  /* Texto secundario. Subiu de #4A4A4D (2.31:1 — reprovava WCAG AA em
-     qualquer fundo) para #8A8A8F (5.90:1 na pagina, 5.04:1 no cartao mais
-     claro). Ver docs/2026-08-29-contraste-levantamento.md. */
-  --color-aco: #8A8A8F;
-  /* Segundo nivel de cinzento, para o texto secundario que precisa de se
-     destacar do resto. Colapsa os seis tons entre #7A7A7D e #8E8E96. */
-  --color-aco-claro: #9A9AA2;
+  --color-dourado-hover: #E0B33A;
+  --color-dourado-ativo: #B88A12;
+
+  /* ── Confirmação ──────────────────────────────────────────────────────
+     Já andava em 16 sítios como hex órfão (#22C55E). Agora tem nome. */
+  --color-verde: #22C55E;
+
+  /* ── Cantos ───────────────────────────────────────────────────────────
+     Havia dois produtos: a landing sem raio nenhum (cartaz industrial) e o
+     questionário a rounded-2xl (app). Um só valor, entre os dois: 10px lê
+     como software sem perder a aresta. */
+  --radius-controlo: 6px;    /* botões, chips, campos */
+  --radius-superficie: 10px; /* cartões, painéis */
+  --radius-modal: 16px;      /* modais e folhas */
 }
 
 :root {
-  --background: #050507;
+  --background: #0A0A0C;
   --foreground: #F4F2EC;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Barlow é a FONTE DE PRODUTO: corpo, botões, labels, formulários.
+     Barlow Condensed fica reservada à marca (ver .display e .eyebrow).
+     Até 2026-09-11 isto dizia `Arial, Helvetica, sans-serif` — resto do
+     template inicial do Next.js, nunca intencional, e o questionário
+     inteiro renderizava nele. */
+  font-family: var(--font-barlow), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ── Black Forge — Animações ── */
+/* ═══════════════════════════════════════════════════════════════════════
+   RITMO VERTICAL
+   Uma só regra de separação entre secções, para o ritmo da página não
+   depender de quem escreveu cada uma.
+   ═══════════════════════════════════════════════════════════════════════ */
 
+.secao {
+  padding-block: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .secao {
+    padding-block: 7.5rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TIPOGRAFIA DE MARCA
+   Barlow Condensed só aqui: títulos, números grandes e eyebrows.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.display {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Label de secção. É o ÚNICO sítio onde maiúsculas e tracking alto são
+   aceitáveis — acima de 0.15em o texto fica mais difícil de ler, que é o
+   oposto do que esta direção quer. */
+.eyebrow {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-aco-claro);
+}
+
+.eyebrow-dourado {
+  color: var(--color-dourado);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SUPERFÍCIES
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.superficie {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linha);
+  border-radius: var(--radius-superficie);
+}
+
+.superficie-alta {
+  background: var(--color-superficie-alta);
+  border: 1px solid var(--color-linha-forte);
+  border-radius: var(--radius-superficie);
+}
+
+/* Cartão que reage ao rato. Sem translate, sem glow — só o plano a subir
+   um nível na escada de elevação. */
+.superficie-interativa {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linha);
+  border-radius: var(--radius-superficie);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.superficie-interativa:hover {
+  background: var(--color-superficie-alta);
+  border-color: var(--color-linha-forte);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   O QUE AINDA NÃO EXISTE
+   Três sinais em simultâneo, sempre os três: selo com a palavra, superfície
+   REBAIXADA (fundo, não superfície) e zero interatividade. É a lição do E-7:
+   nada que pareça clicável e não leve a lado nenhum.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.bloco-futuro {
+  background: var(--color-fundo);
+  border: 1px dashed var(--color-linha-forte);
+  border-radius: var(--radius-superficie);
+}
+
+.selo-futuro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--radius-controlo);
+  background: var(--color-superficie-alta);
+  border: 1px solid var(--color-linha);
+  color: var(--color-aco);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BOTÕES
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding-inline: 1.5rem;
+  border-radius: var(--radius-controlo);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-dourado);
+  outline-offset: 2px;
+}
+
+/* Texto BRANCO PURO, não branco-cinza. Medido: #F4F2EC sobre brasa dá
+   4.47:1 e reprova AA para 14-15px; #FFFFFF dá 5.01:1. */
+.btn-primario {
+  background: var(--color-brasa);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background: var(--color-brasa-hover);
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--color-branco-cinza);
+  border: 1px solid var(--color-linha-forte);
+}
+
+.btn-secundario:hover {
+  background: var(--color-superficie-alta);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Recompensa: só onde o dourado é legítimo (roleta, desbloqueio). */
+.btn-dourado {
+  background: var(--color-dourado);
+  color: var(--color-fundo);
+}
+
+.btn-dourado:hover {
+  background: var(--color-dourado-hover);
+}
+
+.btn-dourado:active {
+  background: var(--color-dourado-ativo);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--color-superficie-alta);
+  color: var(--color-aco);
+  border-color: var(--color-linha);
+  cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MOVIMENTO
+   Uma entrada por secção, uma vez. Nada anima em repouso: sete keyframes
+   em loop infinito saíram nesta fase (forge-title-glow, forge-icon-glow,
+   forge-stat-pulse, forge-scroll-bounce e três variantes de partículas na
+   landing). Software anima transições; sites animam para sempre.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes bf-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.entrada {
+  animation: bf-entrada 0.36s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* As partículas do ecrã de análise (passo 16) e da autenticação continuam a
+   existir — ali o movimento É o conteúdo: representa trabalho a decorrer. */
 @keyframes forge-spark {
   0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
   10%  { opacity: var(--spark-opacity, 0.7); }
@@ -51,13 +304,28 @@ body {
 
 @keyframes forge-ember-pulse {
   0%, 100% { transform: scale(1); opacity: var(--ember-opacity, 0.06); }
-  50%       { transform: scale(1.15); opacity: var(--ember-opacity-peak, 0.12); }
+  50%      { transform: scale(1.15); opacity: var(--ember-opacity-peak, 0.12); }
 }
 
-@keyframes forge-title-glow {
-  0%, 100% { text-shadow: 0 0 60px rgba(214,40,40,0.35), 0 2px 20px rgba(214,40,40,0.2); }
-  50%       { text-shadow: 0 0 100px rgba(214,40,40,0.6), 0 2px 40px rgba(214,40,40,0.35); }
+/* Quem pediu menos movimento recebe menos movimento — em todo o lado, não
+   só na roleta. Antes desta fase era só a roleta que respeitava isto. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LEGADO — páginas fora do âmbito da Fase B
+   /como-funciona, /planos, /historias e /perguntas ainda usam estas classes.
+   Ficam intactas para não mudarem sem revisão. Saem na Fase E, quando essas
+   páginas passarem para o sistema acima.
+   ═══════════════════════════════════════════════════════════════════════ */
 
 @keyframes forge-shimmer {
   0%   { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
@@ -66,32 +334,15 @@ body {
   100% { transform: translateX(320%)  skewX(-20deg); opacity: 0; }
 }
 
-@keyframes forge-stat-pulse {
-  0%, 100% { text-shadow: none; }
-  50%       { text-shadow: 0 0 28px rgba(212,161,42,0.55); }
-}
-
-@keyframes forge-icon-glow {
-  0%, 100% { filter: drop-shadow(0 0 0px transparent); }
-  50%       { filter: drop-shadow(0 0 6px rgba(212,161,42,0.6)); }
-}
-
-@keyframes forge-card-appear {
-  from { opacity: 0; transform: translateX(-12px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-/* Indicador de continuidade (scroll) */
 @keyframes forge-scroll-bounce {
   0%, 100% { transform: translateY(0); opacity: 0.5; }
-  50%       { transform: translateY(5px); opacity: 1; }
+  50%      { transform: translateY(5px); opacity: 1; }
 }
 
 .scroll-indicator {
   animation: forge-scroll-bounce 2s ease-in-out infinite;
 }
 
-/* CTA shimmer */
 .cta-primary {
   position: relative;
   overflow: hidden;
@@ -115,7 +366,6 @@ body {
   animation: forge-shimmer 0.65s ease-out forwards;
 }
 
-/* CTA secundário — outline dourado premium */
 .cta-secondary {
   position: relative;
   transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
@@ -126,93 +376,4 @@ body {
   border-color: rgba(212,161,42,0.85) !important;
   color: #F4F2EC !important;
   background-color: rgba(212,161,42,0.08);
-}
-
-/* Glow animado no título de brasa */
-.hero-title-brasa {
-  animation: forge-title-glow 3.5s ease-in-out infinite;
-}
-
-/* Stats number pulse */
-.stat-number-pulse {
-  animation: forge-stat-pulse 3s ease-in-out infinite;
-}
-
-/* Card com borda esquerda — design premium */
-.card-forge {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.8rem 1.1rem;
-  background: rgba(3, 3, 5, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.card-forge:hover {
-  transform: translateX(-5px);
-}
-
-.card-forge.gold {
-  border-left: 2px solid rgba(212, 161, 42, 0.7);
-}
-
-.card-forge.gold:hover {
-  border-left-color: #D4A12A;
-  box-shadow:
-    6px 0 40px rgba(0,0,0,0.6),
-    -3px 0 20px rgba(212,161,42,0.14),
-    0 0 0 1px rgba(212,161,42,0.06) inset;
-}
-
-.card-forge.gold:hover .card-icon {
-  animation: forge-icon-glow 1.5s ease-in-out infinite;
-}
-
-.card-forge.red {
-  border-left: 2px solid rgba(214, 40, 40, 0.6);
-}
-
-.card-forge.red:hover {
-  border-left-color: #D62828;
-  box-shadow:
-    6px 0 40px rgba(0,0,0,0.6),
-    -3px 0 20px rgba(214,40,40,0.12),
-    0 0 0 1px rgba(214,40,40,0.05) inset;
-}
-
-/* Method section */
-.method-card-number {
-  position: absolute;
-  bottom: 3.5rem;
-  right: 1.25rem;
-  font-size: 7rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: rgba(212,161,42,0.09);
-  pointer-events: none;
-  font-family: var(--font-barlow-condensed), sans-serif;
-}
-
-/* Imagem do pilar — escurecida para o título ler por cima */
-.method-card-image {
-  filter: brightness(0.65) saturate(0.85);
-}
-
-/* Barra de título */
-.method-card-bar {
-  height: 2px;
-  width: 2rem;
-  background: #D62828;
-}
-
-/* ── Mobile: card-forge em coluna (sem hover translate em touch) ── */
-@media (max-width: 1023px) {
-  .card-forge:hover {
-    transform: none;
-  }
 }

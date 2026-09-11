@@ -44,32 +44,30 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
 
   return (
     <nav
-      className={`fixed ${topOffsetClassName} left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 py-3`}
+      className={`fixed ${topOffsetClassName} left-0 right-0 z-50 flex items-center justify-between border-b border-linha px-4 py-3 sm:px-6 md:px-12`}
       style={{
-        background: "rgba(5,5,7,0.96)",
-        backdropFilter: "blur(12px)",
-        borderBottom: "1px solid rgba(212,161,42,0.1)",
+        background: "color-mix(in srgb, var(--color-fundo) 88%, transparent)",
+        backdropFilter: "blur(14px)",
       }}
     >
       <a href={`/${locale}`} className="flex items-center gap-2.5 select-none">
         <Image src="/logo.png" alt="Black Forge" width={40} height={40} className="object-contain" />
-        <span
-          className="font-black uppercase text-branco-cinza text-base sm:text-lg hidden sm:block"
-          style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.22em" }}
-        >
+        <span className="display hidden text-base text-branco-cinza sm:block sm:text-lg" style={{ letterSpacing: "0.1em" }}>
           BLACK FORGE
         </span>
       </a>
 
-      <ul className="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.15em]">
+      <ul className="hidden items-center gap-7 text-[0.8125rem] font-medium lg:flex">
         {navLinks.map((link) => {
           const isActive = activePage === link.key;
           return (
             <li key={link.key}>
               <a
                 href={link.href}
-                className="transition-colors duration-200 hover:text-dourado"
-                style={{ color: isActive ? "#D4A12A" : "#a8a8b0" }}
+                aria-current={isActive ? "page" : undefined}
+                className={`transition-colors duration-200 hover:text-branco-cinza ${
+                  isActive ? "text-branco-cinza" : "text-aco-claro"
+                }`}
               >
                 {link.label}
               </a>
@@ -80,8 +78,7 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
           <li>
             <a
               href="/admin"
-              className="flex items-center gap-1.5 transition-colors duration-200 hover:text-dourado"
-              style={{ color: "#a8a8b0" }}
+              className="flex items-center gap-1.5 text-aco-claro transition-colors duration-200 hover:text-branco-cinza"
             >
               <svg
                 width="12"
@@ -111,15 +108,15 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
           <>
             <a
               href={`/${locale}/login`}
-              className="px-5 py-2 text-xs font-bold uppercase tracking-widest text-dourado transition-all duration-200 hover:bg-dourado hover:text-onix"
-              style={{ border: "1px solid rgba(212,161,42,0.4)", letterSpacing: "0.15em" }}
+              className="text-[0.8125rem] font-medium text-aco-claro transition-colors duration-200 hover:text-branco-cinza"
             >
               {t("nav.login")}
             </a>
+            {/* Secundário de propósito: o CTA primário do site é o do hero.
+                Dois botões cheios competem e enfraquecem-se um ao outro. */}
             <a
               href={`/${locale}/registo`}
-              className="px-5 py-2 text-xs font-bold uppercase tracking-widest bg-dourado text-onix transition-all duration-200 hover:bg-[#E0B33A]"
-              style={{ letterSpacing: "0.15em" }}
+              className="btn btn-secundario min-h-9 px-4 text-[0.8125rem]"
             >
               {t("nav.registar")}
             </a>

@@ -143,7 +143,7 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
           <button
             onClick={close}
             aria-label="Fechar menu"
-            className="flex items-center justify-center w-9 h-9 text-branco-cinza hover:text-dourado transition-colors duration-200"
+            className="flex items-center justify-center w-9 h-9 text-branco-cinza hover:text-branco-cinza transition-colors duration-200"
             style={{ border: "1px solid rgba(255,255,255,0.06)" }}
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -160,11 +160,11 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
               key={link.label}
               href={link.href}
               onClick={close}
-              className="flex items-center gap-3 py-4 font-bold uppercase text-sm transition-colors duration-200 hover:text-dourado"
+              className="flex items-center gap-3 py-4 font-bold uppercase text-sm transition-colors duration-200 hover:text-branco-cinza"
               style={{
                 fontFamily: "var(--font-barlow-condensed), sans-serif",
                 letterSpacing: "0.18em",
-                color: "#c8c6c0",
+                color: "var(--color-aco-claro)",
                 borderBottom: "1px solid rgba(255,255,255,0.04)",
               }}
             >
@@ -183,11 +183,11 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
             <a
               href="/admin"
               onClick={close}
-              className="flex items-center gap-3 py-4 font-bold uppercase text-sm transition-colors duration-200 hover:text-dourado"
+              className="flex items-center gap-3 py-4 font-bold uppercase text-sm transition-colors duration-200 hover:text-branco-cinza"
               style={{
                 fontFamily: "var(--font-barlow-condensed), sans-serif",
                 letterSpacing: "0.18em",
-                color: "#c8c6c0",
+                color: "var(--color-aco-claro)",
                 borderBottom: "1px solid rgba(255,255,255,0.04)",
               }}
             >
@@ -245,7 +245,7 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
                         fontSize: "0.7rem",
                         fontWeight: 700,
                         letterSpacing: "0.14em",
-                        color: isActive ? "#D4A12A" : "#9a9898",
+                        color: isActive ? "var(--color-branco-cinza)" : "var(--color-aco-claro)",
                         textTransform: "uppercase",
                       }}
                     >
@@ -264,7 +264,7 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
                 key={doc}
                 href={getLegalPath(doc, locale as Locale)}
                 onClick={close}
-                className="underline-offset-2 transition-colors duration-200 hover:text-dourado hover:underline"
+                className="underline-offset-2 transition-colors duration-200 hover:text-branco-cinza hover:underline"
               >
                 {tLegal(doc)}
               </a>
@@ -278,7 +278,7 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
             <>
               <div className="flex items-center gap-3 px-1 pb-1">
                 <div
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-dourado text-onix text-sm font-black select-none"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-superficie-alta text-branco-cinza text-sm font-bold select-none"
                   aria-hidden="true"
                 >
                   {(user.name ?? user.email).charAt(0).toUpperCase()}
@@ -305,24 +305,14 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
               <a
                 href={`/${locale}/login`}
                 onClick={close}
-                className="flex items-center justify-center w-full py-4 font-black uppercase text-sm transition-all duration-200 hover:bg-dourado hover:text-onix"
-                style={{
-                  fontFamily: "var(--font-barlow-condensed), sans-serif",
-                  letterSpacing: "0.18em",
-                  color: "#D4A12A",
-                  border: "1px solid rgba(212,161,42,0.45)",
-                }}
+                className="btn btn-secundario w-full min-h-14"
               >
                 {t("login")}
               </a>
               <a
                 href={`/${locale}/registo`}
                 onClick={close}
-                className="flex items-center justify-center w-full py-4 font-black uppercase text-sm bg-dourado text-onix transition-all duration-200 hover:bg-[#E0B33A]"
-                style={{
-                  fontFamily: "var(--font-barlow-condensed), sans-serif",
-                  letterSpacing: "0.18em",
-                }}
+                className="btn btn-primario w-full min-h-14"
               >
                 {t("registar")}
               </a>

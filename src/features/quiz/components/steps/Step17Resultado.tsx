@@ -28,12 +28,12 @@ function ProfileCard({
   value: string
 }) {
   return (
-    <div className="flex flex-col gap-2 p-4 rounded-2xl bg-[#0B0B0B] border border-[#D4A017]/12">
+    <div className="flex flex-col gap-2 p-4 rounded-superficie bg-superficie border border-dourado/12">
       <span className="text-xl leading-none">{icon}</span>
       <span className="text-[10px] text-aco uppercase tracking-[0.15em] font-semibold leading-none">
         {label}
       </span>
-      <span className="text-[#F5F5F5] font-semibold text-[15px] leading-snug">{value}</span>
+      <span className="text-branco-cinza font-semibold text-[15px] leading-snug">{value}</span>
     </div>
   )
 }
@@ -41,18 +41,18 @@ function ProfileCard({
 function CheckRow({ text }: { text: string }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="flex-shrink-0 w-5 h-5 rounded-full border border-[#D4A017]/50 bg-[#D4A017]/10 flex items-center justify-center mt-0.5">
+      <span className="flex-shrink-0 w-5 h-5 rounded-full border border-dourado/50 bg-dourado/10 flex items-center justify-center mt-0.5">
         <svg width="9" height="7" viewBox="0 0 10 8" fill="none">
           <path
             d="M1 4L3.5 6.5L9 1"
-            stroke="#D4A017"
+            className="stroke-dourado"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
         </svg>
       </span>
-      <span className="text-[#D4D0C8] text-sm leading-relaxed">{text}</span>
+      <span className="text-aco-claro text-sm leading-relaxed">{text}</span>
     </div>
   )
 }
@@ -146,23 +146,17 @@ export function Step17Resultado() {
   })
 
   return (
-    <div
-      className="flex flex-col flex-1 px-5 pt-10 pb-10"
-      style={{
-        background:
-          'radial-gradient(ellipse 120% 40% at 50% 0%, rgba(212,160,23,0.05) 0%, transparent 65%)',
-      }}
-    >
+    <div className="flex flex-col flex-1 px-5 pt-10 pb-10">
       {/* ── Cabeçalho ── */}
       <motion.div {...anim(0)} className="mb-8">
-        <span className="inline-flex items-center gap-2 border border-[#D4A017]/35 rounded-full px-3 py-1 mb-5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#D4A017] animate-pulse" />
-          <span className="text-[#D4A017] text-[10px] tracking-[0.28em] uppercase font-black">
+        <span className="inline-flex items-center gap-2 border border-dourado/35 rounded-full px-3 py-1 mb-5">
+          <span className="w-1.5 h-1.5 rounded-full bg-dourado" />
+          <span className="text-dourado text-[10px] tracking-[0.28em] uppercase font-black">
             {t('badge')}
           </span>
         </span>
-        <h1 className="text-[1.85rem] font-black text-[#F5F5F5] leading-[1.15]">{t('title')}</h1>
-        <p className="mt-3 text-[#B8B8B8] text-sm leading-relaxed">{t('subtitle')}</p>
+        <h1 className="text-[1.85rem] font-black text-branco-cinza leading-[1.15]">{t('title')}</h1>
+        <p className="mt-3 text-aco text-sm leading-relaxed">{t('subtitle')}</p>
       </motion.div>
 
       {/* ── Nível de preparação ── */}
@@ -180,12 +174,12 @@ export function Step17Resultado() {
             <ProfileCard key={card.label} {...card} />
           ))}
           {/* Foco — linha completa */}
-          <div className="col-span-2 flex flex-col gap-2 p-4 rounded-2xl bg-[#0B0B0B] border border-[#D4A017]/12">
+          <div className="col-span-2 flex flex-col gap-2 p-4 rounded-superficie bg-superficie border border-dourado/12">
             <span className="text-xl leading-none">💪</span>
             <span className="text-[10px] text-aco uppercase tracking-[0.15em] font-semibold leading-none">
               {t('sections.focus')}
             </span>
-            <span className="text-[#F5F5F5] font-semibold text-[15px] leading-snug">
+            <span className="text-branco-cinza font-semibold text-[15px] leading-snug">
               {areasFoco.length > 0 ? areasFoco.map((id) => t10(id)).join(', ') : '—'}
             </span>
           </div>
@@ -194,30 +188,30 @@ export function Step17Resultado() {
 
       {/* ── Ponto forte + Maior desafio ── */}
       <motion.div {...anim(0.15)} className="mb-8 flex flex-col gap-3">
-        <div className="rounded-2xl bg-[#0B0B0B] border border-[#D4A017]/15 p-4">
-          <p className="text-[10px] text-[#D4A017] uppercase tracking-[0.15em] font-bold mb-1.5">
+        <div className="rounded-superficie bg-superficie border border-dourado/15 p-4">
+          <p className="text-[10px] text-dourado uppercase tracking-[0.15em] font-bold mb-1.5">
             {t('strengthLabel')}
           </p>
-          <p className="text-[#D4D0C8] text-sm leading-relaxed">{t('strengthText')}</p>
+          <p className="text-aco-claro text-sm leading-relaxed">{t('strengthText')}</p>
         </div>
-        <div className="rounded-2xl bg-[#0B0B0B] border border-[#1C1C1C] p-4">
+        <div className="rounded-superficie bg-superficie border border-linha p-4">
           <p className="text-[10px] text-aco-claro uppercase tracking-[0.15em] font-bold mb-1.5">
             {t('challengeLabel')}
           </p>
-          <p className="text-[#D4D0C8] text-sm leading-relaxed">{t('challengeText')}</p>
+          <p className="text-aco-claro text-sm leading-relaxed">{t('challengeText')}</p>
         </div>
       </motion.div>
 
       {/* ── Interpretação dinâmica ── */}
       <motion.div {...anim(0.2)} className="mb-8">
-        <div className="rounded-2xl bg-[#080808] border border-[#1C1C1C] overflow-hidden">
-          <div className="flex items-center gap-3 px-5 pt-5 pb-4 border-b border-[#181818]">
-            <div className="w-[3px] h-5 rounded-full bg-[#D4A017] flex-shrink-0" />
-            <h2 className="text-[#F5F5F5] font-bold text-[15px]">{t('interpretTitle')}</h2>
+        <div className="rounded-superficie bg-superficie border border-linha overflow-hidden">
+          <div className="flex items-center gap-3 px-5 pt-5 pb-4 border-b border-linha">
+            <div className="w-[3px] h-5 rounded-full bg-dourado flex-shrink-0" />
+            <h2 className="text-branco-cinza font-bold text-[15px]">{t('interpretTitle')}</h2>
           </div>
           <div className="px-5 py-5 flex flex-col gap-3.5">
             {interpretation.map((p, i) => (
-              <p key={i} className="text-[#B8B8B8] text-sm leading-relaxed">
+              <p key={i} className="text-aco text-sm leading-relaxed">
                 {p}
               </p>
             ))}
@@ -227,21 +221,21 @@ export function Step17Resultado() {
 
       {/* ── Potencial de evolução ── */}
       <motion.div {...anim(0.3)} className="mb-8">
-        <div className="rounded-2xl bg-[#080808] border border-[#1C1C1C] p-5">
-          <h2 className="text-[#F5F5F5] font-bold text-[15px] mb-4">{t('opportunityTitle')}</h2>
+        <div className="rounded-superficie bg-superficie border border-linha p-5">
+          <h2 className="text-branco-cinza font-bold text-[15px] mb-4">{t('opportunityTitle')}</h2>
           <div className="flex flex-col gap-3">
             <p className="text-aco-claro text-sm leading-relaxed italic">{t('opportunityP1')}</p>
             <p className="text-aco-claro text-sm leading-relaxed italic">{t('opportunityP2')}</p>
-            <p className="text-[#D4D0C8] text-sm leading-relaxed">
+            <p className="text-aco-claro text-sm leading-relaxed">
               {t('opportunityP3')}{' '}
-              <strong className="text-[#D4A017] font-semibold not-italic">
+              <strong className="text-dourado font-semibold not-italic">
                 {t('opportunityH1')}
               </strong>
               .
             </p>
-            <p className="text-[#D4D0C8] text-sm leading-relaxed">
+            <p className="text-aco-claro text-sm leading-relaxed">
               {t('opportunityP4')}{' '}
-              <strong className="text-[#D4A017] font-semibold">{t('opportunityH2')}</strong>{' '}
+              <strong className="text-dourado font-semibold">{t('opportunityH2')}</strong>{' '}
               {t('opportunityP5')}
             </p>
           </div>
@@ -250,10 +244,10 @@ export function Step17Resultado() {
 
       {/* ── Método Black Forge ── */}
       <motion.div {...anim(0.4)} className="mb-8">
-        <div className="rounded-2xl border border-[#D4A017]/18 bg-[#0C0900] p-5">
+        <div className="rounded-superficie border border-dourado/18 bg-dourado/10 p-5">
           <div className="flex items-center gap-2.5 mb-5">
             <span className="text-lg">🎖️</span>
-            <h2 className="text-[#F5F5F5] font-bold text-[15px]">{t('methodTitle')}</h2>
+            <h2 className="text-branco-cinza font-bold text-[15px]">{t('methodTitle')}</h2>
           </div>
           <div className="flex flex-col gap-3">
             {methodItems.map((item) => (
@@ -274,28 +268,28 @@ export function Step17Resultado() {
       {/* ── Transição para paywall ── */}
       <motion.div {...anim(0.5)}>
         <div
-          className="rounded-2xl border border-[#D4A017]/18 p-6 text-center"
+          className="rounded-superficie border border-dourado/18 p-6 text-center"
           style={{
             background:
               'linear-gradient(135deg, rgba(20,14,0,1) 0%, rgba(10,10,10,1) 100%)',
           }}
         >
           <div
-            className="w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center border border-[#D4A017]/30"
+            className="w-12 h-12 rounded-superficie mx-auto mb-4 flex items-center justify-center border border-dourado/30"
             style={{ background: 'rgba(212,160,23,0.08)' }}
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4A017" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="stroke-dourado" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <rect x="3" y="11" width="18" height="11" rx="2" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
           </div>
-          <h2 className="text-[#F5F5F5] font-black text-xl leading-tight">{t('transitionTitle')}</h2>
-          <p className="mt-2 mb-6 text-[#B8B8B8] text-sm leading-relaxed">{t('transitionSubtitle')}</p>
+          <h2 className="text-branco-cinza font-black text-xl leading-tight">{t('transitionTitle')}</h2>
+          <p className="mt-2 mb-6 text-aco text-sm leading-relaxed">{t('transitionSubtitle')}</p>
           <motion.button
             onClick={nextStep}
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.1 }}
-            className="w-full py-4 rounded-2xl bg-[#D4A017] text-[#050505] font-black text-[15px] tracking-[0.1em] uppercase active:bg-[#B88A12] transition-colors"
+            className="w-full py-4 rounded-superficie bg-dourado text-fundo font-black text-[15px] tracking-[0.1em] uppercase active:bg-dourado-ativo transition-colors"
             style={{ boxShadow: '0 0 32px rgba(212,160,23,0.28), 0 4px 16px rgba(0,0,0,0.4)' }}
           >
             {t('cta')}

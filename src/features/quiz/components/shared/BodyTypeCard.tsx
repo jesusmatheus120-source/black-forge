@@ -55,33 +55,33 @@ export function BodyTypeCard({ id, label, selected, onClick }: Props) {
       animate={{ scale: selected ? 1.03 : 1 }}
       transition={{ duration: 0.15 }}
       className={[
-        'flex flex-col items-center gap-3 p-4 pt-6 rounded-2xl border transition-colors duration-150 cursor-pointer min-h-[56px]',
+        'flex flex-col items-center gap-3 p-4 pt-6 rounded-superficie border transition-colors duration-150 cursor-pointer min-h-[56px]',
         selected
-          ? 'border-[#D4A017] bg-[#110E00] shadow-[0_0_0_1px_#D4A017,0_0_24px_rgba(212,160,23,0.12)]'
-          : 'border-[#1E1E1E] bg-[#0B0B0B]',
+          ? 'border-branco-cinza bg-superficie-alta shadow-[0_0_0_1px_var(--color-branco-cinza)]'
+          : 'border-linha bg-superficie',
       ].join(' ')}
     >
       <div
-        className={`w-16 h-32 transition-colors ${selected ? 'text-[#D4A017]' : 'text-aco'}`}
+        className={`w-16 h-32 transition-colors ${selected ? 'text-dourado' : 'text-aco'}`}
       >
         <Silhouette type={id} />
       </div>
       <span
-        className={`text-sm font-semibold transition-colors ${selected ? 'text-[#F5F5F5]' : 'text-[#B8B8B8]'}`}
+        className={`text-sm font-semibold transition-colors ${selected ? 'text-branco-cinza' : 'text-aco'}`}
       >
         {label}
       </span>
       <span
         className={[
           'w-4 h-4 rounded-full border flex items-center justify-center transition-all',
-          selected ? 'border-[#D4A017] bg-[#D4A017]' : 'border-[#333333]',
+          selected ? 'border-dourado bg-dourado' : 'border-linha-forte',
         ].join(' ')}
       >
         {selected && (
           <svg width="8" height="6" viewBox="0 0 10 8" fill="none">
             <path
               d="M1 4L3.5 6.5L9 1"
-              stroke="#050505"
+              className="stroke-fundo"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"

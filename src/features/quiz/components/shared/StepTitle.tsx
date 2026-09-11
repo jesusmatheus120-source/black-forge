@@ -17,12 +17,12 @@ export function StepTitle({ title, subtitle, size = 'normal' }: Props) {
       className="mb-6"
     >
       <h1
-        className={`font-bold text-[#F5F5F5] leading-tight ${size === 'large' ? 'text-[1.75rem]' : 'text-2xl'}`}
+        className={`font-bold text-branco-cinza leading-tight ${size === 'large' ? 'text-[1.75rem]' : 'text-2xl'}`}
       >
         {title}
       </h1>
       {subtitle && (
-        <p className="mt-2 text-[#B8B8B8] text-base leading-relaxed">{subtitle}</p>
+        <p className="mt-2 text-aco-claro text-base leading-relaxed">{subtitle}</p>
       )}
     </motion.div>
   )

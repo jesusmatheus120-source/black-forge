@@ -21,7 +21,7 @@ export function WaterGlass({ fillPercent }: Props) {
       <path
         d="M8 4 L32 4 L29 64 C29 66.5 27 68 24.5 68 L15.5 68 C13 68 11 66.5 11 64Z"
         fill="none"
-        stroke="#333333"
+        className="stroke-linha-forte"
         strokeWidth={1.4}
       />
 
@@ -30,7 +30,7 @@ export function WaterGlass({ fillPercent }: Props) {
           x="6"
           width="28"
           height="64"
-          fill="#D4A017"
+          className="fill-dourado"
           fillOpacity={0.55}
           initial={false}
           animate={{ y: 68 - clipHeight }}

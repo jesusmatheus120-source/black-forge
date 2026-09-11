@@ -93,17 +93,17 @@ export function Step03Objetivo() {
 
       {selected.length > 0 && (
         <div className="mt-5 flex flex-col gap-2">
-          <div className="flex items-center justify-between rounded-xl border border-[#D4A017]/30 bg-[#110E00] px-4 py-2.5">
-            <span className="text-xs text-[#F5F5F5]">
-              <span className="mr-2 text-[10px] font-bold uppercase tracking-wide text-[#D4A017]">
+          <div className="flex items-center justify-between rounded-superficie border border-dourado/30 bg-dourado/10 px-4 py-2.5">
+            <span className="text-xs text-branco-cinza">
+              <span className="mr-2 text-[10px] font-bold uppercase tracking-wide text-dourado">
                 {t('principalBadge')}
               </span>
               {objetivo && t(objetivo)}
             </span>
           </div>
           {objetivoSecundario && (
-            <div className="flex items-center justify-between rounded-xl border border-[#1E1E1E] bg-[#0B0B0B] px-4 py-2.5">
-              <span className="text-xs text-[#B8B8B8]">
+            <div className="flex items-center justify-between rounded-superficie border border-linha bg-superficie px-4 py-2.5">
+              <span className="text-xs text-aco">
                 <span className="mr-2 text-[10px] font-bold uppercase tracking-wide text-aco-claro">
                   {t('secundarioBadge')}
                 </span>
@@ -112,7 +112,7 @@ export function Step03Objetivo() {
               <button
                 type="button"
                 onClick={handleSwap}
-                className="rounded text-[10px] font-bold uppercase tracking-wide text-[#D4A017] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+                className="rounded text-[10px] font-bold uppercase tracking-wide text-dourado hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado"
               >
                 {t('tornarPrincipal')}
               </button>

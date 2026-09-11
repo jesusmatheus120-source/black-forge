@@ -61,8 +61,8 @@ export function Step15Email() {
     <div className="flex flex-col flex-1 px-5 pt-8">
       <StepTitle title={t('title')} subtitle={t('subtitle')} size="large" />
 
-      <div className="mb-5 rounded-2xl border border-[#D4A017]/15 bg-[#0B0900] px-4 py-4">
-        <p className="text-sm text-[#D4D0C8] leading-relaxed">{t('contextLine1')}</p>
+      <div className="mb-5 rounded-superficie border border-dourado/15 bg-dourado/10 px-4 py-4">
+        <p className="text-sm text-aco-claro leading-relaxed">{t('contextLine1')}</p>
         <p className="mt-2 text-sm text-aco-claro leading-relaxed">{t('contextLine2')}</p>
       </div>
 
@@ -91,14 +91,14 @@ export function Step15Email() {
             <div
               className={[
                 'w-5 h-5 rounded-md border flex items-center justify-center transition-all',
-                rgpd ? 'border-[#D4A017] bg-[#D4A017]' : 'border-[#333333] bg-transparent',
+                rgpd ? 'border-dourado bg-dourado' : 'border-linha-forte bg-transparent',
               ].join(' ')}
             >
               {rgpd && (
                 <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
                   <path
                     d="M1 4L3.5 6.5L9 1"
-                    stroke="#050505"
+                    className="stroke-fundo"
                     strokeWidth="1.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -107,7 +107,7 @@ export function Step15Email() {
               )}
             </div>
           </div>
-          <span className="text-sm text-[#B8B8B8] leading-relaxed">{t('rgpd')}</span>
+          <span className="text-sm text-aco leading-relaxed">{t('rgpd')}</span>
         </label>
         {rgpdError && <p className="text-sm text-brasa-texto -mt-2">{rgpdError}</p>}
 
@@ -123,14 +123,14 @@ export function Step15Email() {
             <div
               className={[
                 'w-5 h-5 rounded-md border flex items-center justify-center transition-all',
-                specialConsent ? 'border-[#D4A017] bg-[#D4A017]' : 'border-[#333333] bg-transparent',
+                specialConsent ? 'border-dourado bg-dourado' : 'border-linha-forte bg-transparent',
               ].join(' ')}
             >
               {specialConsent && (
                 <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
                   <path
                     d="M1 4L3.5 6.5L9 1"
-                    stroke="#050505"
+                    className="stroke-fundo"
                     strokeWidth="1.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -139,7 +139,7 @@ export function Step15Email() {
               )}
             </div>
           </div>
-          <span className="text-sm text-[#B8B8B8] leading-relaxed">
+          <span className="text-sm text-aco leading-relaxed">
             {t('specialConsentLabel')}
             <span className="block mt-1 text-xs text-aco">{t('specialConsentExplain')}</span>
           </span>
