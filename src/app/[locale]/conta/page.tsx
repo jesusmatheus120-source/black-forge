@@ -15,6 +15,7 @@ import { PreferencesCard } from "@/features/conta/components/PreferencesCard";
 import { ProgressCard } from "@/features/conta/components/ProgressCard";
 import { QuizProfileCard } from "@/features/conta/components/QuizProfileCard";
 import { AccountSettingsCard } from "@/features/conta/components/AccountSettingsCard";
+import { WheelAutoOpen } from "@/features/wheel/components/WheelAutoOpen";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -60,7 +61,8 @@ export default async function ContaPage({
   const logoutComLocale = logout.bind(null, locale);
 
   return (
-    <div className="min-h-screen bg-onix px-4 py-12 sm:py-16">
+    <>
+      <div className="min-h-screen bg-onix px-4 py-12 sm:py-16">
       <div className="mx-auto max-w-5xl">
         <AccountHeader nome={nome} email={email} />
 
@@ -99,6 +101,8 @@ export default async function ContaPage({
           </div>
         </div>
       </div>
-    </div>
+      </div>
+      <WheelAutoOpen />
+    </>
   );
 }
