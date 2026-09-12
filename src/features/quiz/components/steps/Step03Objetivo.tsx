@@ -11,15 +11,6 @@ import { useRandomMicrocopy } from '@/features/quiz/lib/microcopy'
 import { GOAL_OPTIONS, MAX_GOALS } from '@/features/quiz/lib/constants'
 import type { GoalId } from '@/features/quiz/lib/types'
 
-const ICONS: Record<GoalId, string> = {
-  fat_loss: '🔥',
-  muscle_gain: '💪',
-  definition: '⚡',
-  endurance: '🏃',
-  military_aesthetics: '🎖️',
-  discipline: '🧠',
-}
-
 /**
  * Até 2 objetivos. O PRIMEIRO escolhido é o principal — define a prescrição
  * base do plano (reps, tempo, descanso, condicionamento). O segundo é
@@ -84,7 +75,6 @@ export function Step03Objetivo() {
             key={id}
             id={id}
             label={t(id)}
-            icon={ICONS[id]}
             selected={selected.includes(id)}
             onClick={() => handleToggle(id)}
           />

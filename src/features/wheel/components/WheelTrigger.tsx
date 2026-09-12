@@ -19,12 +19,13 @@ export function WheelTrigger({ jaTemDesconto }: Props) {
 
   return (
     <div className="text-left">
-      <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-branco-cinza">{t("titulo")}</h2>
-      <p className="mt-1 text-xs text-aco leading-relaxed">{t("subtitulo")}</p>
+      <h2 className="text-sm font-semibold text-branco-cinza">{t("titulo")}</h2>
+      <p className="mt-1 text-xs leading-relaxed text-aco">{t("subtitulo")}</p>
+      <p className="mt-1 text-xs font-semibold text-dourado">{t("premios")}</p>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-4 rounded-2xl border border-dourado/50 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-dourado transition-colors hover:bg-dourado/10"
+        className="btn btn-dourado mt-4 min-h-10 text-[0.8125rem]"
       >
         {t("rodar")}
       </button>

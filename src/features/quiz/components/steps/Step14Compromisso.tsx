@@ -10,12 +10,6 @@ import { useRandomMicrocopy } from '@/features/quiz/lib/microcopy'
 import { COMMITMENT_OPTIONS } from '@/features/quiz/lib/constants'
 import type { CommitmentId } from '@/features/quiz/lib/types'
 
-const ICONS: Record<CommitmentId, string> = {
-  yes: '🔥',
-  maybe: '💪',
-  doubts: '🤔',
-}
-
 export function Step14Compromisso() {
   const t = useTranslations('quiz.step14')
   const { compromisso, setField, nextStep, showToast } = useQuizStore()
@@ -42,7 +36,6 @@ export function Step14Compromisso() {
             key={id}
             id={id}
             label={t(id)}
-            icon={ICONS[id]}
             selected={compromisso === id}
             onClick={() => handleSelect(id)}
           />

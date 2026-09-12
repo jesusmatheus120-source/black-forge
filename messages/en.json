@@ -70,9 +70,9 @@
     },
     "progress": {
       "gettingStarted": "Getting started",
-      "buildingProfile": "Building your profile",
-      "creatingStrategy": "Creating your strategy",
-      "preparingPlan": "Preparing your personalised plan"
+      "buildingProfile": "Working out your starting point",
+      "creatingStrategy": "Defining the shape of the week",
+      "preparingPlan": "Almost there"
     },
     "microcopy": {
       "m1": "Good choice.",
@@ -84,7 +84,7 @@
     },
     "step01": {
       "title": "What's your sex?",
-      "subtitle": "This helps us personalise your training plan.",
+      "subtitle": "It helps calibrate the prescription. That is all it is used for.",
       "estimatedTime": "One question at a time. You can stop halfway.",
       "socialProof": "No commitments. No credit card.",
       "male": "Male",
@@ -92,7 +92,7 @@
     },
     "step02": {
       "title": "What's your age range?",
-      "subtitle": "Your plan will be adjusted to your life stage.",
+      "subtitle": "Age changes recovery between sessions, not what you can do.",
       "unit": "years",
       "18-29": "18–29",
       "30-39": "30–39",
@@ -101,7 +101,7 @@
     },
     "step03": {
       "title": "What's your main goal?",
-      "subtitle": "Choose what motivates you most right now — you can add a second goal.",
+      "subtitle": "This is what defines the weekly split. You can add a second one.",
       "fat_loss": "Lose fat",
       "muscle_gain": "Gain muscle",
       "definition": "Muscle definition",
@@ -116,21 +116,21 @@
     },
     "step04": {
       "title": "How would you describe your body right now?",
-      "subtitle": "Be honest — it's the only way we can help you.",
+      "subtitle": "There's no right or wrong answer. It's just the starting point.",
       "lean": "Lean",
       "average": "Average",
       "overweight": "Extra weight"
     },
     "step05": {
       "title": "How do you want your body to look in the future?",
-      "subtitle": "Visualise the result you want to achieve.",
+      "subtitle": "No deadlines, no promises. It just tells us the direction.",
       "lean": "Lean and toned",
       "average": "Muscular",
       "overweight": "Athletic and balanced"
     },
     "step06": {
       "title": "What's your experience level?",
-      "subtitle": "There's no wrong answer — we just want to tailor your plan.",
+      "subtitle": "It decides which version of each exercise goes into the plan.",
       "scaleMin": "Beginner",
       "scaleMax": "Advanced",
       "placeholder": "Choose your level.",
@@ -142,7 +142,7 @@
     },
     "step07": {
       "title": "Where do you usually train?",
-      "subtitle": "You can pick more than one — we'll adapt the exercises to each.",
+      "subtitle": "Only exercises you can actually do where you choose will get in.",
       "home_no_equipment": "At home — no equipment",
       "home_equipment": "At home — with equipment",
       "outdoor": "Outdoors",
@@ -150,7 +150,7 @@
     },
     "step08": {
       "title": "How many times a week can you train?",
-      "subtitle": "Be realistic — consistency matters more than intensity.",
+      "subtitle": "Say what you have, not what you'd like to have. That's what the plan works with.",
       "unit": "days / week",
       "context": {
         "low": "Gradual start plan",
@@ -160,14 +160,14 @@
     },
     "step09": {
       "title": "How much time do you have per session?",
-      "subtitle": "Even 20 minutes makes a difference.",
+      "subtitle": "The plan is built to fit into this much time.",
       "unit": "minutes",
       "minLabel": "15",
       "maxLabel": "90+"
     },
     "step10": {
       "title": "Which areas do you want to focus on most?",
-      "subtitle": "You can choose more than one.",
+      "subtitle": "Those areas come up more often. The rest doesn't disappear.",
       "abs": "Abs",
       "chest": "Chest",
       "back": "Back",
@@ -179,7 +179,7 @@
     },
     "step11": {
       "title": "Do you have any injury or physical limitation?",
-      "subtitle": "This helps us avoid exercises that could cause pain.",
+      "subtitle": "Whatever you name here leaves the plan. It isn't a warning beside it — it's a filter.",
       "none": "No limitations",
       "knee": "Knee",
       "back": "Back / spine",
@@ -189,7 +189,7 @@
     },
     "step12": {
       "title": "How much water do you drink a day?",
-      "subtitle": "Hydration is an essential part of your progress.",
+      "subtitle": "It doesn't affect the exercises in your plan. It stays in your profile.",
       "unit": "litres / day",
       "under1": "Less than 1 litre",
       "l12": "1 to 2 litres",
@@ -198,7 +198,7 @@
     },
     "step13": {
       "title": "What are your biggest obstacles to training?",
-      "subtitle": "You can pick up to two — we'll build specific strategies for them.",
+      "subtitle": "The habits the plan suggests come from here. You can pick up to two.",
       "no_time": "Lack of time",
       "no_energy": "Lack of energy",
       "dont_know_where": "Don't know where to start",
@@ -208,8 +208,8 @@
       "limiteAtingido": "You've already picked 2 obstacles. Remove one first."
     },
     "step14": {
-      "title": "Are you willing to commit to your plan?",
-      "subtitle": "The best results come from consistency, not perfection.",
+      "title": "How do you feel about starting?",
+      "subtitle": "It doesn't change the plan. It helps us understand who arrives here.",
       "yes": "Yes, I'm fully committed",
       "maybe": "I'll try my best",
       "doubts": "I need help staying focused"
@@ -217,7 +217,7 @@
     "step15": {
       "title": "Your plan is almost ready.",
       "subtitle": "Enter your email so we can save your results.",
-      "contextLine1": "We've analysed your answers and built a personalised plan for you.",
+      "contextLine1": "Your plan is built from the answers you gave.",
       "contextLine2": "Your email is only used to save access to your plan — never for spam.",
       "socialProof": "No spam. Just your plan.",
       "placeholder": "Your email address",
@@ -229,21 +229,23 @@
       "specialConsentExplain": "Without this permission we cannot generate a plan for you. Your goal defines the whole programme, and your limitations are what let us remove exercises that could hurt you — a safe plan isn't possible without both. This data may be considered a special category under GDPR, so we ask for this permission separately from the Terms and the Privacy Policy. You can withdraw it or request deletion at any time, from your account or by contacting us."
     },
     "step16": {
-      "title": "Preparing your plan...",
+      "title": "Building your plan.",
+      "preparing": "Building",
       "items": {
-        "goal": "Analysing your goal",
-        "availability": "Checking your training availability",
-        "experience": "Cross-referencing your experience level",
-        "strategy": "Building your personalised strategy",
-        "recommendations": "Creating recommendations",
-        "finalizing": "Finalising your plan"
+        "answers": "Answers received",
+        "limitations": "Limitations recorded: {list}",
+        "week": "Availability: {days} days of {minutes} minutes",
+        "location": "Training location: {location}",
+        "ready": "Plan ready"
       }
     },
     "step17": {
       "badge": "BLACK FORGE ANALYSIS",
       "title": "Your profile is complete.",
-      "subtitle": "We've analysed your answers and identified the best path for your goals.",
+      "subtitle": "This is the plan that came out of your answers.",
       "profileLabel": "Your profile",
+      "excludedTitle": "What was left out",
+      "excludedWith": "{count} of the {total} exercises in the catalogue are incompatible with what you told us. None of them enters your plan.",
       "sections": {
         "goal": "Goal",
         "availability": "Availability",
@@ -1162,13 +1164,19 @@
     }
   },
   "wheel": {
-    "titulo": "Spin and win a discount",
+    "titulo": "One spin. One discount.",
     "subtitulo": "One spin per account. The code stays saved in your account.",
-    "rodar": "Spin the wheel",
+    "premios": "You can win 5%, 10% or 15%.",
+    "rodar": "Spin",
     "aRodar": "Spinning…",
     "fechar": "Close",
     "aSpinnar": "Spinning the wheel…",
     "ganhaste": "You won {percent}% off!",
+    "ganhasteLabel": "You won",
+    "copiar": "Copy code",
+    "copiado": "Copied!",
+    "verPlanos": "See the plans",
+    "notaPagamentos": "Payments aren't connected yet. When they are, this is the code you use.",
     "codigoLabel": "Your code",
     "jaTemDesconto": "You already have an active discount on your account.",
     "precisaConta": "Create an account or sign in to spin and claim the discount.",

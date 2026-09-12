@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useQuizStore } from '@/features/quiz/store/useQuizStore'
@@ -8,130 +8,180 @@ import { AnalysisEmbers } from '../shared/AnalysisEmbers'
 import { trackEvent } from '@/features/quiz/lib/analytics'
 import { generatePlanAction } from '@/features/plan/lib/actions'
 
-const ITEM_KEYS = ['goal', 'availability', 'experience', 'strategy', 'recommendations', 'finalizing'] as const
-// Tempos (ms) em que cada item aparece
-const ITEM_DELAYS = [400, 1050, 1700, 2400, 3100, 4000]
-const TOTAL_DURATION = 5200
+// Intervalo entre os passos com guião. Curto de propósito: a cerimónia serve
+// para o utilizador ver o que está a acontecer, não para o entreter.
+const INTERVALO_MS = 700
+// Atraso antes de disparar a geração — ver a nota longa no efeito.
+const ATRASO_GERACAO_MS = 1200
+const REPETICAO_MS = 1800
+// Travão: se o servidor não responder, o ecrã avança na mesma. O passo 17
+// sabe lidar com um plano ainda por gerar; ficar preso aqui seria pior.
+const ESPERA_MAXIMA_MS = 12000
 
 export function Step16Analise() {
   const t = useTranslations('quiz.step16')
-  const { nextStep } = useQuizStore()
-  const [visibleCount, setVisibleCount] = useState(0)
-  const [progress, setProgress] = useState(0)
+  const t07 = useTranslations('quiz.step07')
+  const t11 = useTranslations('quiz.step11')
+  const { nextStep, diasSemana, tempoSessao, localTreino, limitacoes } = useQuizStore()
+
+  const [visiveis, setVisiveis] = useState(0)
+  const [pronto, setPronto] = useState(false)
+  const avancou = useRef(false)
+
+  // ── Os passos dizem o que está mesmo a acontecer ──
+  //
+  // Até 2026-09-12 eram seis frases fixas ("A criar recomendações") em tempos
+  // fixos, com um total de 5,2 s independentemente do que o servidor fizesse.
+  // A geração do plano é real e sempre foi — o que era falso era a checklist.
+  // Agora cada linha nomeia os dados da pessoa, e a última só aparece quando
+  // a geração volta mesmo.
+  const passos = useMemo(() => {
+    const linhas: string[] = [t('items.answers')]
+
+    const reais = limitacoes.filter((l) => l !== 'none')
+    if (reais.length > 0) {
+      linhas.push(t('items.limitations', { list: reais.map((l) => t11(l)).join(', ') }))
+    }
+    if (diasSemana && tempoSessao) {
+      linhas.push(t('items.week', { days: diasSemana, minutes: tempoSessao }))
+    }
+    if (localTreino.length > 0) {
+      linhas.push(t('items.location', { location: localTreino.map((l) => t07(l)).join(', ') }))
+    }
+    return linhas
+  }, [t, t07, t11, diasSemana, tempoSessao, localTreino, limitacoes])
 
   useEffect(() => {
     trackEvent('analysis_started')
-
     const timers: ReturnType<typeof setTimeout>[] = []
 
-    // Gera o plano enquanto a animação corre — quando o utilizador chega ao
-    // passo 17, o plano já existe. A action é idempotente (índice único na
-    // base de dados), por isso um duplo disparo nunca cria dois planos.
+    // Gera o plano enquanto a animação corre. A action é idempotente (índice
+    // único na base de dados), por isso um duplo disparo nunca cria dois
+    // planos.
     //
-    // O atraso de 1,2s não é cosmético: a gravação das respostas do passo 15
+    // O atraso de 1,2 s não é cosmético: a gravação das respostas do passo 15
     // é fire-and-forget (ver lib/quiz/persist.ts) e pode ainda estar em voo
     // quando este passo monta. Gerar cedo demais leria uma linha sem
     // consentimento ou incompleta e não criaria plano nenhum.
     //
-    // A repetição aos 3s cobre uma rede lenta. Só repete quando o problema é
-    // de dados ainda por chegar — nunca perante falta de consentimento, que
-    // é uma decisão do utilizador e não uma condição de corrida.
+    // A repetição cobre uma rede lenta. Só repete quando o problema é de
+    // dados ainda por chegar — nunca perante falta de consentimento, que é
+    // uma decisão do utilizador e não uma condição de corrida.
     timers.push(
       setTimeout(() => {
-        void generatePlanAction().then((result) => {
-          if (!result.ok && (result.reason === 'no_quiz' || result.reason === 'incomplete')) {
-            timers.push(setTimeout(() => void generatePlanAction(), 1800))
+        void generatePlanAction().then((resultado) => {
+          if (!resultado.ok && (resultado.reason === 'no_quiz' || resultado.reason === 'incomplete')) {
+            timers.push(
+              setTimeout(() => {
+                void generatePlanAction().finally(() => setPronto(true))
+              }, REPETICAO_MS),
+            )
+            return
           }
+          setPronto(true)
         })
-      }, 1200),
+      }, ATRASO_GERACAO_MS),
     )
 
-    ITEM_DELAYS.forEach((delay, i) => {
-      timers.push(setTimeout(() => setVisibleCount(i + 1), delay))
-    })
+    timers.push(setTimeout(() => setPronto(true), ESPERA_MAXIMA_MS))
 
-    // Progresso suave usando requestAnimationFrame
-    const start = Date.now()
-    let raf: number
-    const tick = () => {
-      const elapsed = Date.now() - start
-      const pct = Math.min((elapsed / TOTAL_DURATION) * 100, 100)
-      setProgress(pct)
-      if (pct < 100) {
-        raf = requestAnimationFrame(tick)
-      } else {
-        trackEvent('analysis_completed')
-        setTimeout(() => nextStep(), 300)
-      }
-    }
-    raf = requestAnimationFrame(tick)
+    return () => timers.forEach(clearTimeout)
+  }, [])
 
-    return () => {
-      timers.forEach(clearTimeout)
-      cancelAnimationFrame(raf)
-    }
-  }, [nextStep])
+  // Revela os passos com guião, um a um.
+  useEffect(() => {
+    if (visiveis >= passos.length) return
+    const timer = setTimeout(() => setVisiveis((n) => n + 1), visiveis === 0 ? 300 : INTERVALO_MS)
+    return () => clearTimeout(timer)
+  }, [visiveis, passos.length])
+
+  // Só avança quando o guião acabou E o plano voltou. Se o plano for rápido,
+  // a cerimónia é curta — uma cerimónia honesta pode ser rápida.
+  useEffect(() => {
+    if (avancou.current) return
+    if (!pronto || visiveis < passos.length) return
+    avancou.current = true
+    trackEvent('analysis_completed')
+    const timer = setTimeout(() => nextStep(), 700)
+    return () => clearTimeout(timer)
+  }, [pronto, visiveis, passos.length, nextStep])
+
+  const concluidos = visiveis + (pronto && visiveis >= passos.length ? 1 : 0)
+  const progresso = Math.round((concluidos / (passos.length + 1)) * 100)
 
   return (
-    <div className="relative flex flex-col min-h-[100dvh] bg-fundo px-6 pt-16 pb-10 overflow-hidden">
+    <div className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-fundo px-6 pb-10 pt-16">
       <div className="absolute inset-0 z-0">
         <AnalysisEmbers />
       </div>
 
-      {/* Logo / marca */}
-      <div className="relative z-10 text-center mb-12">
-        <span className="text-dourado text-xs tracking-[0.3em] uppercase font-bold">
-          BLACK FORGE
-        </span>
-        <h1 className="mt-4 text-branco-cinza text-2xl font-bold leading-snug">
-          {t('title')}
-        </h1>
+      <div className="relative z-10 mb-12 text-center">
+        <p className="eyebrow eyebrow-dourado">Black Forge</p>
+        <h1 className="display display-frase mt-4 text-2xl text-branco-cinza">{t('title')}</h1>
       </div>
 
-      {/* Checklist animada */}
-      <div className="relative z-10 flex flex-col gap-4 flex-1">
-        {ITEM_KEYS.map((key, i) => (
-          <AnimatePresence key={key}>
-            {visibleCount > i && (
+      <div className="relative z-10 flex flex-1 flex-col gap-4">
+        {passos.map((linha, i) => (
+          <AnimatePresence key={linha}>
+            {visiveis > i && (
               <motion.div
-                initial={{ opacity: 0, x: -12 }}
+                initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, ease: 'easeOut' }}
-                className="flex items-center gap-4"
+                transition={{ duration: 0.32, ease: 'easeOut' }}
+                className="flex items-start gap-3.5"
               >
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.15, type: 'spring', stiffness: 260, damping: 18 }}
-                  className="w-6 h-6 rounded-full bg-dourado flex items-center justify-center flex-shrink-0"
-                >
-                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                    <path
-                      d="M1 4L3.5 6.5L9 1"
-                      className="stroke-fundo"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
+                <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-branco-cinza text-fundo">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polyline points="4 12 10 18 20 6" />
                   </svg>
-                </motion.div>
-                <span className="text-branco-cinza text-base font-medium">{t(`items.${key}`)}</span>
+                </span>
+                <span className="text-[0.9375rem] leading-snug text-branco-cinza">{linha}</span>
               </motion.div>
             )}
           </AnimatePresence>
         ))}
+
+        {/* O último passo espera mesmo pelo servidor. */}
+        {visiveis >= passos.length && (
+          <motion.div
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.32, ease: 'easeOut' }}
+            className="flex items-start gap-3.5"
+          >
+            <span
+              className={`mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full ${
+                pronto ? 'bg-dourado text-fundo' : 'border border-linha-forte'
+              }`}
+            >
+              {pronto ? (
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="4 12 10 18 20 6" />
+                </svg>
+              ) : (
+                <span className="h-1.5 w-1.5 rounded-full bg-aco" />
+              )}
+            </span>
+            <span
+              className={`text-[0.9375rem] leading-snug ${pronto ? 'text-branco-cinza' : 'text-aco'}`}
+            >
+              {t('items.ready')}
+            </span>
+          </motion.div>
+        )}
       </div>
 
-      {/* Barra de progresso */}
       <div className="relative z-10 mt-10">
-        <div className="flex justify-between mb-2">
-          <span className="text-xs text-aco uppercase tracking-widest">A preparar...</span>
-          <span className="text-xs text-dourado font-semibold">{Math.round(progress)}%</span>
+        <div className="mb-2 flex justify-between">
+          <span className="eyebrow text-aco">{t('preparing')}</span>
+          <span className="text-xs font-semibold text-aco">{progresso}%</span>
         </div>
-        <div className="h-1.5 bg-superficie-alta rounded-full overflow-hidden">
-          <div
-            className="h-full rounded-full bg-dourado transition-none"
-            style={{ width: `${progress}%` }}
+        <div className="h-[3px] overflow-hidden rounded-full bg-superficie-alta">
+          <motion.div
+            className="h-full rounded-full bg-branco-cinza"
+            initial={false}
+            animate={{ width: `${progresso}%` }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
           />
         </div>
       </div>

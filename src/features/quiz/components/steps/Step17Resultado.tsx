@@ -1,39 +1,132 @@
 'use client'
 
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
 import { useQuizStore } from '@/features/quiz/store/useQuizStore'
-import { ScoreGauge } from '../shared/ScoreGauge'
 import { trackEvent } from '@/features/quiz/lib/analytics'
-import { FREQUENCY_MIN, FREQUENCY_MAX } from '@/features/quiz/lib/constants'
 import { QuizPlanTeaser } from '@/features/plan/components/QuizPlanTeaser'
-import type { CommitmentId } from '@/features/quiz/lib/types'
+import { getPlanTeaserAction } from '@/features/plan/lib/actions'
+import { EXERCISES } from '@/features/plan/lib/exercises'
+import type { PlanTeaser } from '@/features/plan/lib/types'
+import type { LimitationId } from '@/features/quiz/lib/types'
 
-const COMMITMENT_SCORE: Record<CommitmentId, number> = {
-  yes: 100,
-  maybe: 65,
-  doubts: 40,
+// ── Exclusão por limitação ────────────────────────────────────────────────
+//
+// Isto substituiu o "nível de preparação" que este ecrã mostrava até
+// 2026-09-12. Esse número era `compromisso*0.5 + frequência*0.5`, preso entre
+// 55 e 97 — ou seja, nenhuma resposta possível produzia um resultado mau — e
+// era apresentado num mostrador com ar de medição. Não media nada.
+//
+// Isto mede: conta quantos exercícios do catálogo estão contraindicados pelas
+// limitações declaradas. É uma contagem sobre o CATÁLOGO, não sobre o plano
+// final (o plano filtra também por local e por nível), e a frase diz
+// exatamente isso. O que é garantido — e é o que interessa — é que nenhum
+// deles entra, porque `avoid` é um filtro duro no gerador.
+//
+// 'other' e 'none' não contam: o gerador também não consegue filtrar por
+// eles, e anunciar exclusões que não acontecem seria inventar.
+function contarExcluidos(limitacoes: LimitationId[]): number {
+  const reais = new Set<string>(limitacoes.filter((l) => l !== 'none' && l !== 'other'))
+  if (reais.size === 0) return 0
+  return EXERCISES.filter((e) => e.avoid.some((a) => reais.has(a))).length
 }
 
-// ── Sub-componentes ───────────────────────────────────────────────────────────
+// ── Ícones ──
+// Eram emojis (🎯 ⚡ 📅 📍 💪 🎖️). Mesmo traço e tamanho dos da landing.
+
+function IconGoal() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="12" cy="12" r="0.5" fill="currentColor" />
+    </svg>
+  )
+}
+
+function IconLevel() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="4" y1="20" x2="4" y2="13" />
+      <line x1="10" y1="20" x2="10" y2="9" />
+      <line x1="16" y1="20" x2="16" y2="5" />
+    </svg>
+  )
+}
+
+function IconCalendar() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+      <line x1="8" y1="3" x2="8" y2="7" />
+      <line x1="16" y1="3" x2="16" y2="7" />
+    </svg>
+  )
+}
+
+function IconPin() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="10" r="3" />
+      <path d="M12 2a8 8 0 0 1 8 8c0 5-8 13-8 13S4 15 4 10a8 8 0 0 1 8-8z" />
+    </svg>
+  )
+}
+
+function IconFocus() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 12h4l2-5 4 10 2-5h4" />
+    </svg>
+  )
+}
+
+function IconShield() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3l7 3v6c0 4.2-2.9 7.9-7 9-4.1-1.1-7-4.8-7-9V6z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  )
+}
+
+function IconCheck() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polyline points="4 12 10 18 20 6" />
+    </svg>
+  )
+}
+
+function IconLock() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="4" y="11" width="16" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </svg>
+  )
+}
+
+// ── Sub-componentes ───────────────────────────────────────────────────────
 
 function ProfileCard({
   icon,
   label,
   value,
+  wide = false,
 }: {
-  icon: string
+  icon: React.ReactNode
   label: string
   value: string
+  wide?: boolean
 }) {
   return (
-    <div className="flex flex-col gap-2 p-4 rounded-superficie bg-superficie border border-dourado/12">
-      <span className="text-xl leading-none">{icon}</span>
-      <span className="text-[10px] text-aco uppercase tracking-[0.15em] font-semibold leading-none">
-        {label}
-      </span>
-      <span className="text-branco-cinza font-semibold text-[15px] leading-snug">{value}</span>
+    <div className={`superficie flex flex-col gap-2 p-4 ${wide ? 'col-span-2' : ''}`}>
+      <span className="text-aco-claro">{icon}</span>
+      <span className="eyebrow text-aco">{label}</span>
+      <span className="text-[0.9375rem] font-semibold leading-snug text-branco-cinza">{value}</span>
     </div>
   )
 }
@@ -41,23 +134,15 @@ function ProfileCard({
 function CheckRow({ text }: { text: string }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="flex-shrink-0 w-5 h-5 rounded-full border border-dourado/50 bg-dourado/10 flex items-center justify-center mt-0.5">
-        <svg width="9" height="7" viewBox="0 0 10 8" fill="none">
-          <path
-            d="M1 4L3.5 6.5L9 1"
-            className="stroke-dourado"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+      <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-linha-forte text-aco-claro">
+        <IconCheck />
       </span>
-      <span className="text-aco-claro text-sm leading-relaxed">{text}</span>
+      <span className="text-sm leading-relaxed text-aco-claro">{text}</span>
     </div>
   )
 }
 
-// ── Componente principal ──────────────────────────────────────────────────────
+// ── Componente principal ──────────────────────────────────────────────────
 
 export function Step17Resultado() {
   const t = useTranslations('quiz.step17')
@@ -74,24 +159,32 @@ export function Step17Resultado() {
     tempoSessao,
     areasFoco,
     motivacao,
-    compromisso,
+    limitacoes,
     nextStep,
   } = useQuizStore()
 
+  // O teaser é lido AQUI e passado ao cartão, em vez de o cartão o ir buscar
+  // por sua conta. O plano real é o resultado deste ecrã — não um rodapé —
+  // por isso sobe para o topo.
+  const [teaser, setTeaser] = useState<PlanTeaser | null | 'loading'>('loading')
+
   useEffect(() => {
     trackEvent('result_viewed')
+    let ativo = true
+    getPlanTeaserAction()
+      .then((r) => {
+        if (ativo) setTeaser(r)
+      })
+      .catch(() => {
+        if (ativo) setTeaser(null)
+      })
+    return () => {
+      ativo = false
+    }
   }, [])
 
-  const readinessScore = useMemo(() => {
-    const commitmentScore = compromisso ? COMMITMENT_SCORE[compromisso] : 65
-    const frequencyScore = diasSemana
-      ? ((diasSemana - FREQUENCY_MIN) / (FREQUENCY_MAX - FREQUENCY_MIN)) * 100
-      : 50
-    const raw = commitmentScore * 0.5 + frequencyScore * 0.5
-    return Math.min(97, Math.max(55, Math.round(raw)))
-  }, [compromisso, diasSemana])
+  const excluidos = useMemo(() => contarExcluidos(limitacoes), [limitacoes])
 
-  // Texto de interpretação dinâmico baseado nas respostas
   const interpretation = useMemo(() => {
     const goalLabel = objetivo ? t(`goalLabel.${objetivo}`) : t('fallbackGoal')
     const strategy = objetivo ? t(`goalStrategy.${objetivo}`) : t('fallbackStrategy')
@@ -100,201 +193,133 @@ export function Step17Resultado() {
 
     const p1 = t('p1Template', { goal: goalLabel, days, duration, strategy })
     const p2 = experiencia ? t(`experienceInsight.${experiencia}`) : ''
-
-    const focusList = areasFoco.length > 0
-      ? areasFoco.map((id) => t10(id).toLowerCase()).join(', ')
-      : null
+    const focusList =
+      areasFoco.length > 0 ? areasFoco.map((id) => t10(id).toLowerCase()).join(', ') : null
     const p3 = focusList ? t('p3Template', { areas: focusList }) : ''
-
-    // Usa o obstáculo principal (o primeiro escolhido) para o parágrafo
-    // narrativo — com até 2 obstáculos, elaborar sobre ambos tornaria o
-    // texto pesado sem acrescentar clareza.
+    // Usa o obstáculo principal (o primeiro escolhido) — com até 2, elaborar
+    // sobre ambos tornaria o texto pesado sem acrescentar clareza.
     const p4 = motivacao.length > 0 ? t(`obstacleInsight.${motivacao[0]}`) : ''
 
     return [p1, p2, p3, p4].filter(Boolean)
   }, [t, objetivo, experiencia, diasSemana, tempoSessao, areasFoco, motivacao, t10])
 
   const profileCards = [
-    { icon: '🎯', label: t('sections.goal'), value: objetivo ? t03(objetivo) : '—' },
-    { icon: '⚡', label: t('sections.experience'), value: experiencia ? t06(experiencia) : '—' },
+    { icon: <IconGoal />, label: t('sections.goal'), value: objetivo ? t03(objetivo) : '—' },
     {
-      icon: '📅',
-      label: t('sections.availability'),
-      value: diasSemana && tempoSessao ? `${diasSemana} dias × ${tempoSessao} min` : '—',
+      icon: <IconLevel />,
+      label: t('sections.experience'),
+      value: experiencia ? t06(experiencia) : '—',
     },
     {
-      icon: '📍',
+      icon: <IconCalendar />,
+      label: t('sections.availability'),
+      value: diasSemana && tempoSessao ? `${diasSemana} × ${tempoSessao} min` : '—',
+    },
+    {
+      icon: <IconPin />,
       label: t('sections.location'),
       value: localTreino.length > 0 ? localTreino.map((id) => t07(id)).join(', ') : '—',
     },
   ]
 
-  const methodItems = [
-    t('method.i1'),
-    t('method.i2'),
-    t('method.i3'),
-    t('method.i4'),
-    t('method.i5'),
-    t('method.i6'),
-  ]
+  const methodItems = (['i1', 'i2', 'i3', 'i4', 'i5', 'i6'] as const).map((k) => t(`method.${k}`))
 
-  // Helper para animação staggered
   const anim = (delay: number) => ({
-    initial: { opacity: 0, y: 22 } as const,
+    initial: { opacity: 0, y: 16 } as const,
     animate: { opacity: 1, y: 0 } as const,
-    transition: { delay, duration: 0.45, ease: 'easeOut' as const },
+    transition: { delay, duration: 0.34, ease: 'easeOut' as const },
   })
 
   return (
-    <div className="flex flex-col flex-1 px-5 pt-10 pb-10">
+    <div className="flex flex-1 flex-col px-5 pb-10 pt-10">
       {/* ── Cabeçalho ── */}
-      <motion.div {...anim(0)} className="mb-8">
-        <span className="inline-flex items-center gap-2 border border-dourado/35 rounded-full px-3 py-1 mb-5">
-          <span className="w-1.5 h-1.5 rounded-full bg-dourado" />
-          <span className="text-dourado text-[10px] tracking-[0.28em] uppercase font-black">
-            {t('badge')}
+      <motion.div {...anim(0)} className="mb-6">
+        <p className="eyebrow eyebrow-dourado">{t('badge')}</p>
+        <h1 className="display display-frase mt-3 text-[1.75rem] text-branco-cinza">{t('title')}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-aco-claro">{t('subtitle')}</p>
+      </motion.div>
+
+      {/* ── O plano real, primeiro ──
+          Antes este cartão estava no fundo do ecrã e o topo era um mostrador
+          de "nível de preparação" calculado a partir de duas respostas. O
+          concreto ganha ao abstrato: isto são contagens do plano que acabou
+          mesmo de ser gerado no passo 16. */}
+      <motion.div {...anim(0.05)}>
+        <QuizPlanTeaser teaser={teaser} />
+      </motion.div>
+
+      {/* ── O que ficou de fora ──
+          Só aparece quando há mesmo alguma coisa para dizer. */}
+      {excluidos > 0 && (
+        <motion.div {...anim(0.1)} className="superficie mt-4 flex items-start gap-3 p-4">
+          <span className="mt-0.5 flex-shrink-0 text-dourado">
+            <IconShield />
           </span>
-        </span>
-        <h1 className="text-[1.85rem] font-black text-branco-cinza leading-[1.15]">{t('title')}</h1>
-        <p className="mt-3 text-aco text-sm leading-relaxed">{t('subtitle')}</p>
-      </motion.div>
+          <div>
+            <p className="text-sm font-semibold text-branco-cinza">{t('excludedTitle')}</p>
+            <p className="mt-1 text-[0.8125rem] leading-relaxed text-aco-claro">
+              {t('excludedWith', { count: excluidos, total: EXERCISES.length })}
+            </p>
+          </div>
+        </motion.div>
+      )}
 
-      {/* ── Nível de preparação ── */}
-      <motion.div {...anim(0.05)} className="mb-8 flex justify-center">
-        <ScoreGauge percent={readinessScore} label={t('readinessLabel')} />
-      </motion.div>
-
-      {/* ── Cards de perfil ── */}
-      <motion.div {...anim(0.1)} className="mb-8">
-        <p className="text-[10px] text-aco uppercase tracking-[0.2em] font-semibold mb-3">
-          {t('profileLabel')}
-        </p>
+      {/* ── Perfil ── */}
+      <motion.div {...anim(0.15)} className="mt-8">
+        <p className="eyebrow mb-3">{t('profileLabel')}</p>
         <div className="grid grid-cols-2 gap-2.5">
           {profileCards.map((card) => (
             <ProfileCard key={card.label} {...card} />
           ))}
-          {/* Foco — linha completa */}
-          <div className="col-span-2 flex flex-col gap-2 p-4 rounded-superficie bg-superficie border border-dourado/12">
-            <span className="text-xl leading-none">💪</span>
-            <span className="text-[10px] text-aco uppercase tracking-[0.15em] font-semibold leading-none">
-              {t('sections.focus')}
-            </span>
-            <span className="text-branco-cinza font-semibold text-[15px] leading-snug">
-              {areasFoco.length > 0 ? areasFoco.map((id) => t10(id)).join(', ') : '—'}
-            </span>
-          </div>
+          <ProfileCard
+            icon={<IconFocus />}
+            label={t('sections.focus')}
+            value={areasFoco.length > 0 ? areasFoco.map((id) => t10(id)).join(', ') : '—'}
+            wide
+          />
         </div>
       </motion.div>
 
-      {/* ── Ponto forte + Maior desafio ── */}
-      <motion.div {...anim(0.15)} className="mb-8 flex flex-col gap-3">
-        <div className="rounded-superficie bg-superficie border border-dourado/15 p-4">
-          <p className="text-[10px] text-dourado uppercase tracking-[0.15em] font-bold mb-1.5">
-            {t('strengthLabel')}
-          </p>
-          <p className="text-aco-claro text-sm leading-relaxed">{t('strengthText')}</p>
+      {/* ── Interpretação ── */}
+      <motion.div {...anim(0.2)} className="superficie mt-8 overflow-hidden">
+        <div className="border-b border-linha px-5 py-4">
+          <h2 className="text-[0.9375rem] font-semibold text-branco-cinza">{t('interpretTitle')}</h2>
         </div>
-        <div className="rounded-superficie bg-superficie border border-linha p-4">
-          <p className="text-[10px] text-aco-claro uppercase tracking-[0.15em] font-bold mb-1.5">
-            {t('challengeLabel')}
-          </p>
-          <p className="text-aco-claro text-sm leading-relaxed">{t('challengeText')}</p>
-        </div>
-      </motion.div>
-
-      {/* ── Interpretação dinâmica ── */}
-      <motion.div {...anim(0.2)} className="mb-8">
-        <div className="rounded-superficie bg-superficie border border-linha overflow-hidden">
-          <div className="flex items-center gap-3 px-5 pt-5 pb-4 border-b border-linha">
-            <div className="w-[3px] h-5 rounded-full bg-dourado flex-shrink-0" />
-            <h2 className="text-branco-cinza font-bold text-[15px]">{t('interpretTitle')}</h2>
-          </div>
-          <div className="px-5 py-5 flex flex-col gap-3.5">
-            {interpretation.map((p, i) => (
-              <p key={i} className="text-aco text-sm leading-relaxed">
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-
-      {/* ── Potencial de evolução ── */}
-      <motion.div {...anim(0.3)} className="mb-8">
-        <div className="rounded-superficie bg-superficie border border-linha p-5">
-          <h2 className="text-branco-cinza font-bold text-[15px] mb-4">{t('opportunityTitle')}</h2>
-          <div className="flex flex-col gap-3">
-            <p className="text-aco-claro text-sm leading-relaxed italic">{t('opportunityP1')}</p>
-            <p className="text-aco-claro text-sm leading-relaxed italic">{t('opportunityP2')}</p>
-            <p className="text-aco-claro text-sm leading-relaxed">
-              {t('opportunityP3')}{' '}
-              <strong className="text-dourado font-semibold not-italic">
-                {t('opportunityH1')}
-              </strong>
-              .
+        <div className="flex flex-col gap-3.5 px-5 py-5">
+          {interpretation.map((p, i) => (
+            <p key={i} className="text-sm leading-relaxed text-aco-claro">
+              {p}
             </p>
-            <p className="text-aco-claro text-sm leading-relaxed">
-              {t('opportunityP4')}{' '}
-              <strong className="text-dourado font-semibold">{t('opportunityH2')}</strong>{' '}
-              {t('opportunityP5')}
-            </p>
-          </div>
+          ))}
         </div>
       </motion.div>
 
-      {/* ── Método Black Forge ── */}
-      <motion.div {...anim(0.4)} className="mb-8">
-        <div className="rounded-superficie border border-dourado/18 bg-dourado/10 p-5">
-          <div className="flex items-center gap-2.5 mb-5">
-            <span className="text-lg">🎖️</span>
-            <h2 className="text-branco-cinza font-bold text-[15px]">{t('methodTitle')}</h2>
-          </div>
-          <div className="flex flex-col gap-3">
-            {methodItems.map((item) => (
-              <CheckRow key={item} text={item} />
-            ))}
-          </div>
+      {/* ── Método ── */}
+      <motion.div {...anim(0.28)} className="superficie mt-4 p-5">
+        <h2 className="mb-4 text-[0.9375rem] font-semibold text-branco-cinza">{t('methodTitle')}</h2>
+        <div className="flex flex-col gap-3">
+          {methodItems.map((item) => (
+            <CheckRow key={item} text={item} />
+          ))}
         </div>
       </motion.div>
 
-      {/* ── Plano real, ainda bloqueado ──
-          Gerado no servidor durante o passo 16. Mostra as contagens reais
-          (dias, exercícios, minutos) mas nunca um único exercício — o
-          conteúdo só é enviado ao browser depois de existir conta. */}
-      <motion.div {...anim(0.45)}>
-        <QuizPlanTeaser />
-      </motion.div>
-
-      {/* ── Transição para paywall ── */}
-      <motion.div {...anim(0.5)}>
-        <div
-          className="rounded-superficie border border-dourado/18 p-6 text-center"
-          style={{
-            background:
-              'linear-gradient(135deg, rgba(20,14,0,1) 0%, rgba(10,10,10,1) 100%)',
-          }}
+      {/* ── Transição para o paywall ── */}
+      <motion.div {...anim(0.34)} className="superficie-alta mt-8 p-6 text-center">
+        <span className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-superficie border border-linha-forte text-dourado">
+          <IconLock />
+        </span>
+        <h2 className="text-xl font-bold leading-tight text-branco-cinza">{t('transitionTitle')}</h2>
+        <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-aco-claro">
+          {t('transitionSubtitle')}
+        </p>
+        <motion.button
+          onClick={nextStep}
+          whileTap={{ scale: 0.985 }}
+          className="btn btn-primario mt-6 min-h-14 w-full"
         >
-          <div
-            className="w-12 h-12 rounded-superficie mx-auto mb-4 flex items-center justify-center border border-dourado/30"
-            style={{ background: 'rgba(212,160,23,0.08)' }}
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="stroke-dourado" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" />
-              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
-          </div>
-          <h2 className="text-branco-cinza font-black text-xl leading-tight">{t('transitionTitle')}</h2>
-          <p className="mt-2 mb-6 text-aco text-sm leading-relaxed">{t('transitionSubtitle')}</p>
-          <motion.button
-            onClick={nextStep}
-            whileTap={{ scale: 0.98 }}
-            transition={{ duration: 0.1 }}
-            className="w-full py-4 rounded-superficie bg-dourado text-fundo font-black text-[15px] tracking-[0.1em] uppercase active:bg-dourado-ativo transition-colors"
-            style={{ boxShadow: '0 0 32px rgba(212,160,23,0.28), 0 4px 16px rgba(0,0,0,0.4)' }}
-          >
-            {t('cta')}
-          </motion.button>
-        </div>
+          {t('cta')}
+        </motion.button>
       </motion.div>
     </div>
   )

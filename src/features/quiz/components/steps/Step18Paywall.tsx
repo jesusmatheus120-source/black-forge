@@ -22,7 +22,47 @@ import type { PlanId } from '@/features/quiz/lib/types'
 const PLAN_ORDER: PlanId[] = ['monthly', 'quarterly', 'yearly']
 
 const REASSURANCE_KEYS = ['r1', 'r2', 'r3', 'r4'] as const
-const REASSURANCE_ICONS = ['🔒', '↩️', '👁️', '⚡'] as const
+// Mesmo traço (1.75) e mesmo tamanho dos ícones da landing.
+function IconeSeguranca({ nome }: { nome: 'lock' | 'undo' | 'eye' | 'equals' }) {
+  const comum = {
+    width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none',
+    stroke: 'currentColor', strokeWidth: 1.75,
+    strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const,
+    'aria-hidden': true,
+  }
+  if (nome === 'lock') {
+    return (
+      <svg {...comum}>
+        <rect x="4" y="11" width="16" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      </svg>
+    )
+  }
+  if (nome === 'undo') {
+    return (
+      <svg {...comum}>
+        <polyline points="9 14 4 9 9 4" />
+        <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+      </svg>
+    )
+  }
+  if (nome === 'eye') {
+    return (
+      <svg {...comum}>
+        <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z" />
+        <circle cx="12" cy="12" r="2.5" />
+      </svg>
+    )
+  }
+  return (
+    <svg {...comum}>
+      <line x1="5" y1="9" x2="19" y2="9" />
+      <line x1="5" y1="15" x2="19" y2="15" />
+    </svg>
+  )
+}
+
+const REASSURANCE_ICONS = ['lock', 'undo', 'eye', 'equals'] as const
 
 // ── PlanCard ──────────────────────────────────────────────────────────────────
 
@@ -152,7 +192,7 @@ export function Step18Paywall() {
         {/* Nota de personalização */}
         <div className="mt-4 mx-1 rounded-superficie border border-dourado/18 bg-dourado/10 px-4 py-3">
           <p className="text-dourado text-xs font-semibold leading-relaxed">
-            ✦ {t('personalization')}
+            {t('personalization')}
           </p>
         </div>
 
@@ -236,8 +276,8 @@ export function Step18Paywall() {
           <div className="grid grid-cols-2 gap-3.5">
             {REASSURANCE_KEYS.map((key, i) => (
               <div key={key} className="flex items-start gap-2.5">
-                <span className="text-base flex-shrink-0 leading-none mt-0.5">
-                  {REASSURANCE_ICONS[i]}
+                <span className="mt-0.5 flex-shrink-0 text-aco-claro">
+                  <IconeSeguranca nome={REASSURANCE_ICONS[i]} />
                 </span>
                 <span className="text-aco text-xs leading-snug">
                   {t(`reassurance.${key}`)}

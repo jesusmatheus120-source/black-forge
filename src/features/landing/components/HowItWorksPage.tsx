@@ -197,7 +197,6 @@ export function HowItWorksPage() {
   const includesKeys = ['i1', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'i8'] as const
   const forWhoKeys   = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'] as const
   const compRows     = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'] as const
-  const forWhoIcons  = ['🎯', '🏠', '🔥', '💪', '⚔️', '📅', '⚡', '🧭']
   const faqNums      = [1, 2, 3, 4, 5, 6, 7]
 
   return (
@@ -461,13 +460,12 @@ export function HowItWorksPage() {
           </motion.div>
 
           <motion.div {...anim(0.1)} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {forWhoKeys.map((k, i) => (
+            {forWhoKeys.map((k) => (
               <div
                 key={k}
                 className="flex flex-col items-center gap-3 p-5 text-center"
                 style={{ background: '#0B0B0B', border: '1px solid rgba(212,160,23,0.07)' }}
               >
-                <span className="text-2xl" aria-hidden="true">{forWhoIcons[i]}</span>
                 <p className="text-[#D4D0C8] text-xs font-semibold leading-snug">{t(`forWho.${k}`)}</p>
               </div>
             ))}

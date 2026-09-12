@@ -11,13 +11,6 @@ import { useRandomMicrocopy } from '@/features/quiz/lib/microcopy'
 import { LOCATION_OPTIONS } from '@/features/quiz/lib/constants'
 import type { LocationId } from '@/features/quiz/lib/types'
 
-const ICONS: Record<LocationId, string> = {
-  home_no_equipment: '🏠',
-  home_equipment: '🏋️',
-  outdoor: '🌳',
-  gym: '🏪',
-}
-
 /**
  * Multi-select sem limite — quem tem acesso a mais do que um local (ex.
  * ginásio + casa) beneficia de os escolher todos. Cada dia de treino usa só
@@ -53,7 +46,6 @@ export function Step07LocalTreino() {
             key={id}
             id={id}
             label={t(id)}
-            icon={ICONS[id]}
             selected={localTreino.includes(id)}
             onClick={() => handleToggle(id)}
           />

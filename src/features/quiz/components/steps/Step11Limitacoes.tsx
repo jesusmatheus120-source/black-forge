@@ -11,15 +11,6 @@ import { useRandomMicrocopy } from '@/features/quiz/lib/microcopy'
 import { LIMITATION_OPTIONS } from '@/features/quiz/lib/constants'
 import type { LimitationId } from '@/features/quiz/lib/types'
 
-const ICONS: Record<LimitationId, string> = {
-  none: '✅',
-  knee: '🦵',
-  back: '🦴',
-  shoulder: '💪',
-  ankle_foot: '🦶',
-  other: '➕',
-}
-
 export function Step11Limitacoes() {
   const t = useTranslations('quiz.step11')
   const tCta = useTranslations('quiz.cta')
@@ -58,7 +49,6 @@ export function Step11Limitacoes() {
             key={id}
             id={id}
             label={t(id)}
-            icon={ICONS[id]}
             selected={limitacoes.includes(id)}
             onClick={() => handleToggle(id)}
           />
