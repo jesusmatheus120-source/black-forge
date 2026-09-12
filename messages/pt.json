@@ -1015,8 +1015,8 @@
       "preferenciasTitulo": "Preferências",
       "idiomaLabel": "Idioma",
       "progressoTitulo": "Progresso",
-      "progressoDescricao": "Peso, fotos e medidas vão aparecer aqui assim que começares a registar a tua evolução.",
-      "brevemente": "Brevemente",
+      "progressoDescricao": "Peso, fotos e medidas vão aparecer aqui quando esta parte existir. Ainda está em desenvolvimento.",
+      "brevemente": "Em desenvolvimento",
       "contaTitulo": "Conta",
       "gerirSubscricao": "Gerir subscrição",
       "consentimentoTitulo": "Emails",
@@ -1038,7 +1038,7 @@
         "semLimitacoes": "Nenhuma referida",
         "semDadosSensiveis": "Não guardado — não autorizaste ainda. Podes ativar isto ao refazer o questionário.",
         "vazioTitulo": "Ainda não fizeste o questionário",
-        "vazioDescricao": "Responde a algumas perguntas para receberes um plano personalizado.",
+        "vazioDescricao": "Responde a umas perguntas e sai um plano construído a partir do que disseres.",
         "vazioCta": "Fazer o questionário",
         "refazerCta": "Refazer questionário"
       }
@@ -1096,21 +1096,21 @@
       "saudacaoSemNome": "Olá."
     },
     "weekly": {
-      "subject": "A tua semana de treino começa agora",
+      "subject": "A tua semana de treino",
       "preheader": "O teu plano está à espera.",
       "tips": [
-        "A consistência vale mais do que a intensidade. Um treino curto e feito é sempre melhor do que o treino perfeito adiado.",
-        "Dorme bem. A recuperação é onde o corpo constrói o que o treino destrói.",
-        "Se hoje não tens tempo para o treino completo, faz metade. Nunca zero.",
-        "Repete os básicos. Flexões, dominadas, agachamentos — a base sustenta tudo o resto."
+        "Um treino curto e feito vale mais do que o treino perfeito adiado.",
+        "Dorme. É a dormir que o corpo constrói o que o treino desmontou.",
+        "Se hoje não tens tempo para a sessão toda, faz metade. Metade conta.",
+        "Os básicos são os que pagam: flexões, remadas, agachamentos — o que estiver no teu plano."
       ],
-      "nudge": "Ainda não começaste esta semana? Entra na tua conta e continua de onde paraste.",
+      "nudge": "Ainda não abriste esta semana? Está tudo onde deixaste.",
       "cta": "Continuar o meu treino"
     },
     "discountOffer": {
-      "subject": "10% em todo o Black Forge — só para ti",
-      "preheader": "A tua oferta está à espera.",
-      "corpo": "Reparámos que respondeste ao questionário mas ainda não avançaste. Aqui tens um código de 10% de desconto, para quando os pagamentos abrirem.",
+      "subject": "Um código de 10%, para quando os pagamentos abrirem",
+      "preheader": "Fica guardado na tua conta.",
+      "corpo": "Respondeste ao questionário mas ainda não avançaste. Fica aqui um código de 10% de desconto, para quando os pagamentos estiverem ligados.",
       "codigoLabel": "O teu código:",
       "cta": "Ver os planos"
     },
@@ -1121,43 +1121,43 @@
       "aviso": "Os pagamentos ainda não estão ligados nesta fase — quando estiverem, é este o código que usas."
     },
     "funnelImmediate": {
-      "subject": "O teu plano está a ser montado",
-      "preheader": "Analisámos as tuas respostas.",
-      "corpo": "Analisámos as tuas respostas: {objetivo}, {dias} dias por semana, a treinar {local}. É isto que molda o teu plano — não é um genérico.",
+      "subject": "O teu plano está montado",
+      "preheader": "Construído a partir do que respondeste.",
+      "corpo": "O teu plano saiu das tuas respostas: {objetivo}, {dias} dias por semana, a treinar {local}. É isso que define a semana — não é um plano genérico com o teu nome em cima.",
       "cta": "Continuar"
     },
     "funnel1h": {
-      "subject": "O teu plano continua à espera",
-      "preheader": "Ainda não o foste ver.",
-      "corpo": "Fizeste o questionário há uma hora. O plano construído a partir das tuas respostas continua onde o deixaste.",
+      "subject": "O teu plano continua onde o deixaste",
+      "preheader": "Não tens de repetir nada.",
+      "corpo": "Respondeste ao questionário há uma hora. O plano que saiu de lá está guardado e não é preciso responder outra vez.",
       "cta": "Ver o meu plano"
     },
     "funnel24h": {
-      "subject": "Como o teu plano foi construído",
+      "subject": "Como é que o teu plano foi montado",
       "preheader": "Não é um plano genérico.",
-      "corpo": "O teu plano não vem de uma tabela fixa. Sai diretamente das tuas respostas — objetivo, experiência, limitações, dias disponíveis — e ajusta a prescrição a isso. Vale a pena voltares a ver o que ficou pronto.",
+      "corpo": "O teu plano não vem de uma tabela fixa. Sai das tuas respostas — objetivo, experiência, limitações, dias disponíveis — e a prescrição ajusta-se a isso. Se indicaste alguma limitação, os exercícios que a agravam ficaram de fora.",
       "cta": "Ver o meu plano"
     },
     "funnel48h": {
-      "subject": "10% reservado para ti",
+      "subject": "Um código de 10% reservado para ti",
       "preheader": "O código já é teu.",
-      "corpo": "Ainda não avançaste, por isso reservámos-te um código de 10% de desconto, válido durante 24 horas.",
+      "corpo": "Ainda não avançaste, por isso fica aqui um código de 10% de desconto, válido durante 24 horas.",
       "codigoLabel": "O teu código:",
       "aviso": "Os pagamentos ainda não estão ligados nesta fase — quando estiverem, é este o código que usas.",
       "cta": "Ver os planos"
     },
     "funnel72h": {
-      "subject": "O teu código expira dentro de horas",
-      "preheader": "Depois disto, não se renova.",
-      "corpo": "O código de 10% que te demos há 24 horas expira em breve e não volta a ser emitido.",
+      "subject": "O teu código de 10% acaba hoje",
+      "preheader": "Depois disto não se renova.",
+      "corpo": "O código de 10% que te demos há 24 horas acaba hoje e não volta a ser emitido. O plano continua guardado de qualquer maneira.",
       "codigoLabel": "O teu código:",
       "aviso": "Os pagamentos ainda não estão ligados nesta fase — quando estiverem, é este o código que usas.",
       "cta": "Ver os planos"
     },
     "funnel7d": {
-      "subject": "Última vez que te escrevemos sobre isto",
+      "subject": "A última vez que te escrevemos sobre isto",
       "preheader": "Depois disto, ficamos por aqui.",
-      "corpo": "Já passou uma semana desde que respondeste ao questionário. Não voltamos a escrever-te sobre isto — mas o teu plano continua guardado, sempre que quiseres voltar.",
+      "corpo": "Passou uma semana desde que respondeste ao questionário. Não voltamos a escrever-te sobre isto. O teu plano fica guardado, para quando quiseres.",
       "cta": "Voltar ao meu plano"
     }
   },
