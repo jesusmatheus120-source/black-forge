@@ -1,9 +1,10 @@
 # Redesenho — FASE F1: análise e proposta (novo público)
 
 **Data:** 2026-09-12
+**Decisões D4 e D5 aprovadas pelo dono a 2026-09-12.** As outras cinco continuam em aberto.
 **Modo:** `AUDIT` + `BFPD` — zero alterações a código. O único ficheiro criado é este.
 **Origem:** §3.6 do documento de visão — o público-alvo passou de *homens 30+*
-para *público geral, 18–50, homens e mulheres*.
+para *público geral, 25–50, homens e mulheres* (corrigido de 18–50 a 2026-09-12).
 **Base:** `feat/redesenho-nova-direcao` em `HEAD`, com as Fases A–E entregues.
 
 ---
@@ -194,7 +195,7 @@ a §3.6 pede. Descem todos para os eyebrows ou para zero.
 
 ---
 
-## 4. Fotografia — briefings reescritos para 18–50, mistos
+## 4. Fotografia — briefings reescritos para 25–50, mistos
 
 A regra que muda tudo: **a primeira fotografia que alguém vê não pode ser um
 corpo. Tem de ser uma pessoa num contexto.** Um corpo convida à comparação;
@@ -296,8 +297,8 @@ leia como dado. Nenhuma legenda que sugira cliente real.
 | D1 | Tipografia antes de cor? | **Sim** — é onde está o problema medido |
 | D2 | `.display` perde as maiúsculas, opção A (mantém Condensed) | **Sim**; opção B fica registada |
 | D3 | O que entra no hero no lugar do atleta | **A semana como lista, com rótulo `Exemplo`** — mas é decisão tua por causa da regra dos dados inventados |
-| D4 | Acento frio agora? | **Não** — só depois da tipografia |
-| D5 | Brasa muda de valor? | **Não.** Só o segmento de 15% da roleta passa a dourado |
+| D4 | Acento frio agora? | **Não** — só depois da tipografia. ✅ **APROVADO pelo dono a 2026-09-12** |
+| D5 | Brasa muda de valor? | **Não.** Só o segmento de 15% da roleta passa a dourado. ✅ **APROVADO pelo dono a 2026-09-12** |
 | D6 | O que é o logótipo? | Preciso de saber |
 | D7 | Apagar as 4 imagens sem uso e o `ScoreGauge.tsx`? | Sim |
 

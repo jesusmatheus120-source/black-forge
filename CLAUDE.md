@@ -20,17 +20,17 @@ modalidade. Calistenia e treino de estilo militar são o que o catálogo
 contém, e é aí que se descrevem: nunca no hero, nas taglines nem nos
 metadados.
 
-**Público:** geral — homens e mulheres, dos 18 aos 50 anos. O perfil típico
-não é quem já treina há dez anos: é quem já tentou sozinho várias vezes e
-desistiu. Pode ter família, horários irregulares, pouco tempo ou uma lesão
+**Público:** geral — homens e mulheres, dos **25 aos 50 anos**. O perfil
+típico não é quem já treina há dez anos: é quem já tentou sozinho várias vezes
+e desistiu. Pode ter família, horários irregulares, pouco tempo ou uma lesão
 antiga. Não quer que lhe gritem.
 
 > Alterado a 2026-09-12. Antes dizia "homens 30+". Toda a estética de
 > quartel, o vocabulário de sargento e a fotografia de torso masculino saem
 > por causa disto — fechavam metade do público à entrada.
 >
-> Nota de divergência: o documento de visão §3.6 diz 25–50; o dono fixou
-> 18–50 a 2026-09-12. Vale o 18–50.
+> Houve um 18–50 escrito por engano no mesmo dia e corrigido para 25–50 pelo
+> dono, alinhado com a §3.6 do documento de visão. **Não há divergência.**
 
 Mercado-alvo: Portugal e países lusófonos. A interface é toda em Português
 europeu (tratamento por "tu").
