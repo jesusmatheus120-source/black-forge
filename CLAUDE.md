@@ -14,19 +14,36 @@
 
 ## O que é
 
-Black Forge é uma plataforma web de fitness focada em treino de calistenia e
-estilo militar, com acompanhamento por IA. Público principal: homens 30+, mas
-aberto a todas as idades e a mulheres. Mercado-alvo: Portugal e países
-lusófonos. A interface é toda em Português europeu (tratamento por "tu").
+Black Forge é uma plataforma web de treino com acompanhamento. O produto
+define-se pelo benefício — **deixar de decidir o que treinar** — e não pela
+modalidade. Calistenia e treino de estilo militar são o que o catálogo
+contém, e é aí que se descrevem: nunca no hero, nas taglines nem nos
+metadados.
 
-O utilizador responde a um questionário, recebe um preview do plano, e paga uma
-mensalidade para desbloquear o plano completo mais acompanhamento contínuo
-por IA.
+**Público:** geral — homens e mulheres, dos 18 aos 50 anos. O perfil típico
+não é quem já treina há dez anos: é quem já tentou sozinho várias vezes e
+desistiu. Pode ter família, horários irregulares, pouco tempo ou uma lesão
+antiga. Não quer que lhe gritem.
+
+> Alterado a 2026-09-12. Antes dizia "homens 30+". Toda a estética de
+> quartel, o vocabulário de sargento e a fotografia de torso masculino saem
+> por causa disto — fechavam metade do público à entrada.
+>
+> Nota de divergência: o documento de visão §3.6 diz 25–50; o dono fixou
+> 18–50 a 2026-09-12. Vale o 18–50.
+
+Mercado-alvo: Portugal e países lusófonos. A interface é toda em Português
+europeu (tratamento por "tu").
+
+O utilizador responde ao questionário, vê um resumo do plano que saiu das
+respostas dele, e paga uma mensalidade para desbloquear o plano completo.
+O acompanhamento conversacional é condição de lançamento e **ainda não
+existe** — ver "O que NÃO existe".
 
 ## Estado atual (verificado a 2026-07-26)
 
 **O que existe e funciona:** funil de captação de leads completo — landing,
-questionário de 18 passos com persistência no servidor, autenticação
+questionário de 17 passos com persistência no servidor, autenticação
 (email/password, OTP, Google OAuth, recuperação de password), área de conta,
 roleta de desconto, emails automáticos (semanal e funil abandonado), centro
 legal PT/EN/ES, e um painel de administração com autorização em camadas e log
@@ -98,8 +115,12 @@ depois de empurrados — corrige-se para a frente com um ficheiro novo.
 
 ## Fluxo do produto (ecrãs)
 
+> Os ecrãs 1 a 5 existem. Os ecrãs 6 a 9 são **condição de lançamento e
+> ainda não existem** — qualquer copy sobre eles vai em futuro ou
+> condicional, com marca visual (`.selo-futuro` / `.bloco-futuro`) e sem CTA.
+
 1. Landing page: marca, proposta de valor, botão "Começar".
-2. Questionário: uma pergunta por ecrã, com barra de progresso.
+2. Questionário: 17 ecrãs, uma pergunta de cada vez, com barra de progresso.
 3. Criar conta: email e password via Supabase Auth.
 4. Preview do plano: a IA gera e mostra a primeira semana; o resto bloqueado.
 5. Pagamento: Stripe (mensal e anual).
@@ -113,14 +134,30 @@ Ecrãs 4 a 9 dependem das integrações que ainda não existem.
 ## Marca
 
 - **Nome:** Black Forge.
-- **Cores:** Ónix `#0E0E10` (base/fundos), Brasa `#D62828` (botões e ação),
-  Dourado fundido `#D4A12A` (premium e acentos), Branco cinza `#F4F2EC`
-  (texto), Aço `#4A4A4D` (texto secundário).
-- **Tipografia:** Barlow Condensed.
-- **Estética:** escura, forte, militar e de disciplina. Metal fundido sobre
-  fundo escuro.
-- **Tom de voz:** direto, exigente, disciplinado, mas do lado do utilizador.
-  Sem linguagem fofa. Exemplo: "Hoje treinas. Sem desculpas."
+- **Cores:** a paleta vive em `src/app/globals.css` e é a fonte de verdade.
+  Quinze tokens; nenhuma cor nova entra em `src/` como hex literal.
+  Fundo `#0A0A0C`, superfície `#121216`, superfície alta `#1B1B21`
+  (o teto — um degrau acima e o texto de erro reprova AA), brasa `#D62828`
+  (ação), dourado `#D4A12A` (**só recompensa**: roleta, código, desbloqueio),
+  branco cinza `#F4F2EC`, aço `#8A8A8F`, verde `#22C55E`.
+  `node scripts/contraste.mjs` falha se alguma regredir.
+
+  > O Ónix `#0E0E10` e o Aço `#4A4A4D` que aqui estavam até 2026-09-12 já não
+  > existem. O Aço reprovava WCAG AA a 2.31:1 e foi corrigido a 2026-09-04.
+
+- **Tipografia:** Barlow para o produto (corpo, botões, labels, formulários);
+  Barlow Condensed **só para a marca** — wordmark, títulos de secção,
+  números grandes, eyebrows.
+- **Estética:** escura, séria e moderna. Profundidade faz-se com superfícies,
+  não com brilho. Nada anima em repouso. Sem estética de quartel, sem metal
+  fundido, sem cartaz de boxe.
+- **Tom de voz:** direto e adulto, do lado do utilizador. Vende **alívio de
+  carga**, não exigência. Sem linguagem fofa, sem emojis, sem gritar.
+  Exemplo: "Deixa de decidir o que treinar."
+
+  > O exemplo anterior era "Hoje treinas. Sem desculpas." Essa linha e o
+  > resto do vocabulário de sargento saíram do produto a 2026-09-11
+  > (Fase C do redesenho).
 
 ## Regras de desenvolvimento
 

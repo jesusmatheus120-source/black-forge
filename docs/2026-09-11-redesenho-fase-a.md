@@ -512,6 +512,11 @@ quais **9 não se tocam** (modalidade escolhida pelo utilizador + legal) e **43 
 `quiz.step17.goalStrategy.{military_aesthetics,discipline}` · `legal.terms.sections[6]` ·
 `legal.privacy.sections[9]` · `legal.privacy.sections[12]`
 
+> **Correção a 2026-09-12:** depois da renumeração do questionário (o passo do
+> compromisso saiu, 15–18 passaram a 14–17), os rótulos de objetivo estão em
+> **`quiz.step16.*`**. `quiz.step17` é agora o **paywall**. As chaves a não
+> tocar são `quiz.step03.*`, `quiz.step16.*` e `plan.*`.
+
 ### 7.3 A estrutura que resolve a tensão central
 
 Há uma tensão real no briefing, e vale a pena nomeá-la antes de escrever uma linha:

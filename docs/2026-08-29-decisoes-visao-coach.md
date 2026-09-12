@@ -120,6 +120,12 @@ Direção acordada: **a disciplina é o resultado que o produto entrega, não o 
 
 > Todas nos 3 idiomas. `quiz.step03.*`, `quiz.step17.*` e `plan.*` foram **excluídas de propósito**: aí "militar" e "disciplina" descrevem a modalidade de treino escolhida pelo utilizador, não o tom da marca.
 
+> **Correção a 2026-09-12:** depois da renumeração do questionário (o passo do
+> compromisso saiu, 15–18 passaram a 14–17), os rótulos de objetivo estão em
+> **`quiz.step16.*`**. `quiz.step17` é agora o **paywall**. As chaves a não
+> tocar são `quiz.step03.*`, `quiz.step16.*` e `plan.*`.
+
+
 ---
 
 ## Decisão 6 — Os riscos legais são restrição de desenho, não nota de rodapé
