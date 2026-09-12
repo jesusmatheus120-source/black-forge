@@ -653,7 +653,7 @@ export function HowItWorksPage() {
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <motion.div {...anim(0)}>
             <span className="inline-flex items-center gap-2 border border-dourado/30 rounded-full px-3 py-1 mb-8">
-              <span className="w-1.5 h-1.5 rounded-full bg-dourado animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-dourado" />
               <span className="text-dourado text-[10px] tracking-[0.28em] uppercase font-black">{t('finalCta.badge')}</span>
             </span>
 

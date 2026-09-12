@@ -248,10 +248,8 @@ export function Step17Paywall() {
       {/* ── Em desenvolvimento ──
           Lista separada, com ícone e cor distintos do "incluído": estas três
           funcionalidades ainda não existem e nunca podem parecer entregues. */}
-      <motion.div {...anim(0.25)} className="mb-8">
-        <p className="text-[10px] text-aco uppercase tracking-[0.2em] font-semibold mb-4">
-          {t('soonTitle')}
-        </p>
+      <motion.div {...anim(0.25)} className="bloco-futuro mb-8 p-5">
+        <span className="selo-futuro mb-4">{t('soonTitle')}</span>
         <div className="flex flex-col gap-3">
           {IN_DEVELOPMENT_FEATURES.map((key) => (
             <div key={key} className="flex items-center gap-3">

@@ -320,11 +320,11 @@ export function PlanosPage() {
           </motion.div>
 
           {/* Em desenvolvimento */}
-          <motion.div {...anim(0.12)}>
-            <SectionLabel text={tSoon('badge')} />
+          <motion.div {...anim(0.12)} className="bloco-futuro p-6">
+            <span className="selo-futuro">{tSoon('badge')}</span>
             <h2
-              className="font-black uppercase leading-tight mb-6 text-aco-claro"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}
+              className="display mb-6 mt-4 leading-tight text-aco-claro"
+              style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}
             >
               {tSoon('title')}
             </h2>
