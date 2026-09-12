@@ -13,7 +13,7 @@ export function ErrorBanner({ message }: Props) {
       initial={{ opacity: 0, x: 0 }}
       animate={{ opacity: 1, x: [0, -6, 6, -4, 4, 0] }}
       transition={{ duration: 0.4 }}
-      className="mb-5 flex items-start gap-2.5 rounded-2xl border border-brasa/40 bg-brasa/10 px-4 py-3 text-sm text-branco-cinza"
+      className="mb-5 flex items-start gap-2.5 rounded-superficie border border-brasa/40 bg-brasa/10 px-4 py-3 text-sm text-branco-cinza"
     >
       <svg
         width="18"

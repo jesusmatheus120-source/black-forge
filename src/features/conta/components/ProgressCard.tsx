@@ -9,7 +9,7 @@ export async function ProgressCard() {
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
             d="M4 19V10M10 19V5M16 19v-7M22 19H2"
-            stroke="#D4A12A"
+            stroke="var(--color-dourado)"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"

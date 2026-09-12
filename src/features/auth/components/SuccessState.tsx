@@ -21,7 +21,7 @@ export function SuccessState({ title, description, children }: Props) {
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
             d="M5 13l4 4L19 7"
-            stroke="#D4A12A"
+            stroke="var(--color-dourado)"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"

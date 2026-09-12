@@ -60,7 +60,7 @@ export function SettingsSection({ settings }: Props) {
   return (
     <div className="space-y-6">
       {/* Configurações */}
-      <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+      <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">
           Configurações do Site
         </p>
@@ -77,7 +77,7 @@ export function SettingsSection({ settings }: Props) {
           ))}
         </div>
         {settingsMap['maintenance_mode'] === 'true' && (
-          <div className="mt-4 flex items-start gap-3 rounded-xl border border-brasa/25 bg-[#1A0B0B] px-4 py-3">
+          <div className="mt-4 flex items-start gap-3 rounded-superficie border border-brasa/25 bg-[var(--color-superficie-alta)] px-4 py-3">
             <svg
               className="mt-0.5 shrink-0 text-brasa"
               width="16"
@@ -102,7 +102,7 @@ export function SettingsSection({ settings }: Props) {
       </div>
 
       {/* Preços */}
-      <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+      <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">
           Preços Ativos
         </p>
@@ -132,7 +132,7 @@ export function SettingsSection({ settings }: Props) {
       </div>
 
       {/* Sistema */}
-      <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+      <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">
           Sistema
         </p>
@@ -143,7 +143,7 @@ export function SettingsSection({ settings }: Props) {
               className={`rounded-full px-2.5 py-0.5 text-xs font-bold border ${
                 isProd
                   ? 'bg-brasa/10 border-brasa/25 text-brasa-texto'
-                  : 'bg-[#0D1F0D] border-[#22c55e]/25 text-[#22c55e]'
+                  : 'bg-[var(--color-superficie-alta)] border-verde/25 text-verde'
               }`}
             >
               {isProd ? 'Production' : 'Development'}

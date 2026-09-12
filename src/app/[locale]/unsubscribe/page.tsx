@@ -64,8 +64,8 @@ export default async function UnsubscribePage({
   }
 
   return (
-    <div className="min-h-screen bg-onix flex items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-3xl border border-aco/25 bg-[#0B0B0D] px-6 py-10 text-center">
+    <div className="min-h-screen bg-fundo flex items-center justify-center px-4">
+      <div className="w-full max-w-md rounded-modal border border-aco/25 bg-superficie px-6 py-10 text-center">
         <h1 className="text-2xl font-bold text-branco-cinza">
           {sucesso ? t("sucesso.titulo") : t("erro.titulo")}
         </h1>

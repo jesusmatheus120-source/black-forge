@@ -26,9 +26,9 @@ export async function buildFunnelDiscountEmail(
   const cta = t(`${translationKey}.cta`);
 
   const bodyHtml = `<p style="margin:0 0 16px;">${escapeHtml(corpo)}</p>
-<p style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#4A4A4D;">${escapeHtml(t(`${translationKey}.codigoLabel`))}</p>
+<p style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#8A8A8F;">${escapeHtml(t(`${translationKey}.codigoLabel`))}</p>
 <p style="margin:0 0 16px;font-size:22px;font-weight:bold;letter-spacing:0.08em;color:#D4A12A;">${escapeHtml(code)}</p>
-<p style="margin:0 0 16px;font-size:12px;color:#4A4A4D;">${escapeHtml(aviso)}</p>
+<p style="margin:0 0 16px;font-size:12px;color:#8A8A8F;">${escapeHtml(aviso)}</p>
 ${renderButton(ctaUrl, cta)}`;
 
   const footerHtml = renderMarketingFooter({

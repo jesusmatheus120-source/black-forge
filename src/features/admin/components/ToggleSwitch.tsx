@@ -43,7 +43,7 @@ export function ToggleSwitch({ settingKey, initialValue, label, description, war
       aria-label={label}
       onClick={handleToggle}
       disabled={pending}
-      className="flex items-center justify-between w-full rounded-xl border border-aco/20 bg-[#0B0B0E] px-4 py-3 text-left transition-colors hover:border-aco/35 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+      className="flex items-center justify-between w-full rounded-superficie border border-aco/20 bg-superficie px-4 py-3 text-left transition-colors hover:border-aco/35 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
     >
       <div className="flex flex-col gap-0.5">
         <span className="text-sm font-semibold text-branco-cinza flex items-center gap-2">

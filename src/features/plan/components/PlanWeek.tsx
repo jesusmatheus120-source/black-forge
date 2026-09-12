@@ -59,7 +59,7 @@ async function Day({ day }: { day: PlanDay }) {
   const t = await getTranslations('plan')
 
   return (
-    <details className="group rounded border border-[#2a2a2e] bg-[#141416] open:border-dourado/30">
+    <details className="group rounded border border-linha bg-superficie open:border-dourado/30">
       <summary className="flex cursor-pointer items-center justify-between gap-2 px-3 py-2.5 text-left">
         <span className="text-xs font-bold uppercase tracking-[0.06em] text-branco-cinza">
           {t('dia', { number: day.day })} · {t(`dayFocus.${day.focus}`)}
@@ -69,7 +69,7 @@ async function Day({ day }: { day: PlanDay }) {
         </span>
       </summary>
 
-      <ul className="border-t border-[#2a2a2e] px-3 py-2">
+      <ul className="border-t border-linha px-3 py-2">
         {day.exercises.map((ex) => (
           <Exercise key={ex.exercise} exercise={ex} />
         ))}
@@ -87,7 +87,7 @@ async function Exercise({ exercise }: { exercise: PlanExercise }) {
       : t('unidades.seriesTempo', { sets: exercise.sets, seconds: exercise.seconds ?? 0 })
 
   return (
-    <li className="border-b border-[#2a2a2e]/60 py-2 last:border-0">
+    <li className="border-b border-linha/60 py-2 last:border-0">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-xs font-semibold text-branco-cinza">
           {t(`exercise.${exercise.exercise}.name`)}
@@ -106,7 +106,7 @@ async function Exercise({ exercise }: { exercise: PlanExercise }) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded border border-[#2a2a2e] bg-[#141416] px-3 py-2.5">
+    <div className="rounded border border-linha bg-superficie px-3 py-2.5">
       <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-dourado">{title}</p>
       <div className="mt-2">{children}</div>
     </div>

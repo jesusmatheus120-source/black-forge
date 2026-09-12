@@ -67,7 +67,7 @@ export function SocialAuthButtons({ locale, dividerLabel, labels }: Props) {
             <form key={provider} action={iniciarOAuth.bind(null, locale, provider)}>
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-aco/25 py-3 text-sm font-medium text-branco-cinza transition-colors duration-200 hover:border-dourado/50 hover:bg-dourado/5"
+                className="flex w-full items-center justify-center gap-2 rounded-superficie border border-aco/25 py-3 text-sm font-medium text-branco-cinza transition-colors duration-200 hover:border-dourado/50 hover:bg-dourado/5"
               >
                 <Icon />
                 {labels[provider]}

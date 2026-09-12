@@ -84,7 +84,7 @@ export function EmailFunnelSection({ overview, leadsPage, state, selectedLeadId,
       <div className="flex flex-wrap gap-2">
         <Link
           href={buildHref({ state: null })}
-          className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+          className={`rounded-controlo border px-3 py-1.5 text-xs font-semibold transition-colors ${
             state === "all" ? "border-dourado/40 bg-dourado/10 text-dourado" : "border-aco/20 text-aco hover:text-branco-cinza"
           }`}
         >
@@ -94,7 +94,7 @@ export function EmailFunnelSection({ overview, leadsPage, state, selectedLeadId,
           <Link
             key={s}
             href={buildHref({ state: s })}
-            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`rounded-controlo border px-3 py-1.5 text-xs font-semibold transition-colors ${
               state === s ? "border-dourado/40 bg-dourado/10 text-dourado" : "border-aco/20 text-aco hover:text-branco-cinza"
             }`}
           >
@@ -104,7 +104,7 @@ export function EmailFunnelSection({ overview, leadsPage, state, selectedLeadId,
       </div>
 
       {selectedLeadId && (
-        <div className="rounded-2xl border border-dourado/25 bg-[#0B0B0E] p-4">
+        <div className="rounded-superficie border border-dourado/25 bg-superficie p-4">
           <div className="mb-3 flex items-center justify-between">
             <p className="text-sm font-bold text-branco-cinza">Histórico de emails deste lead</p>
             <Link href={buildHref({ state: state === "all" ? null : state })} className="text-xs text-aco hover:text-branco-cinza">
@@ -130,10 +130,10 @@ export function EmailFunnelSection({ overview, leadsPage, state, selectedLeadId,
         </div>
       )}
 
-      <div className="rounded-2xl border border-aco/20 overflow-x-auto">
+      <div className="rounded-superficie border border-aco/20 overflow-x-auto">
         <table className="w-full" role="table">
           <thead>
-            <tr className="border-b border-aco/15 bg-[#0B0B0E]">
+            <tr className="border-b border-aco/15 bg-superficie">
               <th scope="col" className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-aco">Email</th>
               <th scope="col" className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-aco">Estado</th>
               <th scope="col" className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-aco">Iniciado em</th>
@@ -179,13 +179,13 @@ export function EmailFunnelSection({ overview, leadsPage, state, selectedLeadId,
           <div className="flex gap-2">
             <Link
               href={buildHref({ state: state === "all" ? null : state, page: String(Math.max(1, leadsPage.page - 1)) })}
-              className="rounded-lg border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco hover:text-branco-cinza hover:border-aco/40"
+              className="rounded-controlo border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco hover:text-branco-cinza hover:border-aco/40"
             >
               Anterior
             </Link>
             <Link
               href={buildHref({ state: state === "all" ? null : state, page: String(Math.min(totalPages, leadsPage.page + 1)) })}
-              className="rounded-lg border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco hover:text-branco-cinza hover:border-aco/40"
+              className="rounded-controlo border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco hover:text-branco-cinza hover:border-aco/40"
             >
               Seguinte
             </Link>
@@ -198,7 +198,7 @@ export function EmailFunnelSection({ overview, leadsPage, state, selectedLeadId,
 
 function StatCard({ label, value, tone }: { label: string; value: string | number; tone?: "warn" }) {
   return (
-    <div className="rounded-xl border border-aco/20 bg-[#0B0B0E] px-4 py-3">
+    <div className="rounded-superficie border border-aco/20 bg-superficie px-4 py-3">
       <p className="text-[10px] font-bold uppercase tracking-wider text-aco">{label}</p>
       <p className={`mt-1 text-xl font-black ${tone === "warn" ? "text-dourado" : "text-branco-cinza"}`}>{value}</p>
     </div>

@@ -26,18 +26,18 @@ export function AuthButton({ children, loadingLabel, disabled, className, ...res
       whileTap={{ scale: isDisabled ? 1 : 0.98 }}
       whileHover={{ scale: isDisabled ? 1 : 1.01 }}
       className={[
-        "w-full py-4 rounded-2xl font-bold text-sm tracking-[0.08em] uppercase transition-colors duration-200",
+        "w-full py-4 rounded-superficie font-bold text-sm tracking-[0.08em] uppercase transition-colors duration-200",
         "flex items-center justify-center gap-2",
         isDisabled
           ? "bg-aco/20 text-aco cursor-not-allowed"
-          : "bg-dourado text-onix hover:bg-[#E0B33A] active:bg-[#B88A12]",
+          : "bg-dourado text-fundo hover:bg-dourado-hover active:bg-dourado-ativo",
         className ?? "",
       ].join(" ")}
       {...rest}
     >
       {pending && (
         <span
-          className="h-4 w-4 rounded-full border-2 border-onix/40 border-t-onix animate-spin"
+          className="h-4 w-4 rounded-full border-2 border-fundo/40 border-t-fundo animate-spin"
           aria-hidden="true"
         />
       )}

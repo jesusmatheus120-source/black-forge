@@ -15,16 +15,16 @@ export default async function ManutencaoPage() {
   return (
     <div
       className="flex min-h-screen flex-col items-center justify-center px-6 text-center"
-      style={{ background: "#0E0E10" }}
+      style={{ background: "var(--color-fundo)" }}
     >
       <div
         className="mb-6 h-12 w-12 rounded-full border-2"
-        style={{ borderColor: "#D4A12A" }}
+        style={{ borderColor: "var(--color-dourado)" }}
         aria-hidden="true"
       />
       <h1
         className="text-2xl font-black uppercase tracking-wide sm:text-3xl"
-        style={{ color: "#F4F2EC", fontFamily: "var(--font-barlow-condensed), sans-serif" }}
+        style={{ color: "var(--color-branco-cinza)", fontFamily: "var(--font-barlow-condensed), sans-serif" }}
       >
         {t("title")}
       </h1>

@@ -17,7 +17,7 @@ export function LoadingOverlay({ active, label }: Props) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 rounded-3xl bg-onix/80 backdrop-blur-sm"
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 rounded-modal bg-fundo/80 backdrop-blur-sm"
         >
           <span
             className="h-8 w-8 rounded-full border-2 border-aco/30 border-t-dourado animate-spin"

@@ -106,7 +106,7 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
   return (
     <div className="space-y-6">
       {/* Legenda de níveis */}
-      <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+      <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">
           Níveis de Permissão
         </p>
@@ -126,8 +126,8 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
       </div>
 
       {/* Lista de admins */}
-      <div className="rounded-2xl border border-aco/20 bg-onix overflow-hidden">
-        <div className="border-b border-aco/15 bg-[#0B0B0E] px-5 py-3">
+      <div className="rounded-superficie border border-aco/20 bg-fundo overflow-hidden">
+        <div className="border-b border-aco/15 bg-superficie px-5 py-3">
           <p className="text-xs font-bold uppercase tracking-widest text-aco">
             Administradores Ativos ({adminUsers.length})
           </p>
@@ -165,7 +165,7 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
                     onChange={(e) => setConfirmRoleChange({ user, newRole: e.target.value as UserRole })}
                     disabled={changingRole === user.id}
                     aria-label={`Role de ${user.email}`}
-                    className="rounded-lg border border-aco/25 bg-[#0B0B0E] px-3 py-1.5 text-xs font-semibold text-branco-cinza transition-colors hover:border-aco/50 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-dourado/50"
+                    className="rounded-controlo border border-aco/25 bg-superficie px-3 py-1.5 text-xs font-semibold text-branco-cinza transition-colors hover:border-aco/50 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-dourado/50"
                   >
                     <option value="super_admin">Super Admin</option>
                     <option value="admin">Admin</option>
@@ -183,7 +183,7 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
                     type="button"
                     onClick={() => setConfirmRevoke(user)}
                     aria-label={`Revogar acesso de ${user.email}`}
-                    className="shrink-0 flex h-8 w-8 items-center justify-center rounded-lg text-aco transition-colors hover:bg-brasa/10 hover:text-brasa focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brasa/50"
+                    className="shrink-0 flex h-8 w-8 items-center justify-center rounded-controlo text-aco transition-colors hover:bg-brasa/10 hover:text-brasa focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brasa/50"
                   >
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <circle cx="12" cy="12" r="10" /><line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
@@ -198,7 +198,7 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
 
       {/* Promover utilizador (só super_admin) */}
       {isSuperAdmin && (
-        <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+        <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
           <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">
             Promover Utilizador
           </p>
@@ -209,12 +209,12 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
               value={promoteEmail}
               onChange={(e) => setPromoteEmail(e.target.value)}
               required
-              className="flex-1 rounded-xl border border-aco/20 bg-[#0B0B0E] px-4 py-2.5 text-sm text-branco-cinza placeholder-aco focus:border-dourado/40 focus:outline-none focus:ring-1 focus:ring-dourado/30"
+              className="flex-1 rounded-superficie border border-aco/20 bg-superficie px-4 py-2.5 text-sm text-branco-cinza placeholder-aco focus:border-dourado/40 focus:outline-none focus:ring-1 focus:ring-dourado/30"
             />
             <select
               value={promoteRole}
               onChange={(e) => setPromoteRole(e.target.value as 'admin' | 'suporte')}
-              className="rounded-xl border border-aco/20 bg-[#0B0B0E] px-4 py-2.5 text-sm font-semibold text-branco-cinza focus:border-dourado/40 focus:outline-none focus:ring-1 focus:ring-dourado/30"
+              className="rounded-superficie border border-aco/20 bg-superficie px-4 py-2.5 text-sm font-semibold text-branco-cinza focus:border-dourado/40 focus:outline-none focus:ring-1 focus:ring-dourado/30"
               aria-label="Role a atribuir"
             >
               <option value="admin">Admin</option>
@@ -223,7 +223,7 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
             <button
               type="submit"
               disabled={promoting || !promoteEmail.trim()}
-              className="shrink-0 rounded-xl bg-dourado px-5 py-2.5 text-sm font-bold text-onix transition-colors hover:bg-[#E0B33A] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+              className="shrink-0 rounded-superficie bg-dourado px-5 py-2.5 text-sm font-bold text-fundo transition-colors hover:bg-dourado-hover disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
             >
               {promoting ? 'A promover…' : 'Promover'}
             </button>
@@ -235,7 +235,7 @@ export function PermissionsSection({ adminUsers: initialAdminUsers, currentUserI
       )}
 
       {!isSuperAdmin && (
-        <div className="rounded-xl border border-aco/15 bg-[#0B0B0E] px-4 py-3">
+        <div className="rounded-superficie border border-aco/15 bg-superficie px-4 py-3">
           <p className="text-xs text-aco">
             Apenas super administradores podem promover utilizadores ou alterar roles.
           </p>

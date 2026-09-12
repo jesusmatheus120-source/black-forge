@@ -22,9 +22,9 @@ export function AuthInput({ label, error, className, ...inputProps }: Props) {
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-erro` : undefined}
           className={[
-            "peer w-full rounded-2xl border bg-[#0B0B0B] px-4 pt-6 pb-2 text-base text-branco-cinza",
+            "peer w-full rounded-superficie border bg-superficie px-4 pt-6 pb-2 text-base text-branco-cinza",
             "outline-none transition-all duration-150",
-            "focus:border-dourado focus:shadow-[0_0_0_1px_#D4A12A,0_0_20px_rgba(212,161,42,0.15)]",
+            "focus:border-dourado focus:shadow-[0_0_0_1px_var(--color-dourado),0_0_20px_rgba(212,161,42,0.15)]",
             error ? "border-brasa" : "border-aco/40",
             className ?? "",
           ].join(" ")}

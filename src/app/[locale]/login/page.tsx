@@ -28,7 +28,7 @@ export default async function LoginPage({
   return (
     <AuthLayout tagline={t("login.tagline")} quote={t("login.quote")}>
       {redefinida === "1" && (
-        <p className="mb-4 rounded-2xl border border-dourado/30 bg-dourado/10 px-4 py-3 text-sm text-branco-cinza">
+        <p className="mb-4 rounded-superficie border border-dourado/30 bg-dourado/10 px-4 py-3 text-sm text-branco-cinza">
           {t("login.passwordRedefinida")}
         </p>
       )}

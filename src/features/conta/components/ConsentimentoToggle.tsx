@@ -26,7 +26,7 @@ export function ConsentimentoToggle({ consentimentoAtual }: Props) {
           type="checkbox"
           name="marketing"
           defaultChecked={consentimentoAtual}
-          className="mt-0.5 h-4 w-4 rounded border-aco/40 accent-[#D4A12A]"
+          className="mt-0.5 h-4 w-4 rounded border-aco/40 accent-dourado"
         />
         <span>{t("consentimentoLabel")}</span>
       </label>

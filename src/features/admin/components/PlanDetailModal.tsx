@@ -121,8 +121,8 @@ export function PlanDetailModal({ planId, onClose }: Props) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="my-8 w-full max-w-3xl rounded-xl border border-[#2a2a2e] bg-[#0E0E10]">
-        <header className="flex items-start justify-between gap-4 border-b border-[#2a2a2e] px-5 py-4">
+      <div className="my-8 w-full max-w-3xl rounded-superficie border border-linha bg-fundo">
+        <header className="flex items-start justify-between gap-4 border-b border-linha px-5 py-4">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-branco-cinza">
               Plano {detail ? `v${detail.planVersion}` : ""}
@@ -135,13 +135,13 @@ export function PlanDetailModal({ planId, onClose }: Props) {
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="rounded border border-[#2a2a2e] px-2 py-1 text-xs text-aco hover:border-dourado/40 hover:text-dourado"
+            className="rounded border border-linha px-2 py-1 text-xs text-aco hover:border-dourado/40 hover:text-dourado"
           >
             Fechar
           </button>
         </header>
 
-        <nav className="flex gap-1 border-b border-[#2a2a2e] px-5 pt-3" aria-label="Separadores">
+        <nav className="flex gap-1 border-b border-linha px-5 pt-3" aria-label="Separadores">
           {(["resumo", "conteudo", "historico"] as Tab[]).map((t) => (
             <button
               key={t}
@@ -178,7 +178,7 @@ export function PlanDetailModal({ planId, onClose }: Props) {
               <Field label="Sessão" value={detail.sessionId} />
               <Field label="Erro" value={detail.error ?? "—"} />
 
-              <div className="col-span-2 mt-2 border-t border-[#2a2a2e] pt-3">
+              <div className="col-span-2 mt-2 border-t border-linha pt-3">
                 <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-aco">Alterar estado</p>
                 <div className="mt-2 flex gap-2">
                   {(["ready", "generating", "failed"] as PlanStatus[]).map((s) => (
@@ -187,7 +187,7 @@ export function PlanDetailModal({ planId, onClose }: Props) {
                       type="button"
                       disabled={pending || detail.status === s}
                       onClick={() => mudarEstado(s)}
-                      className="rounded border border-[#2a2a2e] px-2.5 py-1 text-[10px] font-bold uppercase text-aco transition-colors hover:border-dourado/40 hover:text-dourado disabled:cursor-not-allowed disabled:opacity-40"
+                      className="rounded border border-linha px-2.5 py-1 text-[10px] font-bold uppercase text-aco transition-colors hover:border-dourado/40 hover:text-dourado disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       {s}
                     </button>
@@ -213,7 +213,7 @@ export function PlanDetailModal({ planId, onClose }: Props) {
                 onChange={(e) => setJson(e.target.value)}
                 spellCheck={false}
                 rows={18}
-                className="mt-1 w-full rounded-lg border border-[#2a2a2e] bg-[#141416] p-3 font-mono text-[11px] leading-relaxed text-branco-cinza focus:border-dourado/50 focus:outline-none"
+                className="mt-1 w-full rounded-controlo border border-linha bg-superficie p-3 font-mono text-[11px] leading-relaxed text-branco-cinza focus:border-dourado/50 focus:outline-none"
               />
               {erro && (
                 <p role="alert" className="mt-2 text-[11px] text-brasa-texto">
@@ -228,7 +228,7 @@ export function PlanDetailModal({ planId, onClose }: Props) {
                 type="button"
                 onClick={guardar}
                 disabled={pending}
-                className="mt-3 rounded-xl border border-dourado/40 bg-dourado/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-dourado transition-colors hover:bg-dourado/15 disabled:opacity-50"
+                className="mt-3 rounded-superficie border border-dourado/40 bg-dourado/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-dourado transition-colors hover:bg-dourado/15 disabled:opacity-50"
               >
                 {pending ? "A guardar…" : "Guardar conteúdo"}
               </button>
@@ -243,7 +243,7 @@ export function PlanDetailModal({ planId, onClose }: Props) {
                   <li
                     key={v.id}
                     className={`flex items-center justify-between gap-3 rounded border px-3 py-2 text-xs ${
-                      v.id === planId ? "border-dourado/40 bg-dourado/5" : "border-[#2a2a2e]"
+                      v.id === planId ? "border-dourado/40 bg-dourado/5" : "border-linha"
                     }`}
                   >
                     <div>
@@ -262,7 +262,7 @@ export function PlanDetailModal({ planId, onClose }: Props) {
                           type="button"
                           disabled={pending}
                           onClick={() => ativar(v.id)}
-                          className="rounded border border-[#2a2a2e] px-2 py-0.5 text-[10px] font-bold uppercase text-aco hover:border-dourado/40 hover:text-dourado disabled:opacity-40"
+                          className="rounded border border-linha px-2 py-0.5 text-[10px] font-bold uppercase text-aco hover:border-dourado/40 hover:text-dourado disabled:opacity-40"
                         >
                           Tornar ativa
                         </button>

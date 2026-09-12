@@ -8,7 +8,14 @@ import Link from "next/link";
 // disparado o mais comum) sem declarar percentagens/probabilidades exatas.
 const SEGMENTS = [5, 10, 5, 15, 5, 10, 5, 5] as const;
 const SEGMENT_ANGLE = 360 / SEGMENTS.length;
-const SEGMENT_COLORS: Record<number, string> = { 5: "#25252A", 10: "#8D6115", 15: "#D62828" };
+// O 5% ocupa cinco das oito fatias. Ao nível da superfície elevada a roda
+// parecia meio vazia, por isso leva um toque de branco por cima — continua
+// a ser o degrau mais discreto, mas lê-se como fatia e não como buraco.
+const SEGMENT_COLORS: Record<number, string> = {
+  5: "color-mix(in srgb, var(--color-branco-cinza) 13%, var(--color-superficie-alta))",
+  10: "var(--color-dourado-ativo)",
+  15: "var(--color-brasa)",
+};
 
 const DURACAO_MS = 3600;
 const RECUO_MS = 320;
@@ -42,7 +49,7 @@ function buildWheelBackground(): string {
 function buildWinnerOverlay(index: number): string {
   const from = index * SEGMENT_ANGLE;
   const to = from + SEGMENT_ANGLE;
-  return `conic-gradient(transparent 0deg ${from}deg, rgba(212,161,42,0.55) ${from}deg ${to}deg, transparent ${to}deg 360deg)`;
+  return `conic-gradient(transparent 0deg ${from}deg, color-mix(in srgb, var(--color-dourado) 55%, transparent) ${from}deg ${to}deg, transparent ${to}deg 360deg)`;
 }
 
 export function DiscountWheel({ onClose }: Props) {

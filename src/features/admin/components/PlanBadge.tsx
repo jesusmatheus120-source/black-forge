@@ -7,11 +7,11 @@ const PLAN_MAP: Record<Plan, { label: string; classes: string }> = {
   },
   elite: {
     label: 'Elite',
-    classes: 'bg-[#1A1200] text-dourado border border-dourado/30',
+    classes: 'bg-[var(--color-dourado)] text-dourado border border-dourado/30',
   },
   comando: {
     label: 'Comando',
-    classes: 'bg-[#1A0B0B] text-brasa-texto border border-brasa/25',
+    classes: 'bg-[var(--color-superficie-alta)] text-brasa-texto border border-brasa/25',
   },
 };
 

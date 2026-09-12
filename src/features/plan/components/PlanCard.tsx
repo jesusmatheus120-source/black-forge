@@ -116,7 +116,7 @@ export async function PlanCard({ plan, hasQuiz, hasConsent }: Props) {
 
       <PlanWeek plan={plan.plan} />
 
-      <p className="mt-4 border-t border-[#2a2a2e] pt-3 text-[10px] leading-relaxed text-aco">
+      <p className="mt-4 border-t border-linha pt-3 text-[10px] leading-relaxed text-aco">
         {t('avisoSaude')}
       </p>
 

@@ -14,11 +14,11 @@ export default async function QuizPage() {
     return (
       <div
         className="flex min-h-screen flex-col items-center justify-center px-6 text-center"
-        style={{ background: '#050505' }}
+        style={{ background: 'var(--color-fundo)' }}
       >
         <h1
           className="text-2xl font-black uppercase tracking-wide"
-          style={{ color: '#F4F2EC', fontFamily: 'var(--font-barlow-condensed), sans-serif' }}
+          style={{ color: 'var(--color-branco-cinza)', fontFamily: 'var(--font-barlow-condensed), sans-serif' }}
         >
           {t('title')}
         </h1>

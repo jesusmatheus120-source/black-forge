@@ -47,7 +47,7 @@ export function LoginForm({ locale, initialErrorKey }: Props) {
             <input
               type="checkbox"
               name="lembrar"
-              className="h-4 w-4 rounded border-aco/40 accent-[#D4A12A]"
+              className="h-4 w-4 rounded border-aco/40 accent-dourado"
             />
             {t("login.rememberMe")}
           </label>

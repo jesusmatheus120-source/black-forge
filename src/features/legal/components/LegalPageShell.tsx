@@ -75,7 +75,7 @@ export function LegalPageShell({
   }
 
   return (
-    <div className="min-h-screen bg-onix">
+    <div className="min-h-screen bg-fundo">
       <section className="relative overflow-hidden px-4 pb-14 pt-32 sm:px-6 sm:pt-36">
         <div
           aria-hidden="true"
@@ -107,7 +107,7 @@ export function LegalPageShell({
       <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[240px_1fr]">
           <nav aria-label={tocLabel} className="hidden lg:block">
-            <div className="sticky top-28 rounded-2xl border border-aco/20 bg-[#0B0B0D] p-5">
+            <div className="sticky top-28 rounded-superficie border border-aco/20 bg-superficie p-5">
               <p className="text-xs font-bold uppercase tracking-[0.08em] text-branco-cinza">{tocLabel}</p>
               <ul className="mt-3 space-y-1">
                 {toc.map((entry) => {
@@ -121,7 +121,7 @@ export function LegalPageShell({
                           scrollToId(entry.id);
                         }}
                         aria-current={isActive ? "location" : undefined}
-                        className={`block rounded-lg px-2.5 py-1.5 text-sm leading-snug transition-colors ${
+                        className={`block rounded-controlo px-2.5 py-1.5 text-sm leading-snug transition-colors ${
                           isActive
                             ? "bg-dourado/10 text-dourado"
                             : "text-aco hover:bg-dourado/5 hover:text-branco-cinza"
@@ -138,7 +138,7 @@ export function LegalPageShell({
 
           <div
             ref={contentRef}
-            className="max-w-2xl space-y-8 rounded-3xl border border-aco/25 bg-[#0B0B0D] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-8 lg:max-w-none"
+            className="max-w-2xl space-y-8 rounded-modal border border-aco/25 bg-superficie p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-8 lg:max-w-none"
           >
             {children}
           </div>
@@ -150,7 +150,7 @@ export function LegalPageShell({
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })}
           aria-label={backToTopLabel}
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-dourado/40 bg-onix text-dourado shadow-[0_8px_24px_rgba(0,0,0,0.5)] transition-colors hover:bg-dourado/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dourado"
+          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-dourado/40 bg-fundo text-dourado shadow-[0_8px_24px_rgba(0,0,0,0.5)] transition-colors hover:bg-dourado/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dourado"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />

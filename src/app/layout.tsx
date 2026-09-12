@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt" suppressHydrationWarning className={`${barlowCondensed.variable} ${barlow.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-onix text-branco-cinza">
+      <body className="min-h-full flex flex-col bg-fundo text-branco-cinza">
         {children}
       </body>
     </html>

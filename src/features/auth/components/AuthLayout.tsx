@@ -15,7 +15,7 @@ interface Props {
 // numa só coluna, com a ação principal sempre visível sem scroll.
 export function AuthLayout({ children, tagline, quote }: Props) {
   return (
-    <div className="min-h-screen bg-onix flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-fundo flex flex-col lg:flex-row">
       <div className="relative hidden lg:flex lg:w-[42%] items-center justify-center overflow-hidden border-r border-aco/20 px-12">
         <div
           className="absolute inset-0 opacity-40"

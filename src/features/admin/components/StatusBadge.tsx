@@ -3,15 +3,15 @@ import type { UserStatus } from "@/features/admin/lib/types";
 const STATUS_MAP: Record<UserStatus, { label: string; classes: string }> = {
   active: {
     label: 'Ativo',
-    classes: 'bg-[#0D1F0D] text-[#22c55e] border border-[#22c55e]/25',
+    classes: 'bg-[var(--color-superficie-alta)] text-verde border border-verde/25',
   },
   suspended: {
     label: 'Suspenso',
-    classes: 'bg-[#1A140B] text-dourado border border-dourado/25',
+    classes: 'bg-[var(--color-dourado)] text-dourado border border-dourado/25',
   },
   cancelled: {
     label: 'Cancelado',
-    classes: 'bg-[#1A0B0B] text-brasa-texto border border-brasa/25',
+    classes: 'bg-[var(--color-superficie-alta)] text-brasa-texto border border-brasa/25',
   },
 };
 

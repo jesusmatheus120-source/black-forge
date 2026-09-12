@@ -69,7 +69,7 @@ export function RegistoForm({ locale }: Props) {
             type="checkbox"
             name="termos"
             required
-            className="mt-0.5 h-4 w-4 rounded border-aco/40 accent-[#D4A12A]"
+            className="mt-0.5 h-4 w-4 rounded border-aco/40 accent-dourado"
           />
           <span>
             {t("registo.termosPrefixo")}{" "}
@@ -87,7 +87,7 @@ export function RegistoForm({ locale }: Props) {
           <input
             type="checkbox"
             name="marketing"
-            className="mt-0.5 h-4 w-4 rounded border-aco/40 accent-[#D4A12A]"
+            className="mt-0.5 h-4 w-4 rounded border-aco/40 accent-dourado"
           />
           <span>{t("registo.marketingLabel")}</span>
         </label>

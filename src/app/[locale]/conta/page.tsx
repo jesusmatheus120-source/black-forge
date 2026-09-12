@@ -62,7 +62,7 @@ export default async function ContaPage({
 
   return (
     <>
-      <div className="min-h-screen bg-onix px-4 py-12 sm:py-16">
+      <div className="min-h-screen bg-fundo px-4 py-12 sm:py-16">
       <div className="mx-auto max-w-5xl">
         <AccountHeader nome={nome} email={email} />
 

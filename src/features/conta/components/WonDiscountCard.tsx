@@ -29,17 +29,17 @@ export function WonDiscountCard({ spin }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-dourado/40 bg-gradient-to-br from-dourado/15 to-dourado/5 p-5 text-left">
+    <div className="rounded-superficie border border-dourado/40 bg-gradient-to-br from-dourado/15 to-dourado/5 p-5 text-left">
       <p className="text-3xl font-black text-dourado">{spin.percent}%</p>
       <p className="mt-2 text-xs uppercase tracking-[0.08em] text-aco">{t("codigoLabel")}</p>
       <div className="mt-2 flex items-center gap-2">
-        <p className="flex-1 truncate rounded-xl border border-aco/30 bg-onix/60 px-3 py-2 text-sm font-bold tracking-[0.08em] text-branco-cinza">
+        <p className="flex-1 truncate rounded-superficie border border-aco/30 bg-fundo/60 px-3 py-2 text-sm font-bold tracking-[0.08em] text-branco-cinza">
           {spin.code}
         </p>
         <button
           type="button"
           onClick={copiarCodigo}
-          className="shrink-0 rounded-xl border border-dourado/50 px-3 py-2 text-xs font-bold uppercase tracking-[0.06em] text-dourado transition-colors hover:bg-dourado/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dourado"
+          className="shrink-0 rounded-superficie border border-dourado/50 px-3 py-2 text-xs font-bold uppercase tracking-[0.06em] text-dourado transition-colors hover:bg-dourado/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dourado"
         >
           {copiado ? t("codigoCopiado") : t("codigoCopiar")}
         </button>

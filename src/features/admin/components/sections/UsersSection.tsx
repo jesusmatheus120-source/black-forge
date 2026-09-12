@@ -99,10 +99,10 @@ export function UsersSection({ data, search, role, status, sortBy, sortDir }: Pr
               placeholder="Pesquisar por nome ou email…"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="w-full rounded-xl border border-aco/20 bg-[#0B0B0E] pl-9 pr-4 py-2.5 text-sm text-branco-cinza placeholder-aco focus:border-dourado/40 focus:outline-none focus:ring-1 focus:ring-dourado/30"
+              className="w-full rounded-superficie border border-aco/20 bg-superficie pl-9 pr-4 py-2.5 text-sm text-branco-cinza placeholder-aco focus:border-dourado/40 focus:outline-none focus:ring-1 focus:ring-dourado/30"
             />
           </div>
-          <button type="submit" className="rounded-xl border border-aco/20 px-4 py-2.5 text-sm font-semibold text-aco hover:text-branco-cinza hover:border-aco/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50">
+          <button type="submit" className="rounded-superficie border border-aco/20 px-4 py-2.5 text-sm font-semibold text-aco hover:text-branco-cinza hover:border-aco/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50">
             Pesquisar
           </button>
         </form>
@@ -112,7 +112,7 @@ export function UsersSection({ data, search, role, status, sortBy, sortDir }: Pr
             value={status}
             onChange={(e) => updateParams({ status: e.target.value === "all" ? null : e.target.value })}
             aria-label="Filtrar por estado"
-            className="rounded-lg border border-aco/20 bg-[#0B0B0E] px-3 py-1.5 text-xs font-semibold text-branco-cinza focus:outline-none focus:ring-2 focus:ring-dourado/50"
+            className="rounded-controlo border border-aco/20 bg-superficie px-3 py-1.5 text-xs font-semibold text-branco-cinza focus:outline-none focus:ring-2 focus:ring-dourado/50"
           >
             <option value="all">Todos os estados</option>
             <option value="active">Ativos</option>
@@ -123,7 +123,7 @@ export function UsersSection({ data, search, role, status, sortBy, sortDir }: Pr
             value={role}
             onChange={(e) => updateParams({ role: e.target.value === "all" ? null : e.target.value })}
             aria-label="Filtrar por role"
-            className="rounded-lg border border-aco/20 bg-[#0B0B0E] px-3 py-1.5 text-xs font-semibold text-branco-cinza focus:outline-none focus:ring-2 focus:ring-dourado/50"
+            className="rounded-controlo border border-aco/20 bg-superficie px-3 py-1.5 text-xs font-semibold text-branco-cinza focus:outline-none focus:ring-2 focus:ring-dourado/50"
           >
             <option value="all">Todos os roles</option>
             <option value="user">Utilizador</option>
@@ -133,7 +133,7 @@ export function UsersSection({ data, search, role, status, sortBy, sortDir }: Pr
           </select>
           <a
             href={`/admin/utilizadores/export?${exportParams.toString()}`}
-            className="ml-auto rounded-lg border border-dourado/25 px-3 py-1.5 text-xs font-bold text-dourado transition-colors hover:bg-dourado/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+            className="ml-auto rounded-controlo border border-dourado/25 px-3 py-1.5 text-xs font-bold text-dourado transition-colors hover:bg-dourado/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
           >
             Exportar CSV
           </a>
@@ -141,10 +141,10 @@ export function UsersSection({ data, search, role, status, sortBy, sortDir }: Pr
       </div>
 
       {/* Tabela */}
-      <div className="rounded-2xl border border-aco/20 overflow-x-auto">
+      <div className="rounded-superficie border border-aco/20 overflow-x-auto">
         <table className="w-full" role="table">
           <thead>
-            <tr className="border-b border-aco/15 bg-[#0B0B0E]">
+            <tr className="border-b border-aco/15 bg-superficie">
               {SORTABLE.map((col) => (
                 <th key={col.key} scope="col" className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-aco">
                   <button type="button" onClick={() => handleSort(col.key)} className="flex items-center gap-1 hover:text-branco-cinza focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50 rounded">
@@ -188,7 +188,7 @@ export function UsersSection({ data, search, role, status, sortBy, sortDir }: Pr
                       type="button"
                       onClick={() => setSelectedUserId(u.id)}
                       aria-label={`Ver ${u.email}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-aco transition-colors hover:bg-aco/15 hover:text-branco-cinza focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+                      className="flex h-8 w-8 items-center justify-center rounded-controlo text-aco transition-colors hover:bg-aco/15 hover:text-branco-cinza focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
                     >
                       <IconView />
                     </button>
@@ -209,7 +209,7 @@ export function UsersSection({ data, search, role, status, sortBy, sortDir }: Pr
               type="button"
               onClick={() => updateParams({ page: String(Math.max(1, data.page - 1)) })}
               disabled={data.page === 1}
-              className="rounded-lg border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+              className="rounded-controlo border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
             >
               Anterior
             </button>
@@ -217,7 +217,7 @@ export function UsersSection({ data, search, role, status, sortBy, sortDir }: Pr
               type="button"
               onClick={() => updateParams({ page: String(Math.min(totalPages, data.page + 1)) })}
               disabled={data.page === totalPages}
-              className="rounded-lg border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+              className="rounded-controlo border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
             >
               Seguinte
             </button>

@@ -58,7 +58,7 @@ export function QuizResponseModal({ responseId, onClose }: Props) {
       )}
 
       {!loading && error && (
-        <div className="rounded-xl border border-brasa/20 bg-brasa/5 p-4 text-center">
+        <div className="rounded-superficie border border-brasa/20 bg-brasa/5 p-4 text-center">
           <p className="text-sm text-brasa-texto">Não foi possível carregar esta resposta.</p>
         </div>
       )}

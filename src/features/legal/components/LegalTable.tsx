@@ -9,11 +9,11 @@ interface Props {
 // na página — para caber em ecrãs estreitos sem partir o layout.
 export function LegalTable({ headers, rows, caption }: Props) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-aco/25">
+    <div className="overflow-x-auto rounded-superficie border border-aco/25">
       <table className="w-full min-w-[560px] border-collapse text-left text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
-          <tr className="bg-onix/60">
+          <tr className="bg-fundo/60">
             {headers.map((header) => (
               <th
                 key={header}

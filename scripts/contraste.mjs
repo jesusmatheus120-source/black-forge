@@ -96,6 +96,13 @@ const SOBRE_DOURADO = new Set(['#050505', '#0E0E10', '#0B0B0B', '#0A0A0C'])
 function recolher(tokens) {
   const usos = new Map() // hex -> { usos, origens:Set }
 
+  // Nomes mais longos primeiro, para `aco-claro` ganhar a `aco`.
+  const nomes = Object.keys(tokens)
+    .filter((n) => n !== 'white')
+    .sort((a, b) => b.length - a.length)
+    .join('|')
+  const reTokensDeTexto = new RegExp(`\\btext-(${nomes})\\b`, 'g')
+
   const registar = (hex, origem, sitio) => {
     const h = hex.toUpperCase()
     if (!usos.has(h)) usos.set(h, { usos: 0, origens: new Set(), sitios: [] })
@@ -120,8 +127,20 @@ function recolher(tokens) {
       registar(m[1], 'inline', `${f}:${linhaDe(txt, m.index)}`)
     }
 
+    // color:#hex sem aspas — a forma do CSS inline dentro dos templates de
+    // email (`style="...;color:#8A8A8F;"`). Estava fora do alcance do gate,
+    // e era por isso que os emails ficaram com o cinzento antigo a 2.18:1
+    // quando `src/` foi corrigido a 2026-09-04.
+    for (const m of txt.matchAll(/(?:^|[^a-zA-Z-])color:\s*(#[0-9A-Fa-f]{3,8})\b/g)) {
+      registar(m[1], 'css-inline', `${f}:${linhaDe(txt, m.index)}`)
+    }
+
     // tokens da marca usados como cor de texto: text-aco, text-brasa, ...
-    for (const m of txt.matchAll(/\btext-(branco-cinza|brasa-texto|aco-claro|dourado|brasa|onix|aco)\b/g)) {
+    //
+    // A lista sai dos tokens LIDOS do globals.css, nunca escrita a mao. Ate
+    // 2026-09-12 estava fixa aqui, e quando `--color-verde` entrou na paleta
+    // os seus usos deixaram de ser medidos sem ninguem dar por isso.
+    for (const m of txt.matchAll(reTokensDeTexto)) {
       const hex = tokens[m[1]]
       if (hex) registar(hex, `text-${m[1]}`, `${f}:${linhaDe(txt, m.index)}`)
     }

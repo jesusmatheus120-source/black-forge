@@ -28,17 +28,17 @@ export function ConfirmDialog({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-xl border border-aco/25 px-4 py-2 text-sm font-semibold text-aco transition-colors hover:text-branco-cinza hover:border-aco/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+          className="rounded-superficie border border-aco/25 px-4 py-2 text-sm font-semibold text-aco transition-colors hover:text-branco-cinza hover:border-aco/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
         >
           Cancelar
         </button>
         <button
           type="button"
           onClick={onConfirm}
-          className={`rounded-xl px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0B0D] ${
+          className={`rounded-superficie px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-superficie ${
             danger
-              ? 'bg-brasa text-white hover:bg-[#B82020] focus-visible:ring-brasa/50'
-              : 'bg-dourado text-onix hover:bg-[#E0B33A] focus-visible:ring-dourado/50'
+              ? 'bg-brasa text-white hover:bg-[var(--color-brasa-hover)] focus-visible:ring-brasa/50'
+              : 'bg-dourado text-fundo hover:bg-dourado-hover focus-visible:ring-dourado/50'
           }`}
         >
           {confirmLabel}

@@ -52,7 +52,7 @@ export default async function PlanosPageRoute() {
     return (
       <div
         className="flex min-h-screen flex-col items-center justify-center px-6 text-center text-branco-cinza"
-        style={{ background: "#050505" }}
+        style={{ background: "var(--color-fundo)" }}
       >
         <h1
           className="text-2xl font-black uppercase tracking-wide"
@@ -68,7 +68,7 @@ export default async function PlanosPageRoute() {
   return (
     <div
       className="min-h-screen text-branco-cinza"
-      style={{ background: "#050505", fontFamily: "var(--font-barlow), sans-serif" }}
+      style={{ background: "var(--color-fundo)", fontFamily: "var(--font-barlow), sans-serif" }}
     >
       <Navbar activePage="plans" />
       <PlanosPage />

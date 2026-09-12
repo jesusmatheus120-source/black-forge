@@ -22,17 +22,17 @@ function SectionBadge({ text }: { text: string }) {
     <div className="flex items-center gap-4 mb-5 justify-center">
       <div
         className="h-px flex-1 max-w-12"
-        style={{ background: 'linear-gradient(to right, transparent, rgba(201,168,76,0.4))' }}
+        style={{ background: 'linear-gradient(to right, transparent, color-mix(in srgb, var(--color-dourado) 40%, transparent))' }}
       />
       <p
         className="text-[10px] font-black uppercase tracking-[0.32em] whitespace-nowrap"
-        style={{ color: '#C9A84C' }}
+        style={{ color: 'var(--color-dourado)' }}
       >
         {text}
       </p>
       <div
         className="h-px flex-1 max-w-12"
-        style={{ background: 'linear-gradient(to left, transparent, rgba(201,168,76,0.4))' }}
+        style={{ background: 'linear-gradient(to left, transparent, color-mix(in srgb, var(--color-dourado) 40%, transparent))' }}
       />
     </div>
   )
@@ -47,7 +47,7 @@ function HeroStories() {
   return (
     <section
       className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 md:px-12 pt-24 pb-20"
-      style={{ background: '#050505' }}
+      style={{ background: 'var(--color-fundo)' }}
     >
       {/* Atmospheric layers */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -56,9 +56,9 @@ function HeroStories() {
             position: 'absolute',
             inset: 0,
             background: [
-              'radial-gradient(ellipse 70% 40% at 50% 5%, rgba(201,168,76,0.05) 0%, transparent 60%)',
+              'radial-gradient(ellipse 70% 40% at 50% 5%, color-mix(in srgb, var(--color-dourado) 5%, transparent) 0%, transparent 60%)',
               'radial-gradient(ellipse 50% 40% at 25% 65%, rgba(220,38,38,0.03) 0%, transparent 55%)',
-              'radial-gradient(ellipse 40% 50% at 80% 70%, rgba(201,168,76,0.03) 0%, transparent 60%)',
+              'radial-gradient(ellipse 40% 50% at 80% 70%, color-mix(in srgb, var(--color-dourado) 3%, transparent) 0%, transparent 60%)',
             ].join(', '),
           }}
         />
@@ -86,7 +86,7 @@ function HeroStories() {
             fontWeight: 900,
             fontSize: 'clamp(2.4rem, 5.5vw, 4.8rem)',
             letterSpacing: '-0.01em',
-            color: '#F4F2EC',
+            color: 'var(--color-branco-cinza)',
           }}
         >
           {t('line1')}
@@ -100,8 +100,8 @@ function HeroStories() {
             fontWeight: 900,
             fontSize: 'clamp(2.4rem, 5.5vw, 4.8rem)',
             letterSpacing: '-0.01em',
-            color: '#C9A84C',
-            textShadow: '0 0 80px rgba(201,168,76,0.2)',
+            color: 'var(--color-dourado)',
+            textShadow: '0 0 80px color-mix(in srgb, var(--color-dourado) 20%, transparent)',
           }}
         >
           {t('line2')}
@@ -121,7 +121,7 @@ function HeroStories() {
         >
           <a
             href={`/${locale}/questionario`}
-            className="cta-primary w-full sm:w-auto text-center px-10 py-4 bg-brasa font-black uppercase text-white text-sm"
+            className="btn btn-primario min-h-14 w-full sm:w-auto"
             style={{
               fontFamily: 'var(--font-barlow-condensed)',
               letterSpacing: '0.18em',
@@ -132,10 +132,10 @@ function HeroStories() {
           </a>
           <a
             href={`/${locale}/como-funciona`}
-            className="cta-secondary w-full sm:w-auto text-center px-8 py-4 font-bold uppercase text-sm"
+            className="btn btn-secundario min-h-14 w-full sm:w-auto"
             style={{
-              color: '#C9A84C',
-              border: '1px solid rgba(201,168,76,0.4)',
+              color: 'var(--color-dourado)',
+              border: '1px solid color-mix(in srgb, var(--color-dourado) 40%, transparent)',
               fontFamily: 'var(--font-barlow-condensed)',
               letterSpacing: '0.14em',
             }}
@@ -147,7 +147,7 @@ function HeroStories() {
 
       {/* Scroll indicator */}
       <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator hidden sm:flex"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex"
         aria-hidden="true"
       >
         <svg
@@ -155,7 +155,7 @@ function HeroStories() {
           height="20"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="rgba(201,168,76,0.4)"
+          stroke="color-mix(in srgb, var(--color-dourado) 40%, transparent)"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -175,7 +175,7 @@ function EmotionalIntro() {
   return (
     <section
       className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#0A0A0C', borderTop: '1px solid rgba(255,255,255,0.04)' }}
+      style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(255,255,255,0.04)' }}
     >
       <div className="max-w-3xl mx-auto text-center">
         <motion.div {...anim(0)}>
@@ -189,12 +189,12 @@ function EmotionalIntro() {
             fontFamily: 'var(--font-barlow-condensed)',
             fontWeight: 900,
             fontSize: 'clamp(2rem, 4.5vw, 3.8rem)',
-            color: '#F4F2EC',
+            color: 'var(--color-branco-cinza)',
           }}
         >
           {t('title1')}
           <br />
-          <span style={{ color: '#C9A84C' }}>{t('title2')}</span>
+          <span style={{ color: 'var(--color-dourado)' }}>{t('title2')}</span>
         </motion.h2>
 
         <motion.p {...anim(0.18)} className="text-base sm:text-lg mb-3 text-aco-claro" style={{ lineHeight: 1.75 }}>
@@ -227,11 +227,11 @@ function EmotionalIntro() {
             >
               <div
                 className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-                style={{ background: '#C9A84C', boxShadow: '0 0 8px rgba(201,168,76,0.5)' }}
+                style={{ background: 'var(--color-dourado)', boxShadow: '0 0 8px color-mix(in srgb, var(--color-dourado) 50%, transparent)' }}
               />
               <span
                 className="text-sm font-black uppercase tracking-[0.15em]"
-                style={{ color: '#C9A84C', fontFamily: 'var(--font-barlow-condensed)' }}
+                style={{ color: 'var(--color-dourado)', fontFamily: 'var(--font-barlow-condensed)' }}
               >
                 {t(key)}
               </span>
@@ -272,7 +272,7 @@ function ProfileCard({ card, index }: { card: ProfileCardData; index: number }) 
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
-          boxShadow: 'inset 0 0 0 1px rgba(201,168,76,0.18), 0 4px 40px rgba(201,168,76,0.04)',
+          boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--color-dourado) 18%, transparent), 0 4px 40px color-mix(in srgb, var(--color-dourado) 4%, transparent)',
         }}
       />
 
@@ -280,7 +280,7 @@ function ProfileCard({ card, index }: { card: ProfileCardData; index: number }) 
       <div
         className="absolute left-0 top-5 bottom-5 w-0.5"
         style={{
-          background: 'linear-gradient(to bottom, rgba(201,168,76,0.55), rgba(201,168,76,0.08))',
+          background: 'linear-gradient(to bottom, color-mix(in srgb, var(--color-dourado) 55%, transparent), color-mix(in srgb, var(--color-dourado) 8%, transparent))',
         }}
       />
 
@@ -291,7 +291,7 @@ function ProfileCard({ card, index }: { card: ProfileCardData; index: number }) 
           fontFamily: 'var(--font-barlow-condensed)',
           fontSize: '0.8rem',
           letterSpacing: '0.14em',
-          color: '#C9A84C',
+          color: 'var(--color-dourado)',
         }}
       >
         {card.title}
@@ -309,8 +309,8 @@ function ProfileCard({ card, index }: { card: ProfileCardData; index: number }) 
       <p
         className="text-xs font-bold pl-4 pt-4"
         style={{
-          color: '#C9A84C',
-          borderTop: '1px solid rgba(201,168,76,0.1)',
+          color: 'var(--color-dourado)',
+          borderTop: '1px solid color-mix(in srgb, var(--color-dourado) 10%, transparent)',
           fontFamily: 'var(--font-barlow-condensed)',
           letterSpacing: '0.06em',
           lineHeight: 1.6,
@@ -340,7 +340,7 @@ function ProfileMasonry() {
   return (
     <section
       className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#050505', borderTop: '1px solid rgba(255,255,255,0.04)' }}
+      style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(255,255,255,0.04)' }}
     >
       <div className="max-w-6xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-14">
@@ -351,7 +351,7 @@ function ProfileMasonry() {
               fontFamily: 'var(--font-barlow-condensed)',
               fontWeight: 900,
               fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-              color: '#F4F2EC',
+              color: 'var(--color-branco-cinza)',
             }}
           >
             {t('title')}
@@ -419,7 +419,7 @@ function MethodSection() {
   return (
     <section
       className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#0A0A0C', borderTop: '1px solid rgba(255,255,255,0.04)' }}
+      style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(255,255,255,0.04)' }}
     >
       <div className="max-w-5xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-4">
@@ -433,7 +433,7 @@ function MethodSection() {
             fontFamily: 'var(--font-barlow-condensed)',
             fontWeight: 900,
             fontSize: 'clamp(2rem, 4.5vw, 3.5rem)',
-            color: '#F4F2EC',
+            color: 'var(--color-branco-cinza)',
           }}
         >
           {t('title')}
@@ -446,7 +446,7 @@ function MethodSection() {
             fontFamily: 'var(--font-barlow-condensed)',
             fontWeight: 900,
             fontSize: 'clamp(1.4rem, 2.8vw, 2rem)',
-            color: '#C9A84C',
+            color: 'var(--color-dourado)',
           }}
         >
           {t('subtitle')}
@@ -476,16 +476,16 @@ function MethodSection() {
               {/* Bottom gold line on hover */}
               <div
                 className="absolute bottom-0 left-0 w-0 group-hover:w-full h-0.5 transition-all duration-500"
-                style={{ background: 'linear-gradient(to right, #C9A84C, rgba(201,168,76,0.1))' }}
+                style={{ background: 'linear-gradient(to right, var(--color-dourado), color-mix(in srgb, var(--color-dourado) 10%, transparent))' }}
               />
 
               <div className="flex items-start gap-4">
                 <div
                   className="flex-shrink-0 flex items-center justify-center w-10 h-10"
                   style={{
-                    color: '#C9A84C',
-                    background: 'rgba(201,168,76,0.06)',
-                    border: '1px solid rgba(201,168,76,0.15)',
+                    color: 'var(--color-dourado)',
+                    background: 'color-mix(in srgb, var(--color-dourado) 6%, transparent)',
+                    border: '1px solid color-mix(in srgb, var(--color-dourado) 15%, transparent)',
                   }}
                 >
                   {pillar.icon}
@@ -497,7 +497,7 @@ function MethodSection() {
                       fontFamily: 'var(--font-barlow-condensed)',
                       fontSize: '1.05rem',
                       letterSpacing: '0.1em',
-                      color: '#C9A84C',
+                      color: 'var(--color-dourado)',
                     }}
                   >
                     {pillar.title}
@@ -524,7 +524,7 @@ function FoundingMembers() {
   return (
     <section
       className="py-24 sm:py-32 px-4 sm:px-6 md:px-12 relative overflow-hidden"
-      style={{ background: '#050505', borderTop: '1px solid rgba(255,255,255,0.04)' }}
+      style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(255,255,255,0.04)' }}
     >
       {/* Ember glow */}
       <div
@@ -548,7 +548,7 @@ function FoundingMembers() {
             fontFamily: 'var(--font-barlow-condensed)',
             fontWeight: 900,
             fontSize: 'clamp(2rem, 4.5vw, 3.8rem)',
-            color: '#F4F2EC',
+            color: 'var(--color-branco-cinza)',
           }}
         >
           {t('title1')}
@@ -561,7 +561,7 @@ function FoundingMembers() {
             fontFamily: 'var(--font-barlow-condensed)',
             fontWeight: 900,
             fontSize: 'clamp(2rem, 4.5vw, 3.8rem)',
-            color: '#C9A84C',
+            color: 'var(--color-dourado)',
           }}
         >
           {t('title2')}
@@ -582,14 +582,14 @@ function FoundingMembers() {
           className="w-16 h-px mx-auto mb-8"
           style={{
             background:
-              'linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent)',
+              'linear-gradient(to right, transparent, color-mix(in srgb, var(--color-dourado) 40%, transparent), transparent)',
           }}
         />
 
         <motion.div
           {...anim(0.28)}
           className="flex flex-col gap-2 mb-10"
-          style={{ color: '#b8b6b0' }}
+          style={{ color: 'var(--color-aco-claro)' }}
         >
           <p className="text-base font-semibold">{t('p4')}</p>
           <p className="text-base font-semibold">{t('p5')}</p>
@@ -598,7 +598,7 @@ function FoundingMembers() {
         <motion.div {...anim(0.36)} className="flex flex-col items-center gap-3">
           <a
             href={`/${locale}/questionario`}
-            className="cta-primary inline-block px-10 py-4 bg-brasa font-black uppercase text-white text-sm"
+            className="btn btn-primario min-h-14"
             style={{
               fontFamily: 'var(--font-barlow-condensed)',
               letterSpacing: '0.18em',
@@ -684,7 +684,7 @@ function ValuesCards() {
   return (
     <section
       className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#0A0A0C', borderTop: '1px solid rgba(255,255,255,0.04)' }}
+      style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(255,255,255,0.04)' }}
     >
       <div className="max-w-5xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-14">
@@ -695,7 +695,7 @@ function ValuesCards() {
               fontFamily: 'var(--font-barlow-condensed)',
               fontWeight: 900,
               fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-              color: '#F4F2EC',
+              color: 'var(--color-branco-cinza)',
             }}
           >
             {t('title')}
@@ -714,19 +714,19 @@ function ValuesCards() {
               style={{
                 background: 'rgba(8,8,12,0.95)',
                 border: '1px solid rgba(255,255,255,0.04)',
-                borderLeft: '2px solid rgba(201,168,76,0.22)',
+                borderLeft: '2px solid color-mix(in srgb, var(--color-dourado) 22%, transparent)',
                 transition: 'border-left-color 0.3s',
               }}
             >
               <div className="flex items-center gap-3 mb-3">
-                <div style={{ color: '#C9A84C' }}>{item.icon}</div>
+                <div style={{ color: 'var(--color-dourado)' }}>{item.icon}</div>
                 <h3
                   className="font-black uppercase"
                   style={{
                     fontFamily: 'var(--font-barlow-condensed)',
                     fontSize: '0.95rem',
                     letterSpacing: '0.1em',
-                    color: '#F4F2EC',
+                    color: 'var(--color-branco-cinza)',
                   }}
                 >
                   {item.title}
@@ -758,7 +758,7 @@ function ForgePrinciples() {
   return (
     <section
       className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#050505', borderTop: '1px solid rgba(255,255,255,0.04)' }}
+      style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(255,255,255,0.04)' }}
     >
       <div className="max-w-5xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-14">
@@ -769,7 +769,7 @@ function ForgePrinciples() {
               fontFamily: 'var(--font-barlow-condensed)',
               fontWeight: 900,
               fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-              color: '#F4F2EC',
+              color: 'var(--color-branco-cinza)',
             }}
           >
             {t('title')}
@@ -797,7 +797,7 @@ function ForgePrinciples() {
                 style={{
                   fontFamily: 'var(--font-barlow-condensed)',
                   fontSize: '5.5rem',
-                  color: 'rgba(201,168,76,0.045)',
+                  color: 'color-mix(in srgb, var(--color-dourado) 4%, transparent)',
                   lineHeight: 1,
                   transition: 'color 0.4s',
                 }}
@@ -808,7 +808,7 @@ function ForgePrinciples() {
               {/* Top bar */}
               <div
                 className="w-8 h-0.5 mx-auto mb-5 group-hover:w-14 transition-all duration-500"
-                style={{ background: '#C9A84C' }}
+                style={{ background: 'var(--color-dourado)' }}
               />
 
               <h3
@@ -817,7 +817,7 @@ function ForgePrinciples() {
                   fontFamily: 'var(--font-barlow-condensed)',
                   fontSize: '1.15rem',
                   letterSpacing: '0.1em',
-                  color: '#C9A84C',
+                  color: 'var(--color-dourado)',
                 }}
               >
                 {p.title}
@@ -849,7 +849,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
         <span
           className="text-sm sm:text-base font-semibold transition-colors duration-200"
           style={{
-            color: open ? '#C9A84C' : '#d0cec8',
+            color: open ? 'var(--color-dourado)' : 'var(--color-branco-cinza)',
             fontFamily: 'var(--font-barlow-condensed)',
             fontSize: '1.05rem',
             letterSpacing: '0.02em',
@@ -861,7 +861,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
         <span
           className="flex-shrink-0 transition-transform duration-300"
           style={{
-            color: open ? '#C9A84C' : '#4a4a52',
+            color: open ? 'var(--color-dourado)' : 'var(--color-aco)',
             transform: open ? 'rotate(45deg)' : 'none',
           }}
         >
@@ -915,7 +915,7 @@ function StoriesFAQ() {
   return (
     <section
       className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#0A0A0C', borderTop: '1px solid rgba(255,255,255,0.04)' }}
+      style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(255,255,255,0.04)' }}
     >
       <div className="max-w-3xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-12">
@@ -926,7 +926,7 @@ function StoriesFAQ() {
               fontFamily: 'var(--font-barlow-condensed)',
               fontWeight: 900,
               fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-              color: '#F4F2EC',
+              color: 'var(--color-branco-cinza)',
             }}
           >
             {t('title')}
@@ -955,7 +955,7 @@ function FinalCTA() {
   return (
     <section
       className="py-28 sm:py-36 px-4 sm:px-6 md:px-12 relative overflow-hidden"
-      style={{ background: '#050505', borderTop: '1px solid rgba(255,255,255,0.04)' }}
+      style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(255,255,255,0.04)' }}
     >
       {/* Atmospheric glow */}
       <div
@@ -963,7 +963,7 @@ function FinalCTA() {
         aria-hidden="true"
         style={{
           background: [
-            'radial-gradient(ellipse 50% 35% at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 60%)',
+            'radial-gradient(ellipse 50% 35% at 50% 0%, color-mix(in srgb, var(--color-dourado) 5%, transparent) 0%, transparent 60%)',
             'radial-gradient(ellipse 45% 35% at 50% 100%, rgba(220,38,38,0.04) 0%, transparent 60%)',
           ].join(', '),
         }}
@@ -981,7 +981,7 @@ function FinalCTA() {
             fontFamily: 'var(--font-barlow-condensed)',
             fontWeight: 900,
             fontSize: 'clamp(2.2rem, 5vw, 4.5rem)',
-            color: '#F4F2EC',
+            color: 'var(--color-branco-cinza)',
           }}
         >
           {t('title1')}
@@ -994,8 +994,8 @@ function FinalCTA() {
             fontFamily: 'var(--font-barlow-condensed)',
             fontWeight: 900,
             fontSize: 'clamp(2.2rem, 5vw, 4.5rem)',
-            color: '#C9A84C',
-            textShadow: '0 0 60px rgba(201,168,76,0.2)',
+            color: 'var(--color-dourado)',
+            textShadow: '0 0 60px color-mix(in srgb, var(--color-dourado) 20%, transparent)',
           }}
         >
           {t('title2')}
@@ -1003,13 +1003,13 @@ function FinalCTA() {
 
         <motion.div {...anim(0.2)} className="flex flex-col gap-2 mb-12">
           <p className="text-base text-aco-claro" style={{ lineHeight: 1.75 }}>{t('p1')}</p>
-          <p className="text-base font-semibold" style={{ color: '#b8b6b0', lineHeight: 1.75 }}>{t('p2')}</p>
+          <p className="text-base font-semibold" style={{ color: 'var(--color-aco-claro)', lineHeight: 1.75 }}>{t('p2')}</p>
         </motion.div>
 
         <motion.div {...anim(0.28)} className="mb-10">
           <a
             href={`/${locale}/questionario`}
-            className="cta-primary inline-block px-12 py-4 bg-brasa font-black uppercase text-white text-sm"
+            className="btn btn-primario min-h-14 px-10"
             style={{
               fontFamily: 'var(--font-barlow-condensed)',
               letterSpacing: '0.18em',

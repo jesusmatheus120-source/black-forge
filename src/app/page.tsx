@@ -22,7 +22,7 @@ export default function LanguagePickerPage() {
     <div
       className="min-h-screen flex flex-col items-center justify-center px-6"
       style={{
-        background: "radial-gradient(ellipse at 50% 55%, #1a0808 0%, #0E0E10 65%)",
+        background: "radial-gradient(ellipse at 50% 55%, var(--color-superficie-alta) 0%, var(--color-fundo) 65%)",
         fontFamily: "var(--font-barlow), sans-serif",
       }}
     >
@@ -45,7 +45,7 @@ export default function LanguagePickerPage() {
         {/* Separador dourado */}
         <div
           className="w-20 h-px"
-          style={{ background: "linear-gradient(to right, transparent, #D4A12A, transparent)" }}
+          style={{ background: "linear-gradient(to right, transparent, var(--color-dourado), transparent)" }}
         />
       </div>
 

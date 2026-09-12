@@ -46,7 +46,7 @@ export default function HistoriasPageRoute() {
   return (
     <div
       className="min-h-screen text-branco-cinza"
-      style={{ background: "#050505", fontFamily: "var(--font-barlow), sans-serif" }}
+      style={{ background: "var(--color-fundo)", fontFamily: "var(--font-barlow), sans-serif" }}
     >
       <Navbar activePage="testimonials" />
       <StoriesPage />

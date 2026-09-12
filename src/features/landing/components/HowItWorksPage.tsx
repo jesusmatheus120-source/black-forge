@@ -25,7 +25,7 @@ function SectionLabel({ text, center = false }: { text: string; center?: boolean
         className="h-px flex-1 max-w-12"
         style={{ background: 'linear-gradient(to right, transparent, rgba(212,160,23,0.35))' }}
       />
-      <p className="text-[#D4A017] text-[10px] font-black uppercase tracking-[0.3em] whitespace-nowrap">
+      <p className="text-dourado text-[10px] font-black uppercase tracking-[0.3em] whitespace-nowrap">
         {text}
       </p>
       <div
@@ -41,7 +41,7 @@ function SectionLabel({ text, center = false }: { text: string; center?: boolean
 function SectionTitle({ text, center = false }: { text: string; center?: boolean }) {
   return (
     <h2
-      className={`text-[#F5F5F5] font-black uppercase leading-tight ${center ? 'text-center' : ''}`}
+      className={`text-branco-cinza font-black uppercase leading-tight ${center ? 'text-center' : ''}`}
       style={{
         fontFamily: 'var(--font-barlow-condensed)',
         fontSize: 'clamp(1.8rem, 4vw, 3rem)',
@@ -57,8 +57,8 @@ function SectionTitle({ text, center = false }: { text: string; center?: boolean
 function CheckIcon({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
-      <circle cx="10" cy="10" r="9" stroke="#D4A017" strokeWidth="1.2" fill="rgba(212,160,23,0.06)" />
-      <path d="M6 10L8.5 12.5L14 7" stroke="#D4A017" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="10" cy="10" r="9" stroke="var(--color-dourado)" strokeWidth="1.2" fill="rgba(212,160,23,0.06)" />
+      <path d="M6 10L8.5 12.5L14 7" stroke="var(--color-dourado)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -68,8 +68,8 @@ function CheckIcon({ size = 18 }: { size?: number }) {
 function XIcon({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
-      <circle cx="10" cy="10" r="9" stroke="#8A8A8F" strokeWidth="1.2" fill="rgba(255,255,255,0.02)" />
-      <path d="M7 7L13 13M13 7L7 13" stroke="#8A8A8F" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="10" cy="10" r="9" stroke="var(--color-aco)" strokeWidth="1.2" fill="rgba(255,255,255,0.02)" />
+      <path d="M7 7L13 13M13 7L7 13" stroke="var(--color-aco)" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   )
 }
@@ -89,7 +89,7 @@ function HeroVisual() {
       className="relative w-full overflow-hidden"
       style={{
         maxWidth: '440px',
-        background: 'linear-gradient(160deg, #0C0C0E 0%, #060608 100%)',
+        background: 'linear-gradient(160deg, var(--color-superficie) 0%, var(--color-fundo) 100%)',
         border: '1px solid rgba(212,160,23,0.15)',
         boxShadow: '0 0 80px rgba(212,160,23,0.05), 0 40px 80px rgba(0,0,0,0.6)',
       }}
@@ -125,14 +125,14 @@ function HeroVisual() {
         </div>
 
         {/* Gold divider */}
-        <div className="w-12 h-px" style={{ background: 'linear-gradient(to right, transparent, #D4A017, transparent)' }} />
+        <div className="w-12 h-px" style={{ background: 'linear-gradient(to right, transparent, var(--color-dourado), transparent)' }} />
 
         {/* Pillars */}
         <div className="w-full flex flex-col gap-3.5">
           {pillars.map((p) => (
             <div key={p.num} className="grid grid-cols-[auto_1fr_auto] items-center gap-3">
               <span
-                className="text-[#D4A017] text-[10px] font-black opacity-50"
+                className="text-dourado text-[10px] font-black opacity-50"
                 style={{ fontFamily: 'var(--font-barlow-condensed)' }}
               >
                 {p.num}
@@ -164,7 +164,7 @@ function HeroVisual() {
         {/* Status */}
         <div className="flex items-center justify-between w-full">
           <span className="text-aco text-[9px] uppercase tracking-widest">MÉTODO ATIVO</span>
-          <span className="text-[#D4A017] text-[9px] font-black uppercase tracking-widest opacity-60">■ ONLINE</span>
+          <span className="text-dourado text-[9px] font-black uppercase tracking-widest opacity-60">■ ONLINE</span>
         </div>
       </div>
 
@@ -204,7 +204,7 @@ export function HowItWorksPage() {
       {/* ═══ S1 — HERO ═══ */}
       <section
         className="relative pt-24 lg:pt-32 pb-20 lg:pb-28 px-4 sm:px-6 lg:px-16 overflow-hidden"
-        style={{ background: '#050507' }}
+        style={{ background: 'var(--color-fundo)' }}
       >
         <div
           className="absolute inset-0 pointer-events-none"
@@ -216,38 +216,37 @@ export function HowItWorksPage() {
 
             {/* Text */}
             <motion.div {...anim(0)} className="flex flex-col gap-6">
-              <span className="inline-flex items-center gap-2 border border-[#D4A017]/30 rounded-full px-3 py-1 self-start">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A017]" />
-                <span className="text-[#D4A017] text-[10px] tracking-[0.28em] uppercase font-black">{t('hero.badge')}</span>
+              <span className="inline-flex items-center gap-2 border border-dourado/30 rounded-full px-3 py-1 self-start">
+                <span className="w-1.5 h-1.5 rounded-full bg-dourado" />
+                <span className="text-dourado text-[10px] tracking-[0.28em] uppercase font-black">{t('hero.badge')}</span>
               </span>
 
               <h1
-                className="font-black uppercase text-[#F5F5F5] leading-[1.05]"
+                className="font-black uppercase text-branco-cinza leading-[1.05]"
                 style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', letterSpacing: '-0.01em' }}
               >
                 {t('hero.title')}
               </h1>
 
-              <p className="text-[#B3B3B3] text-base sm:text-lg leading-relaxed max-w-xl">
+              <p className="text-aco text-base sm:text-lg leading-relaxed max-w-xl">
                 {t('hero.subtitle')}
               </p>
 
               <div className="flex flex-col gap-1 pl-4" style={{ borderLeft: '2px solid rgba(212,160,23,0.3)' }}>
-                <p className="text-[#D4D0C8] font-semibold text-sm">{t('hero.body1')}</p>
-                <p className="text-[#D4A017] font-bold text-sm">{t('hero.body2')}</p>
+                <p className="text-aco-claro font-semibold text-sm">{t('hero.body1')}</p>
+                <p className="text-dourado font-bold text-sm">{t('hero.body2')}</p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <a
                   href={questionarioHref}
-                  className="cta-primary flex items-center justify-center px-8 py-4 bg-brasa text-[#F5F5F5] font-black uppercase text-sm"
-                  style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.18em', boxShadow: '0 4px 40px rgba(214,40,40,0.35)' }}
+                  className="btn btn-primario min-h-14"
                 >
                   {t('hero.cta1')}
                 </a>
                 <a
                   href={planosHref}
-                  className="cta-secondary flex items-center justify-center px-8 py-4 font-black uppercase text-sm text-[#D4A017]"
+                  className="btn btn-secundario min-h-14"
                   style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.18em', border: '1px solid rgba(212,160,23,0.4)' }}
                 >
                   {t('hero.cta2')}
@@ -267,7 +266,7 @@ export function HowItWorksPage() {
       {/* ═══ S2 — A REALIDADE ═══ */}
       <section
         className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#07070A', borderTop: '1px solid rgba(212,160,23,0.07)' }}
+        style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(212,160,23,0.07)' }}
       >
         <div className="max-w-3xl mx-auto">
           <motion.div {...anim(0)} className="text-center mb-10">
@@ -285,16 +284,16 @@ export function HowItWorksPage() {
             <div className="h-px my-2" style={{ background: 'linear-gradient(to right, transparent, rgba(212,160,23,0.15), transparent)' }} />
 
             {(['p4', 'p5', 'p6', 'p7'] as const).map((k) => (
-              <p key={k} className="text-[#B3B3B3] text-base sm:text-lg leading-relaxed">
+              <p key={k} className="text-aco text-base sm:text-lg leading-relaxed">
                 {t(`reality.${k}`)}
               </p>
             ))}
 
             <div
               className="mt-4 p-5 sm:p-6"
-              style={{ background: 'rgba(212,160,23,0.04)', borderLeft: '3px solid #D4A017' }}
+              style={{ background: 'rgba(212,160,23,0.04)', borderLeft: '3px solid var(--color-dourado)' }}
             >
-              <p className="text-[#F5F5F5] font-bold text-base sm:text-lg leading-relaxed">
+              <p className="text-branco-cinza font-bold text-base sm:text-lg leading-relaxed">
                 {t('reality.highlight')}
               </p>
             </div>
@@ -305,7 +304,7 @@ export function HowItWorksPage() {
       {/* ═══ S3 — O QUE É ═══ */}
       <section
         className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#050507', borderTop: '1px solid rgba(212,160,23,0.07)' }}
+        style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(212,160,23,0.07)' }}
       >
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
@@ -315,11 +314,11 @@ export function HowItWorksPage() {
               <SectionTitle text={t('whatIs.title')} />
               <div className="mt-8 flex flex-col gap-4">
                 <p className="text-aco text-base leading-relaxed italic">{t('whatIs.p1')}</p>
-                <p className="text-[#D4D0C8] text-base leading-relaxed font-semibold">{t('whatIs.p2')}</p>
-                <p className="text-[#B3B3B3] text-base leading-relaxed">{t('whatIs.p3')}</p>
+                <p className="text-aco-claro text-base leading-relaxed font-semibold">{t('whatIs.p2')}</p>
+                <p className="text-aco text-base leading-relaxed">{t('whatIs.p3')}</p>
                 <div className="h-px" style={{ background: 'rgba(212,160,23,0.08)' }} />
                 <p className="text-aco text-base leading-relaxed">{t('whatIs.p4')}</p>
-                <p className="text-[#D4A017] font-bold text-base leading-relaxed">{t('whatIs.p5')}</p>
+                <p className="text-dourado font-bold text-base leading-relaxed">{t('whatIs.p5')}</p>
               </div>
             </motion.div>
 
@@ -328,20 +327,20 @@ export function HowItWorksPage() {
                 <div
                   key={k}
                   className="p-5 flex flex-col gap-3"
-                  style={{ background: '#0B0B0B', border: '1px solid rgba(212,160,23,0.08)' }}
+                  style={{ background: 'var(--color-superficie)', border: '1px solid rgba(212,160,23,0.08)' }}
                 >
                   <span
-                    className="text-[#D4A017] text-[10px] font-black opacity-50"
+                    className="text-dourado text-[10px] font-black opacity-50"
                     style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.1em' }}
                   >
                     0{i + 1}
                   </span>
-                  <span className="w-5 h-5 rounded-full border border-[#D4A017]/40 flex items-center justify-center" style={{ background: 'rgba(212,160,23,0.06)' }}>
+                  <span className="w-5 h-5 rounded-full border border-dourado/40 flex items-center justify-center" style={{ background: 'rgba(212,160,23,0.06)' }}>
                     <svg width="9" height="7" viewBox="0 0 10 8" fill="none">
-                      <path d="M1 4L3.5 6.5L9 1" stroke="#D4A017" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M1 4L3.5 6.5L9 1" stroke="var(--color-dourado)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
-                  <p className="text-[#D4D0C8] font-semibold text-sm leading-snug">{t(`whatIs.${k}`)}</p>
+                  <p className="text-aco-claro font-semibold text-sm leading-snug">{t(`whatIs.${k}`)}</p>
                 </div>
               ))}
             </motion.div>
@@ -353,7 +352,7 @@ export function HowItWorksPage() {
       {/* ═══ S4 — PROCESSO ═══ */}
       <section
         className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#07070A', borderTop: '1px solid rgba(212,160,23,0.07)' }}
+        style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(212,160,23,0.07)' }}
       >
         <div className="max-w-7xl mx-auto">
           <motion.div {...anim(0)} className="text-center mb-14">
@@ -367,7 +366,7 @@ export function HowItWorksPage() {
               <motion.div key={step.num} {...anim(i * 0.07)}>
                 <div
                   className={`grid lg:grid-cols-2 gap-6 lg:gap-16 items-center py-10 sm:py-12 ${
-                    i < steps.length - 1 ? 'border-b border-[#D4A017]/[0.06]' : ''
+                    i < steps.length - 1 ? 'border-b border-dourado/[0.06]' : ''
                   } ${i % 2 === 1 ? 'lg:[direction:rtl]' : ''}`}
                 >
                   {/* Text — reset rtl inside */}
@@ -375,27 +374,27 @@ export function HowItWorksPage() {
                     <div className="flex items-center gap-3">
                       <span
                         className="font-black leading-none"
-                        style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: '1.6rem', color: '#D62828', letterSpacing: '0.12em' }}
+                        style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: '1.6rem', color: 'var(--color-brasa)', letterSpacing: '0.12em' }}
                       >
                         {step.num}
                       </span>
                       <div className="h-px flex-1" style={{ background: 'rgba(214,40,40,0.18)' }} />
                     </div>
                     <h3
-                      className="text-[#F5F5F5] font-black uppercase text-2xl sm:text-3xl leading-none"
+                      className="text-branco-cinza font-black uppercase text-2xl sm:text-3xl leading-none"
                       style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.06em' }}
                     >
                       {step.title}
                     </h3>
-                    <p className="text-[#D4A017] font-semibold text-sm leading-relaxed">{step.body}</p>
-                    <p className="text-[#B3B3B3] text-sm leading-relaxed">{step.p1}</p>
+                    <p className="text-dourado font-semibold text-sm leading-relaxed">{step.body}</p>
+                    <p className="text-aco text-sm leading-relaxed">{step.p1}</p>
                     <p className="text-aco text-sm leading-relaxed">{step.p2}</p>
                   </div>
 
                   {/* Visual */}
                   <div
                     className="relative flex items-center justify-center aspect-video lg:aspect-[5/3] overflow-hidden [direction:ltr]"
-                    style={{ background: 'linear-gradient(160deg, #0C0C0E 0%, #080808 100%)', border: '1px solid rgba(212,160,23,0.07)' }}
+                    style={{ background: 'linear-gradient(160deg, var(--color-superficie) 0%, var(--color-superficie) 100%)', border: '1px solid rgba(212,160,23,0.07)' }}
                   >
                     <span
                       className="absolute select-none pointer-events-none bottom-0 right-3 leading-[0.85]"
@@ -425,7 +424,7 @@ export function HowItWorksPage() {
       {/* ═══ S5 — O QUE ESTÁ INCLUÍDO ═══ */}
       <section
         className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#050507', borderTop: '1px solid rgba(212,160,23,0.07)' }}
+        style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(212,160,23,0.07)' }}
       >
         <div className="max-w-5xl mx-auto">
           <motion.div {...anim(0)} className="text-center mb-12">
@@ -438,10 +437,10 @@ export function HowItWorksPage() {
               <div
                 key={k}
                 className="flex items-center gap-4 p-4"
-                style={{ background: '#0B0B0B', border: '1px solid rgba(212,160,23,0.07)' }}
+                style={{ background: 'var(--color-superficie)', border: '1px solid rgba(212,160,23,0.07)' }}
               >
                 <CheckIcon />
-                <span className="text-[#D4D0C8] text-sm font-medium">{t(`includes.${k}`)}</span>
+                <span className="text-aco-claro text-sm font-medium">{t(`includes.${k}`)}</span>
               </div>
             ))}
           </motion.div>
@@ -451,7 +450,7 @@ export function HowItWorksPage() {
       {/* ═══ S6 — PARA QUEM É ═══ */}
       <section
         className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#07070A', borderTop: '1px solid rgba(212,160,23,0.07)' }}
+        style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(212,160,23,0.07)' }}
       >
         <div className="max-w-5xl mx-auto">
           <motion.div {...anim(0)} className="text-center mb-12">
@@ -464,9 +463,9 @@ export function HowItWorksPage() {
               <div
                 key={k}
                 className="flex flex-col items-center gap-3 p-5 text-center"
-                style={{ background: '#0B0B0B', border: '1px solid rgba(212,160,23,0.07)' }}
+                style={{ background: 'var(--color-superficie)', border: '1px solid rgba(212,160,23,0.07)' }}
               >
-                <p className="text-[#D4D0C8] text-xs font-semibold leading-snug">{t(`forWho.${k}`)}</p>
+                <p className="text-aco-claro text-xs font-semibold leading-snug">{t(`forWho.${k}`)}</p>
               </div>
             ))}
           </motion.div>
@@ -476,7 +475,7 @@ export function HowItWorksPage() {
       {/* ═══ S7 — COMPARAÇÃO ═══ */}
       <section
         className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#050507', borderTop: '1px solid rgba(212,160,23,0.07)' }}
+        style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(212,160,23,0.07)' }}
       >
         <div className="max-w-4xl mx-auto">
           <motion.div {...anim(0)} className="text-center mb-12">
@@ -493,7 +492,7 @@ export function HowItWorksPage() {
                   </th>
                   <th className="py-3 px-4 text-center text-[10px] font-black uppercase tracking-widest w-1/4">
                     <span
-                      className="inline-block text-[#D4A017] px-3 py-1"
+                      className="inline-block text-dourado px-3 py-1"
                       style={{ background: 'rgba(212,160,23,0.07)', border: '1px solid rgba(212,160,23,0.2)' }}
                     >
                       {t('comparison.col2')}
@@ -513,7 +512,7 @@ export function HowItWorksPage() {
                       background: i % 2 === 0 ? 'rgba(212,160,23,0.01)' : 'transparent',
                     }}
                   >
-                    <td className="py-3.5 px-4 text-sm text-[#B3B3B3]">{t(`comparison.${k}`)}</td>
+                    <td className="py-3.5 px-4 text-sm text-aco">{t(`comparison.${k}`)}</td>
                     <td className="py-3.5 px-4">
                       <div className="flex justify-center"><CheckIcon /></div>
                     </td>
@@ -531,7 +530,7 @@ export function HowItWorksPage() {
       {/* ═══ S8 — 90 DIAS ═══ */}
       <section
         className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16 relative overflow-hidden"
-        style={{ background: '#07070A', borderTop: '1px solid rgba(212,160,23,0.07)' }}
+        style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(212,160,23,0.07)' }}
       >
         <div
           className="absolute inset-0 pointer-events-none"
@@ -547,30 +546,30 @@ export function HowItWorksPage() {
           <motion.div {...anim(0.1)} className="flex flex-col gap-4 mb-8">
             <p className="text-aco text-base leading-relaxed">{t('ninetyDays.p1')}</p>
             <p className="text-aco text-base leading-relaxed">{t('ninetyDays.p2')}</p>
-            <p className="text-[#B3B3B3] text-base leading-relaxed font-semibold">{t('ninetyDays.p3')}</p>
+            <p className="text-aco text-base leading-relaxed font-semibold">{t('ninetyDays.p3')}</p>
           </motion.div>
 
           <motion.div
             {...anim(0.2)}
             className="p-6 sm:p-8 mb-8 text-left"
-            style={{ background: 'rgba(212,160,23,0.04)', border: '1px solid rgba(212,160,23,0.1)', borderLeft: '3px solid #D4A017' }}
+            style={{ background: 'rgba(212,160,23,0.04)', border: '1px solid rgba(212,160,23,0.1)', borderLeft: '3px solid var(--color-dourado)' }}
           >
-            <p className="text-[#D4A017] font-black text-xs uppercase tracking-widest mb-5">
+            <p className="text-dourado font-black text-xs uppercase tracking-widest mb-5">
               {t('ninetyDays.highlight')}
             </p>
             <div className="flex flex-col gap-3">
               {(['b1', 'b2', 'b3'] as const).map((k) => (
                 <div key={k} className="flex items-start gap-3">
                   <CheckIcon size={16} />
-                  <p className="text-[#D4D0C8] text-sm leading-relaxed">{t(`ninetyDays.${k}`)}</p>
+                  <p className="text-aco-claro text-sm leading-relaxed">{t(`ninetyDays.${k}`)}</p>
                 </div>
               ))}
             </div>
           </motion.div>
 
           <motion.div {...anim(0.3)} className="flex flex-col gap-2">
-            <p className="text-[#D4D0C8] text-base leading-relaxed">{t('ninetyDays.p4')}</p>
-            <p className="text-[#F5F5F5] font-bold text-base leading-relaxed">{t('ninetyDays.p5')}</p>
+            <p className="text-aco-claro text-base leading-relaxed">{t('ninetyDays.p4')}</p>
+            <p className="text-branco-cinza font-bold text-base leading-relaxed">{t('ninetyDays.p5')}</p>
           </motion.div>
         </div>
       </section>
@@ -578,7 +577,7 @@ export function HowItWorksPage() {
       {/* ═══ S9 — FAQ ═══ */}
       <section
         className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#050507', borderTop: '1px solid rgba(212,160,23,0.07)' }}
+        style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(212,160,23,0.07)' }}
       >
         <div className="max-w-3xl mx-auto">
           <motion.div {...anim(0)} className="text-center mb-12">
@@ -596,13 +595,13 @@ export function HowItWorksPage() {
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between gap-4 py-5 text-left transition-colors duration-200 hover:text-[#D4A017]"
+                    className="w-full flex items-center justify-between gap-4 py-5 text-left transition-colors duration-200 hover:text-dourado"
                   >
-                    <span className="text-[#D4D0C8] font-semibold text-sm sm:text-base pr-4 leading-snug">
+                    <span className="text-aco-claro font-semibold text-sm sm:text-base pr-4 leading-snug">
                       {t(`faq.q${n}`)}
                     </span>
                     <span
-                      className="flex-shrink-0 w-7 h-7 flex items-center justify-center transition-transform duration-300 text-[#D4A017]"
+                      className="flex-shrink-0 w-7 h-7 flex items-center justify-center transition-transform duration-300 text-dourado"
                       style={{
                         border: '1px solid rgba(212,160,23,0.22)',
                         transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
@@ -624,7 +623,7 @@ export function HowItWorksPage() {
                         transition={{ duration: 0.28, ease: 'easeOut' }}
                         style={{ overflow: 'hidden' }}
                       >
-                        <p className="text-[#B3B3B3] text-sm leading-relaxed pb-5 pr-12">
+                        <p className="text-aco text-sm leading-relaxed pb-5 pr-12">
                           {t(`faq.a${n}`)}
                         </p>
                       </motion.div>
@@ -640,7 +639,7 @@ export function HowItWorksPage() {
       {/* ═══ S10 — CTA FINAL ═══ */}
       <section
         className="py-24 sm:py-32 px-4 sm:px-6 lg:px-16 relative overflow-hidden"
-        style={{ background: '#07070A', borderTop: '1px solid rgba(212,160,23,0.07)' }}
+        style={{ background: 'var(--color-fundo)', borderTop: '1px solid rgba(212,160,23,0.07)' }}
       >
         <div
           className="absolute inset-0 pointer-events-none"
@@ -653,20 +652,20 @@ export function HowItWorksPage() {
 
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <motion.div {...anim(0)}>
-            <span className="inline-flex items-center gap-2 border border-[#D4A017]/30 rounded-full px-3 py-1 mb-8">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4A017] animate-pulse" />
-              <span className="text-[#D4A017] text-[10px] tracking-[0.28em] uppercase font-black">{t('finalCta.badge')}</span>
+            <span className="inline-flex items-center gap-2 border border-dourado/30 rounded-full px-3 py-1 mb-8">
+              <span className="w-1.5 h-1.5 rounded-full bg-dourado animate-pulse" />
+              <span className="text-dourado text-[10px] tracking-[0.28em] uppercase font-black">{t('finalCta.badge')}</span>
             </span>
 
             <h2
               className="font-black uppercase leading-tight mb-1"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#F5F5F5' }}
+              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: 'var(--color-branco-cinza)' }}
             >
               {t('finalCta.title')}
             </h2>
             <h2
               className="font-black uppercase leading-tight mb-10"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#D4A017' }}
+              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: 'var(--color-dourado)' }}
             >
               {t('finalCta.title2')}
             </h2>
@@ -675,18 +674,18 @@ export function HowItWorksPage() {
           <motion.div {...anim(0.1)} className="flex flex-col gap-2 mb-10">
             <p className="text-aco text-base leading-relaxed">{t('finalCta.p1')}</p>
             <p className="text-aco text-base leading-relaxed">{t('finalCta.p2')}</p>
-            <p className="text-[#D4D0C8] font-semibold text-base leading-relaxed">{t('finalCta.p3')}</p>
-            <p className="text-[#F5F5F5] font-bold text-base leading-relaxed">{t('finalCta.p4')}</p>
+            <p className="text-aco-claro font-semibold text-base leading-relaxed">{t('finalCta.p3')}</p>
+            <p className="text-branco-cinza font-bold text-base leading-relaxed">{t('finalCta.p4')}</p>
           </motion.div>
 
           <motion.div {...anim(0.2)} className="flex flex-col items-center gap-4">
             <a
               href={questionarioHref}
-              className="cta-primary w-full sm:w-auto px-12 py-5 font-black uppercase text-base text-[#050505]"
+              className="btn btn-primario min-h-14 w-full px-10 sm:w-auto"
               style={{
                 fontFamily: 'var(--font-barlow-condensed)',
                 letterSpacing: '0.18em',
-                background: '#D4A017',
+                background: 'var(--color-dourado)',
                 boxShadow: '0 0 60px rgba(212,160,23,0.3), 0 4px 24px rgba(0,0,0,0.5)',
               }}
             >

@@ -93,7 +93,7 @@ export function UserMenu({ user, isAdmin, locale }: UserMenuProps) {
         aria-expanded={open}
         aria-label={displayName}
         title={displayName}
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-dourado text-onix text-xs font-black select-none transition-transform duration-150 hover:scale-105"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-dourado text-fundo text-xs font-black select-none transition-transform duration-150 hover:scale-105"
       >
         {displayName.charAt(0).toUpperCase()}
       </button>

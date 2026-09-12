@@ -116,7 +116,7 @@ export function PlansSection({ data, search, status, archived }: Props) {
               if (e.key === "Enter") updateParams({ search: termo });
             }}
             placeholder="Email, nome ou session_id"
-            className="mt-1 w-full rounded-lg border border-[#2a2a2e] bg-[#141416] px-3 py-2 text-sm text-branco-cinza placeholder:text-aco focus:border-dourado/50 focus:outline-none"
+            className="mt-1 w-full rounded-controlo border border-linha bg-superficie px-3 py-2 text-sm text-branco-cinza placeholder:text-aco focus:border-dourado/50 focus:outline-none"
           />
         </div>
 
@@ -128,7 +128,7 @@ export function PlansSection({ data, search, status, archived }: Props) {
             id="plan-status"
             value={status}
             onChange={(e) => updateParams({ status: e.target.value })}
-            className="mt-1 rounded-lg border border-[#2a2a2e] bg-[#141416] px-3 py-2 text-sm text-branco-cinza focus:border-dourado/50 focus:outline-none"
+            className="mt-1 rounded-controlo border border-linha bg-superficie px-3 py-2 text-sm text-branco-cinza focus:border-dourado/50 focus:outline-none"
           >
             <option value="all">Todos</option>
             <option value="ready">Pronto</option>
@@ -145,7 +145,7 @@ export function PlansSection({ data, search, status, archived }: Props) {
             id="plan-archived"
             value={archived}
             onChange={(e) => updateParams({ archived: e.target.value })}
-            className="mt-1 rounded-lg border border-[#2a2a2e] bg-[#141416] px-3 py-2 text-sm text-branco-cinza focus:border-dourado/50 focus:outline-none"
+            className="mt-1 rounded-controlo border border-linha bg-superficie px-3 py-2 text-sm text-branco-cinza focus:border-dourado/50 focus:outline-none"
           >
             <option value="active">Não arquivados</option>
             <option value="archived">Só arquivados</option>
@@ -155,9 +155,9 @@ export function PlansSection({ data, search, status, archived }: Props) {
       </div>
 
       {/* Tabela */}
-      <div className="overflow-x-auto rounded-xl border border-[#2a2a2e]">
+      <div className="overflow-x-auto rounded-superficie border border-linha">
         <table className="w-full min-w-[860px] text-left text-sm" role="table">
-          <thead className="border-b border-[#2a2a2e] bg-[#141416]">
+          <thead className="border-b border-linha bg-superficie">
             <tr className="text-[10px] uppercase tracking-[0.08em] text-aco">
               <th scope="col" className="px-3 py-2.5">Utilizador</th>
               <th scope="col" className="px-3 py-2.5">Versão</th>
@@ -177,7 +177,7 @@ export function PlansSection({ data, search, status, archived }: Props) {
             )}
 
             {data.rows.map((row) => (
-              <tr key={row.id} className="border-b border-[#2a2a2e]/60 last:border-0">
+              <tr key={row.id} className="border-b border-linha/60 last:border-0">
                 <td className="px-3 py-2.5">
                   <div className="font-medium text-branco-cinza">
                     {row.userEmail ?? <span className="text-aco">Anónimo</span>}
@@ -291,7 +291,7 @@ function Action({ label, onClick, danger }: { label: string; onClick: () => void
       className={`rounded border px-2 py-1 text-[10px] font-bold uppercase tracking-[0.06em] transition-colors focus-visible:outline-none focus-visible:ring-2 ${
         danger
           ? "border-brasa/40 text-brasa-texto hover:bg-brasa/10 focus-visible:ring-brasa/50"
-          : "border-[#2a2a2e] text-aco hover:border-dourado/40 hover:text-dourado focus-visible:ring-dourado/50"
+          : "border-linha text-aco hover:border-dourado/40 hover:text-dourado focus-visible:ring-dourado/50"
       }`}
     >
       {label}
@@ -305,7 +305,7 @@ function PageLink({ disabled, onClick, label }: { disabled: boolean; onClick: ()
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="rounded border border-[#2a2a2e] px-3 py-1 text-aco transition-colors hover:border-dourado/40 hover:text-dourado disabled:cursor-not-allowed disabled:opacity-40"
+      className="rounded border border-linha px-3 py-1 text-aco transition-colors hover:border-dourado/40 hover:text-dourado disabled:cursor-not-allowed disabled:opacity-40"
     >
       {label}
     </button>
