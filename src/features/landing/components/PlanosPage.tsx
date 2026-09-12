@@ -285,9 +285,8 @@ export function PlanosPage() {
           </motion.div>
 
           <motion.div {...anim(0.15)} className="flex flex-col gap-5">
-            {(['t1', 't2', 't3'] as const).map((k, i) => (
+            {(['t1', 't2', 't3'] as const).map((k) => (
               <div key={k} className="flex items-start gap-3" style={{ borderLeft: '2px solid rgba(212,161,42,0.3)', paddingLeft: '1rem' }}>
-                <span className="text-xl leading-none">{['⚡', '🏆', '🔒'][i]}</span>
                 <p className="text-sm sm:text-base leading-relaxed" style={{ color: '#D4D0C8' }}>{tAnchor(k)}</p>
               </div>
             ))}

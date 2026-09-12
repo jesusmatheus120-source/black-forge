@@ -118,6 +118,15 @@ body {
   text-transform: uppercase;
 }
 
+/* O h1 é uma FRASE, não um título de secção. Herda a família e o peso da
+   marca, mas sem maiúsculas: uma frase inteira em caixa alta lê-se pior, e é
+   exatamente o registo de cartaz de que esta direção está a sair. */
+.display-frase {
+  text-transform: none;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+}
+
 /* Label de secção. É o ÚNICO sítio onde maiúsculas e tracking alto são
    aceitáveis — acima de 0.15em o texto fica mais difícil de ler, que é o
    oposto do que esta direção quer. */

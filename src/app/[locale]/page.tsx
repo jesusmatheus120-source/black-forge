@@ -133,7 +133,7 @@ export default async function LandingPage({
             <p className="eyebrow eyebrow-dourado">{t("hero.tag")}</p>
 
             <h1
-              className="display mt-5 max-w-xl text-branco-cinza"
+              className="display display-frase mt-5 max-w-2xl text-branco-cinza"
               style={{ fontSize: "clamp(2.4rem, 5.4vw, 4.25rem)" }}
             >
               {t("hero.valueProp")}
@@ -165,7 +165,7 @@ export default async function LandingPage({
             <div className="mt-10 grid w-full grid-cols-1 gap-x-6 gap-y-5 border-t border-linha pt-7 sm:grid-cols-3">
               {highlights.map((item) => (
                 <div key={item.titulo} className="flex flex-col gap-1.5">
-                  <span className="eyebrow text-branco-cinza">{item.titulo}</span>
+                  <span className="text-sm font-semibold leading-snug text-branco-cinza">{item.titulo}</span>
                   <span className="text-[0.8125rem] leading-snug text-aco">{item.desc}</span>
                 </div>
               ))}
