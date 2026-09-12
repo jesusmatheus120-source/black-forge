@@ -289,12 +289,31 @@ const HABITS_BY_OBSTACLE: Record<string, HabitId[]> = {
  */
 function buildHabits(profile: NormalizedQuizProfile): HabitId[] {
   const habits: HabitId[] = []
+
+  // Hidratação entra PRIMEIRO, para sobreviver ao slice(0, 3) no fim. Só é
+  // sugerida a quem declarou beber pouco — a quem já bebe 2 l ou mais, seria
+  // um conselho vazio a ocupar um lugar que outro hábito aproveita melhor.
+  //
+  // Isto é a única coisa que a resposta do passo da água influencia. Não toca
+  // nos exercícios, nas séries nem na divisão da semana.
+  if (profile.waterIntake === 'under_1l' || profile.waterIntake === '1_2l') {
+    habits.push('hydration')
+  }
+
+  const porObstaculo: HabitId[] = []
   for (const obstacle of profile.mainObstacle) {
     for (const h of HABITS_BY_OBSTACLE[obstacle] ?? []) {
-      if (!habits.includes(h)) habits.push(h)
+      if (!porObstaculo.includes(h)) porObstaculo.push(h)
     }
   }
-  if (habits.length === 0) habits.push('same_time_daily', 'never_miss_twice')
+  // A omissão testa os OBSTÁCULOS, não o total. Antes testava
+  // `habits.length === 0`, o que com a hidratação já na lista deixava de
+  // disparar — quem bebe pouco e não escolheu obstáculos ficaria com dois
+  // hábitos em vez de três.
+  if (porObstaculo.length === 0) porObstaculo.push('same_time_daily', 'never_miss_twice')
+  for (const h of porObstaculo) {
+    if (!habits.includes(h)) habits.push(h)
+  }
   if (!habits.includes('visible_streak')) habits.push('visible_streak')
   return habits.slice(0, 3)
 }

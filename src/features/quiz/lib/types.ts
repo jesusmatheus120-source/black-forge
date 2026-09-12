@@ -30,7 +30,6 @@ export type ObstacleId =
   | 'no_motivation'
   | 'pain_injury'
   | 'habit_difficulty'
-export type CommitmentId = 'yes' | 'maybe' | 'doubts'
 export type PlanId = 'monthly' | 'quarterly' | 'yearly'
 
 export interface QuizAnswers {
@@ -52,7 +51,6 @@ export interface QuizAnswers {
   agua: WaterIntakeId | null
   /** Multi-select, máximo 2 — ver MAX_OBSTACLES em constants.ts. */
   motivacao: ObstacleId[]
-  compromisso: CommitmentId | null
   email: string
   rgpd: boolean
   selectedPlan: PlanId | null
@@ -74,6 +72,5 @@ export interface AIPayload {
     limitations: LimitationId[]
     waterIntake: WaterIntakeId | null
     mainObstacle: ObstacleId[]
-    commitment: CommitmentId | null
   }
 }

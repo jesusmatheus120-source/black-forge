@@ -18,8 +18,8 @@ const REPETICAO_MS = 1800
 // sabe lidar com um plano ainda por gerar; ficar preso aqui seria pior.
 const ESPERA_MAXIMA_MS = 12000
 
-export function Step16Analise() {
-  const t = useTranslations('quiz.step16')
+export function Step15Analise() {
+  const t = useTranslations('quiz.step15')
   const t07 = useTranslations('quiz.step07')
   const t11 = useTranslations('quiz.step11')
   const { nextStep, diasSemana, tempoSessao, localTreino, limitacoes } = useQuizStore()

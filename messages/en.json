@@ -13,12 +13,7 @@
   },
   "hero": {
     "tag": "For anyone who's tried and given up",
-    "title1": "Discipline",
-    "title2": "Conquest",
-    "title3": "Evolution",
     "valueProp": "Stop deciding what to train.",
-    "slogan1": "Build the body,",
-    "slogan2": "Forge the mind.",
     "descBase": "You answer the questionnaire once. The plan that comes out of it is built around your",
     "descStrength": "goal",
     "descDiscipline": "available time",
@@ -189,7 +184,7 @@
     },
     "step12": {
       "title": "How much water do you drink a day?",
-      "subtitle": "It doesn't affect the exercises in your plan. It stays in your profile.",
+      "subtitle": "If you drink little, the plan includes a hydration habit. It does not change the exercises.",
       "unit": "litres / day",
       "under1": "Less than 1 litre",
       "l12": "1 to 2 litres",
@@ -208,13 +203,6 @@
       "limiteAtingido": "You've already picked 2 obstacles. Remove one first."
     },
     "step14": {
-      "title": "How do you feel about starting?",
-      "subtitle": "It doesn't change the plan. It helps us understand who arrives here.",
-      "yes": "Yes, I'm fully committed",
-      "maybe": "I'll try my best",
-      "doubts": "I need help staying focused"
-    },
-    "step15": {
       "title": "Your plan is almost ready.",
       "subtitle": "Enter your email so we can save your results.",
       "contextLine1": "Your plan is built from the answers you gave.",
@@ -228,7 +216,7 @@
       "specialConsentLabel": "I allow my goal, body type and physical limitations to be used to generate my personalised training plan.",
       "specialConsentExplain": "Without this permission we cannot generate a plan for you. Your goal defines the whole programme, and your limitations are what let us remove exercises that could hurt you — a safe plan isn't possible without both. This data may be considered a special category under GDPR, so we ask for this permission separately from the Terms and the Privacy Policy. You can withdraw it or request deletion at any time, from your account or by contacting us."
     },
-    "step16": {
+    "step15": {
       "title": "Building your plan.",
       "preparing": "Building",
       "items": {
@@ -239,7 +227,7 @@
         "ready": "Plan ready"
       }
     },
-    "step17": {
+    "step16": {
       "badge": "BLACK FORGE ANALYSIS",
       "title": "Your profile is complete.",
       "subtitle": "This is the plan that came out of your answers.",
@@ -253,20 +241,7 @@
         "location": "Training location",
         "focus": "Focus areas"
       },
-      "readinessLabel": "Readiness level",
-      "strengthLabel": "Your strength",
-      "strengthText": "You have enough weekly availability to make consistent progress.",
-      "challengeLabel": "Your biggest challenge",
-      "challengeText": "Your biggest challenge might not be training more, but staying consistent.",
       "interpretTitle": "What your data tells us",
-      "opportunityTitle": "Your potential for progress",
-      "opportunityP1": "Most people don't fail because of a lack of motivation.",
-      "opportunityP2": "They fail because they follow generic, inconsistent or unsustainable plans.",
-      "opportunityP3": "Your advantage is simple: now you have",
-      "opportunityH1": "direction",
-      "opportunityP4": "When there's a clear plan,",
-      "opportunityH2": "consistency",
-      "opportunityP5": "becomes easier and results stop depending on how motivated you feel each day.",
       "methodTitle": "Why the Black Forge Method is different",
       "method": {
         "i1": "Personalised to your profile",
@@ -315,7 +290,7 @@
         "habit_difficulty": "Keeping habits is your biggest challenge. The plan was designed with simple routines that become automatic over time."
       }
     },
-    "step18": {
+    "step17": {
       "badge": "BLACK FORGE",
       "title": "Your plan is ready.",
       "subtitle": "One plan. Everything included. Just pick how often you pay.",
@@ -1753,6 +1728,7 @@
       "track_sessions": "Write down what you did each session. What isn't measured doesn't improve."
     },
     "habit": {
+      "hydration": "Drink water through the day, not only around training. Being short on it shows up in the session straight away.",
       "same_time_daily": "Train at the same time every day. The decision disappears once it becomes routine.",
       "prepare_night_before": "Lay your kit out the night before. One less obstacle between you and the session.",
       "two_minute_rule": "On bad days, commit to two minutes only. You'll almost always finish the whole session.",

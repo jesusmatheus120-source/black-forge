@@ -77,7 +77,7 @@ function PlanCard({
   onSelect: () => void
   locale: string
 }) {
-  const t = useTranslations('quiz.step18')
+  const t = useTranslations('quiz.step17')
   const prices = PLAN_PRICING[id]
   const isYearly = id === 'yearly'
 
@@ -147,8 +147,8 @@ function PlanCard({
 
 // ── Componente principal ──────────────────────────────────────────────────────
 
-export function Step18Paywall() {
-  const t = useTranslations('quiz.step18')
+export function Step17Paywall() {
+  const t = useTranslations('quiz.step17')
   const locale = useLocale()
   const { selectedPlan, setField } = useQuizStore()
   const [showToast, setShowToast] = useState(false)

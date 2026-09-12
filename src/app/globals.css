@@ -304,13 +304,6 @@ body {
   100% { transform: translateY(var(--spark-rise, -160px)) translateX(var(--spark-drift, 12px)) scale(0.2); opacity: 0; }
 }
 
-@keyframes forge-dust {
-  0%   { transform: translateX(0) translateY(0) scale(1); opacity: 0; }
-  15%  { opacity: var(--dust-opacity, 0.25); }
-  85%  { opacity: var(--dust-opacity-mid, 0.08); }
-  100% { transform: translateX(var(--dust-drift, 60px)) translateY(var(--dust-rise, -30px)) scale(1.4); opacity: 0; }
-}
-
 @keyframes forge-ember-pulse {
   0%, 100% { transform: scale(1); opacity: var(--ember-opacity, 0.06); }
   50%      { transform: scale(1.15); opacity: var(--ember-opacity-peak, 0.12); }

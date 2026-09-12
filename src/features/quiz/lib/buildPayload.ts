@@ -23,7 +23,6 @@ export function buildAIPayload(state: QuizAnswers): AIPayload {
       limitations: state.limitacoes,
       waterIntake: state.agua,
       mainObstacle: state.motivacao,
-      commitment: state.compromisso,
     },
   }
 }

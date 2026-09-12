@@ -8,7 +8,7 @@ import type {
   IdadeId,
   BodyTypeId,
   ObstacleId,
-  CommitmentId,
+  WaterIntakeId,
 } from '@/features/quiz/lib/types'
 
 // Versão do FORMATO do plano guardado em training_plans.plan (jsonb).
@@ -43,7 +43,8 @@ export interface NormalizedQuizProfile {
   desiredBody: BodyTypeId | null
   /** Até 2 — ver MAX_OBSTACLES. União das listas de hábitos, sem duplicados. */
   mainObstacle: ObstacleId[]
-  commitment: CommitmentId | null
+  /** Alimenta o hábito de hidratação (ver buildHabits). Não toca nos exercícios. */
+  waterIntake: WaterIntakeId | null
 }
 
 // ── Catálogo de exercícios ───────────────────────────────────────────
@@ -129,6 +130,7 @@ export type RecommendationId =
   | 'track_sessions'
 
 export type HabitId =
+  | 'hydration'
   | 'same_time_daily'
   | 'prepare_night_before'
   | 'two_minute_rule'

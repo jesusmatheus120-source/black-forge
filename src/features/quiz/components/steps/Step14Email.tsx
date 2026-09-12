@@ -15,8 +15,8 @@ function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }
 
-export function Step15Email() {
-  const t = useTranslations('quiz.step15')
+export function Step14Email() {
+  const t = useTranslations('quiz.step14')
   const { email, rgpd, setField, nextStep, currentStep } = useQuizStore()
   const [emailError, setEmailError] = useState('')
   const [rgpdError, setRgpdError] = useState('')

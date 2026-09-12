@@ -7,11 +7,15 @@ import type {
   LimitationId,
   WaterIntakeId,
   ObstacleId,
-  CommitmentId,
   PlanId,
 } from './types'
 
-export const TOTAL_STEPS = 18
+export const TOTAL_STEPS = 17
+
+// O passo do email. A partir daqui não há mais perguntas: análise, resultado
+// e paywall. Serve para marcar `completed` e para esconder a barra de
+// progresso — antes era o número 15 escrito à mão em três sítios.
+export const EMAIL_STEP = 14
 
 export const GOAL_OPTIONS: GoalId[] = [
   'fat_loss',
@@ -68,7 +72,6 @@ export const OBSTACLE_OPTIONS: ObstacleId[] = [
   'pain_injury',
   'habit_difficulty',
 ]
-export const COMMITMENT_OPTIONS: CommitmentId[] = ['yes', 'maybe', 'doubts']
 export const PLAN_OPTIONS: PlanId[] = ['monthly', 'quarterly', 'yearly']
 
 // Limites de seleção múltipla — o primeiro escolhido é sempre o principal.

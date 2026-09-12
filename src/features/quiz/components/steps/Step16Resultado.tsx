@@ -144,8 +144,8 @@ function CheckRow({ text }: { text: string }) {
 
 // ── Componente principal ──────────────────────────────────────────────────
 
-export function Step17Resultado() {
-  const t = useTranslations('quiz.step17')
+export function Step16Resultado() {
+  const t = useTranslations('quiz.step16')
   const t03 = useTranslations('quiz.step03')
   const t06 = useTranslations('quiz.step06')
   const t07 = useTranslations('quiz.step07')

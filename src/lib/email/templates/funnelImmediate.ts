@@ -14,7 +14,7 @@ export interface FunnelImmediateEmailInput {
 
 // Prova que o quiz foi lido — refere objetivo, dias por semana e local de
 // treino sem revelar o plano completo. Reutiliza as traduções que já
-// existem para as opções do questionário (quiz.step17.goalLabel,
+// existem para as opções do questionário (quiz.step16.goalLabel,
 // quiz.step07) em vez de duplicar os textos aqui.
 export async function buildFunnelImmediateEmail({
   locale,
@@ -24,7 +24,7 @@ export async function buildFunnelImmediateEmail({
   location,
 }: FunnelImmediateEmailInput): Promise<EmailContent> {
   const t = await getTranslations({ locale, namespace: "email" });
-  const tGoal = await getTranslations({ locale, namespace: "quiz.step17" });
+  const tGoal = await getTranslations({ locale, namespace: "quiz.step16" });
   const tLocation = await getTranslations({ locale, namespace: "quiz.step07" });
 
   const objetivo = goal ? tGoal(`goalLabel.${goal}`) : "—";

@@ -13,12 +13,7 @@
   },
   "hero": {
     "tag": "Para quem já tentou e desistiu",
-    "title1": "Disciplina",
-    "title2": "Superação",
-    "title3": "Evolução",
     "valueProp": "Deixa de decidir o que treinar.",
-    "slogan1": "Constrói o corpo,",
-    "slogan2": "Forja a mente.",
     "descBase": "Respondes ao questionário uma vez. O plano que sai dele é construído à volta do teu",
     "descStrength": "objetivo",
     "descDiscipline": "tempo disponível",
@@ -189,7 +184,7 @@
     },
     "step12": {
       "title": "Quanta água bebes por dia?",
-      "subtitle": "Não influencia os exercícios do teu plano. Fica no teu perfil.",
+      "subtitle": "Se beberes pouco, o plano inclui um hábito de hidratação. Não muda os exercícios.",
       "unit": "litros / dia",
       "under1": "Menos de 1 litro",
       "l12": "1 a 2 litros",
@@ -208,13 +203,6 @@
       "limiteAtingido": "Já escolheste 2 obstáculos. Remove um primeiro."
     },
     "step14": {
-      "title": "Como te sentes em relação a começar?",
-      "subtitle": "Não muda o plano. Ajuda-nos a perceber quem chega aqui.",
-      "yes": "Sim, estou totalmente comprometido",
-      "maybe": "Vou tentar ao máximo",
-      "doubts": "Preciso de ajuda para me manter focado"
-    },
-    "step15": {
       "title": "O teu plano está quase pronto.",
       "subtitle": "Introduz o teu email para guardarmos os teus resultados.",
       "contextLine1": "O teu plano está montado a partir das respostas que deste.",
@@ -228,7 +216,7 @@
       "specialConsentLabel": "Autorizo o uso do meu objetivo, tipo de corpo e limitações físicas para gerar o meu plano de treino personalizado.",
       "specialConsentExplain": "Sem esta autorização não conseguimos gerar-te um plano. O objetivo define o treino inteiro, e as limitações são o que nos permite retirar os exercícios que te podem magoar — não é possível construir um plano seguro sem os dois. Estes dados podem ser considerados categoria especial ao abrigo do RGPD, por isso pedimos-te esta autorização em separado dos Termos e da Política de Privacidade. Podes retirá-la ou pedir a eliminação dos dados a qualquer momento, na tua conta ou contactando-nos."
     },
-    "step16": {
+    "step15": {
       "title": "A montar o teu plano.",
       "preparing": "A montar",
       "items": {
@@ -239,7 +227,7 @@
         "ready": "Plano pronto"
       }
     },
-    "step17": {
+    "step16": {
       "badge": "BLACK FORGE ANALYSIS",
       "title": "O teu perfil está completo.",
       "subtitle": "É este o plano que saiu das tuas respostas.",
@@ -253,20 +241,7 @@
         "location": "Local de treino",
         "focus": "Áreas de foco"
       },
-      "readinessLabel": "Nível de preparação",
-      "strengthLabel": "O teu ponto forte",
-      "strengthText": "Tens disponibilidade semanal suficiente para fazer progressos consistentes.",
-      "challengeLabel": "O teu maior desafio",
-      "challengeText": "O teu maior desafio pode não ser treinar mais, mas manter a consistência.",
       "interpretTitle": "O que os teus dados nos mostram",
-      "opportunityTitle": "O teu potencial de evolução",
-      "opportunityP1": "A maioria das pessoas não falha por falta de motivação.",
-      "opportunityP2": "Falha porque segue planos genéricos, inconsistentes ou impossíveis de manter.",
-      "opportunityP3": "A tua vantagem é simples: agora tens",
-      "opportunityH1": "direção",
-      "opportunityP4": "Quando existe um plano claro, a",
-      "opportunityH2": "consistência",
-      "opportunityP5": "torna-se mais fácil e os resultados deixam de depender da motivação do momento.",
       "methodTitle": "Porque é que o Método Black Forge é diferente",
       "method": {
         "i1": "Personalizado ao teu perfil",
@@ -315,7 +290,7 @@
         "habit_difficulty": "Manter hábitos é o teu maior desafio. O plano foi desenhado com rotinas simples que se tornam automáticas com o tempo."
       }
     },
-    "step18": {
+    "step17": {
       "badge": "BLACK FORGE",
       "title": "O teu plano está pronto.",
       "subtitle": "Um plano. Tudo incluído. Escolhe só a periodicidade.",
@@ -1753,6 +1728,7 @@
       "track_sessions": "Aponta o que fizeste em cada sessão. O que não se mede, não se melhora."
     },
     "habit": {
+      "hydration": "Bebe água ao longo do dia, não só ao treino. Pouca água nota-se logo na energia da sessão.",
       "same_time_daily": "Treina sempre à mesma hora. A decisão deixa de existir quando vira rotina.",
       "prepare_night_before": "Deixa a roupa pronta na noite anterior. Menos um obstáculo entre ti e o treino.",
       "two_minute_rule": "Nos dias maus, compromete-te só com dois minutos. Quase sempre acabas por fazer a sessão inteira.",
