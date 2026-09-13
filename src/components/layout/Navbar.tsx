@@ -52,8 +52,8 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
     >
       <a href={`/${locale}`} className="flex items-center gap-2.5 select-none">
         <Image src="/logo.png" alt="Black Forge" width={40} height={40} className="object-contain" />
-        <span className="display hidden text-base text-branco-cinza sm:block sm:text-lg" style={{ letterSpacing: "0.1em" }}>
-          BLACK FORGE
+        <span className="display display-marca hidden text-base text-branco-cinza sm:block sm:text-lg">
+          Black Forge
         </span>
       </a>
 

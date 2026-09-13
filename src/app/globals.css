@@ -106,21 +106,99 @@ body {
    Barlow Condensed só aqui: títulos, números grandes e eyebrows.
    ═══════════════════════════════════════════════════════════════════════ */
 
+/* A BASE. Família, peso e espaçamento — nunca tamanho.
+   O tamanho vem sempre de um dos modificadores abaixo, como em `.btn` +
+   `.btn-primario`. Antes desta fase cada título escolhia o seu próprio
+   clamp() inline: eram 66 valores diferentes nas quatro páginas de
+   marketing, sem escala nenhuma a governá-los.
+
+   AS MAIÚSCULAS SAÍRAM, e é a mudança principal da Fase F2. Eram ~100
+   títulos em condensada + caixa alta + peso 800, e essa é a razão medida
+   pela qual o site lia como cartaz de boxe em vez de produto. O peso desceu
+   de 800 para 700 no mesmo movimento: a 800, a condensada em caixa de frase
+   ainda grita.
+
+   Caixa alta passa a OPT-IN e sobrevive em três sítios, todos pequenos,
+   todos onde funciona como ETIQUETA e não como frase: `.display-marca`
+   (o wordmark), `.eyebrow` (label de secção) e `.selo-futuro`. */
 .display {
   font-family: var(--font-barlow-condensed), sans-serif;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-transform: none;
 }
 
-/* O h1 é uma FRASE, não um título de secção. Herda a família e o peso da
-   marca, mas sem maiúsculas: uma frase inteira em caixa alta lê-se pior, e é
-   exatamente o registo de cartaz de que esta direção está a sair. */
-.display-frase {
-  text-transform: none;
-  letter-spacing: -0.015em;
-  line-height: 1.04;
+/* ── A escala ───────────────────────────────────────────────────────────
+   Quatro degraus e mais nenhum. As percentagens são face ao que estava em
+   caixa alta: em caixa de frase as minúsculas trazem ascendentes e
+   descendentes, por isso o mesmo font-size ocupa mais altura e lê-se maior
+   — descer um degrau ao converter não é encolher, é manter.
+
+   A line-height sobe à medida que o tamanho desce. Um título grande quer as
+   linhas apertadas; um título de cartão a 21px, não. */
+
+/* Só o h1 da landing. É o maior objeto do site e é onde a promessa vive. */
+.display-hero {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem); /* 60px no topo — era 68px */
+  line-height: 1.02;
+}
+
+/* h1 de páginas interiores e o título do CTA final. */
+.display-pagina {
+  font-size: clamp(1.85rem, 3.6vw, 2.625rem); /* 42px — era 51px em caixa alta */
+  line-height: 1.05;
+}
+
+/* Títulos de secção (h2). O degrau que mais mudou: -26%. */
+.display-secao {
+  font-size: clamp(1.5rem, 2.8vw, 2.125rem); /* 34px — era 46px em caixa alta */
+  line-height: 1.08;
+}
+
+/* Títulos de cartão e de passo (h3). */
+.display-cartao {
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem); /* 21px — era 28px */
+  line-height: 1.15;
+}
+
+/* ── Números ────────────────────────────────────────────────────────────
+   Para números que SÃO o conteúdo — uma contagem real que o produto
+   calculou. A hierarquia de tamanho faz aqui o trabalho que uma caixa ou um
+   acordeão tentariam fazer.
+
+   O teto está deliberadamente abaixo de `.display-hero`: um número nunca
+   pode bater o h1 no mesmo ecrã, senão há dois objetos a competir. Nas
+   secções interiores, onde o título é `.display-secao` a 34px, o número
+   passa a ser o maior — e aí é ele que deve mandar.
+
+   tabular-nums para os dígitos não dançarem quando o valor muda. */
+.display-numero {
+  font-size: clamp(2.25rem, 5vw, 3.25rem); /* 52px no topo */
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ordinal de passo (01, 02, 03…). NÃO é conteúdo — é ordem. Fica pequeno e
+   quieto de propósito: se um ordinal decorativo ficasse do tamanho de
+   `.display-numero`, passava a mentir sobre a sua importância. */
+.display-ordinal {
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── O wordmark ─────────────────────────────────────────────────────────
+   O único título do site que continua em caixa alta, porque é um nome
+   próprio desenhado, não uma frase. Navbar e Footer escreviam a caixa de
+   formas diferentes — um com "BLACK FORGE" no JSX, o outro a contar com o
+   text-transform do CSS — e isso só não se notava porque `.display` punha
+   tudo em maiúsculas. Agora há um sítio só que decide. */
+.display-marca {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 /* Label de secção. É o ÚNICO sítio onde maiúsculas e tracking alto são
@@ -183,6 +261,12 @@ body {
   border-radius: var(--radius-superficie);
 }
 
+/* Marcador neutro. `.selo` diz "isto é um exemplo"; `.selo-futuro` diz "isto
+   ainda não existe". Partilham a geometria de propósito — são a mesma peça
+   de interface — e separam-se na cor do texto: o `.selo` está no presente e
+   lê mais claro, o `.selo-futuro` está em espera e lê mais apagado. A
+   palavra lá dentro é que faz o resto do trabalho. */
+.selo,
 .selo-futuro {
   display: inline-flex;
   align-items: center;
@@ -197,6 +281,11 @@ body {
   line-height: 1.4;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.selo {
+  color: var(--color-aco-claro);
+  border-color: var(--color-linha-forte);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════

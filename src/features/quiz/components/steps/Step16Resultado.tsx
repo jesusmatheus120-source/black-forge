@@ -235,7 +235,7 @@ export function Step16Resultado() {
       {/* ── Cabeçalho ── */}
       <motion.div {...anim(0)} className="mb-6">
         <p className="eyebrow eyebrow-dourado">{t('badge')}</p>
-        <h1 className="display display-frase mt-3 text-[1.75rem] text-branco-cinza">{t('title')}</h1>
+        <h1 className="display mt-3 text-[1.75rem] text-branco-cinza">{t('title')}</h1>
         <p className="mt-2 text-sm leading-relaxed text-aco-claro">{t('subtitle')}</p>
       </motion.div>
 

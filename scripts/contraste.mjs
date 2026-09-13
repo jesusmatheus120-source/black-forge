@@ -192,9 +192,14 @@ for (const l of linhas) {
 // grande (>=24px normal, ou >=18.66px a bold) ou graficos (SC 1.4.11, 3:1).
 // Cada sitio aqui foi verificado a mao a 2026-09-04. Se aparecer um uso
 // novo que nao esteja nesta lista, o script falha.
+//
+// ATENCAO: isto e um ALLOWLIST. Falha quando aparece um uso novo, NAO quando
+// um uso listado desaparece. Quem remover o ultimo uso de uma cor num
+// ficheiro tem de tirar a linha daqui, senao fica uma excecao aberta para um
+// uso futuro que ninguem verificou. A linha do HowItWorksPage saiu na Fase
+// F2: o ordinal do passo era brasa e passou a aco (brasa e cor de acao).
 const EXCECOES_VERIFICADAS = {
   '#D62828': [
-    ['src/features/landing/components/HowItWorksPage.tsx', 'numero do passo, fontSize 1.6rem = 25.6px'],
     ['src/features/auth/components/ErrorBanner.tsx', 'svg aria-hidden, decorativo'],
     ['src/features/admin/components/sections/SettingsSection.tsx', 'svg aria-hidden, decorativo'],
     ['src/features/admin/components/sections/PermissionsSection.tsx', 'icone funcional, SC 1.4.11 pede 3:1'],

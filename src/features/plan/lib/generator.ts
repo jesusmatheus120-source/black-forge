@@ -4,6 +4,7 @@ import {
   PLAN_SCHEMA_VERSION,
   type DayFocusId,
   type ExerciseDef,
+  type ExerciseId,
   type ExerciseTier,
   type HabitId,
   type MovementPattern,
@@ -357,7 +358,7 @@ export class RuleBasedPlanGenerator implements PlanGenerator {
     // Uma limitação só conta como "adaptação" se realmente excluiu algum
     // exercício que de outra forma seria elegível — nunca dizemos que
     // adaptámos se não adaptámos nada.
-    const adaptedForLimitations = profile.limitations.length > 0 && hasExcluded(profile, maxTier)
+    const adaptedForLimitations = excludedByLimitations(profile).length > 0
 
     return {
       schemaVersion: PLAN_SCHEMA_VERSION,
@@ -382,14 +383,28 @@ export class RuleBasedPlanGenerator implements PlanGenerator {
   }
 }
 
-/** Houve algum exercício excluído exclusivamente por causa de uma limitação? */
-function hasExcluded(profile: NormalizedQuizProfile, maxTier: ExerciseTier): boolean {
-  return EXERCISES.some(
+/**
+ * Exercícios que uma limitação declarada retirou deste perfil.
+ *
+ * São os que passariam o filtro de local e de nível, e que só ficaram fora
+ * por causa do campo `avoid`. É a mesma condição que `isAllowed()` aplica
+ * quando monta cada dia — escrita uma vez, aqui, para não haver duas
+ * versões da regra a poder divergir.
+ *
+ * Devolve a LISTA e não um booleano porque o número é mostrado ao
+ * utilizador: a landing e o /como-funciona anunciam quantos exercícios uma
+ * limitação retira, e esse número tem de vir do catálogo real. Se amanhã
+ * entrar um exercício novo com `avoid: ['knee']`, o número muda sozinho.
+ */
+export function excludedByLimitations(profile: NormalizedQuizProfile): ExerciseId[] {
+  if (profile.limitations.length === 0) return []
+  const { maxTier } = EXPERIENCE_PROFILE[profile.experience]
+  return EXERCISES.filter(
     (e) =>
       e.locations.some((l) => profile.location.includes(l)) &&
       e.tier <= maxTier &&
       e.avoid.some((a: LimitationId) => profile.limitations.includes(a)),
-  )
+  ).map((e) => e.id)
 }
 
 /** Instância única usada pela aplicação. */

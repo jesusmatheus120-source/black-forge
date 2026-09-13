@@ -1,8 +1,10 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { routing } from "../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ImagemEmFalta } from "@/components/ui/ImagemEmFalta";
+import { PlanoExemplo } from "@/features/plan/components/PlanoExemplo";
+import { gerarPlanoExemplo } from "@/features/plan/lib/exemplo";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -88,6 +90,11 @@ export default async function LandingPage({
   const { locale } = await params;
   const t = await getTranslations({ locale });
 
+  // O gerador real, com um perfil de exemplo. Determinístico e sem rede, por
+  // isso corre no render estático sem custo — e o que o hero mostra é output
+  // verdadeiro, não uma maquete. Ver src/features/plan/lib/exemplo.ts.
+  const planoExemplo = await gerarPlanoExemplo();
+
   const highlights = [
     { titulo: t("hero.hl0Title"), desc: t("hero.hl0Desc") },
     { titulo: t("hero.hl1Title"), desc: t("hero.hl1Desc") },
@@ -132,10 +139,7 @@ export default async function LandingPage({
           <div className="entrada flex flex-col items-start">
             <p className="eyebrow eyebrow-dourado">{t("hero.tag")}</p>
 
-            <h1
-              className="display display-frase mt-5 max-w-2xl text-branco-cinza"
-              style={{ fontSize: "clamp(2.4rem, 5.4vw, 4.25rem)" }}
-            >
+            <h1 className="display display-hero mt-5 max-w-2xl text-branco-cinza">
               {t("hero.valueProp")}
             </h1>
 
@@ -173,27 +177,15 @@ export default async function LandingPage({
           </div>
 
           {/* ── Coluna visual ──
-              O atleta perdeu os três drop-shadows coloridos e o halo. Fica
-              como fotografia, não como objeto iluminado. Ver o briefing de
-              imagem na Fase A §6.3: esta imagem é candidata a substituição —
-              vende "corpos" quando a promessa é "alguém trata do resto". */}
+              O `atleta.png` saiu aqui. Era 1,9 MB, era o elemento LCP da
+              página, e vendia um corpo masculino quando a promessa é "alguém
+              trata do resto" — fechava metade do público à entrada.
+
+              No lugar dele está o output do gerador real. É a afirmação mais
+              verificável que este produto tem: não diz que pensa, mostra.
+              Nenhum número ali é escrito à mão. */}
           <div className="flex flex-col gap-4">
-            <div className="relative">
-              <Image
-                src="/images/atleta.png"
-                alt={t("hero.tag")}
-                width={900}
-                height={1120}
-                sizes="(max-width: 1024px) 90vw, 460px"
-                className="mx-auto h-auto w-full max-w-sm object-contain lg:max-w-none"
-                priority
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
-                style={{ background: "linear-gradient(to top, var(--color-fundo), transparent)" }}
-              />
-            </div>
+            <PlanoExemplo dados={planoExemplo} />
 
             <div className="flex flex-col gap-2">
               {cards.map((card) => (
@@ -215,10 +207,7 @@ export default async function LandingPage({
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl">
             <p className="eyebrow">{t("how.label")}</p>
-            <h2
-              className="display mt-4 text-branco-cinza"
-              style={{ fontSize: "clamp(1.9rem, 3.6vw, 2.9rem)" }}
-            >
+            <h2 className="display display-secao mt-4 text-branco-cinza">
               {t("how.title")}
             </h2>
           </div>
@@ -228,12 +217,8 @@ export default async function LandingPage({
               <li key={passo.num} className="superficie flex flex-col gap-4 p-6">
                 <div className="flex items-center justify-between">
                   <span className="text-aco-claro">{passo.icon}</span>
-                  <span
-                    className="display text-aco/45"
-                    style={{ fontSize: "2rem" }}
-                  >
-                    {passo.num}
-                  </span>
+                  {/* Ordinal, não medida: fica quieto de propósito (Regra 3). */}
+                  <span className="display display-ordinal text-aco/45">{passo.num}</span>
                 </div>
                 <div>
                   <h3 className="text-base font-semibold leading-snug text-branco-cinza">{passo.label}</h3>
@@ -254,10 +239,7 @@ export default async function LandingPage({
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl">
             <p className="eyebrow">{t("method.label")}</p>
-            <h2
-              className="display mt-4 text-branco-cinza"
-              style={{ fontSize: "clamp(1.9rem, 3.6vw, 2.9rem)" }}
-            >
+            <h2 className="display display-secao mt-4 text-branco-cinza">
               {t("method.title")}
             </h2>
           </div>
@@ -266,15 +248,23 @@ export default async function LandingPage({
             {pillars.map((pillar) => (
               <div key={pillar.num} className="superficie flex flex-col gap-6 p-6">
                 <span className="eyebrow text-aco">{pillar.num}</span>
-                <h3
-                  className="display text-branco-cinza"
-                  style={{ fontSize: "clamp(1.25rem, 2.4vw, 1.75rem)" }}
-                >
-                  {pillar.label}
-                </h3>
+                <h3 className="display display-cartao text-branco-cinza">{pillar.label}</h3>
               </div>
             ))}
           </div>
+
+          {/* Este é o único sítio da landing onde a modalidade descreve
+              conteúdo real, por isso é o único onde uma fotografia de alguém
+              a treinar é legítima — no hero seria definir o produto pela
+              modalidade, que é exactamente o que esta direção desfez. */}
+          <ImagemEmFalta
+            numero={1}
+            descricao="Duas ou três pessoas de idades e géneros diferentes a treinar em casa ou na rua, em planos separados compostos numa banda larga. Sem torsos, sem roupa de marca."
+            proporcao="21 / 9"
+            dimensoes="1680 × 720"
+            tipo="fotografia"
+            className="mt-3"
+          />
         </div>
       </section>
 

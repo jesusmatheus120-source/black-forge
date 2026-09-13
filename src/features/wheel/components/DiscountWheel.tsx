@@ -165,7 +165,7 @@ export function DiscountWheel({ onClose }: Props) {
       </button>
 
       <p className="eyebrow eyebrow-dourado">Black Forge</p>
-      <h2 id="wheel-titulo" className="display display-frase mt-2 text-2xl text-branco-cinza">
+      <h2 id="wheel-titulo" className="display mt-2 text-2xl text-branco-cinza">
         {t("titulo")}
       </h2>
       <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-aco-claro">{t("subtitulo")}</p>

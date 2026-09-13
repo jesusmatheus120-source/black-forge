@@ -13,7 +13,7 @@ export async function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center gap-2">
             <Image src="/logo.png" alt="Black Forge" width={26} height={26} className="object-contain" />
-            <span className="display text-sm text-branco-cinza" style={{ letterSpacing: "0.1em" }}>
+            <span className="display display-marca text-sm text-branco-cinza">
               Black Forge
             </span>
           </div>
