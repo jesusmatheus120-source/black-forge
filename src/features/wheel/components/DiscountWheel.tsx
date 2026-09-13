@@ -159,13 +159,13 @@ export function DiscountWheel({ onClose }: Props) {
         type="button"
         onClick={onClose}
         aria-label={t("fechar")}
-        className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full text-aco transition-colors hover:bg-white/5 hover:text-branco-cinza focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado"
+        className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full text-aco transition-colors hover:bg-superficie-alta hover:text-branco-cinza focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado"
       >
         ✕
       </button>
 
       <p className="eyebrow eyebrow-dourado">Black Forge</p>
-      <h2 id="wheel-titulo" className="display mt-2 text-2xl text-branco-cinza">
+      <h2 id="wheel-titulo" className="display display-secao mt-2 text-branco-cinza">
         {t("titulo")}
       </h2>
       <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-aco-claro">{t("subtitulo")}</p>
@@ -181,7 +181,7 @@ export function DiscountWheel({ onClose }: Props) {
       <div className="relative mx-auto mt-7 h-[min(72vw,18rem)] w-[min(72vw,18rem)]">
         <div
           aria-hidden="true"
-          className="absolute -inset-3 rounded-full border border-linha-forte bg-white/[0.02]"
+          className="absolute -inset-3 rounded-full border border-linha-forte"
         />
         <div
           aria-hidden="true"
@@ -212,7 +212,7 @@ export function DiscountWheel({ onClose }: Props) {
             return (
               <span
                 key={`${percent}-${index}`}
-                className={`absolute left-1/2 top-1/2 -ml-4 -mt-3 w-8 text-center text-xs font-black text-branco-cinza drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] transition-opacity duration-300 ${
+                className={`absolute left-1/2 top-1/2 -ml-4 -mt-3 w-8 text-center text-xs font-bold text-branco-cinza drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] transition-opacity duration-300 ${
                   apagado ? "opacity-30" : "opacity-100"
                 }`}
                 style={{ transform: `rotate(${angle}deg) translateY(-94px) rotate(${-angle}deg)` }}
@@ -224,7 +224,7 @@ export function DiscountWheel({ onClose }: Props) {
         </div>
         <div
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-4 border-superficie bg-dourado text-xs font-black text-fundo shadow-[0_3px_12px_rgba(0,0,0,0.55)]"
+          className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-4 border-superficie bg-dourado text-xs font-bold text-fundo shadow-[0_3px_12px_rgba(0,0,0,0.55)]"
         >
           BF
         </div>
@@ -255,7 +255,7 @@ export function DiscountWheel({ onClose }: Props) {
       {status === "done" && result && (
         <div className="entrada mt-7">
           <p className="eyebrow text-aco">{t("ganhasteLabel")}</p>
-          <p className="display mt-1 text-6xl text-dourado">{result.percent}%</p>
+          <p className="display display-numero mt-1 text-dourado">{result.percent}%</p>
 
           <div className="superficie-alta mt-5 p-4">
             <p className="eyebrow text-aco">{t("codigoLabel")}</p>

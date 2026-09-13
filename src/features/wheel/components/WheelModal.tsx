@@ -33,7 +33,7 @@ export function WheelModal({ open, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 px-3 py-3 backdrop-blur-sm sm:items-center sm:px-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-fundo/80 px-3 py-3 backdrop-blur-sm sm:items-center sm:px-4"
       onClick={onClose}
     >
       <div ref={dialogRef} tabIndex={-1} className="w-full outline-none sm:max-w-md" onClick={(e) => e.stopPropagation()}>
