@@ -13,7 +13,7 @@ interface Props {
 // ou um parágrafo com um link real em vez de texto simples).
 export function LegalSection({ id, title, body, bullets, children }: Props) {
   return (
-    <section id={id} className="scroll-mt-28 border-t border-aco/15 pt-8 first:border-t-0 first:pt-0">
+    <section id={id} className="scroll-mt-28 border-t border-linha pt-8 first:border-t-0 first:pt-0">
       <h2 className="text-lg font-bold uppercase tracking-[0.04em] text-branco-cinza sm:text-xl">
         {title}
       </h2>

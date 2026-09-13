@@ -30,7 +30,11 @@
     "hl1Title": "Donde entrenes",
     "hl1Desc": "En casa, en la calle o en el gimnasio",
     "hl2Title": "Sin lo que te hace daño",
-    "hl2Desc": "Indicas una lesión y los ejercicios de riesgo salen"
+    "hl2Desc": "Indicas una lesión y los ejercicios de riesgo salen",
+    "meta": {
+      "title": "Black Forge — Deja de decidir qué entrenar",
+      "description": "Respondes al cuestionario una vez. El plan que sale de ahí se construye alrededor de tu objetivo, tu tiempo disponible y tus limitaciones físicas."
+    }
   },
   "cards": {
     "c0Title": "Tu semana",

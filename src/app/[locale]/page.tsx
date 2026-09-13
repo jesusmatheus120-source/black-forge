@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { routing } from "../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
@@ -8,6 +9,40 @@ import { gerarPlanoExemplo } from "@/features/plan/lib/exemplo";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+/* A landing era a única página de marketing sem metadados próprios, por isso
+   herdava os da raiz — que descreviam o produto como "calistenia e estilo
+   militar, com acompanhamento por IA", em português nas três locales. A
+   modalidade não entra nos metadados, e o acompanhamento por IA não existe.
+   O texto aqui é a copy do hero que já estava aprovada nas três línguas. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "hero" });
+
+  return {
+    title: t("meta.title"),
+    description: t("meta.description"),
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { pt: "/pt", en: "/en", es: "/es" },
+    },
+    openGraph: {
+      title: t("meta.title"),
+      description: t("meta.description"),
+      type: "website",
+      locale: locale === "pt" ? "pt_PT" : locale === "es" ? "es_ES" : "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("meta.title"),
+      description: t("meta.description"),
+    },
+  };
 }
 
 /* ── Ícones ──
@@ -23,30 +58,11 @@ function IconArrow() {
   );
 }
 
-function IconTarget() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="4.5" />
-      <circle cx="12" cy="12" r="0.5" fill="currentColor" />
-    </svg>
-  );
-}
-
 function IconEvolve() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="21 7 13.5 14.5 9.5 10.5 3 17" />
       <polyline points="16 7 21 7 21 12" />
-    </svg>
-  );
-}
-
-function IconPin() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="10" r="3" />
-      <path d="M12 2a8 8 0 0 1 8 8c0 5-8 13-8 13S4 15 4 10a8 8 0 0 1 8-8z" />
     </svg>
   );
 }
@@ -99,12 +115,6 @@ export default async function LandingPage({
     { titulo: t("hero.hl0Title"), desc: t("hero.hl0Desc") },
     { titulo: t("hero.hl1Title"), desc: t("hero.hl1Desc") },
     { titulo: t("hero.hl2Title"), desc: t("hero.hl2Desc") },
-  ];
-
-  const cards = [
-    { titulo: t("cards.c0Title"), desc: t("cards.c0Desc"), icon: <IconTarget /> },
-    { titulo: t("cards.c1Title"), desc: t("cards.c1Desc"), icon: <IconEvolve /> },
-    { titulo: t("cards.c2Title"), desc: t("cards.c2Desc"), icon: <IconPin /> },
   ];
 
   const steps = [
@@ -184,21 +194,13 @@ export default async function LandingPage({
               No lugar dele está o output do gerador real. É a afirmação mais
               verificável que este produto tem: não diz que pensa, mostra.
               Nenhum número ali é escrito à mão. */}
-          <div className="flex flex-col gap-4">
-            <PlanoExemplo dados={planoExemplo} />
-
-            <div className="flex flex-col gap-2">
-              {cards.map((card) => (
-                <div key={card.titulo} className="superficie flex items-start gap-3.5 p-4">
-                  <span className="mt-0.5 shrink-0 text-aco-claro">{card.icon}</span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold leading-snug text-branco-cinza">{card.titulo}</p>
-                    <p className="mt-0.5 text-[0.8125rem] leading-snug text-aco">{card.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Os três cartões que aqui estavam ("A tua semana", "Séries e
+              repetições", "O que fica de fora") saíram a 2026-09-13, com
+              aprovação do dono: descreviam por palavras exatamente aquilo que
+              o bloco acima deles MOSTRA, com o número. Eram também a razão
+              principal de esta coluna ficar ~200px mais alta que a esquerda.
+              As chaves `cards.*` ficaram em messages/, por decidir. */}
+          <PlanoExemplo dados={planoExemplo} />
         </div>
       </section>
 

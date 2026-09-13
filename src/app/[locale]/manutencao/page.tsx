@@ -23,8 +23,7 @@ export default async function ManutencaoPage() {
         aria-hidden="true"
       />
       <h1
-        className="text-2xl font-black uppercase tracking-wide sm:text-3xl"
-        style={{ color: "var(--color-branco-cinza)", fontFamily: "var(--font-barlow-condensed), sans-serif" }}
+        className="display display-secao text-branco-cinza"
       >
         {t("title")}
       </h1>

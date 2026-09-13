@@ -25,7 +25,7 @@ export function PasswordInput({ label, error, showToggleLabel, className, ...inp
             "peer w-full rounded-superficie border bg-superficie px-4 pt-6 pb-2 pr-12 text-base text-branco-cinza",
             "outline-none transition-all duration-150",
             "focus:border-dourado focus:shadow-[0_0_0_1px_var(--color-dourado)]",
-            error ? "border-brasa" : "border-aco/40",
+            error ? "border-brasa" : "border-linha-forte",
             className ?? "",
           ].join(" ")}
           {...inputProps}

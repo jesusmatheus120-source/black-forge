@@ -89,10 +89,7 @@ export default async function PerguntasPageRoute({
   const { locale } = await params;
 
   return (
-    <div
-      className="min-h-screen text-branco-cinza"
-      style={{ background: "var(--color-fundo)", fontFamily: "var(--font-barlow), sans-serif" }}
-    >
+    <div className="min-h-screen bg-fundo text-branco-cinza">
       <FAQJsonLd locale={locale} />
       <Navbar activePage="faq" />
       <FAQPage />

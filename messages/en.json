@@ -30,7 +30,11 @@
     "hl1Title": "Wherever you train",
     "hl1Desc": "At home, outdoors or at the gym",
     "hl2Title": "Without what hurts you",
-    "hl2Desc": "Name an injury and the risky exercises come out"
+    "hl2Desc": "Name an injury and the risky exercises come out",
+    "meta": {
+      "title": "Black Forge — Stop deciding what to train",
+      "description": "You answer the questionnaire once. The plan that comes out of it is built around your goal, your available time and your physical limitations."
+    }
   },
   "cards": {
     "c0Title": "Your week",

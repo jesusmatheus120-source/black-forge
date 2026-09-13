@@ -30,7 +30,11 @@
     "hl1Title": "Onde treinares",
     "hl1Desc": "Em casa, na rua ou no ginásio",
     "hl2Title": "Sem o que te magoa",
-    "hl2Desc": "Indicas uma lesão e os exercícios de risco saem"
+    "hl2Desc": "Indicas uma lesão e os exercícios de risco saem",
+    "meta": {
+      "title": "Black Forge — Deixa de decidir o que treinar",
+      "description": "Respondes ao questionário uma vez. O plano que sai dele é construído à volta do teu objetivo, do tempo disponível e das tuas limitações físicas."
+    }
   },
   "cards": {
     "c0Title": "A tua semana",

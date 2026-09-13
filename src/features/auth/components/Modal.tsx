@@ -40,7 +40,7 @@ export function Modal({ open, onClose, title, children }: Props) {
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-modal border border-aco/25 bg-superficie p-6"
+            className="w-full max-w-md rounded-modal border border-linha-forte bg-superficie p-6"
           >
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-branco-cinza">{title}</h2>

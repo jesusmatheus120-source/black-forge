@@ -105,7 +105,7 @@ function PlanCard({
                 Os badges de popularidade ("Mais Escolhido") foram removidos —
                 alegavam escolhas de clientes que não existem. */}
             {prices.savingPct !== null && (
-              <span className="text-[10px] font-black border px-2 py-0.5 rounded-full tracking-[0.05em] border-dourado/40 bg-dourado/10 text-dourado">
+              <span className="text-[10px] font-bold border px-2 py-0.5 rounded-full tracking-[0.05em] border-dourado/40 bg-dourado/10 text-dourado">
                 {t('savingBadge', { percent: prices.savingPct })}
               </span>
             )}
@@ -318,7 +318,9 @@ export function Step17Paywall() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.22 }}
-            className="fixed bottom-28 left-1/2 -translate-x-1/2 bg-superficie-alta border border-linha-forte text-branco-cinza text-sm px-5 py-3 rounded-superficie shadow-2xl z-50 whitespace-nowrap"
+            // Sem whitespace-nowrap: o texto tem ~70 caracteres nas três
+            // locales e a 390px transbordava o ecrã pelos dois lados.
+            className="fixed bottom-28 left-1/2 z-50 w-[calc(100vw-2rem)] max-w-sm -translate-x-1/2 rounded-superficie border border-linha-forte bg-superficie-alta px-5 py-3 text-center text-sm leading-snug text-branco-cinza"
           >
             {t('toastPaymentsSoon')}
           </motion.div>

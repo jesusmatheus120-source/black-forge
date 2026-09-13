@@ -30,10 +30,10 @@ export function WonDiscountCard({ spin }: Props) {
 
   return (
     <div className="rounded-superficie border border-dourado/40 bg-gradient-to-br from-dourado/15 to-dourado/5 p-5 text-left">
-      <p className="text-3xl font-black text-dourado">{spin.percent}%</p>
+      <p className="display display-numero text-dourado">{spin.percent}%</p>
       <p className="mt-2 text-xs uppercase tracking-[0.08em] text-aco">{t("codigoLabel")}</p>
       <div className="mt-2 flex items-center gap-2">
-        <p className="flex-1 truncate rounded-superficie border border-aco/30 bg-fundo/60 px-3 py-2 text-sm font-bold tracking-[0.08em] text-branco-cinza">
+        <p className="flex-1 truncate rounded-superficie border border-linha-forte bg-fundo px-3 py-2 text-sm font-bold tracking-[0.08em] text-branco-cinza">
           {spin.code}
         </p>
         <button

@@ -8,7 +8,7 @@ interface Props {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-2 border-b border-aco/10 last:border-b-0">
+    <div className="flex items-center justify-between gap-3 py-2 border-b border-linha last:border-b-0">
       <span className="text-xs text-aco">{label}</span>
       <span className="text-sm font-semibold text-branco-cinza text-right">{value}</span>
     </div>

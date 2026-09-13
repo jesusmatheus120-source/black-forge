@@ -77,28 +77,18 @@ export function LegalPageShell({
   return (
     <div className="min-h-screen bg-fundo">
       <section className="relative overflow-hidden px-4 pb-14 pt-32 sm:px-6 sm:pt-36">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(212,161,42,0.08) 0%, transparent 70%)",
-          }}
-        />
         <motion.div
           initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
           animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="relative mx-auto max-w-3xl text-center"
         >
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-dourado">{eyebrow}</p>
-          <h1
-            className="mt-4 text-3xl font-black uppercase leading-tight text-branco-cinza sm:text-5xl"
-            style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
-          >
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="display display-pagina mt-4 text-branco-cinza">
             {title}
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-aco sm:text-base">{subtitle}</p>
-          <p className="mt-6 text-xs uppercase tracking-[0.08em] text-aco">
+          <p className="eyebrow mt-6">
             {lastUpdatedLabel}: {lastUpdatedDate}
           </p>
         </motion.div>
@@ -107,8 +97,8 @@ export function LegalPageShell({
       <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[240px_1fr]">
           <nav aria-label={tocLabel} className="hidden lg:block">
-            <div className="sticky top-28 rounded-superficie border border-aco/20 bg-superficie p-5">
-              <p className="text-xs font-bold uppercase tracking-[0.08em] text-branco-cinza">{tocLabel}</p>
+            <div className="sticky top-28 rounded-superficie border border-linha bg-superficie p-5">
+              <p className="eyebrow">{tocLabel}</p>
               <ul className="mt-3 space-y-1">
                 {toc.map((entry) => {
                   const isActive = activeId === entry.id;
@@ -123,8 +113,8 @@ export function LegalPageShell({
                         aria-current={isActive ? "location" : undefined}
                         className={`block rounded-controlo px-2.5 py-1.5 text-sm leading-snug transition-colors ${
                           isActive
-                            ? "bg-dourado/10 text-dourado"
-                            : "text-aco hover:bg-dourado/5 hover:text-branco-cinza"
+                            ? "bg-superficie-alta text-branco-cinza"
+                            : "text-aco hover:bg-superficie hover:text-branco-cinza"
                         }`}
                       >
                         {entry.title}
@@ -138,7 +128,7 @@ export function LegalPageShell({
 
           <div
             ref={contentRef}
-            className="max-w-2xl space-y-8 rounded-modal border border-aco/25 bg-superficie p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-8 lg:max-w-none"
+            className="superficie max-w-2xl space-y-8 rounded-modal p-6 sm:p-8 lg:max-w-none"
           >
             {children}
           </div>
@@ -150,7 +140,7 @@ export function LegalPageShell({
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })}
           aria-label={backToTopLabel}
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-dourado/40 bg-fundo text-dourado shadow-[0_8px_24px_rgba(0,0,0,0.5)] transition-colors hover:bg-dourado/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dourado"
+          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-linha-forte bg-superficie-alta text-aco-claro transition-colors hover:text-branco-cinza focus-visible:outline focus-visible:outline-2 focus-visible:outline-dourado"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />

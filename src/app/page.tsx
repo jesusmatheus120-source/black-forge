@@ -3,10 +3,12 @@
 import Image from "next/image";
 import { useState } from "react";
 
+// Os nomes das línguas ficam cada um na sua língua — é o que um seletor de
+// idioma faz, e por isso não passam pelo next-intl.
 const OPTIONS = [
-  { locale: "pt", label: "PORTUGUÊS", sub: "PT-PT" },
-  { locale: "en", label: "ENGLISH",   sub: "EN" },
-  { locale: "es", label: "ESPAÑOL",   sub: "ES" },
+  { locale: "pt", label: "Português", sub: "PT-PT" },
+  { locale: "en", label: "English",   sub: "EN" },
+  { locale: "es", label: "Español",   sub: "ES" },
 ];
 
 export default function LanguagePickerPage() {
@@ -19,13 +21,7 @@ export default function LanguagePickerPage() {
   }
 
   return (
-    <div
-      className="min-h-screen flex flex-col items-center justify-center px-6"
-      style={{
-        background: "radial-gradient(ellipse at 50% 55%, var(--color-superficie-alta) 0%, var(--color-fundo) 65%)",
-        fontFamily: "var(--font-barlow), sans-serif",
-      }}
-    >
+    <div className="min-h-screen flex flex-col items-center justify-center bg-fundo px-6">
       {/* Marca */}
       <div className="flex flex-col items-center gap-4 mb-16">
         <Image
@@ -36,17 +32,9 @@ export default function LanguagePickerPage() {
           className="object-contain"
           priority
         />
-        <span
-          className="font-black tracking-[0.25em] uppercase text-branco-cinza text-3xl"
-          style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
-        >
-          BLACK FORGE
+        <span className="display display-marca display-pagina text-branco-cinza">
+          Black Forge
         </span>
-        {/* Separador dourado */}
-        <div
-          className="w-20 h-px"
-          style={{ background: "linear-gradient(to right, transparent, var(--color-dourado), transparent)" }}
-        />
       </div>
 
       {/* Opções de idioma */}
@@ -58,33 +46,14 @@ export default function LanguagePickerPage() {
               key={locale}
               onClick={() => handleSelect(locale)}
               disabled={loading !== null}
-              className="group flex-1 flex flex-col items-center gap-2 py-9 px-6 transition-all duration-300 disabled:cursor-default"
-              style={{
-                background: isLoading ? "rgba(212,161,42,0.10)" : "rgba(14,14,16,0.85)",
-                border: `1px solid ${isLoading ? "rgba(212,161,42,0.55)" : "rgba(212,161,42,0.18)"}`,
-              }}
-              onMouseEnter={(e) => {
-                if (!loading) {
-                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(212,161,42,0.07)";
-                  (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(212,161,42,0.45)";
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!loading) {
-                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(14,14,16,0.85)";
-                  (e.currentTarget as HTMLButtonElement).style.border = "1px solid rgba(212,161,42,0.18)";
-                }
-              }}
+              className={`superficie-interativa group flex-1 flex flex-col items-center gap-2 py-9 px-6 disabled:cursor-default ${
+                isLoading ? "border-branco-cinza" : ""
+              }`}
             >
-              <span
-                className="text-xl font-black uppercase tracking-widest text-branco-cinza group-hover:text-dourado transition-colors duration-300"
-                style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}
-              >
-                {isLoading ? "..." : label}
+              <span className="display display-cartao text-branco-cinza">
+                {isLoading ? "…" : label}
               </span>
-              <span className="text-xs tracking-[0.3em] uppercase text-aco">
-                {sub}
-              </span>
+              <span className="eyebrow">{sub}</span>
             </button>
           );
         })}
