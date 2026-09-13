@@ -875,7 +875,10 @@
     "ctaTitle": "A dúvida não se resolve à espera.",
     "ctaBody": "Responde ao questionário e vê o que sai. Podes parar a meio, e no fim o plano fica guardado.",
     "ctaCta": "Começar agora",
-    "ctaSub": "Não é preciso cartão para ver o resumo do plano."
+    "ctaSub": "Não é preciso cartão para ver o resumo do plano.",
+    "mythLabel": "Mito",
+    "realLabel": "Realidade",
+    "navAriaLabel": "Categorias de perguntas"
   },
   "auth": {
     "login": {

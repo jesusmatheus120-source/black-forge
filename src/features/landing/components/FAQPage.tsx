@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 
 function anim(delay = 0, y = 20) {
   return {
@@ -13,74 +13,22 @@ function anim(delay = 0, y = 20) {
   }
 }
 
-// Scroll-linked gold vertical progress line (desktop only)
-function DecisionLine() {
-  const shouldReduce = useReducedMotion()
-  const { scrollYProgress } = useScroll()
-  const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1])
-
-  if (shouldReduce) return null
-
-  return (
-    <div
-      className="fixed left-6 top-0 bottom-0 z-40 hidden xl:flex flex-col items-center"
-      aria-hidden="true"
-    >
-      <div className="relative w-px h-full" style={{ background: 'color-mix(in srgb, var(--color-dourado) 12%, transparent)' }}>
-        <motion.div
-          className="absolute top-0 left-0 w-full origin-top"
-          style={{
-            scaleY,
-            background: 'linear-gradient(to bottom, var(--color-dourado), color-mix(in srgb, var(--color-dourado) 30%, transparent))',
-            height: '100%',
-          }}
-        />
-      </div>
-    </div>
-  )
-}
-
 // Hero section
 function FAQHero() {
   const t = useTranslations('faqPage')
   const locale = useLocale()
 
   return (
-    <section
-      className="relative pt-32 pb-20 px-6 flex flex-col items-center text-center overflow-hidden"
-      style={{ background: 'var(--color-fundo)' }}
-    >
-      {/* subtle radial glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 60% 40% at 50% 0%, color-mix(in srgb, var(--color-dourado) 7%, transparent) 0%, transparent 70%)',
-        }}
-        aria-hidden="true"
-      />
-
-      <motion.p
-        {...anim(0)}
-        className="text-xs font-bold tracking-[0.3em] mb-4"
-        style={{ color: 'var(--color-dourado)', fontFamily: 'var(--font-barlow-condensed), sans-serif' }}
-      >
+    <section className="bg-fundo px-6 pt-32 pb-20 flex flex-col items-center text-center">
+      <motion.p {...anim(0)} className="eyebrow mb-4">
         {t('heroEyebrow')}
       </motion.p>
 
-      <motion.h1
-        {...anim(0.1)}
-        className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase leading-tight mb-5"
-        style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif', color: 'var(--color-branco-cinza)' }}
-      >
+      <motion.h1 {...anim(0.1)} className="display display-pagina mb-5 text-branco-cinza">
         {t('heroTitle')}
       </motion.h1>
 
-      <motion.p
-        {...anim(0.2)}
-        className="text-base sm:text-lg max-w-xl leading-relaxed"
-        style={{ color: 'var(--color-aco)' }}
-      >
+      <motion.p {...anim(0.2)} className="text-base sm:text-lg max-w-xl leading-relaxed text-aco-claro">
         {t('heroSub')}
       </motion.p>
 
@@ -90,13 +38,18 @@ function FAQHero() {
         className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl w-full text-left"
       >
         {(['b1', 'b2', 'b3', 'b4'] as const).map((key) => (
-          <div
-            key={key}
-            className="flex items-start gap-3 px-4 py-3 rounded"
-            style={{ background: 'color-mix(in srgb, var(--color-dourado) 6%, transparent)', border: '1px solid color-mix(in srgb, var(--color-dourado) 15%, transparent)' }}
-          >
-            <span className="mt-0.5 shrink-0 text-sm" style={{ color: 'var(--color-dourado)' }}>✓</span>
-            <span className="text-sm leading-snug" style={{ color: 'var(--color-aco-claro)' }}>{t(key)}</span>
+          <div key={key} className="superficie flex items-start gap-3 px-4 py-3">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-verde"
+            >
+              <path d="M4 10.5L8 14.5L16 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="text-sm leading-snug text-aco-claro">{t(key)}</span>
           </div>
         ))}
       </motion.div>
@@ -105,14 +58,7 @@ function FAQHero() {
       <motion.a
         {...anim(0.4)}
         href={`/${locale}/questionario`}
-        className="mt-10 inline-block px-8 py-3 text-xs font-bold uppercase tracking-widest transition-all duration-200"
-        style={{
-          background: 'var(--color-brasa)',
-          color: 'var(--color-branco-cinza)',
-          letterSpacing: '0.15em',
-          fontFamily: 'var(--font-barlow-condensed), sans-serif',
-        }}
-        whileHover={{ scale: 1.03 }}
+        className="btn btn-primario mt-10 min-h-14 px-8"
         whileTap={{ scale: 0.97 }}
       >
         {t('ctaCta')}
@@ -136,13 +82,8 @@ function FAQCategoryNav({ active }: { active: string }) {
 
   return (
     <nav
-      className="sticky z-30 top-14 py-3 px-4 overflow-x-auto"
-      style={{
-        background: 'rgba(5,5,5,0.95)',
-        backdropFilter: 'blur(12px)',
-        borderBottom: '1px solid color-mix(in srgb, var(--color-dourado) 10%, transparent)',
-      }}
-      aria-label="Categorias FAQ"
+      className="sticky z-30 top-14 py-3 px-4 overflow-x-auto border-b border-linha bg-fundo/95 backdrop-blur-sm"
+      aria-label={t('navAriaLabel')}
     >
       <ul className="flex items-center gap-2 min-w-max mx-auto justify-center">
         {CATEGORIES.map((cat) => {
@@ -151,14 +92,12 @@ function FAQCategoryNav({ active }: { active: string }) {
             <li key={cat.id}>
               <a
                 href={`#faq-${cat.id}`}
-                className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-sm transition-all duration-200 whitespace-nowrap"
-                style={{
-                  fontFamily: 'var(--font-barlow-condensed), sans-serif',
-                  background: isActive ? 'color-mix(in srgb, var(--color-dourado) 15%, transparent)' : 'transparent',
-                  color: isActive ? 'var(--color-dourado)' : 'var(--color-aco)',
-                  border: isActive ? '1px solid color-mix(in srgb, var(--color-dourado) 40%, transparent)' : '1px solid transparent',
-                  letterSpacing: '0.12em',
-                }}
+                aria-current={isActive ? 'true' : undefined}
+                className={`rounded-controlo border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-200 ${
+                  isActive
+                    ? 'border-linha-forte bg-superficie-alta text-branco-cinza'
+                    : 'border-transparent text-aco hover:text-branco-cinza'
+                }`}
               >
                 {t(cat.navKey)}
               </a>
@@ -189,30 +128,20 @@ function AccordionItem({
   const headerId = `faq-header-${id}`
 
   return (
-    <div
-      style={{ borderBottom: '1px solid color-mix(in srgb, var(--color-dourado) 10%, transparent)' }}
-    >
+    <div className="border-b border-linha">
       <button
         id={headerId}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={onToggle}
-        className="w-full flex items-center justify-between gap-4 py-5 text-left transition-colors duration-150 hover:text-dourado group"
-        style={{ color: open ? 'var(--color-dourado)' : 'var(--color-branco-cinza)' }}
+        className={`w-full flex items-center justify-between gap-4 py-5 text-left transition-colors duration-150 hover:text-branco-cinza ${
+          open ? 'text-branco-cinza' : 'text-aco-claro'
+        }`}
       >
+        <span className="text-base sm:text-lg font-semibold leading-snug">{question}</span>
         <span
-          className="text-base sm:text-lg font-semibold leading-snug"
-          style={{ fontFamily: 'var(--font-barlow), sans-serif' }}
-        >
-          {question}
-        </span>
-        <span
-          className="shrink-0 w-6 h-6 flex items-center justify-center rounded-sm transition-all duration-200"
-          style={{
-            color: 'var(--color-dourado)',
-            border: '1px solid color-mix(in srgb, var(--color-dourado) 30%, transparent)',
-            transform: open ? 'rotate(45deg)' : 'none',
-          }}
+          className="shrink-0 w-6 h-6 flex items-center justify-center rounded-controlo border border-linha-forte text-aco-claro transition-transform duration-200"
+          style={{ transform: open ? 'rotate(45deg)' : 'none' }}
           aria-hidden="true"
         >
           +
@@ -231,12 +160,7 @@ function AccordionItem({
             transition={{ duration: 0.28, ease: 'easeInOut' }}
             style={{ overflow: 'hidden' }}
           >
-            <p
-              className="pb-5 text-sm sm:text-base leading-relaxed"
-              style={{ color: 'var(--color-aco)' }}
-            >
-              {answer}
-            </p>
+            <p className="pb-5 text-sm sm:text-base leading-relaxed text-aco">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -267,19 +191,8 @@ function FAQCategoryBlock({
       className="scroll-mt-28"
     >
       <motion.div {...anim(0)} className="mb-6">
-        <p
-          className="text-xs font-bold tracking-[0.25em] mb-2"
-          style={{ color: 'var(--color-dourado)', fontFamily: 'var(--font-barlow-condensed), sans-serif' }}
-        >
-          {badge}
-        </p>
-        <h2
-          className="text-2xl sm:text-3xl font-black uppercase"
-          style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif', color: 'var(--color-branco-cinza)' }}
-        >
-          {title}
-        </h2>
-        <div className="mt-2 h-px w-16" style={{ background: 'color-mix(in srgb, var(--color-dourado) 40%, transparent)' }} />
+        <p className="eyebrow mb-2">{badge}</p>
+        <h2 className="display display-secao text-branco-cinza">{title}</h2>
       </motion.div>
 
       <div>
@@ -425,51 +338,28 @@ function MythCards() {
   ]
 
   return (
-    <section className="py-20 px-6" style={{ background: 'var(--color-fundo)' }}>
+    <section className="secao bg-fundo px-6">
       <div className="max-w-5xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-12">
-          <p
-            className="text-xs font-bold tracking-[0.3em] mb-3"
-            style={{ color: 'var(--color-dourado)', fontFamily: 'var(--font-barlow-condensed), sans-serif' }}
-          >
-            {t('mythBadge')}
-          </p>
-          <h2
-            className="text-3xl sm:text-4xl font-black uppercase"
-            style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif', color: 'var(--color-branco-cinza)' }}
-          >
-            {t('mythTitle')}
-          </h2>
+          <p className="eyebrow mb-3">{t('mythBadge')}</p>
+          <h2 className="display display-secao text-branco-cinza">{t('mythTitle')}</h2>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {myths.map((item, i) => (
-            <motion.div
-              key={i}
-              {...anim(i * 0.07)}
-              className="rounded-sm overflow-hidden"
-              style={{ border: '1px solid color-mix(in srgb, var(--color-dourado) 12%, transparent)' }}
-            >
-              {/* Myth side */}
-              <div
-                className="px-5 py-4"
-                style={{ background: 'rgba(214,40,40,0.06)', borderBottom: '1px solid rgba(214,40,40,0.15)' }}
-              >
-                <p className="text-xs font-bold uppercase tracking-wider mb-1 text-brasa-texto">
-                  Mito
-                </p>
-                <p className="text-sm leading-snug" style={{ color: 'var(--color-aco-claro)' }}>
+            <motion.div key={i} {...anim(i * 0.07)} className="superficie overflow-hidden">
+              {/* Mito / Realidade: a cor aqui é semântica, não decorativa —
+                  brasa-texto é a cor de erro do sistema e verde é a de
+                  confirmação. Nenhuma das duas pinta fundos nem bordas. */}
+              <div className="px-5 py-4 border-b border-linha">
+                <p className="eyebrow mb-1 text-brasa-texto">{t('mythLabel')}</p>
+                <p className="text-sm leading-snug text-aco-claro">
                   "{item.myth}"
                 </p>
               </div>
-              {/* Reality side */}
-              <div className="px-5 py-4" style={{ background: 'rgba(10,10,12,0.8)' }}>
-                <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--color-dourado)' }}>
-                  Realidade
-                </p>
-                <p className="text-sm leading-snug" style={{ color: 'var(--color-aco)' }}>
-                  {item.real}
-                </p>
+              <div className="px-5 py-4">
+                <p className="eyebrow mb-1 text-verde">{t('realLabel')}</p>
+                <p className="text-sm leading-snug text-aco">{item.real}</p>
               </div>
             </motion.div>
           ))}
@@ -491,59 +381,29 @@ function HabitTimeline() {
   ]
 
   return (
-    <section className="py-20 px-6" style={{ background: 'var(--color-fundo)' }}>
+    <section className="secao bg-fundo px-6">
       <div className="max-w-4xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-14">
-          <p
-            className="text-xs font-bold tracking-[0.3em] mb-3"
-            style={{ color: 'var(--color-dourado)', fontFamily: 'var(--font-barlow-condensed), sans-serif' }}
-          >
-            {t('timelineBadge')}
-          </p>
-          <h2
-            className="text-3xl sm:text-4xl font-black uppercase"
-            style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif', color: 'var(--color-branco-cinza)' }}
-          >
-            {t('timelineTitle')}
-          </h2>
+          <p className="eyebrow mb-3">{t('timelineBadge')}</p>
+          <h2 className="display display-secao text-branco-cinza">{t('timelineTitle')}</h2>
         </motion.div>
 
         <div className="relative">
           {/* vertical connector line */}
-          <div
-            className="absolute left-6 top-0 bottom-0 w-px hidden sm:block"
-            style={{ background: 'linear-gradient(to bottom, var(--color-dourado), color-mix(in srgb, var(--color-dourado) 10%, transparent))' }}
-            aria-hidden="true"
-          />
+          <div className="absolute left-6 top-0 bottom-0 w-px hidden sm:block bg-linha-forte" aria-hidden="true" />
 
           <div className="flex flex-col gap-8">
             {steps.map((step, i) => (
               <motion.div key={i} {...anim(i * 0.1)} className="flex items-start gap-6 sm:gap-8 pl-0 sm:pl-14 relative">
                 {/* dot */}
                 <div
-                  className="absolute left-4 top-1 hidden sm:block w-4 h-4 rounded-full border-2 shrink-0"
-                  style={{ background: 'var(--color-fundo)', borderColor: 'var(--color-dourado)' }}
+                  className="absolute left-4 top-1 hidden sm:block w-4 h-4 rounded-full border-2 border-branco-cinza bg-fundo shrink-0"
                   aria-hidden="true"
                 />
-                <div
-                  className="p-5 rounded-sm flex-1"
-                  style={{ background: 'var(--color-fundo)', border: '1px solid color-mix(in srgb, var(--color-dourado) 12%, transparent)' }}
-                >
-                  <p
-                    className="text-xs font-bold uppercase tracking-widest mb-1"
-                    style={{ color: 'var(--color-dourado)', fontFamily: 'var(--font-barlow-condensed), sans-serif' }}
-                  >
-                    {step.week}
-                  </p>
-                  <h3
-                    className="text-lg font-black uppercase mb-2"
-                    style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif', color: 'var(--color-branco-cinza)' }}
-                  >
-                    {step.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: 'var(--color-aco)' }}>
-                    {step.body}
-                  </p>
+                <div className="superficie p-5 flex-1">
+                  <p className="eyebrow mb-1">{step.week}</p>
+                  <h3 className="display display-cartao mb-2 text-branco-cinza">{step.title}</h3>
+                  <p className="text-sm leading-relaxed text-aco">{step.body}</p>
                 </div>
               </motion.div>
             ))}
@@ -560,37 +420,12 @@ function StuckSection() {
   const locale = useLocale()
 
   return (
-    <section className="py-16 px-6" style={{ background: 'var(--color-fundo)' }}>
-      <motion.div
-        {...anim(0)}
-        className="max-w-3xl mx-auto text-center rounded-sm p-10"
-        style={{ border: '1px solid color-mix(in srgb, var(--color-dourado) 20%, transparent)', background: 'color-mix(in srgb, var(--color-dourado) 4%, transparent)' }}
-      >
-        <p
-          className="text-xs font-bold tracking-[0.3em] mb-3"
-          style={{ color: 'var(--color-dourado)', fontFamily: 'var(--font-barlow-condensed), sans-serif' }}
-        >
-          {t('stuckBadge')}
-        </p>
-        <h2
-          className="text-2xl sm:text-3xl font-black uppercase mb-5"
-          style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif', color: 'var(--color-branco-cinza)' }}
-        >
-          {t('stuckTitle')}
-        </h2>
-        <p className="text-base leading-relaxed mb-8" style={{ color: 'var(--color-aco)' }}>
-          {t('stuckBody')}
-        </p>
-        <a
-          href={`/${locale}/questionario`}
-          className="inline-block px-8 py-3 text-xs font-bold uppercase tracking-widest transition-all duration-200 hover:opacity-90"
-          style={{
-            border: '1px solid color-mix(in srgb, var(--color-dourado) 50%, transparent)',
-            color: 'var(--color-dourado)',
-            letterSpacing: '0.15em',
-            fontFamily: 'var(--font-barlow-condensed), sans-serif',
-          }}
-        >
+    <section className="bg-fundo px-6 py-16">
+      <motion.div {...anim(0)} className="superficie max-w-3xl mx-auto text-center p-10">
+        <p className="eyebrow mb-3">{t('stuckBadge')}</p>
+        <h2 className="display display-secao mb-5 text-branco-cinza">{t('stuckTitle')}</h2>
+        <p className="text-base leading-relaxed mb-8 text-aco">{t('stuckBody')}</p>
+        <a href={`/${locale}/questionario`} className="btn btn-secundario px-8">
           {t('stuckCta')}
         </a>
       </motion.div>
@@ -604,45 +439,18 @@ function FAQCTA() {
   const locale = useLocale()
 
   return (
-    <section
-      className="py-24 px-6 text-center relative overflow-hidden"
-      style={{ background: 'var(--color-fundo)' }}
-    >
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 50% 50% at 50% 100%, rgba(214,40,40,0.08) 0%, transparent 70%)',
-        }}
-        aria-hidden="true"
-      />
-      <motion.div {...anim(0)} className="relative max-w-2xl mx-auto">
-        <h2
-          className="text-4xl sm:text-5xl font-black uppercase leading-tight mb-5"
-          style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif', color: 'var(--color-branco-cinza)' }}
-        >
-          {t('ctaTitle')}
-        </h2>
-        <p className="text-base sm:text-lg mb-8" style={{ color: 'var(--color-aco)' }}>
-          {t('ctaBody')}
-        </p>
+    <section className="secao bg-fundo px-6 text-center">
+      <motion.div {...anim(0)} className="max-w-2xl mx-auto">
+        <h2 className="display display-pagina mb-5 text-branco-cinza">{t('ctaTitle')}</h2>
+        <p className="text-base sm:text-lg mb-8 text-aco-claro">{t('ctaBody')}</p>
         <motion.a
           href={`/${locale}/questionario`}
-          whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          className="inline-block px-10 py-4 text-sm font-black uppercase tracking-widest transition-all duration-200"
-          style={{
-            background: 'var(--color-brasa)',
-            color: 'var(--color-branco-cinza)',
-            letterSpacing: '0.18em',
-            fontFamily: 'var(--font-barlow-condensed), sans-serif',
-          }}
+          className="btn btn-primario min-h-14 px-10"
         >
           {t('ctaCta')}
         </motion.a>
-        <p className="mt-4 text-xs text-aco">
-          {t('ctaSub')}
-        </p>
+        <p className="mt-4 text-xs text-aco">{t('ctaSub')}</p>
       </motion.div>
     </section>
   )
@@ -662,13 +470,12 @@ export function FAQPage() {
 
   return (
     <>
-      <DecisionLine />
       <FAQHero />
 
       <FAQCategoryNav active={activeCategory} />
 
-      <div className="py-16 px-6" style={{ background: 'var(--color-fundo)' }}>
-        <div className="max-w-3xl mx-auto xl:ml-24">
+      <div className="bg-fundo px-6 py-16">
+        <div className="max-w-3xl mx-auto">
           <FAQCategories onActiveChange={setActiveCategory} />
         </div>
       </div>

@@ -875,7 +875,10 @@
     "ctaTitle": "La duda no se resuelve esperando.",
     "ctaBody": "Responde al cuestionario y mira lo que sale. Puedes parar a medias, y al final el plan queda guardado.",
     "ctaCta": "Empezar ahora",
-    "ctaSub": "No hace falta tarjeta para ver el resumen del plan."
+    "ctaSub": "No hace falta tarjeta para ver el resumen del plan.",
+    "mythLabel": "Mito",
+    "realLabel": "Realidad",
+    "navAriaLabel": "Categorías de preguntas"
   },
   "auth": {
     "login": {

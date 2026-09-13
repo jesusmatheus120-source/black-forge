@@ -875,7 +875,10 @@
     "ctaTitle": "Doubt doesn't resolve itself by waiting.",
     "ctaBody": "Answer the questionnaire and see what comes out. You can stop halfway, and at the end the plan stays saved.",
     "ctaCta": "Start now",
-    "ctaSub": "No card needed to see the plan summary."
+    "ctaSub": "No card needed to see the plan summary.",
+    "mythLabel": "Myth",
+    "realLabel": "Reality",
+    "navAriaLabel": "Question categories"
   },
   "auth": {
     "login": {
