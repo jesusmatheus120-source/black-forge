@@ -9,7 +9,10 @@ interface Props {
   glutesLabel: string
 }
 
-const ACTIVE_FILL = 'rgba(212,161,42,0.55)'
+// Zona selecionada = branco-cinza, a mesma convenção de seleção do resto do
+// questionário (BigOptionCard, ScaleSelector). Dourado é recompensa, e
+// escolher uma área de foco não é uma recompensa.
+const ACTIVE_FILL = 'rgba(244,242,236,0.55)'  // = --color-branco-cinza
 const IDLE_FILL = 'rgba(255,255,255,0.04)'
 const STROKE = 'rgba(255,255,255,0.14)'  // = --color-linha-forte
 
@@ -63,7 +66,7 @@ export function BodyDiagram({ selected, backLabel, glutesLabel }: Props) {
           className={[
             'px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors duration-150',
             has('back')
-              ? 'border-dourado bg-dourado/10 text-dourado'
+              ? 'border-branco-cinza bg-superficie-alta text-branco-cinza'
               : 'border-linha text-aco',
           ].join(' ')}
         >
@@ -73,7 +76,7 @@ export function BodyDiagram({ selected, backLabel, glutesLabel }: Props) {
           className={[
             'px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors duration-150',
             has('glutes')
-              ? 'border-dourado bg-dourado/10 text-dourado'
+              ? 'border-branco-cinza bg-superficie-alta text-branco-cinza'
               : 'border-linha text-aco',
           ].join(' ')}
         >

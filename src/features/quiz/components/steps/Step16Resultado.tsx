@@ -235,7 +235,7 @@ export function Step16Resultado() {
       {/* ── Cabeçalho ── */}
       <motion.div {...anim(0)} className="mb-6">
         <p className="eyebrow eyebrow-dourado">{t('badge')}</p>
-        <h1 className="display mt-3 text-[1.75rem] text-branco-cinza">{t('title')}</h1>
+        <h1 className="display display-secao mt-3 text-branco-cinza">{t('title')}</h1>
         <p className="mt-2 text-sm leading-relaxed text-aco-claro">{t('subtitle')}</p>
       </motion.div>
 
@@ -252,7 +252,7 @@ export function Step16Resultado() {
           Só aparece quando há mesmo alguma coisa para dizer. */}
       {excluidos > 0 && (
         <motion.div {...anim(0.1)} className="superficie mt-4 flex items-start gap-3 p-4">
-          <span className="mt-0.5 flex-shrink-0 text-dourado">
+          <span className="mt-0.5 flex-shrink-0 text-aco-claro">
             <IconShield />
           </span>
           <div>
@@ -306,7 +306,9 @@ export function Step16Resultado() {
 
       {/* ── Transição para o paywall ── */}
       <motion.div {...anim(0.34)} className="superficie-alta mt-8 p-6 text-center">
-        <span className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-superficie border border-linha-forte text-dourado">
+        {/* O cadeado marca o que ainda está FECHADO — por isso não leva
+            dourado. O dourado entra quando o plano abre, não antes. */}
+        <span className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-superficie border border-linha-forte text-aco-claro">
           <IconLock />
         </span>
         <h2 className="text-xl font-bold leading-tight text-branco-cinza">{t('transitionTitle')}</h2>

@@ -30,7 +30,7 @@ export function WaterGlass({ fillPercent }: Props) {
           x="6"
           width="28"
           height="64"
-          className="fill-dourado"
+          className="fill-branco-cinza"
           fillOpacity={0.55}
           initial={false}
           animate={{ y: 68 - clipHeight }}

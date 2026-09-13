@@ -61,7 +61,7 @@ export function Step14Email() {
     <div className="flex flex-col flex-1 px-5 pt-8">
       <StepTitle title={t('title')} subtitle={t('subtitle')} size="large" />
 
-      <div className="mb-5 rounded-superficie border border-dourado/15 bg-dourado/10 px-4 py-4">
+      <div className="superficie mb-5 px-4 py-4">
         <p className="text-sm text-aco-claro leading-relaxed">{t('contextLine1')}</p>
         <p className="mt-2 text-sm text-aco-claro leading-relaxed">{t('contextLine2')}</p>
       </div>
@@ -91,7 +91,7 @@ export function Step14Email() {
             <div
               className={[
                 'w-5 h-5 rounded-md border flex items-center justify-center transition-all',
-                rgpd ? 'border-dourado bg-dourado' : 'border-linha-forte bg-transparent',
+                rgpd ? 'border-branco-cinza bg-branco-cinza' : 'border-linha-forte bg-transparent',
               ].join(' ')}
             >
               {rgpd && (
@@ -123,7 +123,9 @@ export function Step14Email() {
             <div
               className={[
                 'w-5 h-5 rounded-md border flex items-center justify-center transition-all',
-                specialConsent ? 'border-dourado bg-dourado' : 'border-linha-forte bg-transparent',
+                specialConsent
+                  ? 'border-branco-cinza bg-branco-cinza'
+                  : 'border-linha-forte bg-transparent',
               ].join(' ')}
             >
               {specialConsent && (

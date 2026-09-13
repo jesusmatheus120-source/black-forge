@@ -20,14 +20,14 @@ export function QuizProgress() {
   const messageKey = progressMessageKey(percentage)
 
   return (
-    <div className="sticky top-0 z-20 bg-fundo/96 backdrop-blur-sm px-5 pt-4 pb-3">
+    <div className="sticky top-0 z-20 mx-auto w-full max-w-lg bg-fundo/96 backdrop-blur-sm px-5 pt-4 pb-3">
       <div className="flex items-center gap-3 mb-2.5">
         <div className="w-7 flex-shrink-0">
           {showBack && (
             <button
               onClick={prevStep}
               className="text-aco-claro active:text-branco-cinza transition-colors p-0.5 -ml-0.5"
-              aria-label="Voltar"
+              aria-label={t('back')}
             >
               <svg
                 width="20"

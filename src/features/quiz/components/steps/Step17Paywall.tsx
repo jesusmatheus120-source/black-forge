@@ -89,11 +89,9 @@ function PlanCard({
       className={[
         'relative w-full text-left rounded-superficie border transition-all duration-200 cursor-pointer',
         isYearly ? 'p-5' : 'p-4',
-        selected && isYearly
-          ? 'border-dourado bg-dourado/10 shadow-[0_0_0_1px_var(--color-dourado)]'
-          : selected
-            ? 'border-dourado bg-dourado/10 shadow-[0_0_0_1px_var(--color-dourado)]'
-            : 'border-linha bg-superficie',
+        selected
+          ? 'border-branco-cinza bg-superficie-alta shadow-[0_0_0_1px_var(--color-branco-cinza)]'
+          : 'border-linha bg-superficie',
       ].join(' ')}
     >
       <div className="flex items-start justify-between gap-3">
@@ -127,7 +125,9 @@ function PlanCard({
 
         {/* Lado direito: preço total */}
         <div className="text-right flex-shrink-0 pt-0.5">
-          <p className={`font-black text-[1.4rem] leading-none ${selected ? 'text-dourado' : 'text-aco'}`}>
+          <p
+            className={`display display-cartao tabular-nums ${selected ? 'text-branco-cinza' : 'text-aco'}`}
+          >
             {formatPriceCents(prices.amountCents, locale)}
           </p>
           <p className="text-[11px] text-aco mt-1.5">{t(`plans.${id}.period`)}</p>
@@ -138,7 +138,7 @@ function PlanCard({
       <div
         className={[
           'absolute top-1/2 -translate-y-1/2 left-0 w-[3px] rounded-r-full transition-all duration-300',
-          selected ? 'h-10 bg-dourado' : 'h-0 bg-transparent',
+          selected ? 'h-10 bg-branco-cinza' : 'h-0 bg-transparent',
         ].join(' ')}
       />
     </motion.button>
@@ -171,27 +171,16 @@ export function Step17Paywall() {
   })
 
   return (
-    <div
-      className="flex flex-col flex-1 px-5 pt-10 pb-36"
-      style={{
-        background:
-          'radial-gradient(ellipse 120% 40% at 50% 0%, rgba(212,160,23,0.05) 0%, transparent 60%)',
-      }}
-    >
+    <div className="flex flex-col flex-1 px-5 pt-10 pb-36">
       {/* ── Cabeçalho ── */}
       <motion.div {...anim(0)} className="text-center mb-8">
-        <span className="inline-flex items-center gap-2 border border-dourado/35 rounded-full px-3 py-1 mb-5">
-          <span className="w-1.5 h-1.5 rounded-full bg-dourado" />
-          <span className="text-dourado text-[10px] tracking-[0.28em] uppercase font-black">
-            {t('badge')}
-          </span>
-        </span>
-        <h1 className="text-[1.85rem] font-black text-branco-cinza leading-[1.15]">{t('title')}</h1>
+        <span className="selo mb-5">{t('badge')}</span>
+        <h1 className="display display-secao mt-3 text-branco-cinza">{t('title')}</h1>
         <p className="mt-2.5 text-aco text-sm leading-relaxed px-2">{t('subtitle')}</p>
 
         {/* Nota de personalização */}
-        <div className="mt-4 mx-1 rounded-superficie border border-dourado/18 bg-dourado/10 px-4 py-3">
-          <p className="text-dourado text-xs font-semibold leading-relaxed">
+        <div className="superficie mt-4 mx-1 px-4 py-3">
+          <p className="text-branco-cinza text-xs font-semibold leading-relaxed">
             {t('personalization')}
           </p>
         </div>
@@ -202,7 +191,7 @@ export function Step17Paywall() {
         <div className="mt-3">
           <RefazerQuestionarioButton
             label={t('refazerCta')}
-            className="text-xs font-semibold text-aco-claro underline underline-offset-2 hover:text-dourado transition-colors"
+            className="text-xs font-semibold text-aco-claro underline underline-offset-2 hover:text-branco-cinza transition-colors"
           />
         </div>
       </motion.div>
@@ -222,17 +211,18 @@ export function Step17Paywall() {
 
       {/* ── O que já funciona ── */}
       <motion.div {...anim(0.2)} className="mb-8">
-        <p className="text-[10px] text-aco uppercase tracking-[0.2em] font-semibold mb-4">
-          {t('includedTitle')}
-        </p>
+        <p className="eyebrow mb-4">{t('includedTitle')}</p>
         <div className="flex flex-col gap-3">
           {INCLUDED_FEATURES.map((key) => (
             <div key={key} className="flex items-center gap-3">
-              <span className="flex-shrink-0 w-5 h-5 rounded-full border border-dourado/40 bg-dourado/8 flex items-center justify-center">
+              {/* Verde = confirmação, a mesma convenção da tabela de
+                  comparação do /como-funciona. Um "isto já funciona" não é
+                  uma recompensa. */}
+              <span className="flex-shrink-0 w-5 h-5 rounded-full border border-verde/40 flex items-center justify-center">
                 <svg width="9" height="7" viewBox="0 0 10 8" fill="none" aria-hidden="true">
                   <path
                     d="M1 4L3.5 6.5L9 1"
-                    className="stroke-dourado"
+                    className="stroke-verde"
                     strokeWidth="1.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -262,7 +252,7 @@ export function Step17Paywall() {
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-aco leading-relaxed mt-4 pl-4 border-l-2 border-dourado/25">
+        <p className="text-[11px] text-aco leading-relaxed mt-4 pl-4 border-l-2 border-linha-forte">
           {t('soonNote')}
         </p>
       </motion.div>
@@ -288,11 +278,8 @@ export function Step17Paywall() {
 
       {/* ── Secção de decisão emocional ── */}
       <motion.div {...anim(0.4)} className="mb-2">
-        <div
-          className="rounded-superficie border border-dourado/14 p-5"
-          style={{ background: 'linear-gradient(135deg, rgba(16,11,0,1) 0%, rgba(8,8,8,1) 100%)' }}
-        >
-          <h3 className="text-branco-cinza font-black text-[15px] leading-snug mb-4">
+        <div className="superficie-alta p-5">
+          <h3 className="text-branco-cinza font-bold text-[15px] leading-snug mb-4">
             {t('decisionTitle')}
           </h3>
           <div className="flex flex-col gap-2">
@@ -307,12 +294,14 @@ export function Step17Paywall() {
 
       {/* ── CTA sticky no fundo ── */}
       <div className="fixed bottom-0 left-0 right-0 px-5 pb-6 pt-5 z-30 bg-gradient-to-t from-fundo via-fundo/96 to-transparent">
+        {/* Brasa, não dourado: isto é a ação do ecrã. O dourado marca o que
+            foi conquistado (o selo de poupança, o código da roleta), nunca o
+            botão que pede a compra. */}
         <motion.button
           onClick={handleCheckout}
           whileTap={{ scale: 0.98 }}
           transition={{ duration: 0.1 }}
-          className="w-full py-4 rounded-superficie bg-dourado text-fundo font-black text-[15px] tracking-[0.1em] uppercase active:bg-dourado-ativo transition-colors"
-          style={{ boxShadow: '0 0 32px rgba(212,160,23,0.3), 0 4px 20px rgba(0,0,0,0.5)' }}
+          className="btn btn-primario w-full min-h-14"
         >
           {t('cta')}
         </motion.button>

@@ -36,7 +36,7 @@ export function SlideWrapper({ children, stepKey, direction }: Props) {
       initial="enter"
       animate="center"
       exit="exit"
-      className="w-full flex flex-col flex-1"
+      className="mx-auto w-full max-w-lg flex flex-col flex-1"
     >
       {children}
     </motion.div>

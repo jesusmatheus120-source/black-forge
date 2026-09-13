@@ -55,19 +55,19 @@ export function ContinuousSlider({
 
   return (
     <div className="w-full select-none">
+      {/* Regra 3: o número que a pessoa está a escolher é o conteúdo do ecrã,
+          e manda. A unidade fica pequena e secundária. */}
       <div className="text-center mb-10">
         <motion.span
           key={value}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18 }}
-          className="block text-5xl font-black text-dourado leading-none tracking-tight"
+          className="display display-numero block text-branco-cinza"
         >
           {value}
         </motion.span>
-        <span className="block mt-3 text-sm text-aco uppercase tracking-[0.15em] font-medium">
-          {unit}
-        </span>
+        <span className="eyebrow mt-3 block">{unit}</span>
       </div>
 
       <div
@@ -86,12 +86,12 @@ export function ContinuousSlider({
       >
         <div className="absolute left-0 right-0 h-[3px] rounded-full bg-superficie-alta" />
         <motion.div
-          className="absolute left-0 h-[3px] rounded-full bg-dourado"
+          className="absolute left-0 h-[3px] rounded-full bg-branco-cinza"
           animate={{ width: `${percent}%` }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         />
         <motion.div
-          className="absolute w-5 h-5 rounded-full bg-dourado shadow-[0_0_16px_rgba(212,160,23,0.5)]"
+          className="absolute w-5 h-5 rounded-full bg-branco-cinza"
           animate={{ left: `calc(${percent}% - 10px)` }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         />

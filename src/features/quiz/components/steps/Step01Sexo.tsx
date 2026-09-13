@@ -41,9 +41,7 @@ export function Step01Sexo() {
 
   return (
     <div className="flex flex-col flex-1 px-5 pt-8 pb-6">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-dourado">
-        {t('estimatedTime')}
-      </p>
+      <p className="eyebrow mb-3">{t('estimatedTime')}</p>
       <StepTitle title={t('title')} subtitle={t('subtitle')} size="large" />
 
       <div className="grid grid-cols-2 gap-3 mt-4">
@@ -56,11 +54,11 @@ export function Step01Sexo() {
             className={[
               'flex flex-col items-center justify-center gap-3 py-8 rounded-superficie border transition-all duration-150 cursor-pointer',
               sexo === id
-                ? 'border-dourado bg-dourado/10 shadow-[0_0_0_1px_var(--color-dourado)]'
+                ? 'border-branco-cinza bg-superficie-alta shadow-[0_0_0_1px_var(--color-branco-cinza)]'
                 : 'border-linha bg-superficie',
             ].join(' ')}
           >
-            <span className={`transition-colors ${sexo === id ? 'text-dourado' : 'text-aco'}`}>
+            <span className={`transition-colors ${sexo === id ? 'text-branco-cinza' : 'text-aco'}`}>
               {id === 'male' ? <MaleIcon /> : <FemaleIcon />}
             </span>
             <span

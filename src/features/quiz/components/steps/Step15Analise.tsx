@@ -117,7 +117,7 @@ export function Step15Analise() {
 
       <div className="relative z-10 mb-12 text-center">
         <p className="eyebrow eyebrow-dourado">Black Forge</p>
-        <h1 className="display mt-4 text-2xl text-branco-cinza">{t('title')}</h1>
+        <h1 className="display display-secao mt-4 text-branco-cinza">{t('title')}</h1>
       </div>
 
       <div className="relative z-10 flex flex-1 flex-col gap-4">

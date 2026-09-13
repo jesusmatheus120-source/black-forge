@@ -83,9 +83,9 @@ export function Step03Objetivo() {
 
       {selected.length > 0 && (
         <div className="mt-5 flex flex-col gap-2">
-          <div className="flex items-center justify-between rounded-superficie border border-dourado/30 bg-dourado/10 px-4 py-2.5">
+          <div className="flex items-center justify-between rounded-superficie border border-branco-cinza/45 bg-superficie-alta px-4 py-2.5">
             <span className="text-xs text-branco-cinza">
-              <span className="mr-2 text-[10px] font-bold uppercase tracking-wide text-dourado">
+              <span className="mr-2 text-[10px] font-bold uppercase tracking-wide text-aco-claro">
                 {t('principalBadge')}
               </span>
               {objetivo && t(objetivo)}
@@ -102,7 +102,7 @@ export function Step03Objetivo() {
               <button
                 type="button"
                 onClick={handleSwap}
-                className="rounded text-[10px] font-bold uppercase tracking-wide text-dourado hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado"
+                className="rounded text-[10px] font-bold uppercase tracking-wide text-aco-claro hover:text-branco-cinza hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado"
               >
                 {t('tornarPrincipal')}
               </button>

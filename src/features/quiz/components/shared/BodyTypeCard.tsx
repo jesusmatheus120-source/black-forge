@@ -62,7 +62,7 @@ export function BodyTypeCard({ id, label, selected, onClick }: Props) {
       ].join(' ')}
     >
       <div
-        className={`w-16 h-32 transition-colors ${selected ? 'text-dourado' : 'text-aco'}`}
+        className={`w-16 h-32 transition-colors ${selected ? 'text-branco-cinza' : 'text-aco'}`}
       >
         <Silhouette type={id} />
       </div>
@@ -74,7 +74,7 @@ export function BodyTypeCard({ id, label, selected, onClick }: Props) {
       <span
         className={[
           'w-4 h-4 rounded-full border flex items-center justify-center transition-all',
-          selected ? 'border-dourado bg-dourado' : 'border-linha-forte',
+          selected ? 'border-branco-cinza bg-branco-cinza' : 'border-linha-forte',
         ].join(' ')}
       >
         {selected && (

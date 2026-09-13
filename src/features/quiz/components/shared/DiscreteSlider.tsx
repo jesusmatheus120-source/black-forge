@@ -59,21 +59,18 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
 
   return (
     <div className="w-full select-none">
+      {/* Regra 3: o valor escolhido manda; a unidade fica pequena e secundária. */}
       <div className="text-center mb-10">
         <motion.span
           key={active.display}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18 }}
-          className="block text-5xl font-black text-dourado leading-none tracking-tight"
+          className="display display-numero block text-branco-cinza"
         >
           {active.display}
         </motion.span>
-        {active.unit && (
-          <span className="block mt-3 text-sm text-aco uppercase tracking-[0.15em] font-medium">
-            {active.unit}
-          </span>
-        )}
+        {active.unit && <span className="eyebrow mt-3 block">{active.unit}</span>}
       </div>
 
       <div
@@ -92,7 +89,7 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
       >
         <div className="absolute left-0 right-0 h-[3px] rounded-full bg-superficie-alta" />
         <motion.div
-          className="absolute left-0 h-[3px] rounded-full bg-dourado"
+          className="absolute left-0 h-[3px] rounded-full bg-branco-cinza"
           animate={{ width: `${percent}%` }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         />
@@ -112,10 +109,8 @@ export function DiscreteSlider<T extends string>({ options, selectedId, onChange
               <span
                 className={[
                   'block rounded-full transition-all duration-150',
-                  i <= activeIndex ? 'bg-dourado' : 'bg-superficie-alta',
-                  i === activeIndex
-                    ? 'w-5 h-5 shadow-[0_0_16px_rgba(212,160,23,0.5)]'
-                    : 'w-2.5 h-2.5',
+                  i <= activeIndex ? 'bg-branco-cinza' : 'bg-superficie-alta',
+                  i === activeIndex ? 'w-5 h-5' : 'w-2.5 h-2.5',
                 ].join(' ')}
               />
             </div>

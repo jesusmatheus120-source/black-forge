@@ -12,16 +12,8 @@ export default async function QuizPage() {
   if (!active) {
     const t = await getTranslations('quiz.unavailable')
     return (
-      <div
-        className="flex min-h-screen flex-col items-center justify-center px-6 text-center"
-        style={{ background: 'var(--color-fundo)' }}
-      >
-        <h1
-          className="text-2xl font-black uppercase tracking-wide"
-          style={{ color: 'var(--color-branco-cinza)', fontFamily: 'var(--font-barlow-condensed), sans-serif' }}
-        >
-          {t('title')}
-        </h1>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-fundo px-6 text-center">
+        <h1 className="display display-secao text-branco-cinza">{t('title')}</h1>
         <p className="mt-4 max-w-md text-sm text-aco">
           {t('body')}
         </p>

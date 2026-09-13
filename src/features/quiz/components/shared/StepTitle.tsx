@@ -16,8 +16,11 @@ export function StepTitle({ title, subtitle, size = 'normal' }: Props) {
       transition={{ duration: 0.3 }}
       className="mb-6"
     >
+      {/* O tamanho vem da escala, nunca de um valor solto: as perguntas do
+          questionário são títulos como os das outras páginas, e usam a mesma
+          tipografia de marca. */}
       <h1
-        className={`font-bold text-branco-cinza leading-tight ${size === 'large' ? 'text-[1.75rem]' : 'text-2xl'}`}
+        className={`display text-branco-cinza ${size === 'large' ? 'display-pagina' : 'display-secao'}`}
       >
         {title}
       </h1>
