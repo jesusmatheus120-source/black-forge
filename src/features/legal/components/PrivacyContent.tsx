@@ -43,7 +43,7 @@ export async function PrivacyContent({ locale }: { locale: Locale }) {
                 {before}
                 <Link
                   href={getLegalPath("cookies", locale)}
-                  className="text-dourado underline underline-offset-2 hover:text-dourado-hover"
+                  className="text-branco-cinza underline underline-offset-2 hover:text-aco-claro"
                 >
                   {t("nav.cookies")}
                 </Link>

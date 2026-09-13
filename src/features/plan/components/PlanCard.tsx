@@ -95,7 +95,7 @@ export async function PlanCard({ plan, hasQuiz, hasConsent }: Props) {
     <Shell>
       <div className="flex items-start justify-between gap-3">
         <Title />
-        <span className="shrink-0 rounded-full border border-dourado/40 bg-dourado/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-dourado">
+        <span className="shrink-0 selo">
           {t('versaoLabel', { version: plan.planVersion })}
         </span>
       </div>
@@ -109,7 +109,7 @@ export async function PlanCard({ plan, hasQuiz, hasConsent }: Props) {
       </p>
 
       {summary.adaptedForLimitations && (
-        <p className="mt-2 rounded border border-dourado/30 bg-dourado/5 px-3 py-2 text-[11px] leading-relaxed text-dourado">
+        <p className="mt-2 rounded border border-linha-forte px-3 py-2 text-[11px] leading-relaxed text-aco-claro">
           {t('adaptadoLimitacoes')}
         </p>
       )}

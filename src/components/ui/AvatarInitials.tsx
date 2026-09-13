@@ -25,7 +25,7 @@ export function AvatarInitials({ name, email, size = 'md' }: Props) {
   const initials = getInitials(name, email);
   return (
     <div
-      className={`shrink-0 flex items-center justify-center rounded-full bg-dourado/15 border border-dourado/25 font-bold text-dourado ${SIZE_MAP[size]}`}
+      className={`shrink-0 flex items-center justify-center rounded-full bg-superficie-alta border border-linha-forte font-bold text-branco-cinza ${SIZE_MAP[size]}`}
       aria-hidden="true"
     >
       {initials}

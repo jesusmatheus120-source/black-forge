@@ -77,7 +77,7 @@ export function QuizPlanTeaser({ teaser }: Props) {
       </dl>
 
       {teaser.adaptedForLimitations && (
-        <p className="border-b border-linha px-4 py-2.5 text-xs leading-relaxed text-dourado">
+        <p className="border-b border-linha px-4 py-2.5 text-xs leading-relaxed text-aco-claro">
           {t('adaptado')}
         </p>
       )}

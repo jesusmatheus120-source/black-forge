@@ -10,7 +10,7 @@ export function LegalIncompleteNotice({ notice }: { notice: string }) {
   return (
     <div
       role="note"
-      className="mb-8 rounded-superficie border border-dourado/40 bg-dourado/[0.06] px-5 py-4"
+      className="superficie mb-8 px-5 py-4"
     >
       <p className="text-sm leading-relaxed text-branco-cinza">{notice}</p>
     </div>

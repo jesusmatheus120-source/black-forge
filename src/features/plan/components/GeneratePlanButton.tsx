@@ -49,7 +49,7 @@ export function GeneratePlanButton({ label, regenerate = false }: Props) {
         onClick={handleClick}
         disabled={pending}
         aria-busy={pending}
-        className="mt-4 w-full rounded-superficie border border-dourado/40 bg-dourado/10 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-dourado transition-colors hover:bg-dourado/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50 disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn btn-primario mt-4 w-full min-h-10 disabled:cursor-not-allowed"
       >
         {pending ? t('aGerar') : label}
       </button>

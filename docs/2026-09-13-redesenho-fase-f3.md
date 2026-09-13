@@ -135,6 +135,14 @@ outros overlays usam o token do fundo.
 - **Sistema de fios paralelo eliminado.** `border-aco/40|30|25|20|15|10` andava
   em 11 ficheiros a fazer o trabalho de `--color-linha` e `--color-linha-forte`,
   com opacidades escolhidas ficheiro a ficheiro. Normalizado.
+- **Os componentes de `features/plan/` não tinham passado por nenhum bloco.**
+  `PlanCard`, `PlanWeek`, `QuizPlanTeaser` e `GeneratePlanButton` são o que a
+  pessoa vê na `/conta` e no fim do questionário, e usavam dourado em tudo:
+  etiqueta de versão, marcadores de lista, número de volume, títulos de secção,
+  e o botão de gerar plano. O plano é conteúdo — a recompensa foi o momento de
+  o desbloquear, não cada linha lá dentro. Convertidos, mais o `AvatarInitials`,
+  as notas de `/login` e `/redefinir-password`, e o chrome dourado dentro das
+  páginas legais (marcadores, links e o aviso de documento incompleto).
 - Ecrãs de indisponibilidade (`/planos` fechada, `/manutencao`) e os três
   wrappers de página com `fontFamily` inline redundante — o `body` é Barlow
   desde a Fase B.
@@ -143,8 +151,12 @@ outros overlays usam o token do fundo.
 
 ## 2. Como apliquei as quatro regras
 
-**Regra 1 — cada cor significa uma coisa.** Foi o trabalho principal da fase. O
-dourado estava a fazer **cinco** trabalhos diferentes: marcar seleção (sexo,
+**Regra 1 — cada cor significa uma coisa.** Foi o trabalho principal da fase, e
+é mensurável: **sobram 10 usos de dourado em todo o `src/` fora do admin, e os
+10 são recompensa** — a roleta (aro, eixo, linha de prémios, percentagem
+ganha), os dois selos de poupança, o cartão de desconto ganho e o visto que
+marca o plano como gerado. O dourado estava a fazer **cinco** trabalhos
+diferentes: marcar seleção (sexo,
 tipo de corpo, objetivo, áreas de foco, consentimentos, idioma ativo), colorir
 valores de slider, encher um copo de água, pintar botões de ação (paywall,
 autenticação) e anunciar funcionalidades que não existem. Passou a fazer **um**:

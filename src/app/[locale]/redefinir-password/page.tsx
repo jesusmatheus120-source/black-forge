@@ -41,7 +41,7 @@ export default async function RedefinirPasswordPage({
             <p className="mt-2 text-sm text-aco leading-relaxed">{t("redefinirPassword.expiredDescription")}</p>
             <Link
               href={`/${locale}/recuperar-password`}
-              className="mt-6 inline-block text-sm text-dourado hover:underline"
+              className="mt-6 inline-block text-sm text-branco-cinza hover:underline"
             >
               {t("redefinirPassword.pedirNovoLink")}
             </Link>

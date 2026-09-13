@@ -30,7 +30,7 @@ export function LegalSection({ id, title, body, bullets, children }: Props) {
         <ul className="mt-4 space-y-2">
           {bullets.map((item, i) => (
             <li key={i} className="flex items-start gap-2.5 text-sm leading-relaxed text-aco sm:text-[15px]">
-              <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-dourado" />
+              <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-aco" />
               {item}
             </li>
           ))}
