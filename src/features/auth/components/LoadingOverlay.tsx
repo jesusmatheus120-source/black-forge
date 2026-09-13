@@ -20,7 +20,7 @@ export function LoadingOverlay({ active, label }: Props) {
           className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 rounded-modal bg-fundo/80 backdrop-blur-sm"
         >
           <span
-            className="h-8 w-8 rounded-full border-2 border-aco/30 border-t-dourado animate-spin"
+            className="h-8 w-8 rounded-full border-2 border-linha-forte border-t-branco-cinza animate-spin"
             aria-hidden="true"
           />
           <span className="text-sm text-branco-cinza">{label}</span>

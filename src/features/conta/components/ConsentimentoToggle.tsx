@@ -15,8 +15,8 @@ export function ConsentimentoToggle({ consentimentoAtual }: Props) {
   const [state, formAction] = useActionState(atualizarConsentimentoMarketing, initialActionState);
 
   return (
-    <form action={formAction} className="mt-8 border-t border-aco/20 pt-6 text-left">
-      <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-branco-cinza">
+    <form action={formAction} className="mt-8 border-t border-linha pt-6 text-left">
+      <h2 className="display display-cartao text-branco-cinza">
         {t("consentimentoTitulo")}
       </h2>
       <p className="mt-1 text-xs text-aco leading-relaxed">{t("consentimentoDescricao")}</p>
@@ -26,12 +26,12 @@ export function ConsentimentoToggle({ consentimentoAtual }: Props) {
           type="checkbox"
           name="marketing"
           defaultChecked={consentimentoAtual}
-          className="mt-0.5 h-4 w-4 rounded border-aco/40 accent-dourado"
+          className="mt-0.5 h-4 w-4 rounded border-linha-forte accent-branco-cinza"
         />
         <span>{t("consentimentoLabel")}</span>
       </label>
 
-      {state.success && <p className="mt-2 text-xs text-dourado">{t("consentimentoGuardado")}</p>}
+      {state.success && <p className="mt-2 text-xs text-verde">{t("consentimentoGuardado")}</p>}
       {state.error && <p className="mt-2 text-xs text-brasa-texto">{t("consentimentoErro")}</p>}
 
       <AuthButton className="mt-4" loadingLabel={t("consentimentoGuardarLoading")}>

@@ -69,15 +69,15 @@ export function RegistoForm({ locale }: Props) {
             type="checkbox"
             name="termos"
             required
-            className="mt-0.5 h-4 w-4 rounded border-aco/40 accent-dourado"
+            className="mt-0.5 h-4 w-4 rounded border-linha-forte accent-branco-cinza"
           />
           <span>
             {t("registo.termosPrefixo")}{" "}
-            <Link href={getLegalPath("terms", locale as Locale)} className="text-dourado hover:underline">
+            <Link href={getLegalPath("terms", locale as Locale)} className="text-branco-cinza hover:underline">
               {t("registo.termosLink")}
             </Link>{" "}
             {t("registo.eLabel")}{" "}
-            <Link href={getLegalPath("privacy", locale as Locale)} className="text-dourado hover:underline">
+            <Link href={getLegalPath("privacy", locale as Locale)} className="text-branco-cinza hover:underline">
               {t("registo.privacidadeLink")}
             </Link>
           </span>
@@ -87,7 +87,7 @@ export function RegistoForm({ locale }: Props) {
           <input
             type="checkbox"
             name="marketing"
-            className="mt-0.5 h-4 w-4 rounded border-aco/40 accent-dourado"
+            className="mt-0.5 h-4 w-4 rounded border-linha-forte accent-branco-cinza"
           />
           <span>{t("registo.marketingLabel")}</span>
         </label>
@@ -105,7 +105,7 @@ export function RegistoForm({ locale }: Props) {
 
       <p className="mt-6 text-center text-sm text-aco">
         {t("registo.temConta")}{" "}
-        <Link href={`/${locale}/login`} className="text-dourado hover:underline">
+        <Link href={`/${locale}/login`} className="text-branco-cinza hover:underline">
           {t("registo.loginLink")}
         </Link>
       </p>

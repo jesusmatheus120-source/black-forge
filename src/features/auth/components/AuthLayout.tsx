@@ -16,20 +16,10 @@ interface Props {
 export function AuthLayout({ children, tagline, quote }: Props) {
   return (
     <div className="min-h-screen bg-fundo flex flex-col lg:flex-row">
-      <div className="relative hidden lg:flex lg:w-[42%] items-center justify-center overflow-hidden border-r border-aco/20 px-12">
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            background:
-              "radial-gradient(circle at 30% 20%, rgba(214,40,40,0.18), transparent 55%), radial-gradient(circle at 70% 80%, rgba(212,161,42,0.14), transparent 55%)",
-          }}
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0"
-          style={{ animation: "forge-ember-pulse 6s ease-in-out infinite" }}
-          aria-hidden="true"
-        />
+      {/* Painel de marca: a profundidade faz-se com a superfície, não com
+          lavagens de cor. Saíram daqui dois gradientes decorativos (brasa e
+          dourado) e uma animação em loop infinito sobre um elemento vazio. */}
+      <div className="relative hidden lg:flex lg:w-[42%] items-center justify-center overflow-hidden border-r border-linha bg-superficie px-12">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

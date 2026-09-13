@@ -43,7 +43,7 @@ export function VerificarEmailForm({ locale, email }: Props) {
       {verificarState.error && <ErrorBanner message={t(`errors.${verificarState.error}`)} />}
       {reenviarState.error && <ErrorBanner message={t(`errors.${reenviarState.error}`)} />}
       {reenviarState.success && (
-        <p className="mb-3 text-sm text-dourado">{t("verificarEmail.reenviarSucesso")}</p>
+        <p className="mb-3 text-sm text-verde">{t("verificarEmail.reenviarSucesso")}</p>
       )}
 
       <form ref={formRef} action={verificarFormAction} className="space-y-5" noValidate>
@@ -67,7 +67,7 @@ export function VerificarEmailForm({ locale, email }: Props) {
         <button
           type="submit"
           disabled={cooldown.active}
-          className={`text-sm ${cooldown.active ? "text-aco cursor-not-allowed" : "text-dourado hover:underline"}`}
+          className={`text-sm ${cooldown.active ? "text-aco cursor-not-allowed" : "text-branco-cinza hover:underline"}`}
         >
           {cooldown.active
             ? t("verificarEmail.reenviarCooldown", { segundos: cooldown.remaining })
@@ -76,7 +76,7 @@ export function VerificarEmailForm({ locale, email }: Props) {
       </form>
 
       <p className="mt-4">
-        <Link href={`/${locale}/login`} className="text-sm text-aco hover:text-dourado">
+        <Link href={`/${locale}/login`} className="text-sm text-aco hover:text-branco-cinza">
           {t("verificarEmail.voltarLogin")}
         </Link>
       </p>

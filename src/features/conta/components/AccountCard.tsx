@@ -20,7 +20,7 @@ export function AccountCard({ children, className, delay = 0 }: Props) {
       initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
       animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay, ease: "easeOut" }}
-      className={`rounded-modal border border-aco/25 bg-superficie p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)] sm:p-8 ${className ?? ""}`}
+      className={`superficie rounded-modal p-6 sm:p-8 ${className ?? ""}`}
     >
       {children}
     </motion.section>

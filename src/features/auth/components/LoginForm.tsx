@@ -47,11 +47,11 @@ export function LoginForm({ locale, initialErrorKey }: Props) {
             <input
               type="checkbox"
               name="lembrar"
-              className="h-4 w-4 rounded border-aco/40 accent-dourado"
+              className="h-4 w-4 rounded border-linha-forte accent-branco-cinza"
             />
             {t("login.rememberMe")}
           </label>
-          <Link href={`/${locale}/recuperar-password`} className="text-dourado hover:underline">
+          <Link href={`/${locale}/recuperar-password`} className="text-branco-cinza hover:underline">
             {t("login.forgotPassword")}
           </Link>
         </div>
@@ -67,7 +67,7 @@ export function LoginForm({ locale, initialErrorKey }: Props) {
 
       <p className="mt-6 text-center text-sm text-aco">
         {t("login.noAccount")}{" "}
-        <Link href={`/${locale}/registo`} className="text-dourado hover:underline">
+        <Link href={`/${locale}/registo`} className="text-branco-cinza hover:underline">
           {t("login.signUpLink")}
         </Link>
       </p>

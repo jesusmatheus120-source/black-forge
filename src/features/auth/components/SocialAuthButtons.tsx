@@ -55,9 +55,9 @@ export function SocialAuthButtons({ locale, dividerLabel, labels }: Props) {
   return (
     <div className="mt-7">
       <div className="flex items-center gap-3">
-        <span className="h-px flex-1 bg-aco/25" />
-        <span className="text-xs uppercase tracking-widest text-aco">{dividerLabel}</span>
-        <span className="h-px flex-1 bg-aco/25" />
+        <span className="h-px flex-1 bg-linha-forte" />
+        <span className="eyebrow">{dividerLabel}</span>
+        <span className="h-px flex-1 bg-linha-forte" />
       </div>
 
       <div className={`mt-5 grid gap-3 ${ENABLED_PROVIDERS.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
@@ -67,7 +67,7 @@ export function SocialAuthButtons({ locale, dividerLabel, labels }: Props) {
             <form key={provider} action={iniciarOAuth.bind(null, locale, provider)}>
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-superficie border border-aco/25 py-3 text-sm font-medium text-branco-cinza transition-colors duration-200 hover:border-dourado/50 hover:bg-dourado/5"
+                className="flex w-full items-center justify-center gap-2 rounded-superficie border border-linha-forte py-3 text-sm font-medium text-branco-cinza transition-colors duration-200 hover:bg-superficie-alta"
               >
                 <Icon />
                 {labels[provider]}

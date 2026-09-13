@@ -24,7 +24,7 @@ export function AuthInput({ label, error, className, ...inputProps }: Props) {
           className={[
             "peer w-full rounded-superficie border bg-superficie px-4 pt-6 pb-2 text-base text-branco-cinza",
             "outline-none transition-all duration-150",
-            "focus:border-dourado focus:shadow-[0_0_0_1px_var(--color-dourado),0_0_20px_rgba(212,161,42,0.15)]",
+            "focus:border-dourado focus:shadow-[0_0_0_1px_var(--color-dourado)]",
             error ? "border-brasa" : "border-aco/40",
             className ?? "",
           ].join(" ")}
@@ -34,7 +34,7 @@ export function AuthInput({ label, error, className, ...inputProps }: Props) {
           htmlFor={id}
           className={[
             "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-aco transition-all duration-150",
-            "peer-focus:top-3.5 peer-focus:text-xs peer-focus:text-dourado",
+            "peer-focus:top-3.5 peer-focus:text-xs peer-focus:text-branco-cinza",
             "peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-xs",
           ].join(" ")}
         >

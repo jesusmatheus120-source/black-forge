@@ -48,7 +48,7 @@ export function Modal({ open, onClose, title, children }: Props) {
                 type="button"
                 onClick={onClose}
                 aria-label="Fechar"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-aco hover:text-dourado"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-aco hover:text-branco-cinza"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path
