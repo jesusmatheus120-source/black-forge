@@ -9,7 +9,11 @@
     "registar": "Registrarse",
     "sair": "Cerrar sesión",
     "admin": "Admin",
-    "aMinhaConta": "Mi cuenta"
+    "aMinhaConta": "Mi cuenta",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "menuLabel": "Menú de navegación",
+    "language": "Idioma"
   },
   "hero": {
     "tag": "Para quien ya lo intentó y lo dejó",

@@ -9,7 +9,11 @@
     "registar": "Registar",
     "sair": "Sair",
     "admin": "Admin",
-    "aMinhaConta": "A minha conta"
+    "aMinhaConta": "A minha conta",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "menuLabel": "Menu de navegação",
+    "language": "Idioma"
   },
   "hero": {
     "tag": "Para quem já tentou e desistiu",

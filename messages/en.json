@@ -9,7 +9,11 @@
     "registar": "Sign up",
     "sair": "Sign out",
     "admin": "Admin",
-    "aMinhaConta": "My account"
+    "aMinhaConta": "My account",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuLabel": "Navigation menu",
+    "language": "Language"
   },
   "hero": {
     "tag": "For anyone who's tried and given up",
