@@ -48,7 +48,7 @@ export function QuizPlanTeaser({ teaser }: Props) {
   if (teaser.status === 'generating') {
     return (
       <div className="superficie px-4 py-5 text-center">
-        <p className="eyebrow eyebrow-dourado">{t('aGerarTitulo')}</p>
+        <p className="eyebrow">{t('aGerarTitulo')}</p>
         <p className="mt-2 text-xs leading-relaxed text-aco">{t('aGerarDescricao')}</p>
       </div>
     )
@@ -57,7 +57,7 @@ export function QuizPlanTeaser({ teaser }: Props) {
   return (
     <div className="superficie overflow-hidden">
       <div className="border-b border-linha px-4 py-3">
-        <p className="eyebrow eyebrow-dourado">{t('titulo')}</p>
+        <p className="eyebrow">{t('titulo')}</p>
         {/* Sem objetivo legível não se inventa nenhum — mostra-se a versão
             genérica da frase em vez de um objetivo errado. */}
         <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-aco-claro">

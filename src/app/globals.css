@@ -214,10 +214,6 @@ body {
   color: var(--color-aco-claro);
 }
 
-.eyebrow-dourado {
-  color: var(--color-dourado);
-}
-
 /* ═══════════════════════════════════════════════════════════════════════
    SUPERFÍCIES
    ═══════════════════════════════════════════════════════════════════════ */
@@ -380,19 +376,10 @@ body {
   animation: bf-entrada 0.36s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-/* As partículas do ecrã de análise (passo 16) e da autenticação continuam a
-   existir — ali o movimento É o conteúdo: representa trabalho a decorrer. */
-@keyframes forge-spark {
-  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
-  10%  { opacity: var(--spark-opacity, 0.7); }
-  80%  { opacity: var(--spark-opacity-mid, 0.3); }
-  100% { transform: translateY(var(--spark-rise, -160px)) translateX(var(--spark-drift, 12px)) scale(0.2); opacity: 0; }
-}
-
-@keyframes forge-ember-pulse {
-  0%, 100% { transform: scale(1); opacity: var(--ember-opacity, 0.06); }
-  50%      { transform: scale(1.15); opacity: var(--ember-opacity-peak, 0.12); }
-}
+/* As partículas de brasa do ecrã de análise e da autenticação saíram a
+   2026-09-13, por decisão do dono: o CLAUDE.md diz "sem metal fundido" e
+   "nada anima em repouso", e é a regra mais recente. Restam zero keyframes
+   em loop infinito no produto. */
 
 /* Quem pediu menos movimento recebe menos movimento — em todo o lado, não
    só na roleta. Antes desta fase era só a roleta que respeitava isto. */

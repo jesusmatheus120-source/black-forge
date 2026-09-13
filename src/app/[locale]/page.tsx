@@ -147,7 +147,7 @@ export default async function LandingPage({
 
           {/* ── Coluna de informação ── */}
           <div className="entrada flex flex-col items-start">
-            <p className="eyebrow eyebrow-dourado">{t("hero.tag")}</p>
+            <p className="eyebrow">{t("hero.tag")}</p>
 
             <h1 className="display display-hero mt-5 max-w-2xl text-branco-cinza">
               {t("hero.valueProp")}
@@ -199,7 +199,7 @@ export default async function LandingPage({
               aprovação do dono: descreviam por palavras exatamente aquilo que
               o bloco acima deles MOSTRA, com o número. Eram também a razão
               principal de esta coluna ficar ~200px mais alta que a esquerda.
-              As chaves `cards.*` ficaram em messages/, por decidir. */}
+              As chaves `cards.*` foram apagadas das três locales. */}
           <PlanoExemplo dados={planoExemplo} />
         </div>
       </section>

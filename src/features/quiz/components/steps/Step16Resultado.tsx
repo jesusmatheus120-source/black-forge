@@ -234,7 +234,7 @@ export function Step16Resultado() {
     <div className="flex flex-1 flex-col px-5 pb-10 pt-10">
       {/* ── Cabeçalho ── */}
       <motion.div {...anim(0)} className="mb-6">
-        <p className="eyebrow eyebrow-dourado">{t('badge')}</p>
+        <p className="eyebrow">{t('badge')}</p>
         <h1 className="display display-secao mt-3 text-branco-cinza">{t('title')}</h1>
         <p className="mt-2 text-sm leading-relaxed text-aco-claro">{t('subtitle')}</p>
       </motion.div>

@@ -377,32 +377,28 @@ depois de existir um plano gerado numa conta real.
 
 ---
 
-## 9. Decisões que ficaram à tua espera
+## 9. As quatro decisões — TOMADAS E EXECUTADAS
 
-**9.0 — As chaves `cards.*` ficaram órfãs em `messages/`.** Os três cartões do
-hero saíram, mas não apaguei a copy: pode ser reaproveitada e apagar copy é
-decisão tua. São 3 × 2 chaves × 3 locales. A paridade mantém-se intacta com
-elas lá.
+O dono respondeu às quatro no fim da F3. Todas foram executadas no commit
+final desta fase.
 
-**9.1 — O `eyebrow eyebrow-dourado`.** Continua nos mesmos sítios (hero da
-landing, passo 15, passo 16, roleta). É a decisão em aberto desde a F2 (§2.6 do
-ficheiro de estado) e não a tomei por ti. São quatro linhas.
+| # | Decisão | O que foi feito |
+|---|---|---|
+| **9.1** | **`eyebrow-dourado`: remover.** *"Dourado é recompensa, eyebrow não é."* | A classe saiu do `globals.css` e os 6 usos passaram a `.eyebrow` simples: hero da landing, passo 15, passo 16, roleta e duas no `QuizPlanTeaser`. |
+| **9.2** | **Partículas de brasa do passo 15: remover.** *"O CLAUDE.md é a regra mais recente; o globals.css é resto da direção antiga."* | `AnalysisEmbers.tsx` apagado, e com ele os keyframes `forge-spark` e `forge-ember-pulse`. O ecrã de análise perdeu as três camadas de `z-index` que só existiam para as acomodar. **O produto passa a ter zero animações em loop infinito.** |
+| **9.3** | **`ScoreGauge.tsx`: apagar.** | Apagado. Estava órfão desde a Fase D — zero importações. |
+| **9.4** | **Chaves `cards.*`: apagar.** | 6 chaves × 3 locales removidas. Paridade volta a **1128 / 1128 / 1128**. |
 
-**9.2 — As partículas de brasa do ecrã de análise.** `AnalysisEmbers` continua a
-usar dourado e a animar em loop infinito. O `globals.css` abençoa-as
-explicitamente desde a Fase B (*"ali o movimento É o conteúdo"*), mas o
-`CLAUDE.md` diz *"sem metal fundido"* e *"nada anima em repouso"*. **Não decidi
-sozinho porque a exceção está escrita no sistema.** A minha recomendação: ficam,
-porque representam trabalho a decorrer e só aparecem durante ~5 segundos.
-(Removi a irmã delas no `AuthLayout`, que animava um elemento vazio.)
+> **Nota sobre o `globals.css`.** O ficheiro tinha um comentário a abençoar
+> explicitamente as partículas (*"ali o movimento É o conteúdo"*), escrito na
+> Fase B. Foi substituído por um que regista a decisão contrária e a sua razão,
+> para ninguém as repor a partir do comentário antigo.
 
-**9.3 — `ScoreGauge.tsx` está órfão.** Confirmei: **zero** importações em todo o
-`src/`. Não é usado desde a Fase D. Apagar um ficheiro precisa da tua palavra —
-diz e vai.
-
-**9.4 — Os briefings dos `ImagemEmFalta` em português nas três locales.** Ver §4.
-
----
+**O dourado no produto, no fim de tudo:** 10 usos fora do admin, todos
+recompensa — a roleta (aro, eixo, linha de prémios, percentagem ganha), os dois
+selos de poupança, o cartão de desconto ganho, e o visto que marca o plano como
+gerado. `text-dourado` desceu de **102** usos medidos no início da sessão para
+**40** (a maioria dos quais no admin).
 
 ## 10. Handover para o outro programador
 

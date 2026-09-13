@@ -36,14 +36,6 @@
       "description": "You answer the questionnaire once. The plan that comes out of it is built around your goal, your available time and your physical limitations."
     }
   },
-  "cards": {
-    "c0Title": "Your week",
-    "c0Desc": "Which days you train and what you do on each",
-    "c1Title": "Sets and reps",
-    "c1Desc": "Matched to your level and your goal",
-    "c2Title": "What stays out",
-    "c2Desc": "The exercises incompatible with the injury you named"
-  },
   "how": {
     "label": "The process",
     "title": "How it works",

@@ -36,14 +36,6 @@
       "description": "Respondes al cuestionario una vez. El plan que sale de ahí se construye alrededor de tu objetivo, tu tiempo disponible y tus limitaciones físicas."
     }
   },
-  "cards": {
-    "c0Title": "Tu semana",
-    "c0Desc": "Qué días entrenas y qué haces en cada uno",
-    "c1Title": "Series y repeticiones",
-    "c1Desc": "Ajustadas a tu nivel y a tu objetivo",
-    "c2Title": "Lo que queda fuera",
-    "c2Desc": "Los ejercicios incompatibles con la lesión que indicaste"
-  },
   "how": {
     "label": "El proceso",
     "title": "Cómo funciona",

@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useQuizStore } from '@/features/quiz/store/useQuizStore'
-import { AnalysisEmbers } from '../shared/AnalysisEmbers'
 import { trackEvent } from '@/features/quiz/lib/analytics'
 import { generatePlanAction } from '@/features/plan/lib/actions'
 
@@ -110,17 +109,13 @@ export function Step15Analise() {
   const progresso = Math.round((concluidos / (passos.length + 1)) * 100)
 
   return (
-    <div className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-fundo px-6 pb-10 pt-16">
-      <div className="absolute inset-0 z-0">
-        <AnalysisEmbers />
-      </div>
-
-      <div className="relative z-10 mb-12 text-center">
-        <p className="eyebrow eyebrow-dourado">Black Forge</p>
+    <div className="flex min-h-[100dvh] flex-col bg-fundo px-6 pb-10 pt-16">
+      <div className="mb-12 text-center">
+        <p className="eyebrow">Black Forge</p>
         <h1 className="display display-secao mt-4 text-branco-cinza">{t('title')}</h1>
       </div>
 
-      <div className="relative z-10 flex flex-1 flex-col gap-4">
+      <div className="flex flex-1 flex-col gap-4">
         {passos.map((linha, i) => (
           <AnimatePresence key={linha}>
             {visiveis > i && (
@@ -171,7 +166,7 @@ export function Step15Analise() {
         )}
       </div>
 
-      <div className="relative z-10 mt-10">
+      <div className="mt-10">
         <div className="mb-2 flex justify-between">
           <span className="eyebrow text-aco">{t('preparing')}</span>
           <span className="text-xs font-semibold text-aco">{progresso}%</span>
