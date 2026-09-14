@@ -3,14 +3,12 @@
 import { useState, useEffect, useRef } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { anim as animBase } from '@/lib/motion'
 
-function anim(delay = 0, y = 20) {
-  return {
-    initial: { opacity: 0, y },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-60px' },
-    transition: { delay, duration: 0.55, ease: 'easeOut' as const },
-  }
+// y=20, duration=0.55 — diferente do resto do site (24/0.5), comportamento
+// existente, preservado ao migrar para o helper partilhado em @/lib/motion.
+function anim(delay = 0) {
+  return animBase(delay, { y: 20, duration: 0.55 })
 }
 
 // Hero section

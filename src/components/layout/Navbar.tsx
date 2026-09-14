@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations, getLocale } from "next-intl/server";
 import { LanguageSwitcher } from "../ui/LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
+import { NavbarCtaButton } from "./NavbarCtaButton";
 import { UserMenu } from "./UserMenu";
 import { createClient } from "@/lib/supabase/server";
 
@@ -112,14 +113,10 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
             >
               {t("nav.login")}
             </a>
-            {/* Secundário de propósito: o CTA primário do site é o do hero.
-                Dois botões cheios competem e enfraquecem-se um ao outro. */}
-            <a
-              href={`/${locale}/registo`}
-              className="btn btn-secundario min-h-9 px-4 text-[0.8125rem]"
-            >
-              {t("nav.registar")}
-            </a>
+            {/* Contorno por defeito: o CTA primário do site é o do hero.
+                Só na landing (ver NavbarCtaButton) ganha peso quando o hero
+                sai do ecrã — nas outras páginas fica sempre assim. */}
+            <NavbarCtaButton href={`/${locale}/registo`} label={t("nav.registar")} />
           </>
         )}
       </div>

@@ -10,6 +10,7 @@ import {
   IN_DEVELOPMENT_FEATURES,
   type PlanPeriod,
 } from '@/lib/pricing'
+import { anim } from '@/lib/motion'
 
 // Black Forge vende UM produto com tudo incluído. Os escalões
 // Recruta/Elite/Comando foram removidos na reconciliação de 28/08 — vendiam
@@ -21,16 +22,6 @@ import {
 const METHOD_PILLAR_KEYS = ['p1', 'p2', 'p3'] as const
 const FAQ_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5'] as const
 
-// ── Animation helper ──────────────────────────────────────────────────────────
-
-function anim(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-60px' },
-    transition: { delay, duration: 0.5, ease: 'easeOut' as const },
-  }
-}
 
 // ── Section label / title ─────────────────────────────────────────────────────
 

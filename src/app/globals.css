@@ -29,6 +29,12 @@
   --color-linha: rgba(255, 255, 255, 0.07);
   --color-linha-forte: rgba(255, 255, 255, 0.14);
 
+  /* Fio para o cartão claro (ver .cartao-claro). --color-linha é alfa
+     branco — invisível sobre --color-branco-cinza. Mesma lógica, base
+     escura: alfa de --color-fundo. Adicionado a 2026-09-14 para o
+     redesenho da landing (pricing/conversão em superfície clara). */
+  --color-linha-clara: rgba(10, 10, 12, 0.12);
+
   /* ── Texto ────────────────────────────────────────────────────────────
      Três níveis, e chega. Os 15 cinzentos avulsos (#B8B8B8, #B3B3B3,
      #A8A8B0, #D4D0C8, #F5F5F5…) colapsam nestes. */
@@ -242,6 +248,22 @@ body {
 .superficie-interativa:hover {
   background: var(--color-superficie-alta);
   border-color: var(--color-linha-forte);
+}
+
+/* Segunda linguagem visual, a partir de 2026-09-14: o fundo escuro continua
+   a regra por defeito em todo o site. Este cartão claro é a exceção
+   deliberada, reservada a momentos transacionais/de conversão (pricing, CTA
+   de destaque) — nunca para contar a história do produto. Ver
+   docs/2026-09-14-whoop-website-analise-direta-video.md, secção 1. Herda o
+   texto claro por defeito, por isso todo o texto lá dentro tem de ser
+   escrito explicitamente sobre --color-fundo (ou um rgba dele), nunca
+   deixado herdar branco-cinza. */
+.cartao-claro {
+  background: var(--color-branco-cinza);
+  color: var(--color-fundo);
+  border: 1px solid var(--color-linha-clara);
+  border-radius: var(--radius-superficie);
+  box-shadow: 0 20px 40px -20px rgba(10, 10, 12, 0.35);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════

@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ImagemEmFalta } from '@/components/ui/ImagemEmFalta'
 import { PlanoExemplo } from '@/features/plan/components/PlanoExemplo'
 import type { DadosPlanoExemplo } from '@/features/plan/lib/exemplo'
+import { anim } from '@/lib/motion'
 
 /* ═══════════════════════════════════════════════════════════════════════
    COMO FUNCIONA — convertida para o sistema visual na Fase F2.
@@ -36,16 +37,6 @@ import type { DadosPlanoExemplo } from '@/features/plan/lib/exemplo'
    `border-linha`), que é o que faz as duas páginas lerem como um produto.
    A ORDEM E O NÚMERO DE SECÇÕES NÃO MUDARAM: S1 a S10, como estavam.
    ═══════════════════════════════════════════════════════════════════════ */
-
-/** Entrada por secção, uma vez. `once: true` — não anima em repouso. */
-function anim(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-60px' },
-    transition: { delay, duration: 0.5, ease: 'easeOut' as const },
-  }
-}
 
 /** Wrapper de secção. Mesmas medidas da landing, para o ritmo bater. */
 function Secao({

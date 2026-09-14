@@ -56,6 +56,93 @@
     "p2": "Endurance",
     "p3": "Mobility"
   },
+  "sistema": {
+    "marca": "BFApp",
+    "selo": "Concept",
+    "titulo": "Four areas. The same context.",
+    "subtitulo": "Each panel combines a real training photo with the data the system already knows.",
+    "fecho": "The four areas share the same context — what happens in one shows up in the others.",
+    "contexto": {
+      "eyebrow": "01 · Context",
+      "titulo": "You say it once.",
+      "desc": "Goal, limitations, routine — saved, not repeated.",
+      "mensagemUtilizador": "I only have 30 min today.",
+      "mensagemResposta": "Adjusted your workout: 4 exercises, 28 min."
+    },
+    "acao": {
+      "eyebrow": "02 · Action",
+      "titulo": "Shows up ready.",
+      "exercicio1": "Push-ups · 4×12",
+      "exercicio2": "Plank · 3×40s"
+    },
+    "registo": {
+      "eyebrow": "03 · Log",
+      "titulo": "Gets logged.",
+      "hora": "1:24 PM",
+      "refeicao": "Lunch: rice, chicken and salad"
+    },
+    "progresso": {
+      "eyebrow": "04 · Result",
+      "titulo": "It adds up.",
+      "desc": "Every workout counts toward what you see here.",
+      "streak": "3/4",
+      "streakLabel": "workouts this week"
+    }
+  },
+  "planosTeaser": {
+    "label": "One price. Everything included.",
+    "porMes": "month",
+    "desc": "Full plan, no workout limits. Coach, nutrition and progress join at the same price once they exist.",
+    "cta": "See plans"
+  },
+  "bfappReveal": {
+    "marca": "BFApp",
+    "selo": "Concept",
+    "titulo": "One product. Four areas. The same context.",
+    "desc": "Coach, training, nutrition and progress aren't four apps — they're four windows into the same system.",
+    "chip1Titulo": "Context",
+    "chip1Desc": "Knows what you told the questionnaire — never asks again.",
+    "chip2Titulo": "Action",
+    "chip2Desc": "Adjusts your workout without you having to ask.",
+    "chip3Titulo": "System",
+    "chip3Desc": "Coach, training, nutrition and progress — the same app."
+  },
+  "porqueBlackForge": {
+    "label": "Why Black Forge",
+    "titulo": "It's not another exercise list.",
+    "naoEUmaLista": {
+      "tab": "It's not a list",
+      "claim": "A generic list gives you exercises. Black Forge gives you a plan that already knows you.",
+      "diferenciacao": "We don't ask what you want to train today — we already know, because you answered once and the system saved it.",
+      "beneficio": "You open the app and today's workout is already there.",
+      "imagemDescricao": "Real life, outside the gym — see Asset 4 brief."
+    },
+    "adaptaATi": {
+      "tab": "Adapts to you",
+      "claim": "30 minutes of training doesn't have to weigh down your whole routine.",
+      "diferenciacao": "Say you only have 20 minutes, the plan adjusts — it doesn't force you to choose between everything or nothing.",
+      "beneficio": "A system that bends to your real week, not the other way round.",
+      "imagemDescricao": "Real life, outside the gym, light treatment — see Asset 4 brief."
+    },
+    "naoRepetes": {
+      "tab": "You don't repeat yourself",
+      "claim": "You never explain what you've already told it.",
+      "diferenciacao": "An injury, a preference, a routine — say it once, the system remembers.",
+      "beneficio": "Less friction every time you open the app.",
+      "imagemDescricao": "Real life, outside the gym — see Asset 4 brief."
+    }
+  },
+  "contraste": {
+    "linha1": "A list gives you exercises.",
+    "linha2": "Black Forge tells you what to do today.",
+    "cta": "Start questionnaire"
+  },
+  "planosCompleto": {
+    "label": "Plans",
+    "titulo": "One price. Everything included.",
+    "cta": "Choose your plan",
+    "proximaEvolucao": "BFApp's next evolution"
+  },
   "footer": {
     "tagline": "A system, not willpower."
   },

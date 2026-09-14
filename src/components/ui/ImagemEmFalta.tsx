@@ -32,7 +32,7 @@ export function ImagemEmFalta({
   proporcao: string
   /** Dimensões recomendadas, ex: "1600 × 900". */
   dimensoes: string
-  tipo: 'fotografia' | 'captura de interface' | 'ilustração'
+  tipo: 'fotografia' | 'captura de interface' | 'ilustração' | 'vídeo'
   className?: string
 }) {
   return (

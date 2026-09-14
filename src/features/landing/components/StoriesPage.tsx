@@ -4,16 +4,12 @@ import { useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ImagemEmFalta } from '@/components/ui/ImagemEmFalta'
+import { anim as animBase } from '@/lib/motion'
 
-// ── Animation helper ──────────────────────────────────────────────────────────
-
-function anim(delay = 0, y = 24) {
-  return {
-    initial: { opacity: 0, y },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-60px' },
-    transition: { delay, duration: 0.6, ease: 'easeOut' as const },
-  }
+// Duração 0.6s, diferente do resto do site (0.5s) — comportamento existente,
+// preservado ao migrar para o helper partilhado em @/lib/motion.
+function anim(delay = 0) {
+  return animBase(delay, { duration: 0.6 })
 }
 
 // ── Section badge ─────────────────────────────────────────────────────────────
