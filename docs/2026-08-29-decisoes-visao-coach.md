@@ -65,6 +65,23 @@ O coach passa a ser o produto e o plano passa a ser o que acontece antes — **m
 
 Fica na **tarefa #2**, junto com o tom, porque as duas mudanças dependem uma da outra.
 
+> **Dividida a 2026-09-14** (recomendação da Fase 0 do redesenho, secção R-A,
+> aplicada só agora): esta decisão continha duas coisas diferentes, com
+> âmbitos diferentes.
+>
+> - **Mantém-se, sem alteração**: não reestruturar a arquitetura de
+>   informação real de `/planos`, nem inverter a hierarquia de páginas
+>   funcionais existentes, antes de o coach estar `VERIFIED`. Continua na
+>   tarefa #2, continua bloqueada.
+> - **Deixou de se aplicar a isto**: uma secção nova e aditiva na landing,
+>   claramente rotulada como conceptual, que mostra a experiência futura
+>   (coach, sistema, revelação do produto) — sem tocar em `/planos` nem
+>   inverter nada real. Isso não é "fazer o trabalho duas vezes", é
+>   storytelling de marketing sobre uma reestruturação que ainda nem
+>   começou. Esta peça foi desenhada e aprovada em canvas a 2026-09-14 — ver
+>   `docs/2026-09-14-arquitetura-final-homepage-desktop-mobile.md`. Zero
+>   código ainda.
+
 ---
 
 ## Decisão 5 — Tom de voz: 33 chaves para a mesma sessão

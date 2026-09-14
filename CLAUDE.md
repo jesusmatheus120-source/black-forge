@@ -16,9 +16,23 @@
 
 Black Forge é uma plataforma web de treino com acompanhamento. O produto
 define-se pelo benefício — **deixar de decidir o que treinar** — e não pela
-modalidade. Calistenia e treino de estilo militar são o que o catálogo
-contém, e é aí que se descrevem: nunca no hero, nas taglines nem nos
-metadados.
+modalidade. O hero pode usar fotografia de treino/fitness ou outro visual de
+produto quando isso reforçar a narrativa e a experiência — mas a imagem
+**nunca pode definir o produto por uma modalidade específica** (nunca ler
+como calistenia, militar ou boxe), nem ser excessivamente masculina. Comunica
+a pessoa, o esforço, o progresso ou o sistema — nunca a modalidade. Calistenia
+e treino de estilo militar continuam a ser o que o catálogo contém, e é aí
+que se descrevem: nunca nas taglines nem nos metadados.
+
+> **Regra atualizada a 2026-09-14.** Antes dizia "nunca [nenhuma fotografia
+> de treino] no hero, nas taglines nem nos metadados" — herdada da remoção do
+> `atleta.png` (vendia um corpo masculino e fechava metade do público à
+> entrada). O redesenho da landing, feito a partir de investigação direta do
+> WHOOP WEBSITE, mostrou que a proibição total no hero era mais larga do que
+> o problema original exigia: o problema nunca foi "há uma foto de treino no
+> hero", foi "a foto define o produto por uma modalidade específica e por um
+> corpo masculino". A regra fica mais precisa, não mais permissiva — continua
+> proibido tudo o que causou o problema original.
 
 **Público:** geral — homens e mulheres, dos **25 aos 50 anos**. O perfil
 típico não é quem já treina há dez anos: é quem já tentou sozinho várias vezes
@@ -131,9 +145,31 @@ depois de empurrados — corrige-se para a frente com um ficheiro novo.
 
 Ecrãs 4 a 9 dependem das integrações que ainda não existem.
 
+> **A arquitetura interna do ecrã 1 (landing) foi reconstruída a 2026-09-14**,
+> a partir de investigação e análise direta (vídeo real, não artigos de
+> terceiros) do **WHOOP WEBSITE** — usado como molde de arquitetura, ritmo,
+> composição e uso de imagem, nunca como identidade a copiar. Sequência
+> aprovada: Nav (CTA persistente, adaptado por viewport) → Hero → Como
+> funciona (absorve "O método") → O sistema (grelha de 4, foto+dado
+> sobreposto) → Planos (compacto, cartão claro elevado) → BFApp (revelação do
+> produto) → Porquê o Black Forge (claim+prova+diferenciação+benefício,
+> tabs) → Planos (completo, com transparência "Agora → Próxima evolução") →
+> Histórias → FAQ → Rodapé. Canvas de design aprovado (desktop + mobile) em
+> `docs/2026-09-14-arquitetura-final-homepage-desktop-mobile.md` e
+> `docs/2026-09-14-whoop-website-analise-direta-video.md`; espaços de
+> imagem/vídeo/animação por localização em
+> `docs/2026-09-14-levantamento-por-localizacao-assets-animacoes.md`.
+> **Nada disto está implementado em código** — só canvas e documentação.
+
 ## Marca
 
 - **Nome:** Black Forge.
+- **BFApp:** o nome do produto digital dentro da marca — a mesma relação que
+  "iPhone" tem com "Apple". Aparece só de forma concentrada: na secção "O
+  sistema", na revelação do produto e no pricing da landing. Nunca no
+  header, no hero nem nos metadados, para não competir com "Black Forge"
+  como identidade primária. Decisão de 2026-09-14 — ver
+  `docs/2026-09-14-fase0-investigacao-bfapp-whoop.md`, secções S e R-C.
 - **Cores:** a paleta vive em `src/app/globals.css` e é a fonte de verdade.
   Quinze tokens; nenhuma cor nova entra em `src/` como hex literal.
   Fundo `#0A0A0C`, superfície `#121216`, superfície alta `#1B1B21`
@@ -144,6 +180,13 @@ Ecrãs 4 a 9 dependem das integrações que ainda não existem.
 
   > O Ónix `#0E0E10` e o Aço `#4A4A4D` que aqui estavam até 2026-09-12 já não
   > existem. O Aço reprovava WCAG AA a 2.31:1 e foi corrigido a 2026-09-04.
+
+  > **Desde 2026-09-14**, o branco cinza `#F4F2EC` também funciona como
+  > **cartão claro elevado** — uma segunda superfície, além das três escuras,
+  > reservada a momentos transacionais/de conversão (pricing, CTA de
+  > destaque). O fundo escuro continua a regra por defeito em todo o resto;
+  > o claro nunca conta a história do produto, só a decisão de comprar. Ver
+  > `docs/2026-09-14-whoop-website-analise-direta-video.md`, secção 1.
 
 - **Tipografia:** Barlow para o produto (corpo, botões, labels, formulários);
   Barlow Condensed **só para a marca** — wordmark, títulos de secção,
