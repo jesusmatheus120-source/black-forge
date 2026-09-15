@@ -87,6 +87,10 @@
       "desc": "Cada treino conta para o que vês aqui.",
       "streak": "3/4",
       "streakLabel": "treinos esta semana"
+    },
+    "carousel": {
+      "painel": "{atual} de {total}",
+      "irPara": "Ir para o painel {atual} de {total}"
     }
   },
   "planosTeaser": {

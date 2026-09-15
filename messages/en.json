@@ -87,6 +87,10 @@
       "desc": "Every workout counts toward what you see here.",
       "streak": "3/4",
       "streakLabel": "workouts this week"
+    },
+    "carousel": {
+      "painel": "{atual} of {total}",
+      "irPara": "Go to panel {atual} of {total}"
     }
   },
   "planosTeaser": {

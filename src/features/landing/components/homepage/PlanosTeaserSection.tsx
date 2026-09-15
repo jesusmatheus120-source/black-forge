@@ -26,11 +26,11 @@ export function PlanosTeaserSection({
         <div className="cartao-claro flex w-full flex-col items-center gap-3 p-8">
           <span className="display display-hero" style={{ color: "var(--color-fundo)" }}>
             {formatPriceCents(planoMensal.amountCents, locale)}
-            <span className="text-lg font-semibold" style={{ color: "rgba(10, 10, 12, 0.62)" }}>
+            <span className="text-lg font-semibold" style={{ color: "var(--texto-secundario-claro)" }}>
               /{t("planosTeaser.porMes")}
             </span>
           </span>
-          <p className="max-w-xs text-[0.8125rem] leading-relaxed" style={{ color: "rgba(10, 10, 12, 0.62)" }}>
+          <p className="max-w-xs text-[0.8125rem] leading-relaxed" style={{ color: "var(--texto-secundario-claro)" }}>
             {t("planosTeaser.desc")}
           </p>
           <a href={`/${locale}/planos`} className="btn btn-primario mt-2">

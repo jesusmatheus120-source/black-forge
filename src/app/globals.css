@@ -256,14 +256,20 @@ body {
    de destaque) — nunca para contar a história do produto. Ver
    docs/2026-09-14-whoop-website-analise-direta-video.md, secção 1. Herda o
    texto claro por defeito, por isso todo o texto lá dentro tem de ser
-   escrito explicitamente sobre --color-fundo (ou um rgba dele), nunca
-   deixado herdar branco-cinza. */
+   escrito explicitamente sobre --color-fundo (ou a variável abaixo), nunca
+   deixado herdar branco-cinza.
+
+   --texto-secundario-claro: o equivalente a --color-aco-claro, mas para
+   texto sobre este fundo claro (5.43:1 medido sobre --color-branco-cinza).
+   Só existe dentro de .cartao-claro — usar `style={{ color:
+   "var(--texto-secundario-claro)" }}` em vez de repetir o rgba à mão. */
 .cartao-claro {
   background: var(--color-branco-cinza);
   color: var(--color-fundo);
   border: 1px solid var(--color-linha-clara);
   border-radius: var(--radius-superficie);
   box-shadow: 0 20px 40px -20px rgba(10, 10, 12, 0.35);
+  --texto-secundario-claro: rgba(10, 10, 12, 0.62);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════

@@ -12,7 +12,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 export function PorqueBlackForgeAccordion({
   items,
 }: {
-  items: { id: string; titulo: string; claro?: boolean; content: ReactNode }[];
+  items: { id: string; titulo: string; content: ReactNode }[];
 }) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
   const shouldReduce = useReducedMotion();

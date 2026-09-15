@@ -2,6 +2,7 @@ import type { getTranslations } from "next-intl/server";
 import { ImagemEmFalta } from "@/components/ui/ImagemEmFalta";
 import { PlanoExemplo } from "@/features/plan/components/PlanoExemplo";
 import type { DadosPlanoExemplo } from "@/features/plan/lib/exemplo";
+import { HERO_SENTINEL_ID } from "@/lib/landingConstants";
 
 function IconArrow() {
   return (
@@ -119,7 +120,7 @@ export function HeroSection({
       </div>
 
       {/* Sentinela para o CTA persistente do nav (ver NavbarCtaButton). */}
-      <div id="hero-sentinela" aria-hidden="true" />
+      <div id={HERO_SENTINEL_ID} aria-hidden="true" />
     </section>
   );
 }

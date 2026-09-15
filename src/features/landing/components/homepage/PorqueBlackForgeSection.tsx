@@ -43,10 +43,10 @@ export function PorqueBlackForgeSection({
         <h3 className="display display-secao" style={{ color: "var(--color-fundo)" }}>
           {t("porqueBlackForge.adaptaATi.claim")}
         </h3>
-        <p className="text-[0.875rem] leading-relaxed" style={{ color: "rgba(10,10,12,0.62)" }}>
+        <p className="text-[0.875rem] leading-relaxed" style={{ color: "var(--texto-secundario-claro)" }}>
           {t("porqueBlackForge.adaptaATi.diferenciacao")}
         </p>
-        <p className="text-[0.8125rem] leading-relaxed" style={{ color: "rgba(10,10,12,0.62)" }}>
+        <p className="text-[0.8125rem] leading-relaxed" style={{ color: "var(--texto-secundario-claro)" }}>
           {t("porqueBlackForge.adaptaATi.beneficio")}
         </p>
       </div>
@@ -65,10 +65,12 @@ export function PorqueBlackForgeSection({
     </div>
   );
 
-  const tabs = [
-    { id: "naoEUmaLista", label: t("porqueBlackForge.naoEUmaLista.tab"), content: conteudoEscuro("naoEUmaLista", 14) },
-    { id: "adaptaATi", label: t("porqueBlackForge.adaptaATi.tab"), content: conteudoClaro },
-    { id: "naoRepetes", label: t("porqueBlackForge.naoRepetes.tab"), content: conteudoEscuro("naoRepetes", 16) },
+  // Fonte única: tabs (desktop) e accordion (mobile) derivam do mesmo array,
+  // em vez de duas listas escritas à mão que podiam divergir em forma.
+  const separadores = [
+    { id: "naoEUmaLista", tab: t("porqueBlackForge.naoEUmaLista.tab"), content: conteudoEscuro("naoEUmaLista", 14) },
+    { id: "adaptaATi", tab: t("porqueBlackForge.adaptaATi.tab"), content: conteudoClaro },
+    { id: "naoRepetes", tab: t("porqueBlackForge.naoRepetes.tab"), content: conteudoEscuro("naoRepetes", 16) },
   ];
 
   return (
@@ -80,16 +82,12 @@ export function PorqueBlackForgeSection({
         </h2>
 
         <div className="mt-10 hidden lg:block">
-          <Tabs items={tabs} />
+          <Tabs items={separadores.map(({ id, tab, content }) => ({ id, label: tab, content }))} />
         </div>
 
         <div className="mt-8 lg:hidden">
           <PorqueBlackForgeAccordion
-            items={[
-              { id: "naoEUmaLista", titulo: t("porqueBlackForge.naoEUmaLista.tab"), content: conteudoEscuro("naoEUmaLista", 14) },
-              { id: "adaptaATi", titulo: t("porqueBlackForge.adaptaATi.tab"), claro: true, content: conteudoClaro },
-              { id: "naoRepetes", titulo: t("porqueBlackForge.naoRepetes.tab"), content: conteudoEscuro("naoRepetes", 16) },
-            ]}
+            items={separadores.map(({ id, tab, content }) => ({ id, titulo: tab, content }))}
           />
         </div>
       </div>

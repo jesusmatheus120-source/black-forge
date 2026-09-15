@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { HERO_SENTINEL_ID } from "@/lib/landingConstants";
 
 /**
  * O CTA "Registar" do nav. Em todas as páginas fica exatamente como sempre
@@ -15,7 +16,7 @@ export function NavbarCtaButton({ href, label }: { href: string; label: string }
   const [emDestaque, setEmDestaque] = useState(false);
 
   useEffect(() => {
-    const sentinela = document.getElementById("hero-sentinela");
+    const sentinela = document.getElementById(HERO_SENTINEL_ID);
     if (!sentinela) return;
 
     const observer = new IntersectionObserver(([entry]) => {

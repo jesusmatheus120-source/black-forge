@@ -39,7 +39,7 @@ export function PlanosCompletoSection({
         <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {planPricingList.map((periodo) => (
             <div key={periodo.id} className="cartao-claro flex flex-col gap-2 p-6">
-              <span className="text-[0.75rem]" style={{ color: "rgba(10,10,12,0.62)" }}>
+              <span className="text-[0.75rem]" style={{ color: "var(--texto-secundario-claro)" }}>
                 {t(`pricingPage.periods.${periodo.id}.label`)}
               </span>
               <span className="display display-secao" style={{ color: "var(--color-fundo)" }}>

@@ -2,6 +2,11 @@ import type { getTranslations } from "next-intl/server";
 import { ImagemEmFalta } from "@/components/ui/ImagemEmFalta";
 import { Carousel } from "@/components/ui/Carousel";
 
+// Scrims sobre a fotografia de fundo de cada painel — repetidos em vez de
+// recalculados, para uma correção futura de contraste ser 1 sítio, não 4/2.
+const SCRIM_TOPO = "linear-gradient(180deg, rgba(10,10,12,0.82) 0%, rgba(10,10,12,0.5) 65%, transparent 100%)";
+const SCRIM_BASE = "linear-gradient(0deg, rgba(10,10,12,0.85) 10%, transparent 100%)";
+
 function IconCheck() {
   return (
     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--color-verde)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -37,7 +42,7 @@ export function SistemaSection({
       />
       <div
         className="relative z-10 flex flex-col gap-2 p-5"
-        style={{ background: "linear-gradient(180deg, rgba(10,10,12,0.82) 0%, rgba(10,10,12,0.5) 65%, transparent 100%)" }}
+        style={{ background: SCRIM_TOPO }}
       >
         <span className="eyebrow text-[0.625rem]">{t("sistema.contexto.eyebrow")}</span>
         <h3 className="display display-cartao text-branco-cinza">{t("sistema.contexto.titulo")}</h3>
@@ -47,7 +52,7 @@ export function SistemaSection({
       </div>
       <div
         className="relative z-10 mt-auto flex flex-col gap-1.5 p-4"
-        style={{ background: "linear-gradient(0deg, rgba(10,10,12,0.85) 10%, transparent 100%)" }}
+        style={{ background: SCRIM_BASE }}
       >
         <div className="self-end rounded-[10px_10px_2px_10px] bg-[rgba(27,27,33,0.94)] px-3 py-1.5 text-[0.6875rem] leading-snug text-branco-cinza">
           {t("sistema.contexto.mensagemUtilizador")}
@@ -71,14 +76,14 @@ export function SistemaSection({
       />
       <div
         className="relative z-10 flex flex-col gap-2 p-4"
-        style={{ background: "linear-gradient(180deg, rgba(10,10,12,0.82) 0%, rgba(10,10,12,0.5) 65%, transparent 100%)" }}
+        style={{ background: SCRIM_TOPO }}
       >
         <span className="eyebrow text-[0.625rem]">{t("sistema.acao.eyebrow")}</span>
         <h3 className="display display-cartao text-branco-cinza">{t("sistema.acao.titulo")}</h3>
       </div>
       <div
         className="relative z-10 mt-auto flex flex-col gap-1.5 p-4"
-        style={{ background: "linear-gradient(0deg, rgba(10,10,12,0.85) 10%, transparent 100%)" }}
+        style={{ background: SCRIM_BASE }}
       >
         <div className="flex items-center gap-2 text-[0.6875rem] text-branco-cinza">
           <IconCheck />
@@ -104,7 +109,7 @@ export function SistemaSection({
       />
       <div
         className="relative z-10 flex flex-col gap-2 p-4"
-        style={{ background: "linear-gradient(180deg, rgba(10,10,12,0.82) 0%, rgba(10,10,12,0.5) 65%, transparent 100%)" }}
+        style={{ background: SCRIM_TOPO }}
       >
         <span className="eyebrow text-[0.625rem]">{t("sistema.registo.eyebrow")}</span>
         <h3 className="display display-cartao text-branco-cinza">{t("sistema.registo.titulo")}</h3>
@@ -134,7 +139,7 @@ export function SistemaSection({
       />
       <div
         className="relative z-10 flex flex-col gap-2 p-5"
-        style={{ background: "linear-gradient(180deg, rgba(10,10,12,0.82) 0%, rgba(10,10,12,0.5) 65%, transparent 100%)" }}
+        style={{ background: SCRIM_TOPO }}
       >
         <span className="eyebrow text-[0.625rem]">{t("sistema.progresso.eyebrow")}</span>
         <h3 className="display display-cartao text-branco-cinza">{t("sistema.progresso.titulo")}</h3>
@@ -185,6 +190,8 @@ export function SistemaSection({
         <div className="mt-10 lg:hidden">
           <Carousel
             ariaLabel={t("sistema.titulo")}
+            slideLabel={(atual, total) => t("sistema.carousel.painel", { atual, total })}
+            goToLabel={(atual, total) => t("sistema.carousel.irPara", { atual, total })}
             items={[
               { id: "contexto", content: <div style={{ height: 420 }}>{painelContexto}</div> },
               { id: "acao", content: <div style={{ height: 420 }}>{painelAcao}</div> },
