@@ -1,8 +1,8 @@
 # Handover — implementação da nova homepage (redesenho benchmarked no WHOOP WEBSITE)
 
-**Data:** 2026-09-14
+**Data:** 2026-09-14, atualizado a 2026-09-15 com a ronda de revisão de código.
 **Modo:** implementação. Plano completo em `/home/matheusj83/.claude/plans/radiant-soaring-firefly.md`.
-**Branch:** `feat/redesenho-nova-direcao` (a mesma onde já estava toda a linha de trabalho). **Nada commitado** — fica para o dono decidir quando e como.
+**Branch:** `feat/redesenho-nova-direcao`. **Já commitado** (3 commits, ver secção 8) e já em `origin`. **Sem push para `main`** — o merge fica para o dono.
 
 ---
 
@@ -89,6 +89,29 @@ Todos os briefs completos (15+ pontos cada) estão em `docs/2026-09-14-whoop-web
 1. **O dono vê isto no browser** — desktop e mobile, com `prefers-reduced-motion` ligado e desligado — antes de confiar na composição visual.
 2. **O dono fornece as 10 imagens/vídeo** (não a #12) quando entender — sem pressa, como já combinado.
 3. **Quando o coach existir de facto**, a imagem #12 pode ser capturada.
-4. **Commit** — só quando o dono pedir, com a mensagem que ele aprovar. Nada foi commitado nesta sessão.
 
-**Nenhum ficheiro de código foi alterado fora do que está listado na secção 2. Nenhuma funcionalidade futura (coach, memória, nutrição persistente, tracking avançado) foi implementada de verdade — todo o conteúdo novo é exemplo fixo, sem ligação a nenhuma lógica real.**
+**Nenhuma funcionalidade futura (coach, memória, nutrição persistente, tracking avançado) foi implementada de verdade — todo o conteúdo novo é exemplo fixo, sem ligação a nenhuma lógica real.**
+
+---
+
+## 8. Ronda de revisão de código (2026-09-15) — antes de considerar isto pronto para `main`
+
+Corri `/code-review high` sobre os dois commits desta linha de trabalho. 10 observações; resolvi 8, decidi conscientemente não mexer numa, e uma é só uma nota.
+
+**Corrigidas:**
+1. `Carousel.tsx` tinha `aria-label` escritos à mão em português — quebrava em `/en` e `/es`. Agora recebe `slideLabel`/`goToLabel` traduzidos por quem o usa (chaves novas `sistema.carousel.*`).
+2. O `IntersectionObserver` do carrossel podia ficar com o ponto errado ativo em scroll rápido (usava a primeira entrada a intersectar, não a mais visível) — agora compara `intersectionRatio`.
+3. `PorqueBlackForgeAccordion` tinha um campo `claro?: boolean` que nunca era lido — removido.
+4. `PorqueBlackForgeSection` tinha os separadores de desktop e mobile escritos como duas listas independentes, já divergentes em forma — unificadas numa fonte só.
+5. Os 5 sítios que escreviam `rgba(10,10,12,0.62)` à mão para texto secundário no cartão claro agora usam uma variável CSS só (`--texto-secundario-claro`).
+6. Os dois gradientes de scrim repetidos 4× e 2× em `SistemaSection.tsx` viraram constantes nomeadas.
+7. O `id="hero-sentinela"` que liga `NavbarCtaButton` a `HeroSection` era duas strings soltas em ficheiros diferentes — agora uma constante só (`src/lib/landingConstants.ts`).
+8. Um comentário em `motion.ts` dizia que as secções novas usavam o `anim()` partilhado — não usam (são Server Components). Corrigido.
+
+**Decidida conscientemente, não corrigida**: a revisão notou que `PlanosCompletoSection`/`PlanosTeaserSection` não reutilizam o `PeriodCard` de `/planos`. Não fiz — `PeriodCard` está estilizado para as superfícies escuras de `/planos`; torná-lo capaz de vestir `.cartao-claro` implicava mexer num componente existente, a funcionar, de uma página que não faz parte desta direção — exactamente o que o `CLAUDE.md` pede para não fazer sem aviso. Os números e a etiqueta de poupança continuam a vir só de `src/lib/pricing.ts` e da chave `pricingPage.plans.savingBadge` já existente, por isso não há risco de divergirem — só a apresentação visual é diferente, de propósito.
+
+**Verificado outra vez depois das correções**: `tsc`, `build` (84/84), `lint` (13, delta 0), `contraste.mjs` (0 falhas), paridade i18n (1191/1191/1191).
+
+**Commit desta ronda**: `2181b14` — `fix: address code review findings on the new homepage sections`.
+
+**Veredicto para a decisão de merge**: o código está limpo, os gates automáticos passam, e as observações da revisão que representavam risco real (i18n partido, ponto de carrossel errado, comentário enganoso, acoplamento frágil) estão corrigidas. **O que continua por fazer antes de confiares 100% nisto** é só o que já estava na secção 7 — ver no browser (nenhuma sessão teve isso) e as imagens. Não há nenhum bloqueador de código.
