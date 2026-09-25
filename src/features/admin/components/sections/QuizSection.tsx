@@ -61,19 +61,19 @@ export function QuizSection({ stats, questionStats, data, completion, associatio
     <div className="space-y-6">
       {/* Métricas */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+        <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
           <p className="text-xs font-bold uppercase tracking-widest text-aco">Total iniciados</p>
           <p className="text-3xl font-black text-branco-cinza mt-1" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}>
             {stats.totalStarted.toLocaleString("pt-PT")}
           </p>
         </div>
-        <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+        <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
           <p className="text-xs font-bold uppercase tracking-widest text-aco">Total completos</p>
           <p className="text-3xl font-black text-branco-cinza mt-1" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}>
             {stats.totalCompleted.toLocaleString("pt-PT")}
           </p>
         </div>
-        <div className="rounded-2xl border border-dourado/25 bg-onix p-5">
+        <div className="rounded-superficie border border-dourado/25 bg-fundo p-5">
           <p className="text-xs font-bold uppercase tracking-widest text-aco">Taxa de conclusão</p>
           <p className="text-3xl font-black text-dourado mt-1" style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}>
             {completionPct}
@@ -82,20 +82,20 @@ export function QuizSection({ stats, questionStats, data, completion, associatio
       </div>
 
       {/* Funil de abandono */}
-      <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+      <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-aco mb-5">Análise de Abandono por Passo</p>
         <StepFunnelChart stepStats={stats.stepStats} totalStarted={stats.totalStarted} />
       </div>
 
       {/* Distribuição por pergunta */}
-      <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+      <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">Distribuição de Respostas por Pergunta</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {questionStats.map((q) => {
             const sumCounts = q.distribution.reduce((acc, d) => acc + d.count, 0);
             const canExceed = sumCounts > q.totalAnswered;
             return (
-              <div key={q.field} className="rounded-xl border border-aco/10 p-3">
+              <div key={q.field} className="rounded-superficie border border-aco/10 p-3">
                 <p className="text-xs font-bold text-branco-cinza mb-1">{q.label} ({q.totalAnswered})</p>
                 {canExceed && (
                   <p className="mb-2 text-[10px] italic text-aco">
@@ -132,7 +132,7 @@ export function QuizSection({ stats, questionStats, data, completion, associatio
           value={completion}
           onChange={(e) => updateParams({ completion: e.target.value === "all" ? null : e.target.value })}
           aria-label="Filtrar por estado de conclusão"
-          className="rounded-lg border border-aco/20 bg-[#0B0B0E] px-3 py-1.5 text-xs font-semibold text-branco-cinza focus:outline-none focus:ring-2 focus:ring-dourado/50"
+          className="rounded-controlo border border-aco/20 bg-superficie px-3 py-1.5 text-xs font-semibold text-branco-cinza focus:outline-none focus:ring-2 focus:ring-dourado/50"
         >
           <option value="all">Todos os estados</option>
           <option value="completed">Completos</option>
@@ -142,7 +142,7 @@ export function QuizSection({ stats, questionStats, data, completion, associatio
           value={association}
           onChange={(e) => updateParams({ association: e.target.value === "all" ? null : e.target.value })}
           aria-label="Filtrar por associação a conta"
-          className="rounded-lg border border-aco/20 bg-[#0B0B0E] px-3 py-1.5 text-xs font-semibold text-branco-cinza focus:outline-none focus:ring-2 focus:ring-dourado/50"
+          className="rounded-controlo border border-aco/20 bg-superficie px-3 py-1.5 text-xs font-semibold text-branco-cinza focus:outline-none focus:ring-2 focus:ring-dourado/50"
         >
           <option value="all">Anónimos + associados</option>
           <option value="anonymous">Só anónimos</option>
@@ -150,17 +150,17 @@ export function QuizSection({ stats, questionStats, data, completion, associatio
         </select>
         <a
           href={`/admin/questionario/export?${exportParams.toString()}`}
-          className="ml-auto rounded-lg border border-dourado/25 px-3 py-1.5 text-xs font-bold text-dourado transition-colors hover:bg-dourado/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+          className="ml-auto rounded-controlo border border-dourado/25 px-3 py-1.5 text-xs font-bold text-dourado transition-colors hover:bg-dourado/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
         >
           Exportar CSV
         </a>
       </div>
 
       {/* Lista */}
-      <div className="rounded-2xl border border-aco/20 overflow-x-auto">
+      <div className="rounded-superficie border border-aco/20 overflow-x-auto">
         <table className="w-full" role="table">
           <thead>
-            <tr className="border-b border-aco/15 bg-[#0B0B0E]">
+            <tr className="border-b border-aco/15 bg-superficie">
               <th scope="col" className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-aco">Origem</th>
               <th scope="col" className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-aco">Estado</th>
               <th scope="col" className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-aco">Iniciado</th>
@@ -180,7 +180,7 @@ export function QuizSection({ stats, questionStats, data, completion, associatio
                   {r.profile ? r.profile.email : <span className="text-aco italic">Anónimo</span>}
                 </td>
                 <td className="px-4 py-3">
-                  <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${r.completed ? "bg-[#0D1F0D] border-[#22c55e]/25 text-[#22c55e]" : "bg-aco/10 border-aco/20 text-aco"}`}>
+                  <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${r.completed ? "bg-[var(--color-superficie-alta)] border-verde/25 text-verde" : "bg-aco/10 border-aco/20 text-aco"}`}>
                     {r.completed ? "Completo" : `Passo ${r.current_step}`}
                   </span>
                 </td>
@@ -192,7 +192,7 @@ export function QuizSection({ stats, questionStats, data, completion, associatio
                       type="button"
                       onClick={() => setSelectedId(r.id)}
                       aria-label={`Ver resposta de ${r.profile?.email ?? "visitante anónimo"}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-aco transition-colors hover:bg-aco/15 hover:text-branco-cinza focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+                      className="flex h-8 w-8 items-center justify-center rounded-controlo text-aco transition-colors hover:bg-aco/15 hover:text-branco-cinza focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
                     >
                       <IconView />
                     </button>
@@ -213,7 +213,7 @@ export function QuizSection({ stats, questionStats, data, completion, associatio
               type="button"
               onClick={() => updateParams({ page: String(Math.max(1, data.page - 1)) })}
               disabled={data.page === 1}
-              className="rounded-lg border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+              className="rounded-controlo border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
             >
               Anterior
             </button>
@@ -221,7 +221,7 @@ export function QuizSection({ stats, questionStats, data, completion, associatio
               type="button"
               onClick={() => updateParams({ page: String(Math.min(totalPages, data.page + 1)) })}
               disabled={data.page === totalPages}
-              className="rounded-lg border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+              className="rounded-controlo border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
             >
               Seguinte
             </button>

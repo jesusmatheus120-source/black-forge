@@ -458,7 +458,6 @@ const QUESTION_FIELDS: { field: string; label: string; sensitive: boolean; secon
   { field: 'localTreino', label: 'Local de Treino', sensitive: false },
   { field: 'agua', label: 'Água', sensitive: false },
   { field: 'motivacao', label: 'Obstáculo', sensitive: true },
-  { field: 'compromisso', label: 'Compromisso', sensitive: false },
   { field: 'areasFoco', label: 'Áreas de Foco', sensitive: false },
   { field: 'limitacoes', label: 'Limitações', sensitive: true },
 ];

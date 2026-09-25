@@ -12,8 +12,10 @@ interface Props {
   className?: string
 }
 
+// Ação secundária: refazer o questionário não é uma recompensa nem a ação
+// principal de nenhum ecrã, por isso não leva dourado nem brasa.
 const DEFAULT_CLASS =
-  'mt-4 w-full rounded-xl border border-dourado/40 bg-dourado/10 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-dourado transition-colors hover:bg-dourado/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50 disabled:cursor-not-allowed disabled:opacity-60'
+  'mt-4 w-full rounded-controlo border border-linha-forte py-2.5 text-xs font-semibold text-aco-claro transition-colors hover:bg-superficie-alta hover:text-branco-cinza focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado disabled:cursor-not-allowed disabled:opacity-60'
 
 /**
  * Reinicia o questionário — usado em /conta (perfil de treino) e no passo 18

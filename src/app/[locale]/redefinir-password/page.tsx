@@ -31,17 +31,17 @@ export default async function RedefinirPasswordPage({
       ) : (
         <AuthCard>
           <div className="text-center">
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-aco/30 bg-aco/10">
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-linha-forte bg-superficie-alta">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" stroke="#8A8A8F" strokeWidth="1.6" />
-                <path d="M12 7v5l3.5 2" stroke="#8A8A8F" strokeWidth="1.6" strokeLinecap="round" />
+                <circle cx="12" cy="12" r="9" stroke="var(--color-aco)" strokeWidth="1.6" />
+                <path d="M12 7v5l3.5 2" stroke="var(--color-aco)" strokeWidth="1.6" strokeLinecap="round" />
               </svg>
             </div>
             <h2 className="text-xl font-bold text-branco-cinza">{t("redefinirPassword.expiredTitle")}</h2>
             <p className="mt-2 text-sm text-aco leading-relaxed">{t("redefinirPassword.expiredDescription")}</p>
             <Link
               href={`/${locale}/recuperar-password`}
-              className="mt-6 inline-block text-sm text-dourado hover:underline"
+              className="mt-6 inline-block text-sm text-branco-cinza hover:underline"
             >
               {t("redefinirPassword.pedirNovoLink")}
             </Link>

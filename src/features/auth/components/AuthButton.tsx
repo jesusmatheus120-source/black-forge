@@ -19,25 +19,19 @@ export function AuthButton({ children, loadingLabel, disabled, className, ...res
   const { pending } = useFormStatus();
   const isDisabled = disabled || pending;
 
+  // Brasa, não dourado: entrar e criar conta são ações, e a ação do produto
+  // tem uma cor só. O dourado ficou para o que se ganha.
   return (
     <motion.button
       type="submit"
       disabled={isDisabled}
       whileTap={{ scale: isDisabled ? 1 : 0.98 }}
-      whileHover={{ scale: isDisabled ? 1 : 1.01 }}
-      className={[
-        "w-full py-4 rounded-2xl font-bold text-sm tracking-[0.08em] uppercase transition-colors duration-200",
-        "flex items-center justify-center gap-2",
-        isDisabled
-          ? "bg-aco/20 text-aco cursor-not-allowed"
-          : "bg-dourado text-onix hover:bg-[#E0B33A] active:bg-[#B88A12]",
-        className ?? "",
-      ].join(" ")}
+      className={`btn btn-primario w-full min-h-14 ${className ?? ""}`}
       {...rest}
     >
       {pending && (
         <span
-          className="h-4 w-4 rounded-full border-2 border-onix/40 border-t-onix animate-spin"
+          className="h-4 w-4 rounded-full border-2 border-fundo/40 border-t-fundo animate-spin"
           aria-hidden="true"
         />
       )}

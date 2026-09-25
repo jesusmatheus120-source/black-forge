@@ -97,7 +97,7 @@ export function AdminSidebar({ adminProfile }: Props) {
   const pathname = usePathname();
 
   return (
-    <aside className="w-60 shrink-0 flex flex-col border-r border-aco/15 bg-[#0B0B0E]">
+    <aside className="w-60 shrink-0 flex flex-col border-r border-aco/15 bg-superficie">
       {/* Logo */}
       <div className="px-5 py-5 border-b border-aco/15">
         <div className="flex items-center gap-2">
@@ -122,7 +122,7 @@ export function AdminSidebar({ adminProfile }: Props) {
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50 ${
+              className={`w-full flex items-center gap-3 rounded-superficie px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50 ${
                 isActive
                   ? "bg-dourado/10 text-dourado border-l-2 border-dourado pl-2.5"
                   : "text-aco hover:text-branco-cinza hover:bg-aco/10 border-l-2 border-transparent"
@@ -152,7 +152,7 @@ export function AdminSidebar({ adminProfile }: Props) {
         <form action={adminLogout}>
           <button
             type="submit"
-            className="w-full flex items-center justify-center gap-2 rounded-xl border border-aco/20 px-4 py-2.5 text-sm font-semibold text-aco transition-colors hover:border-brasa/40 hover:text-brasa-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+            className="w-full flex items-center justify-center gap-2 rounded-superficie border border-aco/20 px-4 py-2.5 text-sm font-semibold text-aco transition-colors hover:border-brasa/40 hover:text-brasa-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
           >
             <IconLogout />
             Terminar sessão

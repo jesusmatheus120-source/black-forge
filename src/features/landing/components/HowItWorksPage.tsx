@@ -1,703 +1,349 @@
-'use client'
+import { getLocale, getTranslations } from "next-intl/server";
+import { Acordeao } from "@/components/ui/Acordeao";
+import { BlocoMedia } from "@/components/ui/BlocoMedia";
+import { ImagemEmFalta } from "@/components/ui/ImagemEmFalta";
+import { MediaFullBleed } from "@/components/ui/MediaFullBleed";
+import { Revelar } from "@/components/ui/Revelar";
+import { CtaFlutuante } from "@/components/ui/CtaFlutuante";
+import { PlanoExemplo } from "@/features/plan/components/PlanoExemplo";
+import type { DadosPlanoExemplo } from "@/features/plan/lib/exemplo";
+import { HERO_COMO_FUNCIONA, PROCESSO_COMO_FUNCIONA } from "@/lib/assets";
 
-import { useState } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
-import { motion, AnimatePresence } from 'framer-motion'
-import Image from 'next/image'
+/**
+ * /COMO-FUNCIONA — reconstruída a 2026-09-25 (Fase 3).
+ *
+ * ═══ O QUE ESTAVA MAL ═══
+ *
+ * 1. O HERO ERA O DA HOMEPAGE. Mesma composição (texto à esquerda, cartão
+ *    do plano à direita), mesma mensagem. Quem clicava de uma para a outra
+ *    via a mesma coisa e a página deixava de acrescentar. Agora tem hero
+ *    próprio, e a distinção é de assunto: a home é sobre a PESSOA, esta é
+ *    sobre o MOMENTO DA DECISÃO — ver a ficha do B1 em `lib/assets.ts`.
+ *
+ * 2. "PARA QUEM É ISTO" ERAM OITO CARTÕES com uma frase cada — o pior
+ *    bloco do site inteiro. Saiu. O conteúdo pertence a `/historias`,
+ *    onde já existe com voz e contexto (`stories.profiles.*`). As chaves
+ *    `howItWorks.forWho.*` ficam em `messages`, não foram apagadas.
+ *
+ * 3. A TABELA COMPARATIVA vivia a meio desta página, a 34px. É o
+ *    equivalente ao "Compare the lineup" do benchmark e pertence a
+ *    `/planos`, que é onde a decisão se toma. Sai daqui na Fase 3 e entra
+ *    lá na Fase 4. As chaves `howItWorks.comparison.*` ficam intactas.
+ *
+ * ═══ COPY DE ROADMAP REMOVIDA (Direção Mestra §6 e §7) ═══
+ *
+ * Três sítios diziam ao visitante o que ainda não existe:
+ *   - `includes.i5` — "Coach por conversa (em desenvolvimento)"
+ *   - `includes.i8` — "Registo alimentar (em desenvolvimento)"
+ *   - `process.step4P2` — "A progressão automática … ainda não existe"
+ *
+ * Nenhum é renderizado. As chaves continuam em `messages` para não se
+ * perder o texto, mas o site comercial apresenta o que o produto faz — o
+ * que não faz não se anuncia. Quando essas funcionalidades existirem,
+ * entram sem a ressalva.
+ */
+export async function HowItWorksPage({
+  planoExemplo,
+}: {
+  planoExemplo: DadosPlanoExemplo;
+}) {
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
 
-// ── Animation helper ─────────────────────────────────────────────────────────
+  /* ── Os quatro passos do processo ──
+     Cada passo tem a sua média: três fotografias e, no passo 2, o plano
+     REAL gerado — porque é o passo em que o produto aparece de facto. */
+  const passos = [
+    {
+      id: "responde",
+      ordinal: "01",
+      titulo: t("howItWorks.process.step1Title"),
+      conteudo: (
+        <>
+          <p>{t("howItWorks.process.step1Body")}</p>
+          <p className="mt-3">{t("howItWorks.process.step1P1")}</p>
+          <p className="mt-3">{t("howItWorks.process.step1P2")}</p>
+        </>
+      ),
+      media: <ImagemEmFalta {...PROCESSO_COMO_FUNCIONA[0]} />,
+    },
+    {
+      id: "plano",
+      ordinal: "02",
+      titulo: t("howItWorks.process.step2Title"),
+      conteudo: (
+        <>
+          <p>{t("howItWorks.process.step2Body")}</p>
+          <p className="mt-3">{t("howItWorks.process.step2P1")}</p>
+          <p className="mt-3">{t("howItWorks.process.step2P2")}</p>
+        </>
+      ),
+      // O produto real, não uma fotografia. É neste passo que ele aparece.
+      media: <PlanoExemplo dados={planoExemplo} />,
+    },
+    {
+      id: "treina",
+      ordinal: "03",
+      titulo: t("howItWorks.process.step3Title"),
+      conteudo: (
+        <>
+          <p>{t("howItWorks.process.step3Body")}</p>
+          <p className="mt-3">{t("howItWorks.process.step3P1")}</p>
+          <p className="mt-3">{t("howItWorks.process.step3P2")}</p>
+        </>
+      ),
+      media: <ImagemEmFalta {...PROCESSO_COMO_FUNCIONA[1]} />,
+    },
+    {
+      id: "ajusta",
+      ordinal: "04",
+      titulo: t("howItWorks.process.step4Title"),
+      conteudo: (
+        <>
+          <p>{t("howItWorks.process.step4Body")}</p>
+          <p className="mt-3">{t("howItWorks.process.step4P1")}</p>
+          {/* step4P2 NÃO entra — ver cabeçalho do ficheiro. */}
+        </>
+      ),
+      media: <ImagemEmFalta {...PROCESSO_COMO_FUNCIONA[2]} />,
+    },
+  ];
 
-function anim(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-60px' },
-    transition: { delay, duration: 0.5, ease: 'easeOut' as const },
-  }
-}
+  /* O que está incluído, sem as duas linhas de roadmap. */
+  const incluido = ["i1", "i2", "i3", "i4", "i6", "i7"] as const;
 
-// ── Section label ─────────────────────────────────────────────────────────────
-
-function SectionLabel({ text, center = false }: { text: string; center?: boolean }) {
-  return (
-    <div className={`flex items-center gap-4 mb-3 ${center ? 'justify-center' : ''}`}>
-      <div
-        className="h-px flex-1 max-w-12"
-        style={{ background: 'linear-gradient(to right, transparent, rgba(212,160,23,0.35))' }}
-      />
-      <p className="text-[#D4A017] text-[10px] font-black uppercase tracking-[0.3em] whitespace-nowrap">
-        {text}
-      </p>
-      <div
-        className="h-px flex-1 max-w-12"
-        style={{ background: 'linear-gradient(to left, transparent, rgba(212,160,23,0.35))' }}
-      />
-    </div>
-  )
-}
-
-// ── Section heading ───────────────────────────────────────────────────────────
-
-function SectionTitle({ text, center = false }: { text: string; center?: boolean }) {
-  return (
-    <h2
-      className={`text-[#F5F5F5] font-black uppercase leading-tight ${center ? 'text-center' : ''}`}
-      style={{
-        fontFamily: 'var(--font-barlow-condensed)',
-        fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-      }}
-    >
-      {text}
-    </h2>
-  )
-}
-
-// ── Checkmark icon ────────────────────────────────────────────────────────────
-
-function CheckIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
-      <circle cx="10" cy="10" r="9" stroke="#D4A017" strokeWidth="1.2" fill="rgba(212,160,23,0.06)" />
-      <path d="M6 10L8.5 12.5L14 7" stroke="#D4A017" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-// ── X icon ────────────────────────────────────────────────────────────────────
-
-function XIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
-      <circle cx="10" cy="10" r="9" stroke="#8A8A8F" strokeWidth="1.2" fill="rgba(255,255,255,0.02)" />
-      <path d="M7 7L13 13M13 7L7 13" stroke="#8A8A8F" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-// ── Hero premium visual (placeholder) ────────────────────────────────────────
-
-function HeroVisual() {
-  const pillars = [
-    { num: '01', label: 'CALISTENIA', w: '55%' },
-    { num: '02', label: 'FORÇA',      w: '72%' },
-    { num: '03', label: 'RESISTÊNCIA', w: '62%' },
-    { num: '04', label: 'DISCIPLINA', w: '88%' },
-  ]
-
-  return (
-    <div
-      className="relative w-full overflow-hidden"
-      style={{
-        maxWidth: '440px',
-        background: 'linear-gradient(160deg, #0C0C0E 0%, #060608 100%)',
-        border: '1px solid rgba(212,160,23,0.15)',
-        boxShadow: '0 0 80px rgba(212,160,23,0.05), 0 40px 80px rgba(0,0,0,0.6)',
-      }}
-    >
-      {/* Corner brackets */}
-      {(['tl','tr','bl','br'] as const).map((pos) => (
-        <div
-          key={pos}
-          className="absolute w-5 h-5"
-          style={{
-            top: pos.startsWith('t') ? 12 : 'auto',
-            bottom: pos.startsWith('b') ? 12 : 'auto',
-            left: pos.endsWith('l') ? 12 : 'auto',
-            right: pos.endsWith('r') ? 12 : 'auto',
-            borderTop: pos.startsWith('t') ? '1.5px solid rgba(212,160,23,0.5)' : 'none',
-            borderBottom: pos.startsWith('b') ? '1.5px solid rgba(212,160,23,0.5)' : 'none',
-            borderLeft: pos.endsWith('l') ? '1.5px solid rgba(212,160,23,0.5)' : 'none',
-            borderRight: pos.endsWith('r') ? '1.5px solid rgba(212,160,23,0.5)' : 'none',
-          }}
-        />
-      ))}
-
-      {/* Scanning line */}
-      <div
-        className="absolute inset-x-0 h-px"
-        style={{ top: '32%', background: 'linear-gradient(to right, transparent, rgba(212,160,23,0.15), transparent)' }}
-      />
-
-      <div className="px-8 py-10 flex flex-col items-center gap-6">
-        {/* Logo */}
-        <div style={{ opacity: 0.85 }}>
-          <Image src="/logo.png" alt="Black Forge" width={68} height={68} className="object-contain" />
-        </div>
-
-        {/* Gold divider */}
-        <div className="w-12 h-px" style={{ background: 'linear-gradient(to right, transparent, #D4A017, transparent)' }} />
-
-        {/* Pillars */}
-        <div className="w-full flex flex-col gap-3.5">
-          {pillars.map((p) => (
-            <div key={p.num} className="grid grid-cols-[auto_1fr_auto] items-center gap-3">
-              <span
-                className="text-[#D4A017] text-[10px] font-black opacity-50"
-                style={{ fontFamily: 'var(--font-barlow-condensed)' }}
-              >
-                {p.num}
-              </span>
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex-1 h-px" style={{ background: 'rgba(212,160,23,0.06)' }} />
-                <div
-                  className="h-3 max-w-full rounded-sm"
-                  style={{
-                    width: p.w,
-                    background: 'rgba(212,160,23,0.06)',
-                    border: '1px solid rgba(212,160,23,0.14)',
-                  }}
-                />
-              </div>
-              <span
-                className="text-aco text-[9px] font-bold tracking-widest whitespace-nowrap text-right"
-                style={{ fontFamily: 'var(--font-barlow-condensed)' }}
-              >
-                {p.label}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom divider */}
-        <div className="w-full h-px" style={{ background: 'linear-gradient(to right, transparent, rgba(212,160,23,0.12), transparent)' }} />
-
-        {/* Status */}
-        <div className="flex items-center justify-between w-full">
-          <span className="text-aco text-[9px] uppercase tracking-widest">MÉTODO ATIVO</span>
-          <span className="text-[#D4A017] text-[9px] font-black uppercase tracking-widest opacity-60">■ ONLINE</span>
-        </div>
-      </div>
-
-      {/* Radial glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 20%, rgba(212,160,23,0.03) 0%, transparent 70%)' }}
-      />
-    </div>
-  )
-}
-
-// ── Main ──────────────────────────────────────────────────────────────────────
-
-export function HowItWorksPage() {
-  const t = useTranslations('howItWorks')
-  const locale = useLocale()
-  const [openFaq, setOpenFaq] = useState<number | null>(null)
-
-  const questionarioHref = `/${locale}/questionario`
-  const planosHref = `/${locale}/planos`
-
-  const steps = [
-    { num: '01', title: t('process.step1Title'), body: t('process.step1Body'), p1: t('process.step1P1'), p2: t('process.step1P2') },
-    { num: '02', title: t('process.step2Title'), body: t('process.step2Body'), p1: t('process.step2P1'), p2: t('process.step2P2') },
-    { num: '03', title: t('process.step3Title'), body: t('process.step3Body'), p1: t('process.step3P1'), p2: t('process.step3P2') },
-    { num: '04', title: t('process.step4Title'), body: t('process.step4Body'), p1: t('process.step4P1'), p2: t('process.step4P2') },
-  ]
-
-  const includesKeys = ['i1', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'i8'] as const
-  const forWhoKeys   = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'] as const
-  const compRows     = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'] as const
-  const forWhoIcons  = ['🎯', '🏠', '🔥', '💪', '⚔️', '📅', '⚡', '🧭']
-  const faqNums      = [1, 2, 3, 4, 5, 6, 7]
+  const perguntas = ([1, 2, 3, 4, 5, 6, 7] as const).map((n) => ({
+    id: `q${n}`,
+    titulo: t(`howItWorks.faq.q${n}`),
+    conteudo: t(`howItWorks.faq.a${n}`),
+  }));
 
   return (
     <>
-      {/* ═══ S1 — HERO ═══ */}
-      <section
-        className="relative pt-24 lg:pt-32 pb-20 lg:pb-28 px-4 sm:px-6 lg:px-16 overflow-hidden"
-        style={{ background: '#050507' }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212,160,23,0.04) 0%, transparent 60%)' }}
-        />
-
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-
-            {/* Text */}
-            <motion.div {...anim(0)} className="flex flex-col gap-6">
-              <span className="inline-flex items-center gap-2 border border-[#D4A017]/30 rounded-full px-3 py-1 self-start">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A017]" />
-                <span className="text-[#D4A017] text-[10px] tracking-[0.28em] uppercase font-black">{t('hero.badge')}</span>
-              </span>
-
-              <h1
-                className="font-black uppercase text-[#F5F5F5] leading-[1.05]"
-                style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', letterSpacing: '-0.01em' }}
-              >
-                {t('hero.title')}
-              </h1>
-
-              <p className="text-[#B3B3B3] text-base sm:text-lg leading-relaxed max-w-xl">
-                {t('hero.subtitle')}
-              </p>
-
-              <div className="flex flex-col gap-1 pl-4" style={{ borderLeft: '2px solid rgba(212,160,23,0.3)' }}>
-                <p className="text-[#D4D0C8] font-semibold text-sm">{t('hero.body1')}</p>
-                <p className="text-[#D4A017] font-bold text-sm">{t('hero.body2')}</p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <a
-                  href={questionarioHref}
-                  className="cta-primary flex items-center justify-center px-8 py-4 bg-brasa text-[#F5F5F5] font-black uppercase text-sm"
-                  style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.18em', boxShadow: '0 4px 40px rgba(214,40,40,0.35)' }}
-                >
-                  {t('hero.cta1')}
-                </a>
-                <a
-                  href={planosHref}
-                  className="cta-secondary flex items-center justify-center px-8 py-4 font-black uppercase text-sm text-[#D4A017]"
-                  style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.18em', border: '1px solid rgba(212,160,23,0.4)' }}
-                >
-                  {t('hero.cta2')}
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Visual — apenas desktop */}
-            <motion.div {...anim(0.15)} className="hidden lg:flex justify-end">
-              <HeroVisual />
-            </motion.div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ S2 — A REALIDADE ═══ */}
-      <section
-        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#07070A', borderTop: '1px solid rgba(212,160,23,0.07)' }}
-      >
-        <div className="max-w-3xl mx-auto">
-          <motion.div {...anim(0)} className="text-center mb-10">
-            <SectionLabel text={t('reality.badge')} center />
-            <SectionTitle text={t('reality.title')} center />
-          </motion.div>
-
-          <motion.div {...anim(0.1)} className="flex flex-col gap-5">
-            {(['p1', 'p2', 'p3'] as const).map((k) => (
-              <p key={k} className="text-aco text-base sm:text-lg leading-relaxed italic text-center">
-                {t(`reality.${k}`)}
-              </p>
-            ))}
-
-            <div className="h-px my-2" style={{ background: 'linear-gradient(to right, transparent, rgba(212,160,23,0.15), transparent)' }} />
-
-            {(['p4', 'p5', 'p6', 'p7'] as const).map((k) => (
-              <p key={k} className="text-[#B3B3B3] text-base sm:text-lg leading-relaxed">
-                {t(`reality.${k}`)}
-              </p>
-            ))}
-
-            <div
-              className="mt-4 p-5 sm:p-6"
-              style={{ background: 'rgba(212,160,23,0.04)', borderLeft: '3px solid #D4A017' }}
-            >
-              <p className="text-[#F5F5F5] font-bold text-base sm:text-lg leading-relaxed">
-                {t('reality.highlight')}
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ═══ S3 — O QUE É ═══ */}
-      <section
-        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#050507', borderTop: '1px solid rgba(212,160,23,0.07)' }}
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-
-            <motion.div {...anim(0)}>
-              <SectionLabel text={t('whatIs.badge')} />
-              <SectionTitle text={t('whatIs.title')} />
-              <div className="mt-8 flex flex-col gap-4">
-                <p className="text-aco text-base leading-relaxed italic">{t('whatIs.p1')}</p>
-                <p className="text-[#D4D0C8] text-base leading-relaxed font-semibold">{t('whatIs.p2')}</p>
-                <p className="text-[#B3B3B3] text-base leading-relaxed">{t('whatIs.p3')}</p>
-                <div className="h-px" style={{ background: 'rgba(212,160,23,0.08)' }} />
-                <p className="text-aco text-base leading-relaxed">{t('whatIs.p4')}</p>
-                <p className="text-[#D4A017] font-bold text-base leading-relaxed">{t('whatIs.p5')}</p>
-              </div>
-            </motion.div>
-
-            <motion.div {...anim(0.1)} className="grid grid-cols-2 gap-3">
-              {(['card1', 'card2', 'card3', 'card4'] as const).map((k, i) => (
-                <div
-                  key={k}
-                  className="p-5 flex flex-col gap-3"
-                  style={{ background: '#0B0B0B', border: '1px solid rgba(212,160,23,0.08)' }}
-                >
-                  <span
-                    className="text-[#D4A017] text-[10px] font-black opacity-50"
-                    style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.1em' }}
-                  >
-                    0{i + 1}
-                  </span>
-                  <span className="w-5 h-5 rounded-full border border-[#D4A017]/40 flex items-center justify-center" style={{ background: 'rgba(212,160,23,0.06)' }}>
-                    <svg width="9" height="7" viewBox="0 0 10 8" fill="none">
-                      <path d="M1 4L3.5 6.5L9 1" stroke="#D4A017" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                  <p className="text-[#D4D0C8] font-semibold text-sm leading-snug">{t(`whatIs.${k}`)}</p>
-                </div>
-              ))}
-            </motion.div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ S4 — PROCESSO ═══ */}
-      <section
-        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#07070A', borderTop: '1px solid rgba(212,160,23,0.07)' }}
-      >
-        <div className="max-w-7xl mx-auto">
-          <motion.div {...anim(0)} className="text-center mb-14">
-            <SectionLabel text={t('process.badge')} center />
-            <SectionTitle text={t('process.title')} center />
-            <p className="text-aco mt-3 text-base">{t('process.subtitle')}</p>
-          </motion.div>
-
-          <div className="flex flex-col gap-0">
-            {steps.map((step, i) => (
-              <motion.div key={step.num} {...anim(i * 0.07)}>
-                <div
-                  className={`grid lg:grid-cols-2 gap-6 lg:gap-16 items-center py-10 sm:py-12 ${
-                    i < steps.length - 1 ? 'border-b border-[#D4A017]/[0.06]' : ''
-                  } ${i % 2 === 1 ? 'lg:[direction:rtl]' : ''}`}
-                >
-                  {/* Text — reset rtl inside */}
-                  <div className="flex flex-col gap-4 [direction:ltr]">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className="font-black leading-none"
-                        style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: '1.6rem', color: '#D62828', letterSpacing: '0.12em' }}
-                      >
-                        {step.num}
-                      </span>
-                      <div className="h-px flex-1" style={{ background: 'rgba(214,40,40,0.18)' }} />
-                    </div>
-                    <h3
-                      className="text-[#F5F5F5] font-black uppercase text-2xl sm:text-3xl leading-none"
-                      style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.06em' }}
-                    >
-                      {step.title}
-                    </h3>
-                    <p className="text-[#D4A017] font-semibold text-sm leading-relaxed">{step.body}</p>
-                    <p className="text-[#B3B3B3] text-sm leading-relaxed">{step.p1}</p>
-                    <p className="text-aco text-sm leading-relaxed">{step.p2}</p>
-                  </div>
-
-                  {/* Visual */}
-                  <div
-                    className="relative flex items-center justify-center aspect-video lg:aspect-[5/3] overflow-hidden [direction:ltr]"
-                    style={{ background: 'linear-gradient(160deg, #0C0C0E 0%, #080808 100%)', border: '1px solid rgba(212,160,23,0.07)' }}
-                  >
-                    <span
-                      className="absolute select-none pointer-events-none bottom-0 right-3 leading-[0.85]"
-                      style={{ fontFamily: 'var(--font-barlow-condensed)', fontWeight: 900, fontSize: '8rem', color: 'rgba(212,160,23,0.04)' }}
-                    >
-                      {step.num}
-                    </span>
-                    <div className="relative z-10 flex flex-col items-center gap-2">
-                      <span
-                        className="font-black uppercase text-center px-4"
-                        style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: '1.4rem', letterSpacing: '0.2em', color: 'rgba(212,160,23,0.18)' }}
-                      >
-                        {step.title}
-                      </span>
-                      <div className="w-8 h-px" style={{ background: 'rgba(212,160,23,0.22)' }} />
-                    </div>
-                    <div className="absolute top-3 left-3 w-4 h-4" style={{ borderTop: '1px solid rgba(212,160,23,0.25)', borderLeft: '1px solid rgba(212,160,23,0.25)' }} />
-                    <div className="absolute bottom-3 right-3 w-4 h-4" style={{ borderBottom: '1px solid rgba(212,160,23,0.25)', borderRight: '1px solid rgba(212,160,23,0.25)' }} />
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ S5 — O QUE ESTÁ INCLUÍDO ═══ */}
-      <section
-        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#050507', borderTop: '1px solid rgba(212,160,23,0.07)' }}
-      >
-        <div className="max-w-5xl mx-auto">
-          <motion.div {...anim(0)} className="text-center mb-12">
-            <SectionLabel text={t('includes.badge')} center />
-            <SectionTitle text={t('includes.title')} center />
-          </motion.div>
-
-          <motion.div {...anim(0.1)} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {includesKeys.map((k) => (
-              <div
-                key={k}
-                className="flex items-center gap-4 p-4"
-                style={{ background: '#0B0B0B', border: '1px solid rgba(212,160,23,0.07)' }}
-              >
-                <CheckIcon />
-                <span className="text-[#D4D0C8] text-sm font-medium">{t(`includes.${k}`)}</span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ═══ S6 — PARA QUEM É ═══ */}
-      <section
-        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#07070A', borderTop: '1px solid rgba(212,160,23,0.07)' }}
-      >
-        <div className="max-w-5xl mx-auto">
-          <motion.div {...anim(0)} className="text-center mb-12">
-            <SectionLabel text={t('forWho.badge')} center />
-            <SectionTitle text={t('forWho.title')} center />
-          </motion.div>
-
-          <motion.div {...anim(0.1)} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {forWhoKeys.map((k, i) => (
-              <div
-                key={k}
-                className="flex flex-col items-center gap-3 p-5 text-center"
-                style={{ background: '#0B0B0B', border: '1px solid rgba(212,160,23,0.07)' }}
-              >
-                <span className="text-2xl" aria-hidden="true">{forWhoIcons[i]}</span>
-                <p className="text-[#D4D0C8] text-xs font-semibold leading-snug">{t(`forWho.${k}`)}</p>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ═══ S7 — COMPARAÇÃO ═══ */}
-      <section
-        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#050507', borderTop: '1px solid rgba(212,160,23,0.07)' }}
-      >
-        <div className="max-w-4xl mx-auto">
-          <motion.div {...anim(0)} className="text-center mb-12">
-            <SectionLabel text={t('comparison.badge')} center />
-            <SectionTitle text={t('comparison.title')} center />
-          </motion.div>
-
-          <motion.div {...anim(0.1)} className="overflow-x-auto">
-            <table className="w-full min-w-[400px]" style={{ borderCollapse: 'collapse' }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid rgba(212,160,23,0.12)' }}>
-                  <th className="text-left py-3 px-4 text-[10px] text-aco font-black uppercase tracking-widest w-1/2">
-                    {t('comparison.col1')}
-                  </th>
-                  <th className="py-3 px-4 text-center text-[10px] font-black uppercase tracking-widest w-1/4">
-                    <span
-                      className="inline-block text-[#D4A017] px-3 py-1"
-                      style={{ background: 'rgba(212,160,23,0.07)', border: '1px solid rgba(212,160,23,0.2)' }}
-                    >
-                      {t('comparison.col2')}
-                    </span>
-                  </th>
-                  <th className="py-3 px-4 text-center text-[10px] text-aco font-black uppercase tracking-widest w-1/4">
-                    {t('comparison.col3')}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {compRows.map((k, i) => (
-                  <tr
-                    key={k}
-                    style={{
-                      borderBottom: i < compRows.length - 1 ? '1px solid rgba(255,255,255,0.03)' : 'none',
-                      background: i % 2 === 0 ? 'rgba(212,160,23,0.01)' : 'transparent',
-                    }}
-                  >
-                    <td className="py-3.5 px-4 text-sm text-[#B3B3B3]">{t(`comparison.${k}`)}</td>
-                    <td className="py-3.5 px-4">
-                      <div className="flex justify-center"><CheckIcon /></div>
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <div className="flex justify-center"><XIcon /></div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ═══ S8 — 90 DIAS ═══ */}
-      <section
-        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16 relative overflow-hidden"
-        style={{ background: '#07070A', borderTop: '1px solid rgba(212,160,23,0.07)' }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 60% 70% at 50% 50%, rgba(212,160,23,0.05) 0%, transparent 70%)' }}
-        />
-
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <motion.div {...anim(0)} className="mb-8">
-            <SectionLabel text={t('ninetyDays.badge')} center />
-            <SectionTitle text={t('ninetyDays.title')} center />
-          </motion.div>
-
-          <motion.div {...anim(0.1)} className="flex flex-col gap-4 mb-8">
-            <p className="text-aco text-base leading-relaxed">{t('ninetyDays.p1')}</p>
-            <p className="text-aco text-base leading-relaxed">{t('ninetyDays.p2')}</p>
-            <p className="text-[#B3B3B3] text-base leading-relaxed font-semibold">{t('ninetyDays.p3')}</p>
-          </motion.div>
-
-          <motion.div
-            {...anim(0.2)}
-            className="p-6 sm:p-8 mb-8 text-left"
-            style={{ background: 'rgba(212,160,23,0.04)', border: '1px solid rgba(212,160,23,0.1)', borderLeft: '3px solid #D4A017' }}
-          >
-            <p className="text-[#D4A017] font-black text-xs uppercase tracking-widest mb-5">
-              {t('ninetyDays.highlight')}
+      {/* ═══ 1 · HERO — próprio, não o da homepage ═══ */}
+      <section className="relative">
+        <MediaFullBleed espaco={HERO_COMO_FUNCIONA} altura="hero" scrim="esquerda">
+          <div className="gutter flex h-full min-h-[72vh] w-full flex-col justify-end pb-14 lg:min-h-[86vh] lg:pb-20">
+            <p className="eyebrow">{t("howItWorks.hero.badge")}</p>
+            <h1 className="display display-hero medida-titulo mt-5 text-branco-cinza">
+              {t("howItWorks.hero.title")}
+            </h1>
+            <p className="medida-texto mt-6 text-base leading-relaxed text-aco-claro">
+              {t("howItWorks.hero.subtitle")}
             </p>
-            <div className="flex flex-col gap-3">
-              {(['b1', 'b2', 'b3'] as const).map((k) => (
-                <div key={k} className="flex items-start gap-3">
-                  <CheckIcon size={16} />
-                  <p className="text-[#D4D0C8] text-sm leading-relaxed">{t(`ninetyDays.${k}`)}</p>
-                </div>
-              ))}
+            <div className="mt-8">
+              <a href={`/${locale}/questionario`} className="btn btn-primario">
+                {t("howItWorks.hero.cta1")}
+              </a>
             </div>
-          </motion.div>
+          </div>
+        </MediaFullBleed>
+        <div id="hero-sentinela" aria-hidden="true" />
+      </section>
 
-          <motion.div {...anim(0.3)} className="flex flex-col gap-2">
-            <p className="text-[#D4D0C8] text-base leading-relaxed">{t('ninetyDays.p4')}</p>
-            <p className="text-[#F5F5F5] font-bold text-base leading-relaxed">{t('ninetyDays.p5')}</p>
-          </motion.div>
+      {/* ═══ 2 · PAUSA — a copy mais forte da página, sozinha ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto grid max-w-[110rem] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
+          <Revelar variante="titulo" className="lg:col-span-7">
+            <p className="eyebrow">{t("howItWorks.reality.badge")}</p>
+            <h2 className="display display-capitulo mt-5 text-branco-cinza">
+              {t("howItWorks.reality.title")}
+            </h2>
+          </Revelar>
+
+          <Revelar
+            variante="bloco"
+            delay={0.12}
+            className="lg:col-span-4 lg:col-start-9 lg:self-end lg:pb-2"
+          >
+            <p className="medida-texto text-base leading-relaxed text-aco">
+              {t("howItWorks.reality.p1")} {t("howItWorks.reality.p2")}{" "}
+              {t("howItWorks.reality.p3")}
+            </p>
+            <p className="medida-texto mt-4 text-base leading-relaxed text-aco-claro">
+              {t("howItWorks.reality.p4")} {t("howItWorks.reality.p5")}
+            </p>
+            <p className="medida-texto mt-4 text-base leading-relaxed text-branco-cinza">
+              {t("howItWorks.reality.p6")}
+            </p>
+          </Revelar>
         </div>
       </section>
 
-      {/* ═══ S9 — FAQ ═══ */}
-      <section
-        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16"
-        style={{ background: '#050507', borderTop: '1px solid rgba(212,160,23,0.07)' }}
-      >
-        <div className="max-w-3xl mx-auto">
-          <motion.div {...anim(0)} className="text-center mb-12">
-            <SectionLabel text={t('faq.badge')} center />
-            <SectionTitle text={t('faq.title')} center />
-          </motion.div>
+      {/* ═══ 3 · O QUE ISTO É — afirmação, sem cartões ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto max-w-[110rem]">
+          <Revelar variante="titulo">
+            <p className="eyebrow">{t("howItWorks.whatIs.badge")}</p>
+            <h2 className="display display-capitulo medida-titulo mt-5 text-branco-cinza">
+              {t("howItWorks.whatIs.title")}
+            </h2>
+          </Revelar>
 
-          <motion.div {...anim(0.1)}>
-            {faqNums.map((n, i) => {
-              const isOpen = openFaq === i
-              return (
-                <div
-                  key={n}
-                  style={{ borderBottom: i < faqNums.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}
+          <Revelar variante="bloco" className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <p className="medida-texto text-lg leading-relaxed text-aco">
+                {t("howItWorks.whatIs.p1")}
+              </p>
+              <p className="medida-texto mt-4 text-lg leading-relaxed text-branco-cinza">
+                {t("howItWorks.whatIs.p2")}
+              </p>
+              <p className="medida-texto mt-4 text-base leading-relaxed text-aco-claro">
+                {t("howItWorks.whatIs.p3")}
+              </p>
+            </div>
+            <div>
+              <p className="medida-texto text-lg leading-relaxed text-aco">
+                {t("howItWorks.whatIs.p4")}
+              </p>
+              <p className="medida-texto mt-4 text-lg leading-relaxed text-branco-cinza">
+                {t("howItWorks.whatIs.p5")}
+              </p>
+              <p className="medida-texto mt-6 border-t border-linha pt-6 text-base leading-relaxed text-aco-claro">
+                {t("howItWorks.reality.highlight")}
+              </p>
+            </div>
+          </Revelar>
+        </div>
+      </section>
+
+      {/* ═══ 4 · O PROCESSO — acordeão + média fixa ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto max-w-[110rem]">
+          <Revelar variante="titulo">
+            <p className="eyebrow">{t("howItWorks.process.badge")}</p>
+            <h2 className="display display-capitulo medida-titulo mt-5 text-branco-cinza">
+              {t("howItWorks.process.title")}
+            </h2>
+            <p className="medida-texto mt-6 text-base leading-relaxed text-aco-claro">
+              {t("howItWorks.process.subtitle")}
+            </p>
+          </Revelar>
+
+          <div className="mt-16">
+            <BlocoMedia momentos={passos} />
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 5 · FOLHA CLARA — o argumento dos 90 dias ═══ */}
+      <section className="folha-clara secao-full" data-ambiente="claro">
+        <div className="gutter mx-auto grid max-w-[110rem] grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <Revelar variante="titulo" className="lg:col-span-6">
+            <h2
+              className="display display-capitulo"
+              style={{ color: "var(--color-fundo)" }}
+            >
+              {t("howItWorks.ninetyDays.title")}
+            </h2>
+          </Revelar>
+
+          <Revelar variante="bloco" delay={0.1} className="lg:col-span-5 lg:col-start-8">
+            <p
+              className="medida-texto text-base leading-relaxed"
+              style={{ color: "var(--texto-secundario-claro)" }}
+            >
+              {t("howItWorks.ninetyDays.p1")} {t("howItWorks.ninetyDays.p2")}{" "}
+              {t("howItWorks.ninetyDays.p3")}
+            </p>
+
+            <p
+              className="display display-bloco mt-8"
+              style={{ color: "var(--color-fundo)" }}
+            >
+              {t("howItWorks.ninetyDays.highlight")}
+            </p>
+            <ul className="mt-5 flex flex-col gap-3">
+              {(["b1", "b2", "b3"] as const).map((b) => (
+                <li
+                  key={b}
+                  className="border-l pl-5 text-lg leading-snug"
+                  style={{
+                    borderColor: "var(--color-linha-clara)",
+                    color: "var(--color-fundo)",
+                  }}
                 >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between gap-4 py-5 text-left transition-colors duration-200 hover:text-[#D4A017]"
-                  >
-                    <span className="text-[#D4D0C8] font-semibold text-sm sm:text-base pr-4 leading-snug">
-                      {t(`faq.q${n}`)}
-                    </span>
-                    <span
-                      className="flex-shrink-0 w-7 h-7 flex items-center justify-center transition-transform duration-300 text-[#D4A017]"
-                      style={{
-                        border: '1px solid rgba(212,160,23,0.22)',
-                        transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
-                      }}
-                    >
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                        <line x1="5" y1="0" x2="5" y2="10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                        <line x1="0" y1="5" x2="10" y2="5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                      </svg>
-                    </span>
-                  </button>
+                  {t(`howItWorks.ninetyDays.${b}`)}
+                </li>
+              ))}
+            </ul>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: 'easeOut' }}
-                        style={{ overflow: 'hidden' }}
-                      >
-                        <p className="text-[#B3B3B3] text-sm leading-relaxed pb-5 pr-12">
-                          {t(`faq.a${n}`)}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              )
-            })}
-          </motion.div>
+            <p
+              className="medida-texto mt-8 text-base leading-relaxed"
+              style={{ color: "var(--texto-secundario-claro)" }}
+            >
+              {t("howItWorks.ninetyDays.p4")} {t("howItWorks.ninetyDays.p5")}
+            </p>
+          </Revelar>
         </div>
       </section>
 
-      {/* ═══ S10 — CTA FINAL ═══ */}
-      <section
-        className="py-24 sm:py-32 px-4 sm:px-6 lg:px-16 relative overflow-hidden"
-        style={{ background: '#07070A', borderTop: '1px solid rgba(212,160,23,0.07)' }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 50%, rgba(212,160,23,0.07) 0%, transparent 65%)' }}
-        />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 40% 40% at 50% 85%, rgba(214,40,40,0.04) 0%, transparent 60%)' }}
-        />
-
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <motion.div {...anim(0)}>
-            <span className="inline-flex items-center gap-2 border border-[#D4A017]/30 rounded-full px-3 py-1 mb-8">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4A017] animate-pulse" />
-              <span className="text-[#D4A017] text-[10px] tracking-[0.28em] uppercase font-black">{t('finalCta.badge')}</span>
-            </span>
-
-            <h2
-              className="font-black uppercase leading-tight mb-1"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#F5F5F5' }}
-            >
-              {t('finalCta.title')}
+      {/* ═══ 6 · O QUE RECEBES — corte para escuro, lista sem cartões ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto max-w-[110rem]">
+          <Revelar variante="titulo">
+            <p className="eyebrow">{t("howItWorks.includes.badge")}</p>
+            <h2 className="display display-capitulo medida-titulo mt-5 text-branco-cinza">
+              {t("howItWorks.includes.title")}
             </h2>
-            <h2
-              className="font-black uppercase leading-tight mb-10"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#D4A017' }}
-            >
-              {t('finalCta.title2')}
+          </Revelar>
+
+          <ul className="mt-12 grid grid-cols-1 gap-x-16 gap-y-5 sm:grid-cols-2">
+            {incluido.map((chave, i) => (
+              <Revelar key={chave} variante="bloco" delay={i * 0.04} as="li">
+                <span className="block border-t border-linha pt-5 text-lg leading-snug text-branco-cinza">
+                  {t(`howItWorks.includes.${chave}`)}
+                </span>
+              </Revelar>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ═══ 7 · PERGUNTAS ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto grid max-w-[110rem] grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <Revelar variante="titulo" className="lg:sticky lg:top-28">
+              <p className="eyebrow">{t("howItWorks.faq.badge")}</p>
+              <h2 className="display display-capitulo mt-5 text-branco-cinza">
+                {t("howItWorks.faq.title")}
+              </h2>
+            </Revelar>
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <Acordeao items={perguntas} variante="lista" />
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 8 · FECHO — afirmação, sem imagem ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto max-w-[110rem]">
+          <Revelar variante="titulo" className="flex flex-col items-start gap-8">
+            <p className="eyebrow">{t("howItWorks.finalCta.badge")}</p>
+            <h2 className="display display-capitulo text-branco-cinza">
+              {t("howItWorks.finalCta.title")}
+              <br />
+              <span className="text-aco">{t("howItWorks.finalCta.title2")}</span>
             </h2>
-          </motion.div>
-
-          <motion.div {...anim(0.1)} className="flex flex-col gap-2 mb-10">
-            <p className="text-aco text-base leading-relaxed">{t('finalCta.p1')}</p>
-            <p className="text-aco text-base leading-relaxed">{t('finalCta.p2')}</p>
-            <p className="text-[#D4D0C8] font-semibold text-base leading-relaxed">{t('finalCta.p3')}</p>
-            <p className="text-[#F5F5F5] font-bold text-base leading-relaxed">{t('finalCta.p4')}</p>
-          </motion.div>
-
-          <motion.div {...anim(0.2)} className="flex flex-col items-center gap-4">
-            <a
-              href={questionarioHref}
-              className="cta-primary w-full sm:w-auto px-12 py-5 font-black uppercase text-base text-[#050505]"
-              style={{
-                fontFamily: 'var(--font-barlow-condensed)',
-                letterSpacing: '0.18em',
-                background: '#D4A017',
-                boxShadow: '0 0 60px rgba(212,160,23,0.3), 0 4px 24px rgba(0,0,0,0.5)',
-              }}
-            >
-              {t('finalCta.cta')}
+            <p className="medida-texto text-base leading-relaxed text-aco-claro">
+              {t("howItWorks.finalCta.p1")} {t("howItWorks.finalCta.p2")}{" "}
+              {t("howItWorks.finalCta.p3")} {t("howItWorks.finalCta.p4")}
+            </p>
+            <a href={`/${locale}/questionario`} className="btn btn-primario mt-2">
+              {t("howItWorks.finalCta.cta")}
             </a>
-            <p className="text-aco text-xs tracking-widest uppercase">{t('finalCta.sub')}</p>
-          </motion.div>
+            <p className="text-[0.8125rem] text-aco">
+              {t("howItWorks.finalCta.sub")}
+            </p>
+          </Revelar>
         </div>
       </section>
+
+      <CtaFlutuante
+        href={`/${locale}/questionario`}
+        label={t("howItWorks.hero.cta1")}
+      />
     </>
-  )
+  );
 }

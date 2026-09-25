@@ -4,6 +4,7 @@ import {
   PLAN_SCHEMA_VERSION,
   type DayFocusId,
   type ExerciseDef,
+  type ExerciseId,
   type ExerciseTier,
   type HabitId,
   type MovementPattern,
@@ -289,12 +290,31 @@ const HABITS_BY_OBSTACLE: Record<string, HabitId[]> = {
  */
 function buildHabits(profile: NormalizedQuizProfile): HabitId[] {
   const habits: HabitId[] = []
+
+  // Hidratação entra PRIMEIRO, para sobreviver ao slice(0, 3) no fim. Só é
+  // sugerida a quem declarou beber pouco — a quem já bebe 2 l ou mais, seria
+  // um conselho vazio a ocupar um lugar que outro hábito aproveita melhor.
+  //
+  // Isto é a única coisa que a resposta do passo da água influencia. Não toca
+  // nos exercícios, nas séries nem na divisão da semana.
+  if (profile.waterIntake === 'under_1l' || profile.waterIntake === '1_2l') {
+    habits.push('hydration')
+  }
+
+  const porObstaculo: HabitId[] = []
   for (const obstacle of profile.mainObstacle) {
     for (const h of HABITS_BY_OBSTACLE[obstacle] ?? []) {
-      if (!habits.includes(h)) habits.push(h)
+      if (!porObstaculo.includes(h)) porObstaculo.push(h)
     }
   }
-  if (habits.length === 0) habits.push('same_time_daily', 'never_miss_twice')
+  // A omissão testa os OBSTÁCULOS, não o total. Antes testava
+  // `habits.length === 0`, o que com a hidratação já na lista deixava de
+  // disparar — quem bebe pouco e não escolheu obstáculos ficaria com dois
+  // hábitos em vez de três.
+  if (porObstaculo.length === 0) porObstaculo.push('same_time_daily', 'never_miss_twice')
+  for (const h of porObstaculo) {
+    if (!habits.includes(h)) habits.push(h)
+  }
   if (!habits.includes('visible_streak')) habits.push('visible_streak')
   return habits.slice(0, 3)
 }
@@ -338,7 +358,7 @@ export class RuleBasedPlanGenerator implements PlanGenerator {
     // Uma limitação só conta como "adaptação" se realmente excluiu algum
     // exercício que de outra forma seria elegível — nunca dizemos que
     // adaptámos se não adaptámos nada.
-    const adaptedForLimitations = profile.limitations.length > 0 && hasExcluded(profile, maxTier)
+    const adaptedForLimitations = excludedByLimitations(profile).length > 0
 
     return {
       schemaVersion: PLAN_SCHEMA_VERSION,
@@ -363,14 +383,28 @@ export class RuleBasedPlanGenerator implements PlanGenerator {
   }
 }
 
-/** Houve algum exercício excluído exclusivamente por causa de uma limitação? */
-function hasExcluded(profile: NormalizedQuizProfile, maxTier: ExerciseTier): boolean {
-  return EXERCISES.some(
+/**
+ * Exercícios que uma limitação declarada retirou deste perfil.
+ *
+ * São os que passariam o filtro de local e de nível, e que só ficaram fora
+ * por causa do campo `avoid`. É a mesma condição que `isAllowed()` aplica
+ * quando monta cada dia — escrita uma vez, aqui, para não haver duas
+ * versões da regra a poder divergir.
+ *
+ * Devolve a LISTA e não um booleano porque o número é mostrado ao
+ * utilizador: a landing e o /como-funciona anunciam quantos exercícios uma
+ * limitação retira, e esse número tem de vir do catálogo real. Se amanhã
+ * entrar um exercício novo com `avoid: ['knee']`, o número muda sozinho.
+ */
+export function excludedByLimitations(profile: NormalizedQuizProfile): ExerciseId[] {
+  if (profile.limitations.length === 0) return []
+  const { maxTier } = EXPERIENCE_PROFILE[profile.experience]
+  return EXERCISES.filter(
     (e) =>
       e.locations.some((l) => profile.location.includes(l)) &&
       e.tier <= maxTier &&
       e.avoid.some((a: LimitationId) => profile.limitations.includes(a)),
-  )
+  ).map((e) => e.id)
 }
 
 /** Instância única usada pela aplicação. */

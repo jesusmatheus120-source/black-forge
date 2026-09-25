@@ -37,14 +37,14 @@ export function DashboardSection({ metrics }: Props) {
           <MetricCard label="Taxa de conclusão" value={conversionFormatted} gold={metrics.quizConversionRate >= 0.5} red={metrics.quizConversionRate < 0.3} />
           <MetricCard label="Receita mensal (MRR)" value={mrrFormatted} sub="Stripe ainda não integrado" />
         </div>
-        <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+        <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
           <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">Abandono por Passo</p>
           <StepFunnelChart stepStats={metrics.stepStats} totalStarted={metrics.quizStarted} />
         </div>
       </div>
 
       {/* Registos ao longo do tempo */}
-      <div className="rounded-2xl border border-aco/20 bg-onix p-5">
+      <div className="rounded-superficie border border-aco/20 bg-fundo p-5">
         <p className="text-xs font-bold uppercase tracking-widest text-aco mb-4">Registos — últimos 30 dias</p>
         <RegistrationsChart data={metrics.registrationsByDay} />
       </div>

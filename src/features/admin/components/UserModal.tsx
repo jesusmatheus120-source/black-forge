@@ -108,7 +108,7 @@ export function UserModal({ userId, onClose, onUserUpdated, onUserRemoved }: Pro
     <Modal open={!!userId} onClose={onClose} title="Detalhes do Utilizador">
       {loading && (
         <div className="space-y-3 animate-pulse" aria-busy="true" aria-live="polite">
-          <div className="h-12 rounded-xl bg-aco/10" />
+          <div className="h-12 rounded-superficie bg-aco/10" />
           <div className="h-4 rounded bg-aco/10 w-2/3" />
           <div className="h-4 rounded bg-aco/10 w-1/2" />
           <div className="h-4 rounded bg-aco/10 w-3/4" />
@@ -116,7 +116,7 @@ export function UserModal({ userId, onClose, onUserUpdated, onUserRemoved }: Pro
       )}
 
       {!loading && error && (
-        <div className="rounded-xl border border-brasa/20 bg-brasa/5 p-4 text-center">
+        <div className="rounded-superficie border border-brasa/20 bg-brasa/5 p-4 text-center">
           <p className="text-sm text-brasa-texto">Não foi possível carregar os detalhes deste utilizador.</p>
         </div>
       )}
@@ -210,7 +210,7 @@ export function UserModal({ userId, onClose, onUserUpdated, onUserRemoved }: Pro
               <InfoRow label="Próxima cobrança" value={formatDateTime(user.subscription.next_billing_at)} />
             </div>
           ) : (
-            <div className="mb-5 rounded-xl border border-aco/15 bg-aco/5 p-4 text-center">
+            <div className="mb-5 rounded-superficie border border-aco/15 bg-aco/5 p-4 text-center">
               <p className="text-sm text-aco">Sem subscrição ativa</p>
             </div>
           )}
@@ -223,7 +223,7 @@ export function UserModal({ userId, onClose, onUserUpdated, onUserRemoved }: Pro
                   type="button"
                   onClick={handleSuspend}
                   disabled={!!pending}
-                  className="flex-1 rounded-xl border border-dourado/30 px-4 py-2 text-sm font-semibold text-dourado transition-colors hover:bg-dourado/10 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+                  className="flex-1 rounded-superficie border border-dourado/30 px-4 py-2 text-sm font-semibold text-dourado transition-colors hover:bg-dourado/10 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
                 >
                   {pending === "suspend" ? "A suspender…" : "Suspender"}
                 </button>
@@ -233,7 +233,7 @@ export function UserModal({ userId, onClose, onUserUpdated, onUserRemoved }: Pro
                   type="button"
                   onClick={handleReactivate}
                   disabled={!!pending}
-                  className="flex-1 rounded-xl border border-[#22c55e]/30 px-4 py-2 text-sm font-semibold text-[#22c55e] transition-colors hover:bg-[#22c55e]/10 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22c55e]/50"
+                  className="flex-1 rounded-superficie border border-verde/30 px-4 py-2 text-sm font-semibold text-verde transition-colors hover:bg-verde/10 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-verde/50"
                 >
                   {pending === "reactivate" ? "A reativar…" : "Reativar"}
                 </button>
@@ -242,7 +242,7 @@ export function UserModal({ userId, onClose, onUserUpdated, onUserRemoved }: Pro
                 type="button"
                 onClick={() => setConfirmRemove(true)}
                 disabled={!!pending}
-                className="flex-1 rounded-xl border border-brasa/30 px-4 py-2 text-sm font-semibold text-brasa-texto transition-colors hover:bg-brasa/10 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brasa/50"
+                className="flex-1 rounded-superficie border border-brasa/30 px-4 py-2 text-sm font-semibold text-brasa-texto transition-colors hover:bg-brasa/10 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brasa/50"
               >
                 Remover
               </button>
@@ -258,13 +258,13 @@ export function UserModal({ userId, onClose, onUserUpdated, onUserRemoved }: Pro
                 onChange={(e) => setEmailConfirmation(e.target.value)}
                 placeholder={user.email}
                 autoComplete="off"
-                className="w-full rounded-xl border border-brasa/30 bg-[#0B0B0E] px-4 py-2.5 text-sm text-branco-cinza placeholder-aco/50 focus:border-brasa focus:outline-none focus:ring-1 focus:ring-brasa/40"
+                className="w-full rounded-superficie border border-brasa/30 bg-superficie px-4 py-2.5 text-sm text-branco-cinza placeholder-aco/50 focus:border-brasa focus:outline-none focus:ring-1 focus:ring-brasa/40"
               />
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => { setConfirmRemove(false); setEmailConfirmation(""); }}
-                  className="flex-1 rounded-xl border border-aco/25 px-4 py-2 text-sm font-semibold text-aco transition-colors hover:text-branco-cinza hover:border-aco/50"
+                  className="flex-1 rounded-superficie border border-aco/25 px-4 py-2 text-sm font-semibold text-aco transition-colors hover:text-branco-cinza hover:border-aco/50"
                 >
                   Cancelar
                 </button>
@@ -272,7 +272,7 @@ export function UserModal({ userId, onClose, onUserUpdated, onUserRemoved }: Pro
                   type="button"
                   onClick={handleRemove}
                   disabled={emailConfirmation.trim().toLowerCase() !== user.email.toLowerCase() || !!pending}
-                  className="flex-1 rounded-xl bg-brasa px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B82020] disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex-1 rounded-superficie bg-brasa px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[var(--color-brasa-hover)] disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {pending === "remove" ? "A remover…" : "Remover permanentemente"}
                 </button>

@@ -20,14 +20,14 @@ export function QuizProgress() {
   const messageKey = progressMessageKey(percentage)
 
   return (
-    <div className="sticky top-0 z-20 bg-[#050505]/96 backdrop-blur-sm px-5 pt-4 pb-3">
+    <div className="sticky top-0 z-20 mx-auto w-full max-w-lg bg-fundo/96 backdrop-blur-sm px-5 pt-4 pb-3">
       <div className="flex items-center gap-3 mb-2.5">
         <div className="w-7 flex-shrink-0">
           {showBack && (
             <button
               onClick={prevStep}
-              className="text-[#B8B8B8] active:text-[#F5F5F5] transition-colors p-0.5 -ml-0.5"
-              aria-label="Voltar"
+              className="text-aco-claro active:text-branco-cinza transition-colors p-0.5 -ml-0.5"
+              aria-label={t('back')}
             >
               <svg
                 width="20"
@@ -49,14 +49,14 @@ export function QuizProgress() {
           {currentStep} <span className="text-aco">/</span> {TOTAL_STEPS}
         </span>
 
-        <span className="w-7 text-right text-xs font-semibold text-[#D4A017]">
+        <span className="w-7 text-right text-xs font-semibold text-aco">
           {percentage}%
         </span>
       </div>
 
-      <div className="h-[3px] bg-[#151515] rounded-full overflow-hidden">
+      <div className="h-[3px] bg-superficie-alta rounded-full overflow-hidden">
         <motion.div
-          className="h-full rounded-full bg-gradient-to-r from-[#D4A017] to-[#E5691A]"
+          className="h-full rounded-full bg-branco-cinza"
           initial={false}
           animate={{ width: `${percentage}%` }}
           transition={{ type: 'spring', stiffness: 55, damping: 14 }}

@@ -14,7 +14,7 @@ export async function DiscountCard({ spin }: Props) {
 
   return (
     <div>
-      <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-branco-cinza">{t("descontoTitulo")}</h2>
+      <h2 className="display display-cartao text-branco-cinza">{t("descontoTitulo")}</h2>
       <div className="mt-4">
         <WonDiscountCard spin={spin} />
       </div>

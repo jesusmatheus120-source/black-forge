@@ -67,7 +67,7 @@ export function RecuperarPasswordForm({ locale }: Props) {
           <button
             type="submit"
             disabled={cooldown.active}
-            className={`text-sm ${cooldown.active ? "text-aco cursor-not-allowed" : "text-dourado hover:underline"}`}
+            className={`text-sm ${cooldown.active ? "text-aco cursor-not-allowed" : "text-branco-cinza hover:underline"}`}
           >
             {cooldown.active
               ? t("recuperarPassword.reenviarCooldown", { segundos: cooldown.remaining })
@@ -76,7 +76,7 @@ export function RecuperarPasswordForm({ locale }: Props) {
         </form>
 
         <p className="mt-4">
-          <Link href={`/${locale}/login`} className="text-sm text-aco hover:text-dourado">
+          <Link href={`/${locale}/login`} className="text-sm text-aco hover:text-branco-cinza">
             {t("recuperarPassword.voltarLogin")}
           </Link>
         </p>
@@ -107,7 +107,7 @@ export function RecuperarPasswordForm({ locale }: Props) {
       </form>
 
       <p className="mt-6 text-center text-sm">
-        <Link href={`/${locale}/login`} className="text-aco hover:text-dourado">
+        <Link href={`/${locale}/login`} className="text-aco hover:text-branco-cinza">
           {t("recuperarPassword.voltarLogin")}
         </Link>
       </p>

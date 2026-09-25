@@ -11,15 +11,6 @@ import { useRandomMicrocopy } from '@/features/quiz/lib/microcopy'
 import { OBSTACLE_OPTIONS, MAX_OBSTACLES } from '@/features/quiz/lib/constants'
 import type { ObstacleId } from '@/features/quiz/lib/types'
 
-const ICONS: Record<ObstacleId, string> = {
-  no_time: '⏰',
-  no_energy: '😴',
-  dont_know_where: '🤷',
-  no_motivation: '📉',
-  pain_injury: '😣',
-  habit_difficulty: '🧠',
-}
-
 /** Até 2 obstáculos — união das listas de hábitos sugeridos (ver generator.ts). */
 export function Step13Obstaculo() {
   const t = useTranslations('quiz.step13')
@@ -60,7 +51,6 @@ export function Step13Obstaculo() {
             key={id}
             id={id}
             label={t(id)}
-            icon={ICONS[id]}
             selected={motivacao.includes(id)}
             onClick={() => handleToggle(id)}
           />

@@ -13,7 +13,7 @@ interface Props {
 // ou um parágrafo com um link real em vez de texto simples).
 export function LegalSection({ id, title, body, bullets, children }: Props) {
   return (
-    <section id={id} className="scroll-mt-28 border-t border-aco/15 pt-8 first:border-t-0 first:pt-0">
+    <section id={id} className="scroll-mt-28 border-t border-linha pt-8 first:border-t-0 first:pt-0">
       <h2 className="text-lg font-bold uppercase tracking-[0.04em] text-branco-cinza sm:text-xl">
         {title}
       </h2>
@@ -30,7 +30,7 @@ export function LegalSection({ id, title, body, bullets, children }: Props) {
         <ul className="mt-4 space-y-2">
           {bullets.map((item, i) => (
             <li key={i} className="flex items-start gap-2.5 text-sm leading-relaxed text-aco sm:text-[15px]">
-              <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-dourado" />
+              <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-aco" />
               {item}
             </li>
           ))}

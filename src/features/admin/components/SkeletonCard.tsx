@@ -5,7 +5,7 @@ interface Props {
 
 export function SkeletonCard({ rows = 2, className = '' }: Props) {
   return (
-    <div className={`rounded-2xl border border-aco/15 bg-onix p-5 space-y-3 ${className}`}>
+    <div className={`rounded-superficie border border-aco/15 bg-fundo p-5 space-y-3 ${className}`}>
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
@@ -18,8 +18,8 @@ export function SkeletonCard({ rows = 2, className = '' }: Props) {
 
 export function SkeletonTable({ rows = 5 }: { rows?: number }) {
   return (
-    <div className="rounded-2xl border border-aco/15 bg-onix overflow-hidden">
-      <div className="h-12 border-b border-aco/15 bg-[#0B0B0E] flex items-center px-6 gap-8">
+    <div className="rounded-superficie border border-aco/15 bg-fundo overflow-hidden">
+      <div className="h-12 border-b border-aco/15 bg-superficie flex items-center px-6 gap-8">
         {[40, 24, 20, 16].map((w, i) => (
           <div key={i} className={`h-3 w-${w} rounded bg-aco/20 animate-pulse`} />
         ))}

@@ -6,7 +6,7 @@ import type {
   LimitationId,
   LocationId,
 } from '@/features/quiz/lib/types'
-import { TOTAL_STEPS } from '@/features/quiz/lib/constants'
+import { TOTAL_STEPS, EMAIL_STEP } from '@/features/quiz/lib/constants'
 import { saveQuizProgress } from '@/features/quiz/lib/persist'
 
 interface QuizStore extends QuizAnswers {
@@ -42,7 +42,6 @@ const INITIAL_ANSWERS: QuizAnswers & { currentStep: number } = {
   limitacoes: [],
   agua: null,
   motivacao: [],
-  compromisso: null,
   email: '',
   rgpd: false,
   selectedPlan: null,
@@ -75,7 +74,6 @@ export function extractAnswers(state: QuizAnswers): QuizAnswers {
     limitacoes: state.limitacoes,
     agua: state.agua,
     motivacao: state.motivacao,
-    compromisso: state.compromisso,
     email: state.email,
     rgpd: state.rgpd,
     selectedPlan: state.selectedPlan,
@@ -98,7 +96,7 @@ export const useQuizStore = create<QuizStore>()(
           void saveQuizProgress({
             answers: extractAnswers(state),
             currentStep: state.currentStep,
-            completed: state.currentStep > 15,
+            completed: state.currentStep > EMAIL_STEP,
           })
         }
       },
@@ -121,7 +119,7 @@ export const useQuizStore = create<QuizStore>()(
           void saveQuizProgress({
             answers: extractAnswers(state),
             currentStep: newStep,
-            completed: newStep > 15,
+            completed: newStep > EMAIL_STEP,
           })
         }
       },
@@ -147,7 +145,11 @@ export const useQuizStore = create<QuizStore>()(
       reset: () => set({ ...INITIAL_ANSWERS, direction: 'forward', toastMessage: null }),
     }),
     {
-      name: 'bf-quiz-v1',
+      // v2 = 2026-09-12, quando o passo do compromisso saiu e os passos 15-18
+      // passaram a 14-17. O estado guardado em v1 aponta para números que já
+      // não significam o mesmo; trocar o nome da chave descarta-o em vez de o
+      // reinterpretar mal.
+      name: 'bf-quiz-v2',
       storage: createJSONStorage(() =>
         typeof window !== 'undefined' ? localStorage : noopStorage
       ),
@@ -167,7 +169,6 @@ export const useQuizStore = create<QuizStore>()(
         limitacoes: state.limitacoes,
         agua: state.agua,
         motivacao: state.motivacao,
-        compromisso: state.compromisso,
         email: state.email,
         rgpd: state.rgpd,
         selectedPlan: state.selectedPlan,

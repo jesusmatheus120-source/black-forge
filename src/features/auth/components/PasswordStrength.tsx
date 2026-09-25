@@ -8,7 +8,10 @@ interface Props {
   strengthLabels: [string, string, string, string];
 }
 
-const STRENGTH_COLOR = ["bg-aco/30", "bg-brasa", "bg-dourado/70", "bg-dourado", "bg-dourado"];
+// Escala semântica, não decorativa: fraca lê como erro, aceitável é neutra,
+// forte é confirmação. O dourado que aqui estava marcava "forte" com a cor
+// da recompensa — uma password forte é um requisito, não um prémio.
+const STRENGTH_COLOR = ["bg-linha-forte", "bg-brasa", "bg-aco-claro", "bg-verde", "bg-verde"];
 
 export function PasswordStrength({ password, labels, strengthLabels }: Props) {
   const strength = getPasswordStrength(password);
@@ -21,7 +24,7 @@ export function PasswordStrength({ password, labels, strengthLabels }: Props) {
           <span
             key={step}
             className={`h-1.5 flex-1 rounded-full transition-colors duration-200 ${
-              strength >= step ? STRENGTH_COLOR[strength] : "bg-aco/20"
+              strength >= step ? STRENGTH_COLOR[strength] : "bg-superficie-alta"
             }`}
           />
         ))}
@@ -34,7 +37,7 @@ export function PasswordStrength({ password, labels, strengthLabels }: Props) {
           <li
             key={id}
             className={`flex items-center gap-1.5 text-xs transition-colors ${
-              met ? "text-dourado" : "text-aco"
+              met ? "text-verde" : "text-aco"
             }`}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">

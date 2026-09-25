@@ -44,10 +44,7 @@ export async function generateMetadata({
 
 export default function HistoriasPageRoute() {
   return (
-    <div
-      className="min-h-screen text-branco-cinza"
-      style={{ background: "#050505", fontFamily: "var(--font-barlow), sans-serif" }}
-    >
+    <div className="min-h-screen bg-fundo text-branco-cinza">
       <Navbar activePage="testimonials" />
       <StoriesPage />
       <Footer />

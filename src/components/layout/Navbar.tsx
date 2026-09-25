@@ -1,9 +1,10 @@
-import Image from "next/image";
 import { getTranslations, getLocale } from "next-intl/server";
-import { LanguageSwitcher } from "../ui/LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
+import { NavShell } from "./NavShell";
+import { NavbarCtaButton } from "./NavbarCtaButton";
 import { UserMenu } from "./UserMenu";
 import { createClient } from "@/lib/supabase/server";
+import { LogoBF } from "@/components/ui/LogoBF";
 
 interface NavbarProps {
   activePage?: string;
@@ -43,91 +44,68 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
   ];
 
   return (
+    <NavShell topOffsetClassName={topOffsetClassName}>
     <nav
-      className={`fixed ${topOffsetClassName} left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-12 py-3`}
+      className="flex items-center justify-between border-b border-linha px-4 py-3 sm:px-6 md:px-12"
       style={{
-        background: "rgba(5,5,7,0.96)",
-        backdropFilter: "blur(12px)",
-        borderBottom: "1px solid rgba(212,161,42,0.1)",
+        background: "color-mix(in srgb, var(--color-fundo) 88%, transparent)",
+        backdropFilter: "blur(14px)",
       }}
     >
       <a href={`/${locale}`} className="flex items-center gap-2.5 select-none">
-        <Image src="/logo.png" alt="Black Forge" width={40} height={40} className="object-contain" />
-        <span
-          className="font-black uppercase text-branco-cinza text-base sm:text-lg hidden sm:block"
-          style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.22em" }}
-        >
-          BLACK FORGE
+        <LogoBF altura={22} />
+        <span className="display display-marca hidden text-base text-branco-cinza sm:block sm:text-lg">
+          Black Forge
         </span>
       </a>
 
-      <ul className="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.15em]">
+      <ul className="hidden items-center gap-7 text-[0.8125rem] font-medium lg:flex">
         {navLinks.map((link) => {
           const isActive = activePage === link.key;
           return (
             <li key={link.key}>
               <a
                 href={link.href}
-                className="transition-colors duration-200 hover:text-dourado"
-                style={{ color: isActive ? "#D4A12A" : "#a8a8b0" }}
+                aria-current={isActive ? "page" : undefined}
+                className={`transition-colors duration-200 hover:text-branco-cinza ${
+                  isActive ? "text-branco-cinza" : "text-aco-claro"
+                }`}
               >
                 {link.label}
               </a>
             </li>
           );
         })}
-        {isAdmin && (
-          <li>
-            <a
-              href="/admin"
-              className="flex items-center gap-1.5 transition-colors duration-200 hover:text-dourado"
-              style={{ color: "#a8a8b0" }}
-            >
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              {t("nav.admin")}
-            </a>
-          </li>
-        )}
+        {/* O link de Admin saiu da barra pública a 2026-09-25. Não se perde
+            acesso nenhum: o `UserMenu` já o tinha no dropdown do avatar
+            (ver `adminLinkRef`), e o `MobileNav` continua a recebê-lo. A
+            barra de uma página de conversão não é sítio para navegação
+            interna de backoffice. */}
       </ul>
 
       <div className="hidden lg:flex items-center gap-4">
-        <LanguageSwitcher />
+        {/* O seletor de idioma passou para o rodapé na mesma data — é onde o
+            benchmark o põe, e liberta a barra para navegação e conversão. */}
         {user ? (
           <UserMenu user={user} isAdmin={isAdmin} locale={locale} />
         ) : (
           <>
             <a
               href={`/${locale}/login`}
-              className="px-5 py-2 text-xs font-bold uppercase tracking-widest text-dourado transition-all duration-200 hover:bg-dourado hover:text-onix"
-              style={{ border: "1px solid rgba(212,161,42,0.4)", letterSpacing: "0.15em" }}
+              className="text-[0.8125rem] font-medium text-aco-claro transition-colors duration-200 hover:text-branco-cinza"
             >
               {t("nav.login")}
             </a>
-            <a
-              href={`/${locale}/registo`}
-              className="px-5 py-2 text-xs font-bold uppercase tracking-widest bg-dourado text-onix transition-all duration-200 hover:bg-[#E0B33A]"
-              style={{ letterSpacing: "0.15em" }}
-            >
-              {t("nav.registar")}
-            </a>
+            {/* Contorno por defeito: o CTA primário do site é o do hero.
+                Só na landing (ver NavbarCtaButton) ganha peso quando o hero
+                sai do ecrã — nas outras páginas fica sempre assim. */}
+            <NavbarCtaButton href={`/${locale}/registo`} label={t("nav.registar")} />
           </>
         )}
       </div>
 
       <MobileNav links={navLinks} isAdmin={isAdmin} user={user} />
     </nav>
+    </NavShell>
   );
 }

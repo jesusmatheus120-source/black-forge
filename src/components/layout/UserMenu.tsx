@@ -93,7 +93,7 @@ export function UserMenu({ user, isAdmin, locale }: UserMenuProps) {
         aria-expanded={open}
         aria-label={displayName}
         title={displayName}
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-dourado text-onix text-xs font-black select-none transition-transform duration-150 hover:scale-105"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-superficie-alta border border-linha-forte text-branco-cinza text-xs font-bold select-none transition-colors duration-150 hover:bg-superficie"
       >
         {displayName.charAt(0).toUpperCase()}
       </button>
@@ -108,12 +108,12 @@ export function UserMenu({ user, isAdmin, locale }: UserMenuProps) {
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-dourado/15 bg-[#0B0B0D] py-2 shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
+            className="absolute right-0 top-full mt-2 w-56 superficie-alta rounded-superficie py-2"
           >
             <p className="truncate px-4 py-2 text-xs text-aco" role="presentation">
               {user.email}
             </p>
-            <div className="my-1 h-px bg-aco/15" role="presentation" />
+            <div className="my-1 h-px bg-linha" role="presentation" />
 
             <Link
               ref={contaLinkRef}
@@ -121,7 +121,7 @@ export function UserMenu({ user, isAdmin, locale }: UserMenuProps) {
               role="menuitem"
               tabIndex={-1}
               onClick={() => setOpen(false)}
-              className="block px-4 py-2.5 text-sm text-branco-cinza transition-colors duration-150 hover:bg-dourado/10 hover:text-dourado focus:bg-dourado/10 focus:text-dourado focus:outline-none"
+              className="block px-4 py-2.5 text-sm text-branco-cinza transition-colors duration-150 hover:bg-superficie focus:bg-superficie focus:outline-none"
             >
               {t("aMinhaConta")}
             </Link>
@@ -133,13 +133,13 @@ export function UserMenu({ user, isAdmin, locale }: UserMenuProps) {
                 role="menuitem"
                 tabIndex={-1}
                 onClick={() => setOpen(false)}
-                className="block px-4 py-2.5 text-sm text-branco-cinza transition-colors duration-150 hover:bg-dourado/10 hover:text-dourado focus:bg-dourado/10 focus:text-dourado focus:outline-none"
+                className="block px-4 py-2.5 text-sm text-branco-cinza transition-colors duration-150 hover:bg-superficie focus:bg-superficie focus:outline-none"
               >
                 {t("admin")}
               </Link>
             )}
 
-            <div className="my-1 h-px bg-aco/15" role="presentation" />
+            <div className="my-1 h-px bg-linha" role="presentation" />
 
             <form action={logout.bind(null, locale)}>
               <button

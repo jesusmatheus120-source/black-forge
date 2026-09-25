@@ -843,21 +843,44 @@ Relatório: `docs/2026-09-05-metodo-links-mortos.md`.
 
 ### Item novo em aberto
 
-**H-4 15 cores em hex literal fora da paleta → `aberto`.**
-Restam 15 cores como hex literal inline, em 10 ficheiros:
+**H-4 cores em hex literal fora da paleta → `APPLIED` a 2026-09-12.**
 
-`#F4F2EC` ×26, `#C9A84C` ×24, `#D4A12A` ×19, `#A8A8B0` ×7, `#F5F5F5` ×6,
-`#D4D0C8` ×6, `#D62828` ×4, `#D6D4CD` ×3, `#B8B6B0` ×3, `#C8C8D0` ×2,
-`#C8C6C0` ×2, `#050505` ×2, `#E2E0DA` ×1, `#D4A017` ×1, `#A0A0A8` ×1.
+O diagnóstico original falava de 15 cores. O número real, medido, era **77 hex
+distintos** em `src/` — o H-4 só tinha contado cores de *texto*, e as outras
+eram fundos e bordas.
 
-**Todas passam AA — não é um problema de acessibilidade.** Convertê-las a
-classes obrigaria a inventar tokens para cores que a paleta da marca não
-define (`#C9A84C` dourado-claro, `#A8A8B0` cinzento-azulado, `#C8C8D0`), o que
-é uma decisão de paleta e não de contraste.
+E fazia a pergunta errada. Dizia que convertê-las *"obrigaria a inventar tokens
+para cores que a paleta não define"*. Não obrigou: a maioria não eram cores
+novas, eram quase-duplicados dos tokens que já existiam — oito dourados, dezoito
+quase-pretos, cinco vermelhos.
 
-**Fica para a sessão futura do tom + `/planos`**, para ser decidido em conjunto
-com o resto do trabalho de marca, e não isoladamente. Relaciona-se com o G-4,
-que continua por resolver e é o mesmo problema visto de outro ângulo.
+| | Antes | Depois |
+|---|---:|---:|
+| Hex distintos em `src/` | 77 | **15** (a própria paleta, em `globals.css`) |
+| Hex fora da paleta em componentes | ~370 usos | **0** |
+| Cores de texto distintas | 21 | **9** |
+| Tokens de cor | 8 | **15** |
+
+As únicas exceções, todas deliberadas:
+
+| Onde | Quantos | Porquê |
+|---|---:|---|
+| `LanguageSwitcher.tsx`, `MobileNav.tsx` | 26 | Bandeiras nacionais. Cores de terceiros. |
+| `SocialAuthButtons.tsx` | 4 | Logótipo da Google. |
+| `src/lib/email/` | 21 | Nenhum cliente de email resolve `var(--color-*)`. É a única duplicação legítima da paleta, e está documentada no topo de `layout.ts`. |
+
+**Achado durante a correção:** os templates de email ainda usavam `#4A4A4D`
+como cor de texto — o cinzento a 2.18:1 que foi corrigido em `src/` a
+2026-09-04. Tinham ficado de fora porque `scripts/contraste.mjs` não lia CSS
+inline sem aspas. O script passou a lê-lo, e a cor foi corrigida.
+
+O gate ganhou mais duas defesas na mesma sessão: os fundos passaram a ser lidos
+dos tokens em vez de escritos à mão, e a lista de nomes de token é agora
+derivada do `globals.css` — quando `--color-verde` entrou na paleta, os seus
+usos estavam a passar sem medição.
+
+Relatórios: `docs/2026-09-11-redesenho-fase-a.md` a
+`docs/2026-09-12-redesenho-fase-e.md`.
 
 ### Gates no momento do merge
 

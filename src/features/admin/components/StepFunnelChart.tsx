@@ -28,8 +28,8 @@ export function StepFunnelChart({ stepStats, totalStarted }: Props) {
       <div className="space-y-2.5">
         {stepStats.map(({ step, label, reached, rate }) => {
           const pct = Math.round(rate * 100);
-          const barColor = pct >= 80 ? "bg-[#22c55e]" : pct >= 60 ? "bg-dourado" : "bg-brasa";
-          const labelColor = pct >= 80 ? "text-[#22c55e]" : pct >= 60 ? "text-dourado" : "text-brasa-texto";
+          const barColor = pct >= 80 ? "bg-verde" : pct >= 60 ? "bg-dourado" : "bg-brasa";
+          const labelColor = pct >= 80 ? "text-verde" : pct >= 60 ? "text-dourado" : "text-brasa-texto";
           return (
             <div key={step} className="flex items-center gap-3">
               <span className="w-6 shrink-0 text-right text-xs font-bold text-aco">{step}</span>

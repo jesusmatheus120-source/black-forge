@@ -29,9 +29,9 @@ export async function buildWheelResultEmail({
 
   const bodyHtml = `<p style="margin:0 0 16px;">${escapeHtml(saudacao)}</p>
 <p style="margin:0 0 16px;">${escapeHtml(t("wheelResult.corpo", { percent }))}</p>
-<p style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#4A4A4D;">${escapeHtml(t("discountOffer.codigoLabel"))}</p>
+<p style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#8A8A8F;">${escapeHtml(t("discountOffer.codigoLabel"))}</p>
 <p style="margin:0 0 16px;font-size:22px;font-weight:bold;letter-spacing:0.08em;color:#D4A12A;">${escapeHtml(code)}</p>
-<p style="margin:0 0 16px;font-size:12px;color:#4A4A4D;">${escapeHtml(t("wheelResult.aviso"))}</p>
+<p style="margin:0 0 16px;font-size:12px;color:#8A8A8F;">${escapeHtml(t("wheelResult.aviso"))}</p>
 ${renderButton(ctaUrl, t("discountOffer.cta"))}`;
 
   const footerHtml = renderMarketingFooter({

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { LogoBF } from "@/components/ui/LogoBF";
 
 interface Props {
   children: ReactNode;
@@ -15,34 +15,18 @@ interface Props {
 // numa só coluna, com a ação principal sempre visível sem scroll.
 export function AuthLayout({ children, tagline, quote }: Props) {
   return (
-    <div className="min-h-screen bg-onix flex flex-col lg:flex-row">
-      <div className="relative hidden lg:flex lg:w-[42%] items-center justify-center overflow-hidden border-r border-aco/20 px-12">
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            background:
-              "radial-gradient(circle at 30% 20%, rgba(214,40,40,0.18), transparent 55%), radial-gradient(circle at 70% 80%, rgba(212,161,42,0.14), transparent 55%)",
-          }}
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0"
-          style={{ animation: "forge-ember-pulse 6s ease-in-out infinite" }}
-          aria-hidden="true"
-        />
+    <div className="min-h-screen bg-fundo flex flex-col lg:flex-row">
+      {/* Painel de marca: a profundidade faz-se com a superfície, não com
+          lavagens de cor. Saíram daqui dois gradientes decorativos (brasa e
+          dourado) e uma animação em loop infinito sobre um elemento vazio. */}
+      <div className="relative hidden lg:flex lg:w-[42%] items-center justify-center overflow-hidden border-r border-linha bg-superficie px-12">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="relative z-10 max-w-sm text-center"
         >
-          <Image
-            src="/logo.png"
-            alt="Black Forge"
-            width={72}
-            height={72}
-            className="mx-auto mb-6 object-contain"
-          />
+          <LogoBF altura={44} comTextoAlternativo className="mx-auto mb-6" />
           <p className="text-2xl font-bold text-branco-cinza leading-snug">{tagline}</p>
           {quote && <p className="mt-4 text-sm text-aco leading-relaxed">{quote}</p>}
         </motion.div>

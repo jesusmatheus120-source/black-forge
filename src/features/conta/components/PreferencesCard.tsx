@@ -13,12 +13,12 @@ export async function PreferencesCard({ consentimentoAtual }: Props) {
 
   return (
     <div>
-      <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-branco-cinza">
+      <h2 className="display display-cartao text-branco-cinza">
         {t("preferenciasTitulo")}
       </h2>
 
       <div className="mt-4">
-        <p className="text-xs uppercase tracking-[0.08em] text-aco">{t("idiomaLabel")}</p>
+        <p className="eyebrow">{t("idiomaLabel")}</p>
         <div className="mt-2">
           <LanguageSwitcher />
         </div>

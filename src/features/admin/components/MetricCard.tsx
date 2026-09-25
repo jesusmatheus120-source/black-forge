@@ -21,7 +21,7 @@ export function MetricCard({ label, value, sub, gold, red }: Props) {
 
   return (
     <div
-      className={`rounded-2xl border bg-onix p-5 flex flex-col gap-1 ${borderColor}`}
+      className={`rounded-superficie border bg-fundo p-5 flex flex-col gap-1 ${borderColor}`}
     >
       <p className="text-xs font-bold uppercase tracking-widest text-aco">{label}</p>
       <p

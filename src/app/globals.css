@@ -1,218 +1,675 @@
 @import "tailwindcss";
 
-/* Paleta de cores da marca Black Forge */
+/* ═══════════════════════════════════════════════════════════════════════
+   BLACK FORGE — SISTEMA VISUAL
+   ═══════════════════════════════════════════════════════════════════════
+
+   Regra única: nenhuma cor nova entra em `src/` como hex literal. Se uma
+   cor é precisa, ou já está aqui, ou entra aqui primeiro.
+
+   Antes desta fase havia 77 hex distintos em src/ — oito dourados, dezoito
+   quase-pretos, cinco vermelhos. Ver docs/2026-09-11-redesenho-fase-a.md §5.
+
+   Todos os rácios abaixo são WCAG 2.1 calculados, não estimados, e
+   `node scripts/contraste.mjs` falha o build se algum regredir.
+   ═══════════════════════════════════════════════════════════════════════ */
+
 @theme inline {
-  --color-onix: #0E0E10;
-  /* Cor de acao da marca: botoes, bordas, fundos, icones e o titulo do
-     hero. Fica como esta — 4.07:1, suficiente para texto grande e para os
-     3:1 que a WCAG 1.4.11 pede a graficos. */
+  /* ── Superfícies: a escada de elevação ──────────────────────────────────
+     A profundidade faz-se com luminosidade, não com brilho colorido. Três
+     níveis e mais nenhum.
+
+     TETO MEDIDO: a escada não pode passar de #1B1B21. Um degrau acima
+     (#22222A) põe --color-brasa-texto a 4.20:1 e reprova AA. Não subir. */
+  --color-fundo: #0A0A0C;
+  --color-superficie: #121216;
+  --color-superficie-alta: #1B1B21;
+
+  /* Fios de 1px. Substituem as dezenas de #1E1E1E / #1C1C1C / #333333. */
+  --color-linha: rgba(255, 255, 255, 0.07);
+  --color-linha-forte: rgba(255, 255, 255, 0.14);
+
+  /* Fio para o cartão claro (ver .cartao-claro). --color-linha é alfa
+     branco — invisível sobre --color-branco-cinza. Mesma lógica, base
+     escura: alfa de --color-fundo. Adicionado a 2026-09-14 para o
+     redesenho da landing (pricing/conversão em superfície clara). */
+  --color-linha-clara: rgba(10, 10, 12, 0.12);
+
+  /* ── Texto ────────────────────────────────────────────────────────────
+     Três níveis, e chega. Os 15 cinzentos avulsos (#B8B8B8, #B3B3B3,
+     #A8A8B0, #D4D0C8, #F5F5F5…) colapsam nestes. */
+  --color-branco-cinza: #F4F2EC;   /* 17.67:1 no fundo · 15.31:1 no topo da escada */
+
+  /* ── Superfície clara ─────────────────────────────────────────────────
+     A cor das secções claras (`.folha-clara`, `.cartao-claro`), separada
+     do `--color-branco-cinza` a 2026-09-25.
+
+     Antes, o fundo das folhas era o MESMO token que a cor de texto. Isso
+     era um acidente histórico: a folha clara nasceu como um cartão e
+     reaproveitou a cor que estava à mão. E prendia as duas decisões uma à
+     outra — não se podia afinar a superfície sem mexer no texto de todo o
+     site.
+
+     O valor é mais frio e mais neutro do que o `#F4F2EC`, que puxa para o
+     creme. Sobre uma folha do tamanho de uma secção inteira, o creme lê
+     como papel envelhecido; este lê como superfície. É a única coisa que
+     o benchmark empresta aqui — o TRATAMENTO da superfície clara, não as
+     cores dele (decisão do dono, 2026-09-25).
+
+     Contraste medido: #0A0A0C sobre #F5F5F7 dá 18.36:1 (era 17.67:1). */
+  --color-superficie-clara: #F5F5F7;
+  --color-aco-claro: #9A9AA2;      /*  7.08:1 ·  6.14:1 */
+  --color-aco: #8A8A8F;            /*  5.76:1 ·  4.99:1 — o mínimo da escada */
+
+  /* ── Ação ─────────────────────────────────────────────────────────────
+     Brasa é a cor de ação: um botão primário por ecrã, e mais nada. */
   --color-brasa: #D62828;
-  /* O mesmo vermelho, mas legivel em corpo de texto pequeno (5.42:1 na
-     pagina, 4.62:1 no cartao mais claro). Usar em mensagens de erro,
-     badges de estado e botoes de texto — nunca em fundos nem bordas. */
+  /* Hover ESCURECE, não clareia. Medido: branco sobre #E03535 dá 4.44:1 e
+     reprova; sobre #BE2020 dá 6.15:1. Um hover mais claro parte o botão. */
+  --color-brasa-hover: #BE2020;
+  /* O mesmo vermelho, legível em corpo de texto pequeno (4.55:1 no pior
+     fundo). Mensagens de erro e badges — nunca fundos nem bordas. */
   --color-brasa-texto: #EF4444;
+
+  /* ── Recompensa ───────────────────────────────────────────────────────
+     O dourado desceu de posto na Fase B. Marca o que foi CONQUISTADO ou
+     DESBLOQUEADO — roleta, código de desconto, plano desbloqueado, selo de
+     poupança. Não é o acento por defeito da interface: quando tudo é
+     dourado, nada é precioso. Ver docs/2026-09-11-redesenho-fase-a.md §3.3. */
   --color-dourado: #D4A12A;
-  --color-branco-cinza: #F4F2EC;
-  /* Texto secundario. Subiu de #4A4A4D (2.31:1 — reprovava WCAG AA em
-     qualquer fundo) para #8A8A8F (5.90:1 na pagina, 5.04:1 no cartao mais
-     claro). Ver docs/2026-08-29-contraste-levantamento.md. */
-  --color-aco: #8A8A8F;
-  /* Segundo nivel de cinzento, para o texto secundario que precisa de se
-     destacar do resto. Colapsa os seis tons entre #7A7A7D e #8E8E96. */
-  --color-aco-claro: #9A9AA2;
+  --color-dourado-hover: #E0B33A;
+  --color-dourado-ativo: #B88A12;
+
+  /* ── Confirmação ──────────────────────────────────────────────────────
+     Já andava em 16 sítios como hex órfão (#22C55E). Agora tem nome. */
+  --color-verde: #22C55E;
+
+  /* O mesmo significado, para superfície CLARA. Adicionado a 2026-09-25
+     ao passar o bloco de preços a `.folha-clara`: o `--color-verde` dá
+     18.9:1 sobre o fundo escuro mas apenas **2.09:1** sobre `#F5F5F7` —
+     reprova AA com folga e o selo de poupança ficava praticamente
+     ilegível. Medido, não estimado.
+
+     #0F7A38 dá 4.99:1 sobre a superfície clara. Escolhido entre seis
+     candidatos por ser o que passa AA com mais margem sem escurecer ao
+     ponto de deixar de se ler como verde.
+
+     REGRA: sobre fundo escuro usa-se `--color-verde`; sobre `.folha-clara`
+     ou `.cartao-claro` usa-se este. Nunca o contrário. */
+  --color-verde-escuro: #0F7A38;
+
+  /* ── Cantos ───────────────────────────────────────────────────────────
+     Havia dois produtos: a landing sem raio nenhum (cartaz industrial) e o
+     questionário a rounded-2xl (app). Um só valor, entre os dois: 10px lê
+     como software sem perder a aresta. */
+  --radius-controlo: 6px;    /* botões, chips, campos */
+  --radius-superficie: 10px; /* cartões, painéis */
+  --radius-modal: 16px;      /* modais e folhas */
+
+  /* Raio da folha clara. É maior do que tudo o resto de propósito: não é um
+     cartão, é uma SECÇÃO a subir sobre a anterior, e o raio é o que faz ler
+     como uma folha e não como um bloco de fundo trocado. Ver .folha-clara. */
+  --radius-folha: 40px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MOVIMENTO — TOKENS
+   Uma física só, partilhada pelo site de marketing E pelo questionário.
+   Até 2026-09-25 a curva vivia duplicada: uma cópia em SlideWrapper.tsx
+   (PREMIUM_EASE) e `ease: 'easeOut'` em lib/motion.ts. Agora há um sítio.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --motion-rapido: 180ms;  /* hover, estados ativos, inversão de cor */
+  --motion-base: 280ms;    /* acordeão, cross-fade, troca de conteúdo */
+  --motion-lento: 420ms;   /* reveal de título, folha clara a subir */
+  --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 :root {
-  --background: #050507;
+  --background: #0A0A0C;
   --foreground: #F4F2EC;
+}
+
+/* O painel do menu mobile vive em `position: fixed; right: 0` e sai do ecrã
+   por `translateX(100%)`. Fechado, continuava a somar ~320px ao
+   `scrollWidth` — a página inteira tinha scroll horizontal (medido: 1752px
+   num viewport de 1440px). `clip` em vez de `hidden` de propósito: `hidden`
+   cria um contexto de scroll que parte o `position: sticky` da
+   sub-navegação da folha clara e da média do BlocoMedia. */
+html {
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Barlow é a FONTE DE PRODUTO: corpo, botões, labels, formulários.
+     Barlow Condensed fica reservada à marca (ver .display e .eyebrow).
+     Até 2026-09-11 isto dizia `Arial, Helvetica, sans-serif` — resto do
+     template inicial do Next.js, nunca intencional, e o questionário
+     inteiro renderizava nele. */
+  font-family: var(--font-barlow), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ── Black Forge — Animações ── */
+/* ═══════════════════════════════════════════════════════════════════════
+   RITMO VERTICAL
+   Uma só regra de separação entre secções, para o ritmo da página não
+   depender de quem escreveu cada uma.
+   ═══════════════════════════════════════════════════════════════════════ */
 
-@keyframes forge-spark {
-  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
-  10%  { opacity: var(--spark-opacity, 0.7); }
-  80%  { opacity: var(--spark-opacity-mid, 0.3); }
-  100% { transform: translateY(var(--spark-rise, -160px)) translateX(var(--spark-drift, 12px)) scale(0.2); opacity: 0; }
+.secao {
+  padding-block: 4rem;
 }
 
-@keyframes forge-dust {
-  0%   { transform: translateX(0) translateY(0) scale(1); opacity: 0; }
-  15%  { opacity: var(--dust-opacity, 0.25); }
-  85%  { opacity: var(--dust-opacity-mid, 0.08); }
-  100% { transform: translateX(var(--dust-drift, 60px)) translateY(var(--dust-rise, -30px)) scale(1.4); opacity: 0; }
+@media (min-width: 1024px) {
+  .secao {
+    padding-block: 7.5rem;
+  }
 }
 
-@keyframes forge-ember-pulse {
-  0%, 100% { transform: scale(1); opacity: var(--ember-opacity, 0.06); }
-  50%       { transform: scale(1.15); opacity: var(--ember-opacity-peak, 0.12); }
-}
+/* ── SECÇÃO FULL-BLEED ─────────────────────────────────────────────────
+   O contentor que faltava. `.secao` dá ritmo vertical mas quem a usa
+   acrescenta sempre `mx-auto max-w-6xl` a seguir — e é isso que faz o site
+   inteiro ler como a mesma caixa centrada repetida. Havia 57 `max-w-*` em
+   cinco páginas (auditoria §1.1).
 
-@keyframes forge-title-glow {
-  0%, 100% { text-shadow: 0 0 60px rgba(214,40,40,0.35), 0 2px 20px rgba(214,40,40,0.2); }
-  50%       { text-shadow: 0 0 100px rgba(214,40,40,0.6), 0 2px 40px rgba(214,40,40,0.35); }
-}
+   `.secao-full` NÃO tem largura máxima e NÃO tem padding lateral. A média
+   vai de bordo a bordo. O texto lá dentro recebe a sua medida por
+   `.medida-texto` / `.medida-titulo` e a sua margem por `.gutter`.
 
-@keyframes forge-shimmer {
-  0%   { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
-  15%  { opacity: 0.55; }
-  85%  { opacity: 0.35; }
-  100% { transform: translateX(320%)  skewX(-20deg); opacity: 0; }
-}
-
-@keyframes forge-stat-pulse {
-  0%, 100% { text-shadow: none; }
-  50%       { text-shadow: 0 0 28px rgba(212,161,42,0.55); }
-}
-
-@keyframes forge-icon-glow {
-  0%, 100% { filter: drop-shadow(0 0 0px transparent); }
-  50%       { filter: drop-shadow(0 0 6px rgba(212,161,42,0.6)); }
-}
-
-@keyframes forge-card-appear {
-  from { opacity: 0; transform: translateX(-12px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-/* Indicador de continuidade (scroll) */
-@keyframes forge-scroll-bounce {
-  0%, 100% { transform: translateY(0); opacity: 0.5; }
-  50%       { transform: translateY(5px); opacity: 1; }
-}
-
-.scroll-indicator {
-  animation: forge-scroll-bounce 2s ease-in-out infinite;
-}
-
-/* CTA shimmer */
-.cta-primary {
+   Regra: a largura passa a ser decidida pelo CONTEÚDO, não pela secção. */
+.secao-full {
   position: relative;
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  padding-block: 4rem;
 }
 
-.cta-primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%);
-  transform: translateX(-120%) skewX(-20deg);
+@media (min-width: 1024px) {
+  /* Baixou de 9rem a 2026-09-25. A 9rem em cima + 9rem em baixo, duas
+     secções seguidas somavam 288px de vazio — e no browser isso lia-se
+     como a página ter buracos, não ritmo. O benchmark também respira
+     muito, mas o espaço dele está PREENCHIDO com média de bordo a bordo.
+     Enquanto a média não existir, menos vazio é mais honesto. */
+  .secao-full {
+    padding-block: 6.5rem;
+  }
 }
 
-.cta-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 50px rgba(214,40,40,0.5), 0 0 24px rgba(214,40,40,0.3), 0 1px 0 rgba(255,255,255,0.08) inset;
+/* Margem lateral do texto dentro de uma secção full-bleed. Os mesmos
+   valores que as secções antigas usavam inline (px-5 sm:px-8 lg:px-12),
+   agora num sítio só para não divergirem página a página. */
+.gutter {
+  padding-inline: 1.25rem;
 }
 
-.cta-primary:hover::after {
-  animation: forge-shimmer 0.65s ease-out forwards;
+@media (min-width: 640px) {
+  .gutter {
+    padding-inline: 2rem;
+  }
 }
 
-/* CTA secundário — outline dourado premium */
-.cta-secondary {
-  position: relative;
-  transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+@media (min-width: 1024px) {
+  .gutter {
+    padding-inline: 3rem;
+  }
 }
 
-.cta-secondary:hover {
-  transform: translateY(-2px);
-  border-color: rgba(212,161,42,0.85) !important;
-  color: #F4F2EC !important;
-  background-color: rgba(212,161,42,0.08);
+/* ── MEDIDAS DE TEXTO ──────────────────────────────────────────────────
+   A largura de leitura deixa de vir de um `max-w-2xl` escolhido à mão em
+   cada ficheiro e passa a vir da medida em caracteres, que é o que
+   realmente governa legibilidade. */
+
+/* Corpo de texto. ~65ch é o intervalo confortável para leitura contínua. */
+.medida-texto {
+  max-width: 65ch;
 }
 
-/* Glow animado no título de brasa */
-.hero-title-brasa {
-  animation: forge-title-glow 3.5s ease-in-out infinite;
+/* Títulos grandes. ~18ch força a quebra de linha editorial — um título de
+   capítulo a 72px numa só linha atravessa o ecrã e deixa de se ler como
+   composição. */
+.medida-titulo {
+  max-width: 18ch;
 }
 
-/* Stats number pulse */
-.stat-number-pulse {
-  animation: forge-stat-pulse 3s ease-in-out infinite;
+/* Títulos de secção, um pouco mais largos que os de capítulo. */
+.medida-titulo-largo {
+  max-width: 26ch;
 }
 
-/* Card com borda esquerda — design premium */
-.card-forge {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.8rem 1.1rem;
-  background: rgba(3, 3, 5, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
+/* ═══════════════════════════════════════════════════════════════════════
+   TIPOGRAFIA DE MARCA
+   Barlow Condensed só aqui: títulos, números grandes e eyebrows.
+   ═══════════════════════════════════════════════════════════════════════ */
 
-.card-forge:hover {
-  transform: translateX(-5px);
-}
+/* A BASE. Família, peso e espaçamento — nunca tamanho.
+   O tamanho vem sempre de um dos modificadores abaixo, como em `.btn` +
+   `.btn-primario`. Antes desta fase cada título escolhia o seu próprio
+   clamp() inline: eram 66 valores diferentes nas quatro páginas de
+   marketing, sem escala nenhuma a governá-los.
 
-.card-forge.gold {
-  border-left: 2px solid rgba(212, 161, 42, 0.7);
-}
+   AS MAIÚSCULAS SAÍRAM, e é a mudança principal da Fase F2. Eram ~100
+   títulos em condensada + caixa alta + peso 800, e essa é a razão medida
+   pela qual o site lia como cartaz de boxe em vez de produto. O peso desceu
+   de 800 para 700 no mesmo movimento: a 800, a condensada em caixa de frase
+   ainda grita.
 
-.card-forge.gold:hover {
-  border-left-color: #D4A12A;
-  box-shadow:
-    6px 0 40px rgba(0,0,0,0.6),
-    -3px 0 20px rgba(212,161,42,0.14),
-    0 0 0 1px rgba(212,161,42,0.06) inset;
-}
-
-.card-forge.gold:hover .card-icon {
-  animation: forge-icon-glow 1.5s ease-in-out infinite;
-}
-
-.card-forge.red {
-  border-left: 2px solid rgba(214, 40, 40, 0.6);
-}
-
-.card-forge.red:hover {
-  border-left-color: #D62828;
-  box-shadow:
-    6px 0 40px rgba(0,0,0,0.6),
-    -3px 0 20px rgba(214,40,40,0.12),
-    0 0 0 1px rgba(214,40,40,0.05) inset;
-}
-
-/* Method section */
-.method-card-number {
-  position: absolute;
-  bottom: 3.5rem;
-  right: 1.25rem;
-  font-size: 7rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: rgba(212,161,42,0.09);
-  pointer-events: none;
+   Caixa alta passa a OPT-IN e sobrevive em três sítios, todos pequenos,
+   todos onde funciona como ETIQUETA e não como frase: `.display-marca`
+   (o wordmark), `.eyebrow` (label de secção) e `.selo-futuro`. */
+.display {
   font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-transform: none;
 }
 
-/* Imagem do pilar — escurecida para o título ler por cima */
-.method-card-image {
-  filter: brightness(0.65) saturate(0.85);
+/* ── A escala ───────────────────────────────────────────────────────────
+   Quatro degraus e mais nenhum. As percentagens são face ao que estava em
+   caixa alta: em caixa de frase as minúsculas trazem ascendentes e
+   descendentes, por isso o mesmo font-size ocupa mais altura e lê-se maior
+   — descer um degrau ao converter não é encolher, é manter.
+
+   A line-height sobe à medida que o tamanho desce. Um título grande quer as
+   linhas apertadas; um título de cartão a 21px, não. */
+
+/* ── A ESCALA EDITORIAL (2026-09-25) ───────────────────────────────────
+   A escala anterior tinha um problema medido: `.display-secao` valia 34px
+   e o título de secção do benchmark anda nos 72px. O título de SECÇÃO
+   deles era maior do que o nosso título de HERO (60px). Ver
+   docs/2026-09-21-auditoria-website-sistema-visual-global.md §2.
+
+   Os valores subiram nos tokens existentes em vez de entrarem em tokens
+   novos paralelos. Foi decisão deliberada: duas escalas a conviver durante
+   as fases seguintes era pior do que um estado intermédio em que as
+   páginas interiores ficam grandes antes de serem recompostas. Ver §3.1 do
+   mesmo documento.
+
+   O mínimo de cada clamp é para telemóvel e é deliberadamente alto — 44px
+   de hero num ecrã de 390px é grande, e é para ser. O impacto não é um
+   luxo de desktop. */
+
+/* Um por página, e só um. É onde a promessa vive. */
+.display-hero {
+  font-size: clamp(2.75rem, 7.5vw, 6rem); /* 44 → 96px */
+  line-height: 0.98;
+  letter-spacing: -0.025em;
 }
 
-/* Barra de título */
-.method-card-bar {
-  height: 2px;
-  width: 2rem;
-  background: #D62828;
+/* Pausas tipográficas e títulos de capítulo — o degrau novo, e o que faz a
+   página ter batida em vez de uma lista de secções iguais. */
+.display-capitulo {
+  font-size: clamp(2rem, 5.2vw, 4.5rem); /* 32 → 72px */
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
-/* ── Mobile: card-forge em coluna (sem hover translate em touch) ── */
-@media (max-width: 1023px) {
-  .card-forge:hover {
-    transform: none;
+/* h1 de páginas interiores. Partilha o degrau de capítulo: uma página
+   interior abre com o mesmo peso com que a home muda de capítulo. */
+.display-pagina {
+  font-size: clamp(2rem, 5.2vw, 4.5rem); /* 32 → 72px */
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+/* Títulos de secção (h2). */
+.display-secao {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem); /* 28 → 44px */
+  line-height: 1.06;
+}
+
+/* Títulos dentro de um bloco — o degrau novo entre secção e cartão. */
+.display-bloco {
+  font-size: clamp(1.375rem, 2vw, 1.75rem); /* 22 → 28px */
+  line-height: 1.12;
+}
+
+/* Títulos de cartão e de passo (h3). Inalterado: é o degrau que já estava
+   certo, e mexer-lhe empurrava tudo o que vive dentro de um painel. */
+.display-cartao {
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem); /* 21px */
+  line-height: 1.15;
+}
+
+/* ── Números ────────────────────────────────────────────────────────────
+   Para números que SÃO o conteúdo — uma contagem real que o produto
+   calculou. A hierarquia de tamanho faz aqui o trabalho que uma caixa ou um
+   acordeão tentariam fazer.
+
+   O teto está deliberadamente abaixo de `.display-hero`: um número nunca
+   pode bater o h1 no mesmo ecrã, senão há dois objetos a competir. Nas
+   secções interiores, onde o título é `.display-secao` a 34px, o número
+   passa a ser o maior — e aí é ele que deve mandar.
+
+   tabular-nums para os dígitos não dançarem quando o valor muda. */
+.display-numero {
+  font-size: clamp(2.25rem, 5vw, 3.25rem); /* 52px no topo */
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ordinal de passo (01, 02, 03…). NÃO é conteúdo — é ordem. Fica pequeno e
+   quieto de propósito: se um ordinal decorativo ficasse do tamanho de
+   `.display-numero`, passava a mentir sobre a sua importância. */
+.display-ordinal {
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── O wordmark ─────────────────────────────────────────────────────────
+   O único título do site que continua em caixa alta, porque é um nome
+   próprio desenhado, não uma frase. Navbar e Footer escreviam a caixa de
+   formas diferentes — um com "BLACK FORGE" no JSX, o outro a contar com o
+   text-transform do CSS — e isso só não se notava porque `.display` punha
+   tudo em maiúsculas. Agora há um sítio só que decide. */
+.display-marca {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Label de secção. É o ÚNICO sítio onde maiúsculas e tracking alto são
+   aceitáveis — acima de 0.15em o texto fica mais difícil de ler, que é o
+   oposto do que esta direção quer. */
+.eyebrow {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-aco-claro);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SUPERFÍCIES
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.superficie {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linha);
+  border-radius: var(--radius-superficie);
+}
+
+.superficie-alta {
+  background: var(--color-superficie-alta);
+  border: 1px solid var(--color-linha-forte);
+  border-radius: var(--radius-superficie);
+}
+
+/* Cartão que reage ao rato. Sem translate, sem glow — só o plano a subir
+   um nível na escada de elevação. */
+.superficie-interativa {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linha);
+  border-radius: var(--radius-superficie);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.superficie-interativa:hover {
+  background: var(--color-superficie-alta);
+  border-color: var(--color-linha-forte);
+}
+
+/* Segunda linguagem visual, a partir de 2026-09-14: o fundo escuro continua
+   a regra por defeito em todo o site. Este cartão claro é a exceção
+   deliberada, reservada a momentos transacionais/de conversão (pricing, CTA
+   de destaque) — nunca para contar a história do produto. Ver
+   docs/2026-09-14-whoop-website-analise-direta-video.md, secção 1. Herda o
+   texto claro por defeito, por isso todo o texto lá dentro tem de ser
+   escrito explicitamente sobre --color-fundo (ou a variável abaixo), nunca
+   deixado herdar branco-cinza.
+
+   --texto-secundario-claro: o equivalente a --color-aco-claro, mas para
+   texto sobre este fundo claro (5.43:1 medido sobre --color-branco-cinza).
+   Só existe dentro de .cartao-claro — usar `style={{ color:
+   "var(--texto-secundario-claro)" }}` em vez de repetir o rgba à mão. */
+.cartao-claro {
+  background: var(--color-superficie-clara);
+  color: var(--color-fundo);
+  border: 1px solid var(--color-linha-clara);
+  border-radius: var(--radius-superficie);
+  box-shadow: 0 20px 40px -20px rgba(10, 10, 12, 0.35);
+  --texto-secundario-claro: rgba(10, 10, 12, 0.62);
+}
+
+/* ── A FOLHA CLARA ─────────────────────────────────────────────────────
+   NÃO é um cartão. É uma SECÇÃO INTEIRA clara, de bordo a bordo, que sobe
+   sobre o ambiente escuro e muda de capítulo.
+
+   A diferença face a `.cartao-claro` é toda no significado: o cartão é um
+   objeto DENTRO de uma secção escura; a folha É a secção, e enquanto dura
+   o site está noutro ambiente. É o mecanismo que o benchmark usa para
+   separar capítulos — observado em `/difference` (vídeo 2, 33,6-35,0 s), a
+   subir sobre o hero em vídeo e a levar consigo uma sub-navegação fixa.
+
+   Máximo duas por página, e cada uma tem de fazer trabalho: a primeira é o
+   ARGUMENTO, a segunda é a DECISÃO DE COMPRAR. O fundo escuro continua a
+   regra por defeito em tudo o resto — o claro nunca conta a história do
+   produto (CLAUDE.md, regra de 2026-09-14).
+
+   O raio existe só em cima: é o que faz a folha ler como uma superfície a
+   deslizar por cima, e não como um fundo que mudou de cor. */
+.folha-clara {
+  position: relative;
+  z-index: 1;
+  background: var(--color-superficie-clara);
+  color: var(--color-fundo);
+  border-radius: var(--radius-folha) var(--radius-folha) 0 0;
+  --texto-secundario-claro: rgba(10, 10, 12, 0.62);
+}
+
+/* Em telemóvel o raio desce: a 40px num ecrã estreito a curva come os
+   cantos do conteúdo em vez de sugerir uma folha. */
+@media (max-width: 639px) {
+  .folha-clara {
+    border-radius: 24px 24px 0 0;
+  }
+}
+
+/* ── Espaços de média por produzir ─────────────────────────────────────
+   O fundo por defeito de `ImagemEmFalta`. Vive aqui, e não em estilo
+   inline no componente, precisamente para a regra da folha clara logo
+   abaixo o poder inverter — inline ganharia sempre.
+
+   Superfície PREENCHIDA, não um vazio: à escala a que a arquitetura nova
+   usa média (meio viewport, por vezes o viewport inteiro), um retângulo
+   tracejado e vazio lia-se como uma página partida em vez de um espaço
+   reservado. A diagonal dá volume suficiente para o bloco ler como peça
+   de composição, e o centro fica livre — é onde o sujeito vai estar. */
+[data-media-reservada] {
+  background: linear-gradient(
+    135deg,
+    var(--color-superficie) 0%,
+    var(--color-fundo) 55%,
+    var(--color-superficie) 100%
+  );
+}
+
+/* ── Espaços de média dentro da folha ──────────────────────────────────
+   `ImagemEmFalta` pinta-se escura, porque é isso que serve em 90% do
+   site. Dentro da folha clara isso lia-se como um buraco preto recortado
+   na página — visível no browser a 2026-09-25. Aqui inverte-se: a mesma
+   peça, o mesmo significado, o ambiente certo. */
+.folha-clara [data-media-reservada] {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 12, 0.05) 0%,
+    rgba(10, 10, 12, 0.02) 55%,
+    rgba(10, 10, 12, 0.06) 100%
+  );
+  border-color: var(--color-linha-clara);
+}
+
+.folha-clara [data-media-reservada] .selo {
+  background: rgba(10, 10, 12, 0.06);
+  border-color: var(--color-linha-clara);
+  color: var(--texto-secundario-claro);
+}
+
+.folha-clara [data-media-reservada] p,
+.folha-clara [data-media-reservada] .eyebrow {
+  color: var(--texto-secundario-claro);
+}
+
+/* Quando a folha acaba e a página volta ao escuro, o corte é direto — sem
+   raio em baixo. O corte seco é o que dá força à secção seguinte (é assim
+   que o benchmark entra em "Trackers tell you what you did"). */
+.folha-clara + * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   O QUE AINDA NÃO EXISTE
+   Três sinais em simultâneo, sempre os três: selo com a palavra, superfície
+   REBAIXADA (fundo, não superfície) e zero interatividade. É a lição do E-7:
+   nada que pareça clicável e não leve a lado nenhum.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.bloco-futuro {
+  background: var(--color-fundo);
+  border: 1px dashed var(--color-linha-forte);
+  border-radius: var(--radius-superficie);
+}
+
+/* Marcador neutro. `.selo` diz "isto é um exemplo"; `.selo-futuro` diz "isto
+   ainda não existe". Partilham a geometria de propósito — são a mesma peça
+   de interface — e separam-se na cor do texto: o `.selo` está no presente e
+   lê mais claro, o `.selo-futuro` está em espera e lê mais apagado. A
+   palavra lá dentro é que faz o resto do trabalho. */
+.selo,
+.selo-futuro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--radius-controlo);
+  background: var(--color-superficie-alta);
+  border: 1px solid var(--color-linha);
+  color: var(--color-aco);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.selo {
+  color: var(--color-aco-claro);
+  border-color: var(--color-linha-forte);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BOTÕES
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding-inline: 1.5rem;
+  border-radius: var(--radius-controlo);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-dourado);
+  outline-offset: 2px;
+}
+
+/* Texto BRANCO PURO, não branco-cinza. Medido: #F4F2EC sobre brasa dá
+   4.47:1 e reprova AA para 14-15px; #FFFFFF dá 5.01:1. */
+.btn-primario {
+  background: var(--color-brasa);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background: var(--color-brasa-hover);
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--color-branco-cinza);
+  border: 1px solid var(--color-linha-forte);
+}
+
+.btn-secundario:hover {
+  background: var(--color-superficie-alta);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Recompensa: só onde o dourado é legítimo (roleta, desbloqueio). */
+.btn-dourado {
+  background: var(--color-dourado);
+  color: var(--color-fundo);
+}
+
+.btn-dourado:hover {
+  background: var(--color-dourado-hover);
+}
+
+.btn-dourado:active {
+  background: var(--color-dourado-ativo);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--color-superficie-alta);
+  color: var(--color-aco);
+  border-color: var(--color-linha);
+  cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MOVIMENTO
+   Uma entrada por secção, uma vez. Nada anima em repouso: sete keyframes
+   em loop infinito saíram nesta fase (forge-title-glow, forge-icon-glow,
+   forge-stat-pulse, forge-scroll-bounce e três variantes de partículas na
+   landing). Software anima transições; sites animam para sempre.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@keyframes bf-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.entrada {
+  animation: bf-entrada var(--motion-lento) var(--motion-ease) both;
+}
+
+/* As partículas de brasa do ecrã de análise e da autenticação saíram a
+   2026-09-13, por decisão do dono: o CLAUDE.md diz "sem metal fundido" e
+   "nada anima em repouso", e é a regra mais recente. Restam zero keyframes
+   em loop infinito no produto. */
+
+/* Quem pediu menos movimento recebe menos movimento — em todo o lado, não
+   só na roleta. Antes desta fase era só a roleta que respeitava isto. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

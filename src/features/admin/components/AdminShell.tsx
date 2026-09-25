@@ -18,7 +18,7 @@ interface Props {
 export function AdminShell({ adminProfile, children }: Props) {
   return (
     <ToastProvider>
-      <div className="fixed inset-0 z-0 flex bg-[#050507] text-branco-cinza">
+      <div className="fixed inset-0 z-0 flex bg-fundo text-branco-cinza">
         <AdminSidebar adminProfile={adminProfile} />
         <div className="flex flex-col flex-1 min-w-0">
           <AdminTopBar adminProfile={adminProfile} />

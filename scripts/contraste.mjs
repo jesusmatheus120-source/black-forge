@@ -14,14 +14,31 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 // ── Fundos ────────────────────────────────────────────────────────────────
-// Só entram aqui fundos que REALMENTE carregam texto. O #2A2A2E do
-// levantamento de 2026-08-29 foi excluido: os seus 7 usos sao barras de
-// esqueleto vazias em QuizPlanTeaser.tsx, sem texto por cima.
-const FUNDOS = [
-  { nome: 'pagina #050505', hex: '#050505' },
-  { nome: 'cartao #141416', hex: '#141416' },
-  { nome: 'mais claro #1A1A1A', hex: '#1A1A1A' },
-]
+// LIDOS DOS TOKENS, nunca escritos a mao. Antes da Fase B do redesenho
+// estavam fixos no codigo (#050505 / #141416 / #1A1A1A): mudar a paleta sem
+// mexer aqui fazia o gate passar a mentir. Agora e impossivel divergirem.
+//
+// So interessa o fundo MAIS CLARO — e esse que decide o pior racio. Os
+// fundos legados que ainda existem nas paginas fora do ambito da Fase B
+// (#050505, #141416, #1A1A1A) sao todos mais escuros do que
+// --color-superficie-alta, por isso ficam cobertos por ele.
+function lerFundos(tokens) {
+  const escada = [
+    ['fundo', 'pagina'],
+    ['superficie', 'cartao'],
+    ['superficie-alta', 'elevado'],
+  ]
+  const fundos = []
+  for (const [token, nome] of escada) {
+    const hex = tokens[token]
+    if (!hex) {
+      console.error(`ERRO: o token --color-${token} nao existe em globals.css.`)
+      process.exit(1)
+    }
+    fundos.push({ nome: `${nome} ${hex}`, hex })
+  }
+  return fundos
+}
 
 // Limiares WCAG 2.1 SC 1.4.3.
 // Texto grande = 18pt (24px) normal, ou 14pt (18.66px) a bold.
@@ -54,7 +71,9 @@ function racio(a, b) {
 // ── Tokens da marca, lidos de globals.css ─────────────────────────────────
 function lerTokens() {
   const css = readFileSync('src/app/globals.css', 'utf8')
-  const tokens = {}
+  // `white` nao e um token da marca, mas e a cor de texto do botao primario
+  // (o #F4F2EC reprovava sobre brasa). Entra aqui para ser medido tambem.
+  const tokens = { white: '#FFFFFF' }
   for (const m of css.matchAll(/--color-([a-z-]+):\s*(#[0-9A-Fa-f]{3,8})/g)) {
     tokens[m[1]] = m[2].toUpperCase()
   }
@@ -72,10 +91,17 @@ function ficheiros(dir, acc = []) {
 }
 
 // Cores de texto escuro sobre botao dourado — uso correto, medido a parte.
-const SOBRE_DOURADO = new Set(['#050505', '#0E0E10', '#0B0B0B'])
+const SOBRE_DOURADO = new Set(['#050505', '#0E0E10', '#0B0B0B', '#0A0A0C'])
 
 function recolher(tokens) {
   const usos = new Map() // hex -> { usos, origens:Set }
+
+  // Nomes mais longos primeiro, para `aco-claro` ganhar a `aco`.
+  const nomes = Object.keys(tokens)
+    .filter((n) => n !== 'white')
+    .sort((a, b) => b.length - a.length)
+    .join('|')
+  const reTokensDeTexto = new RegExp(`\\btext-(${nomes})\\b`, 'g')
 
   const registar = (hex, origem, sitio) => {
     const h = hex.toUpperCase()
@@ -101,8 +127,20 @@ function recolher(tokens) {
       registar(m[1], 'inline', `${f}:${linhaDe(txt, m.index)}`)
     }
 
+    // color:#hex sem aspas — a forma do CSS inline dentro dos templates de
+    // email (`style="...;color:#8A8A8F;"`). Estava fora do alcance do gate,
+    // e era por isso que os emails ficaram com o cinzento antigo a 2.18:1
+    // quando `src/` foi corrigido a 2026-09-04.
+    for (const m of txt.matchAll(/(?:^|[^a-zA-Z-])color:\s*(#[0-9A-Fa-f]{3,8})\b/g)) {
+      registar(m[1], 'css-inline', `${f}:${linhaDe(txt, m.index)}`)
+    }
+
     // tokens da marca usados como cor de texto: text-aco, text-brasa, ...
-    for (const m of txt.matchAll(/\btext-(branco-cinza|brasa-texto|aco-claro|dourado|brasa|onix|aco)\b/g)) {
+    //
+    // A lista sai dos tokens LIDOS do globals.css, nunca escrita a mao. Ate
+    // 2026-09-12 estava fixa aqui, e quando `--color-verde` entrou na paleta
+    // os seus usos deixaram de ser medidos sem ninguem dar por isso.
+    for (const m of txt.matchAll(reTokensDeTexto)) {
       const hex = tokens[m[1]]
       if (hex) registar(hex, `text-${m[1]}`, `${f}:${linhaDe(txt, m.index)}`)
     }
@@ -113,6 +151,7 @@ function recolher(tokens) {
 
 // ── Relatorio ─────────────────────────────────────────────────────────────
 const tokens = lerTokens()
+const FUNDOS = lerFundos(tokens)
 const usos = recolher(tokens)
 
 const linhas = []
@@ -153,10 +192,14 @@ for (const l of linhas) {
 // grande (>=24px normal, ou >=18.66px a bold) ou graficos (SC 1.4.11, 3:1).
 // Cada sitio aqui foi verificado a mao a 2026-09-04. Se aparecer um uso
 // novo que nao esteja nesta lista, o script falha.
+//
+// ATENCAO: isto e um ALLOWLIST. Falha quando aparece um uso novo, NAO quando
+// um uso listado desaparece. Quem remover o ultimo uso de uma cor num
+// ficheiro tem de tirar a linha daqui, senao fica uma excecao aberta para um
+// uso futuro que ninguem verificou. A linha do HowItWorksPage saiu na Fase
+// F2: o ordinal do passo era brasa e passou a aco (brasa e cor de acao).
 const EXCECOES_VERIFICADAS = {
   '#D62828': [
-    ['src/features/landing/components/HowItWorksPage.tsx', 'numero do passo, fontSize 1.6rem = 25.6px'],
-    ['src/app/[locale]/page.tsx', 'titulo do hero (clamp >= 3rem) e dois icones de cartao'],
     ['src/features/auth/components/ErrorBanner.tsx', 'svg aria-hidden, decorativo'],
     ['src/features/admin/components/sections/SettingsSection.tsx', 'svg aria-hidden, decorativo'],
     ['src/features/admin/components/sections/PermissionsSection.tsx', 'icone funcional, SC 1.4.11 pede 3:1'],
@@ -175,6 +218,83 @@ for (const l of linhas) {
     console.error(`\n${l.hex} (${l.pior.toFixed(2)}:1) usado fora da lista verificada:`)
     for (const s of naoListados) console.error(`   ${s}`)
   }
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// TEXTO SOBRE SUPERFICIE COLORIDA
+// ══════════════════════════════════════════════════════════════════════════
+// O buraco que este gate tinha ate 2026-09-11: media texto contra os fundos
+// da PAGINA, nunca contra botoes. O CTA primario da landing era
+// `bg-brasa` + `text-branco-cinza` a 14px bold — 4.47:1, reprova AA — e o
+// script dizia PASS. Corrigido para #FFFFFF (5.01:1), e agora e medido.
+
+// 1. Os pares que o sistema visual declara em globals.css (classes .btn-*).
+//    Nao aparecem como classes utilitarias em src/, por isso tem de estar
+//    escritos aqui a mao. Se um .btn-* mudar de cor, atualizar esta tabela.
+const PARES_DECLARADOS = [
+  { fundo: tokens['brasa'],          texto: '#FFFFFF',                   onde: '.btn-primario' },
+  { fundo: tokens['brasa-hover'],    texto: '#FFFFFF',                   onde: '.btn-primario:hover' },
+  { fundo: tokens['dourado'],        texto: tokens['fundo'],             onde: '.btn-dourado' },
+  { fundo: tokens['dourado-hover'],  texto: tokens['fundo'],             onde: '.btn-dourado:hover' },
+  { fundo: tokens['dourado-ativo'],  texto: tokens['fundo'],             onde: '.btn-dourado:active' },
+  { fundo: tokens['superficie-alta'], texto: tokens['aco'],              onde: '.btn:disabled' },
+  { fundo: tokens['superficie-alta'], texto: tokens['branco-cinza'],     onde: '.btn-secundario:hover' },
+]
+
+// 2. Pares encontrados automaticamente em src/: `bg-X` e `text-Y` na mesma
+//    linha, ambos tokens da paleta, sem modificador de opacidade (um fundo
+//    a 10% nao e uma superficie solida e nao se mede assim).
+const NOMES_TOKEN = Object.keys(tokens).sort((a, b) => b.length - a.length).join('|')
+const RE_BG = new RegExp(`\\bbg-(${NOMES_TOKEN})(?![\\w/-])`, 'g')
+const RE_TEXTO = new RegExp(`\\btext-(${NOMES_TOKEN})(?![\\w/-])`, 'g')
+
+// Pares verificados a mao que NAO sao texto sobre esse fundo — tipicamente um
+// contentor cujo `bg` e o `text` de um filho aparecem na mesma linha.
+const PARES_IGNORADOS = new Set([
+  'fundo|branco-cinza', 'fundo|aco', 'fundo|aco-claro', 'fundo|dourado', 'fundo|brasa-texto',
+  'superficie|branco-cinza', 'superficie|aco', 'superficie|aco-claro', 'superficie|dourado', 'superficie|brasa-texto',
+  'superficie-alta|branco-cinza', 'superficie-alta|aco', 'superficie-alta|aco-claro', 'superficie-alta|dourado',
+  'onix|branco-cinza', 'onix|aco', 'onix|aco-claro', 'onix|dourado', 'onix|brasa-texto',
+])
+
+const paresEncontrados = new Map()
+for (const f of ficheiros('src').filter((f) => /\.tsx?$/.test(f))) {
+  const linhasF = readFileSync(f, 'utf8').split('\n')
+  linhasF.forEach((linha, i) => {
+    const fundos = [...linha.matchAll(RE_BG)].map((m) => m[1])
+    const textos = [...linha.matchAll(RE_TEXTO)].map((m) => m[1])
+    for (const bg of fundos) {
+      for (const tx of textos) {
+        const chave = `${bg}|${tx}`
+        if (PARES_IGNORADOS.has(chave)) continue
+        if (!paresEncontrados.has(chave)) paresEncontrados.set(chave, [])
+        paresEncontrados.get(chave).push(`${f}:${i + 1}`)
+      }
+    }
+  })
+}
+
+console.log('\nTexto sobre superficie colorida\n')
+console.log('| Fundo             | Texto             | Racio | Veredito | Onde |')
+console.log('|-------------------|-------------------|-------|----------|------|')
+
+let paresFalhados = 0
+
+function avaliarPar(fundoHex, textoHex, onde) {
+  if (!fundoHex || !textoHex) return
+  const r = racio(textoHex, fundoHex)
+  const ok = r >= AA_NORMAL
+  if (!ok) paresFalhados += 1
+  console.log(
+    `| ${fundoHex.padEnd(17)} | ${textoHex.padEnd(17)} | ${r.toFixed(2).padStart(5)} | ${(ok ? 'AA' : 'FALHA').padEnd(8)} | ${onde} |`,
+  )
+}
+
+for (const par of PARES_DECLARADOS) avaliarPar(par.fundo, par.texto, par.onde)
+
+for (const [chave, sitios] of [...paresEncontrados].sort()) {
+  const [bg, tx] = chave.split('|')
+  avaliarPar(tokens[bg], tokens[tx], `bg-${bg} + text-${tx} (${sitios.length}x, ex: ${sitios[0]})`)
 }
 
 const falhas = linhas.filter((l) => l.veredito === 'FALHA')
@@ -200,4 +320,9 @@ if (excecoesInvalidas > 0) {
   console.error(`\nERRO: ${excecoesInvalidas} uso(s) de cor abaixo de 4.5:1 fora da lista verificada.`)
   process.exit(1)
 }
-console.log('\nOK — nenhuma linha em FALHA, e todos os usos abaixo de 4.5:1 estao verificados.\n')
+if (paresFalhados > 0) {
+  console.error(`\nERRO: ${paresFalhados} par(es) de texto sobre superficie colorida abaixo de 4.5:1.`)
+  process.exit(1)
+}
+console.log('\nOK — nenhuma linha em FALHA, nenhum par texto/fundo abaixo de 4.5:1,')
+console.log('e todos os usos abaixo de 4.5:1 estao verificados.\n')

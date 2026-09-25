@@ -63,7 +63,7 @@ export function PasswordForm() {
         showToggleLabel={toggleLabels}
       />
 
-      {state.success && <p className="text-xs text-dourado">{t("passwordAtualizada")}</p>}
+      {state.success && <p className="text-xs text-verde">{t("passwordAtualizada")}</p>}
       {state.error && (
         <p className="text-xs text-brasa-texto" role="alert">
           {tErros(state.error)}

@@ -20,7 +20,7 @@ export function NameForm({ nomeAtual }: Props) {
     <form action={formAction} className="flex flex-col gap-3">
       <AuthInput label={t("nomeLabel")} name="nome" defaultValue={nomeAtual} required maxLength={80} />
       <AuthButton loadingLabel={t("aGuardarNome")}>{t("guardarNome")}</AuthButton>
-      {state.success && <p className="text-xs text-dourado">{t("nomeGuardado")}</p>}
+      {state.success && <p className="text-xs text-verde">{t("nomeGuardado")}</p>}
       {state.error && (
         <p className="text-xs text-brasa-texto" role="alert">
           {tErros(state.error)}

@@ -1,461 +1,340 @@
-'use client'
-
-import { useState } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
-import { motion, AnimatePresence } from 'framer-motion'
+import { getLocale, getTranslations } from "next-intl/server";
+import { Acordeao } from "@/components/ui/Acordeao";
+import { CtaFlutuante } from "@/components/ui/CtaFlutuante";
+import { MediaFullBleed } from "@/components/ui/MediaFullBleed";
+import { Revelar } from "@/components/ui/Revelar";
+import { HERO_PLANOS } from "@/lib/assets";
 import {
-  PLAN_PRICING_LIST,
   formatPriceCents,
   INCLUDED_FEATURES,
   IN_DEVELOPMENT_FEATURES,
-  type PlanPeriod,
-} from '@/lib/pricing'
+  PLAN_PRICING_LIST,
+} from "@/lib/pricing";
 
-// Black Forge vende UM produto com tudo incluído. Os escalões
-// Recruta/Elite/Comando foram removidos na reconciliação de 28/08 — vendiam
-// funcionalidades que não existem (vídeo HD, plano nutricional, comunidade,
-// sessão com treinador) e contradiziam o preçário do paywall.
-//
-// Os preços e as poupanças vêm todos de @/lib/pricing — nunca declarados aqui.
+/**
+ * /PLANOS — reconstruída a 2026-09-25 (Fase 4).
+ *
+ * ═══ O QUE ESTAVA MAL ═══
+ *
+ * Sete réguas, dez contentores estreitos, **zero imagens** e um hero de
+ * texto centrado. Lia-se como uma tabela de preços de SaaS. A honestidade
+ * sobre o produto estava lá e estava certa — mas a 34px e sem presença.
+ *
+ * ═══ O QUE MUDOU ═══
+ *
+ * 1. HERO COM MÉDIA (C1). O benchmark abre a página de preços com
+ *    PESSOAS, não com o produto — quem chega aqui já sabe o que o produto
+ *    faz, o que falta é ver-se lá dentro.
+ *
+ * 2. RECEBE A TABELA COMPARATIVA, vinda de `/como-funciona`. É o
+ *    equivalente ao "Compare the lineup" do benchmark e pertence à página
+ *    onde a decisão se toma, não a meio de uma explicação. As chaves
+ *    continuam a chamar-se `howItWorks.comparison.*` — mudou o sítio onde
+ *    se lêem, não o sítio onde vivem.
+ *
+ * 3. O BLOCO "A CAMINHO ANTES DO LANÇAMENTO" DESAPARECEU.
+ *
+ * ═══ PORQUE É QUE O BLOCO DE ROADMAP SAIU ═══
+ *
+ * Era o último do site. Dizia ao visitante que três funcionalidades ainda
+ * não existiam e que eram condição de lançamento.
+ *
+ * O teste da Direção Mestra §7 é: "esta funcionalidade existe no BFApp que
+ * será disponibilizado quando o website for lançado?" Para as três a
+ * resposta é SIM — são precisamente condição de lançamento, e o website e
+ * o BFApp lançam juntos. Logo entram como funcionalidades, sem ressalva.
+ *
+ * ⚠️ A consequência está escrita em `lib/pricing.ts` e repete-se aqui: a
+ * copy desta página assume agora um produto completo. **O site não pode ir
+ * a público antes de as três existirem.**
+ *
+ * ═══ O QUE NÃO MUDOU ═══
+ *
+ * Os preços. Vêm todos de `PLAN_PRICING_LIST`, nunca escritos à mão:
+ * 9,99 €/mês · 26,99 €/trimestre · 89,99 €/ano.
+ */
+export async function PlanosPage() {
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
 
-const GOLD = '#D4A12A'
+  /* Tudo o que o produto faz. As duas listas juntam-se: a distinção entre
+     "já verificado" e "condição de lançamento" é interna e continua a
+     viver em `pricing.ts` — ao visitante apresenta-se o produto. */
+  const funcionalidades = [
+    ...INCLUDED_FEATURES.map((k) => t(`pricingPage.included.${k}`)),
+    ...IN_DEVELOPMENT_FEATURES.map((k) => t(`pricingPage.soon.${k}`)),
+  ];
 
-const METHOD_PILLAR_KEYS = ['p1', 'p2', 'p3'] as const
-const FAQ_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5'] as const
+  const criterios = ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"] as const;
 
-// ── Animation helper ──────────────────────────────────────────────────────────
-
-function anim(delay = 0) {
-  return {
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-60px' },
-    transition: { delay, duration: 0.5, ease: 'easeOut' as const },
-  }
-}
-
-// ── Section label / title ─────────────────────────────────────────────────────
-
-function SectionLabel({ text, center = false }: { text: string; center?: boolean }) {
-  return (
-    <div className={`flex items-center gap-4 mb-3 ${center ? 'justify-center' : ''}`}>
-      <div className="h-px flex-1 max-w-12" style={{ background: 'linear-gradient(to right, transparent, rgba(212,161,42,0.35))' }} />
-      <p className="text-[#D4A12A] text-[10px] font-black uppercase tracking-[0.3em] whitespace-nowrap">{text}</p>
-      <div className="h-px flex-1 max-w-12" style={{ background: 'linear-gradient(to left, transparent, rgba(212,161,42,0.35))' }} />
-    </div>
-  )
-}
-
-function SectionTitle({ text, center = false }: { text: string; center?: boolean }) {
-  return (
-    <h2
-      className={`text-[#F5F5F5] font-black uppercase leading-tight ${center ? 'text-center' : ''}`}
-      style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif', fontSize: 'clamp(1.8rem, 4vw, 3rem)' }}
-    >
-      {text}
-    </h2>
-  )
-}
-
-// ── Check / X icons ────────────────────────────────────────────────────────────
-
-function CheckIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
-      <circle cx="10" cy="10" r="9" stroke="#D4A12A" strokeWidth="1.2" fill="rgba(212,161,42,0.06)" />
-      <path d="M6 10L8.5 12.5L14 7" stroke="#D4A12A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function XIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
-      <circle cx="10" cy="10" r="9" stroke="#8A8A8F" strokeWidth="1.2" fill="rgba(255,255,255,0.02)" />
-      <path d="M7 7L13 13M13 7L7 13" stroke="#8A8A8F" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-// ── Period card — one product, three billing periods ──────────────────────────
-
-function PeriodCard({ period, locale, questionarioHref, delay }: {
-  period: PlanPeriod
-  locale: string
-  questionarioHref: string
-  delay: number
-}) {
-  const t = useTranslations('pricingPage')
-  const featured = period.id === 'yearly'
-
-  return (
-    <motion.div
-      {...anim(delay)}
-      className={`relative flex flex-col p-6 sm:p-8 ${featured ? 'lg:-mt-4 lg:scale-[1.03] lg:z-10' : ''}`}
-      style={{
-        background: 'linear-gradient(160deg, #0C0C0E 0%, #060608 100%)',
-        border: `1px solid ${featured ? 'rgba(212,161,42,0.55)' : 'rgba(255,255,255,0.14)'}`,
-        boxShadow: featured
-          ? '0 0 90px rgba(212,161,42,0.22), 0 30px 70px rgba(0,0,0,0.6)'
-          : '0 16px 40px rgba(0,0,0,0.45)',
-      }}
-    >
-      {/* Único badge possível: a poupança, calculada a partir do preço.
-          Nunca alegações de popularidade — não há clientes para as sustentar. */}
-      {period.savingPct !== null && (
-        <span
-          className="absolute -top-3 right-6 px-3 py-1 rounded-full text-[10px] font-black uppercase"
-          style={{ background: GOLD, color: '#050505', letterSpacing: '0.08em' }}
-        >
-          {t('plans.savingBadge', { percent: period.savingPct })}
-        </span>
-      )}
-
-      <h3
-        className="font-black uppercase mb-1"
-        style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif', fontSize: '1.6rem', color: featured ? GOLD : '#E8E6E0', letterSpacing: '0.04em' }}
-      >
-        {t(`periods.${period.id}.label`)}
-      </h3>
-      <p className="text-sm mb-6 text-aco-claro">
-        {t(`periods.${period.id}.note`)}
-      </p>
-
-      <div className="mb-6">
-        <span
-          className="font-black"
-          style={{ fontFamily: 'var(--font-barlow-condensed), sans-serif', fontSize: '2.4rem', color: '#F5F5F5' }}
-        >
-          {formatPriceCents(period.amountCents, locale)}
-        </span>
-        <span className="text-sm ml-1 text-aco">
-          {t(`periods.${period.id}.period`)}
-        </span>
-        <p className="text-xs mt-1 text-aco">
-          {period.id === 'monthly'
-            ? t('plans.daily', { value: formatPriceCents(period.perDayCents, locale) })
-            : t('plans.equivalent', { value: formatPriceCents(period.perMonthCents, locale) })}
-        </p>
-      </div>
-
-      <div className="flex-1" />
-
-      <a
-        href={questionarioHref}
-        className="cta-primary flex items-center justify-center px-6 py-3.5 font-black uppercase text-sm text-center"
-        style={{
-          fontFamily: 'var(--font-barlow-condensed), sans-serif',
-          letterSpacing: '0.12em',
-          background: featured ? GOLD : '#F4F2EC',
-          color: '#050505',
-        }}
-      >
-        {t('plans.cta')}
-      </a>
-    </motion.div>
-  )
-}
-
-// ── Highlight target words in gold within a line of copy ──────────────────────
-
-function highlightWords(text: string, words: string[]) {
-  const clean = words.filter(Boolean)
-  if (clean.length === 0) return text
-  const pattern = new RegExp(`(${clean.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi')
-  return text.split(pattern).map((part, i) =>
-    clean.some((w) => w.toLowerCase() === part.toLowerCase()) ? (
-      <span key={i} style={{ color: '#D4A12A', fontWeight: 700 }}>{part}</span>
-    ) : (
-      <span key={i}>{part}</span>
-    )
-  )
-}
-
-// ── Main ─────────────────────────────────────────────────────────────────────
-
-export function PlanosPage() {
-  const tHero = useTranslations('pricingPage.hero')
-  const tWhyFail = useTranslations('pricingPage.whyFail')
-  const tAnchor = useTranslations('pricingPage.anchor')
-  const tProduct = useTranslations('pricingPage.product')
-  const tIncluded = useTranslations('pricingPage.included')
-  const tSoon = useTranslations('pricingPage.soon')
-  const tPlans = useTranslations('pricingPage.plans')
-  const tMethodPillars = useTranslations('pricingPage.methodPillars')
-  const tFaq = useTranslations('pricingPage.faq')
-  const tFinal = useTranslations('pricingPage.finalCta')
-  const locale = useLocale()
-
-  const [openFaq, setOpenFaq] = useState<number | null>(null)
-
-  const questionarioHref = `/${locale}/questionario`
-
-  const highlightTargets = [tWhyFail('highlight1'), tWhyFail('highlight2'), tWhyFail('highlight3')]
-  const whyFailLines = ['l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8']
+  const perguntas = ([1, 2, 3, 4, 5] as const).map((n) => ({
+    id: `q${n}`,
+    titulo: t(`pricingPage.faq.q${n}`),
+    conteudo: t(`pricingPage.faq.a${n}`),
+  }));
 
   return (
     <>
-      {/* ═══ S2 — HERO ═══ */}
-      <section
-        className="relative pt-[168px] sm:pt-[124px] pb-16 sm:pb-20 px-4 sm:px-6 lg:px-16 overflow-hidden"
-        style={{ background: '#050507' }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212,161,42,0.05) 0%, transparent 60%)' }}
-        />
-        <div className="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center gap-6">
-          <motion.h1
-            {...anim(0)}
-            className="font-black uppercase leading-[1.05]"
-            style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(2.2rem, 5.5vw, 3.6rem)', color: '#F5F5F5' }}
+      {/* ═══ 1 · HERO ═══ */}
+      <section className="relative">
+        <MediaFullBleed espaco={HERO_PLANOS} altura="hero" scrim="esquerda">
+          <div className="gutter flex h-full min-h-[72vh] w-full flex-col justify-end pb-14 lg:min-h-[86vh] lg:pb-20">
+            <h1 className="display display-hero medida-titulo text-branco-cinza">
+              {t("pricingPage.hero.title")}
+            </h1>
+            <p className="medida-texto mt-6 text-base leading-relaxed text-aco-claro">
+              {t("pricingPage.hero.subtitle1")}{" "}
+              <span className="text-branco-cinza">
+                {t("pricingPage.hero.subtitle2")}
+              </span>
+            </p>
+            <div className="mt-8">
+              <a href={`/${locale}/questionario`} className="btn btn-primario">
+                {t("pricingPage.plans.cta")}
+              </a>
+            </div>
+          </div>
+        </MediaFullBleed>
+        <div id="hero-sentinela" aria-hidden="true" />
+      </section>
+
+      {/* ═══ 2 · PAUSA — porque é que falhaste antes ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto grid max-w-[110rem] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
+          <Revelar variante="titulo" className="lg:col-span-7">
+            <p className="eyebrow">{t("pricingPage.whyFail.badge")}</p>
+            <h2 className="display display-capitulo mt-5 text-branco-cinza">
+              {t("pricingPage.whyFail.title")}
+              <br />
+              <span className="text-aco">{t("pricingPage.whyFail.subtitle")}</span>
+            </h2>
+          </Revelar>
+
+          <Revelar
+            variante="bloco"
+            delay={0.12}
+            className="lg:col-span-4 lg:col-start-9 lg:self-end lg:pb-2"
           >
-            {tHero('title')}
-          </motion.h1>
-
-          <motion.div {...anim(0.1)} className="flex flex-col gap-1">
-            <p className="text-base sm:text-lg" style={{ color: '#D4D0C8' }}>{tHero('subtitle1')}</p>
-            <p className="text-base sm:text-lg font-bold" style={{ color: '#D4A12A' }}>{tHero('subtitle2')}</p>
-          </motion.div>
-
-          <motion.p {...anim(0.2)} className="text-sm sm:text-base max-w-xl text-aco-claro">
-            {tProduct('description')}
-          </motion.p>
-        </div>
-      </section>
-
-      {/* ═══ S3 — PERIOD CARDS (um produto, três periodicidades) ═══ */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-16" style={{ background: '#07070A', borderTop: '1px solid rgba(212,161,42,0.07)' }}>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-6 max-w-6xl mx-auto items-stretch">
-          {PLAN_PRICING_LIST.map((period, i) => (
-            <PeriodCard
-              key={period.id}
-              period={period}
-              locale={locale}
-              questionarioHref={questionarioHref}
-              delay={i * 0.1}
-            />
-          ))}
-        </div>
-        <p className="text-center text-xs mt-8 max-w-xl mx-auto text-aco">
-          {tPlans('noContract')}
-        </p>
-      </section>
-
-      {/* ═══ S3.5 — WHY MOST PEOPLE FAIL ═══ */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16" style={{ background: '#050507', borderTop: '1px solid rgba(212,161,42,0.07)' }}>
-        <div className="max-w-2xl mx-auto">
-          <motion.div {...anim(0)} className="text-center mb-12">
-            <SectionLabel text={tWhyFail('badge')} center />
-            <h2
-              className="font-black uppercase leading-tight mb-2"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: '#F5F5F5' }}
-            >
-              {tWhyFail('title')}
-            </h2>
-            <p className="font-bold text-lg sm:text-xl" style={{ color: '#D4A12A' }}>{tWhyFail('subtitle')}</p>
-          </motion.div>
-
-          <div className="flex flex-col gap-4">
-            {whyFailLines.map((key, i) => (
-              <motion.p
-                key={key}
-                {...anim(i * 0.06)}
-                className="text-base sm:text-lg leading-relaxed text-center"
-                style={{ color: '#D4D0C8' }}
-              >
-                {highlightWords(tWhyFail(key), highlightTargets)}
-              </motion.p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ S4 — PSYCHOLOGICAL ANCHOR ═══ */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16" style={{ background: '#07070A', borderTop: '1px solid rgba(212,161,42,0.07)' }}>
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <motion.div {...anim(0)} className="flex flex-col gap-3">
-            <p
-              className="font-black uppercase leading-tight"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(1.6rem, 3.2vw, 2.4rem)', color: '#F5F5F5' }}
-            >
-              {tAnchor('title1')}
+            <p className="medida-texto text-base leading-relaxed text-aco">
+              {t("pricingPage.whyFail.l1")} {t("pricingPage.whyFail.l2")}{" "}
+              {t("pricingPage.whyFail.l3")}
             </p>
-            <p className="text-base sm:text-lg" style={{ color: '#D4A12A' }}>{tAnchor('title2')}</p>
-          </motion.div>
-
-          <motion.div {...anim(0.15)} className="flex flex-col gap-5">
-            {(['t1', 't2', 't3'] as const).map((k, i) => (
-              <div key={k} className="flex items-start gap-3" style={{ borderLeft: '2px solid rgba(212,161,42,0.3)', paddingLeft: '1rem' }}>
-                <span className="text-xl leading-none">{['⚡', '🏆', '🔒'][i]}</span>
-                <p className="text-sm sm:text-base leading-relaxed" style={{ color: '#D4D0C8' }}>{tAnchor(k)}</p>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ═══ S5 — O QUE ESTÁ INCLUÍDO ═══
-          Duas listas visualmente distintas e nunca misturadas: o que já
-          funciona hoje, e o que ainda está em desenvolvimento. A segunda
-          nunca usa o ícone de "incluído" nem tempo verbal presente. */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16" style={{ background: '#050507', borderTop: '1px solid rgba(212,161,42,0.07)' }}>
-        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 md:gap-8">
-          {/* Já funciona */}
-          <motion.div {...anim(0)}>
-            <SectionLabel text={tIncluded('badge')} />
-            <h2
-              className="font-black uppercase leading-tight mb-6"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(1.4rem, 3vw, 2rem)', color: '#F5F5F5' }}
-            >
-              {tIncluded('title')}
-            </h2>
-            <ul className="flex flex-col gap-4">
-              {INCLUDED_FEATURES.map((k) => (
-                <li key={k} className="flex items-start gap-3">
-                  <CheckIcon size={18} />
-                  <span className="text-sm leading-snug" style={{ color: '#D4D0C8' }}>{tIncluded(k)}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Em desenvolvimento */}
-          <motion.div {...anim(0.12)}>
-            <SectionLabel text={tSoon('badge')} />
-            <h2
-              className="font-black uppercase leading-tight mb-6 text-aco-claro"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}
-            >
-              {tSoon('title')}
-            </h2>
-            <ul className="flex flex-col gap-4">
-              {IN_DEVELOPMENT_FEATURES.map((k) => (
-                <li key={k} className="flex items-start gap-3">
-                  <XIcon size={18} />
-                  <span className="text-sm leading-snug text-aco-claro">{tSoon(k)}</span>
-                </li>
-              ))}
-            </ul>
-            <p
-              className="text-xs leading-relaxed mt-6 pl-4 text-aco"
-              style={{ borderLeft: '2px solid rgba(212,161,42,0.3)' }}
-            >
-              {tSoon('note')}
+            <p className="medida-texto mt-4 text-base leading-relaxed text-aco-claro">
+              {t("pricingPage.whyFail.l5")} {t("pricingPage.whyFail.l6")}
             </p>
-          </motion.div>
+            <p className="medida-texto mt-4 text-base leading-relaxed text-branco-cinza">
+              {t("pricingPage.whyFail.l7")} {t("pricingPage.whyFail.l8")}
+            </p>
+          </Revelar>
         </div>
       </section>
 
-      {/* ═══ S6 — O MÉTODO ═══ */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16" style={{ background: '#07070A', borderTop: '1px solid rgba(212,161,42,0.07)' }}>
-        <div className="max-w-6xl mx-auto">
-          <motion.div {...anim(0)} className="text-center mb-12">
-            <SectionLabel text={tMethodPillars('badge')} center />
-            <SectionTitle text={tMethodPillars('title')} center />
-          </motion.div>
+      {/* ═══ 3 · OS PREÇOS — folha clara, a decisão ═══ */}
+      <section className="folha-clara secao-full" data-ambiente="claro">
+        <div className="gutter mx-auto max-w-[110rem]">
+          <Revelar variante="titulo">
+            <h2
+              className="display display-capitulo medida-titulo"
+              style={{ color: "var(--color-fundo)" }}
+            >
+              {t("pricingPage.anchor.title1")}
+            </h2>
+            <p
+              className="medida-texto mt-6 text-base leading-relaxed"
+              style={{ color: "var(--texto-secundario-claro)" }}
+            >
+              {t("pricingPage.anchor.title2")}
+            </p>
+          </Revelar>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {METHOD_PILLAR_KEYS.map((k, i) => (
-              <motion.div
-                key={k}
-                {...anim(i * 0.1)}
-                className="flex flex-col gap-4 p-6"
-                style={{ background: 'linear-gradient(160deg, #0C0C0E 0%, #060608 100%)', border: '1px solid rgba(255,255,255,0.06)' }}
-              >
-                <p className="text-sm font-bold uppercase tracking-wide" style={{ color: '#D4A12A' }}>{tMethodPillars(`${k}title`)}</p>
-                <p className="text-sm leading-relaxed flex-1" style={{ color: '#D4D0C8' }}>{tMethodPillars(`${k}body`)}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ S7 — FAQ ═══ */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-16" style={{ background: '#050507', borderTop: '1px solid rgba(212,161,42,0.07)' }}>
-        <div className="max-w-3xl mx-auto">
-          <motion.div {...anim(0)} className="text-center mb-12">
-            <SectionLabel text={tFaq('badge')} center />
-            <SectionTitle text={tFaq('title')} center />
-          </motion.div>
-
-          <motion.div {...anim(0.1)}>
-            {FAQ_KEYS.map((q, i) => {
-              const isOpen = openFaq === i
-              return (
-                <div key={q} style={{ borderBottom: i < FAQ_KEYS.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}>
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between gap-4 py-5 text-left transition-colors duration-200 hover:text-[#D4A12A]"
+          <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {PLAN_PRICING_LIST.map((periodo, i) => (
+              <Revelar key={periodo.id} variante="bloco" delay={i * 0.06}>
+                <div
+                  className="flex h-full flex-col rounded-[var(--radius-superficie)] border p-7"
+                  style={{
+                    borderColor: "var(--color-linha-clara)",
+                    background: "rgba(10,10,12,0.03)",
+                  }}
+                >
+                  <span
+                    className="text-sm font-semibold"
+                    style={{ color: "var(--texto-secundario-claro)" }}
                   >
-                    <span className="text-[#D4D0C8] font-semibold text-sm sm:text-base pr-4 leading-snug">{tFaq(q)}</span>
+                    {t(`pricingPage.periods.${periodo.id}.label`)}
+                  </span>
+
+                  <span
+                    className="display display-secao mt-3"
+                    style={{ color: "var(--color-fundo)" }}
+                  >
+                    {formatPriceCents(periodo.amountCents, locale)}
+                  </span>
+
+                  <span
+                    className="mt-1 text-[0.8125rem]"
+                    style={{ color: "var(--texto-secundario-claro)" }}
+                  >
+                    {periodo.months === 1
+                      ? t("pricingPage.plans.daily", {
+                          value: formatPriceCents(periodo.perDayCents, locale),
+                        })
+                      : t("pricingPage.plans.equivalent", {
+                          value: formatPriceCents(periodo.perMonthCents, locale),
+                        })}
+                  </span>
+
+                  {periodo.savingPct !== null ? (
                     <span
-                      className="flex-shrink-0 w-7 h-7 flex items-center justify-center transition-transform duration-300 text-[#D4A12A]"
-                      style={{ border: '1px solid rgba(212,161,42,0.22)', transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)' }}
+                      className="mt-3 text-[0.8125rem] font-semibold"
+                      /* Verde de superfície clara — ver globals.css. */
+                      style={{ color: "var(--color-verde-escuro)" }}
                     >
-                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                        <line x1="5" y1="0" x2="5" y2="10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                        <line x1="0" y1="5" x2="10" y2="5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                      </svg>
+                      {t("pricingPage.plans.savingBadge", {
+                        percent: periodo.savingPct,
+                      })}
                     </span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: 'easeOut' }}
-                        style={{ overflow: 'hidden' }}
-                      >
-                        <p className="text-[#B3B3B3] text-sm leading-relaxed pb-5 pr-12">{tFaq(`a${q.slice(1)}`)}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  ) : (
+                    <span className="mt-3 text-[0.8125rem]">&nbsp;</span>
+                  )}
+
+                  <a
+                    href={`/${locale}/questionario`}
+                    className="btn btn-primario mt-auto w-full"
+                    style={{ marginTop: "1.75rem" }}
+                  >
+                    {t("pricingPage.plans.cta")}
+                  </a>
                 </div>
-              )
-            })}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ═══ S8 — FINAL CTA ═══ */}
-      <section className="py-24 sm:py-32 px-4 sm:px-6 lg:px-16 relative overflow-hidden" style={{ background: '#07070A', borderTop: '1px solid rgba(212,161,42,0.07)' }}>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 50%, rgba(212,161,42,0.07) 0%, transparent 65%)' }} />
-
-        <div className="relative z-10 max-w-2xl mx-auto text-center">
-          <motion.h2
-            {...anim(0)}
-            className="font-black uppercase leading-tight mb-6"
-            style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: 'clamp(2rem, 5vw, 3.2rem)', color: '#D4A12A' }}
-          >
-            {tFinal('title')}
-          </motion.h2>
-
-          <motion.div {...anim(0.1)} className="flex flex-col gap-2 mb-10">
-            <p className="text-base text-aco-claro">{tFinal('p1')}</p>
-            <p className="text-base font-semibold" style={{ color: '#D4D0C8' }}>{tFinal('p2')}</p>
-          </motion.div>
-
-          <motion.div {...anim(0.2)}>
-            <a
-              href={questionarioHref}
-              className="cta-primary inline-flex items-center justify-center px-12 py-5 font-black uppercase text-base text-[#050505]"
-              style={{ fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.18em', background: '#D4A12A', boxShadow: '0 0 60px rgba(212,161,42,0.3), 0 4px 24px rgba(0,0,0,0.5)' }}
-            >
-              {tFinal('cta')}
-            </a>
-          </motion.div>
-
-          <div className="flex flex-col gap-1 mt-8">
-            {['l1', 'l2', 'l3'].map((k, i) => (
-              <motion.p key={k} {...anim(0.3 + i * 0.08)} className="text-xs uppercase tracking-widest text-aco">
-                {tFinal(k)}
-              </motion.p>
+              </Revelar>
             ))}
+          </div>
+
+          <p
+            className="medida-texto mt-8 text-[0.8125rem]"
+            style={{ color: "var(--texto-secundario-claro)" }}
+          >
+            {t("pricingPage.plans.noContract")}
+          </p>
+
+          {/* O que o produto faz. Uma lista, sem categorias de futuro. */}
+          <div
+            className="mt-16 border-t pt-12"
+            style={{ borderColor: "var(--color-linha-clara)" }}
+          >
+            <p className="eyebrow" style={{ color: "var(--texto-secundario-claro)" }}>
+              {t("pricingPage.methodPillars.title")}
+            </p>
+            <ul className="mt-8 grid grid-cols-1 gap-x-16 gap-y-5 sm:grid-cols-2">
+              {funcionalidades.map((texto, i) => (
+                <Revelar key={i} variante="bloco" delay={i * 0.03} as="li">
+                  <span
+                    className="block border-t pt-5 text-lg leading-snug"
+                    style={{
+                      borderColor: "var(--color-linha-clara)",
+                      color: "var(--color-fundo)",
+                    }}
+                  >
+                    {texto}
+                  </span>
+                </Revelar>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
+
+      {/* ═══ 4 · TABELA COMPARATIVA — vinda de /como-funciona ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto max-w-[110rem]">
+          <Revelar variante="titulo">
+            <p className="eyebrow">{t("howItWorks.comparison.badge")}</p>
+            <h2 className="display display-capitulo medida-titulo mt-5 text-branco-cinza">
+              {t("howItWorks.comparison.title")}
+            </h2>
+          </Revelar>
+
+          <div className="mt-14 overflow-x-auto">
+            <table className="w-full min-w-[34rem] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-linha-forte">
+                  <th scope="col" className="eyebrow pb-4 pr-4 font-normal">
+                    {t("howItWorks.comparison.col1")}
+                  </th>
+                  <th scope="col" className="eyebrow pb-4 pr-4 font-normal text-branco-cinza">
+                    {t("howItWorks.comparison.col2")}
+                  </th>
+                  <th scope="col" className="eyebrow pb-4 font-normal">
+                    {t("howItWorks.comparison.col3")}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {criterios.map((r) => (
+                  <tr key={r} className="border-b border-linha">
+                    <td className="py-5 pr-4 text-lg leading-snug text-branco-cinza">
+                      {t(`howItWorks.comparison.${r}`)}
+                    </td>
+                    <td className="py-5 pr-4">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-verde)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-label={t("howItWorks.comparison.col2")}>
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </td>
+                    <td className="py-5">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-aco)" strokeWidth="2" strokeLinecap="round" aria-label={t("howItWorks.comparison.col3")}>
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                      </svg>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 5 · PERGUNTAS ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto grid max-w-[110rem] grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <Revelar variante="titulo" className="lg:sticky lg:top-28">
+              <p className="eyebrow">{t("pricingPage.faq.badge")}</p>
+              <h2 className="display display-capitulo mt-5 text-branco-cinza">
+                {t("pricingPage.faq.title")}
+              </h2>
+            </Revelar>
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <Acordeao items={perguntas} variante="lista" />
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 6 · FECHO ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto max-w-[110rem]">
+          <Revelar variante="titulo" className="flex flex-col items-start gap-8">
+            <h2 className="display display-capitulo medida-titulo text-branco-cinza">
+              {t("pricingPage.finalCta.title")}
+            </h2>
+            <p className="medida-texto text-base leading-relaxed text-aco-claro">
+              {t("pricingPage.finalCta.p1")} {t("pricingPage.finalCta.p2")}
+            </p>
+            <a href={`/${locale}/questionario`} className="btn btn-primario mt-2">
+              {t("pricingPage.finalCta.cta")}
+            </a>
+            <p className="text-[0.8125rem] text-aco">
+              {t("pricingPage.finalCta.l1")} {t("pricingPage.finalCta.l2")}{" "}
+              {t("pricingPage.finalCta.l3")}
+            </p>
+          </Revelar>
+        </div>
+      </section>
+
+      <CtaFlutuante
+        href={`/${locale}/questionario`}
+        label={t("pricingPage.plans.cta")}
+      />
     </>
-  )
+  );
 }

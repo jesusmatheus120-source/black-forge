@@ -3,39 +3,19 @@
 import { useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ImagemEmFalta } from '@/components/ui/ImagemEmFalta'
+import { anim as animBase } from '@/lib/motion'
 
-// ── Animation helper ──────────────────────────────────────────────────────────
-
-function anim(delay = 0, y = 24) {
-  return {
-    initial: { opacity: 0, y },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-60px' },
-    transition: { delay, duration: 0.6, ease: 'easeOut' as const },
-  }
+// Duração 0.6s, diferente do resto do site (0.5s) — comportamento existente,
+// preservado ao migrar para o helper partilhado em @/lib/motion.
+function anim(delay = 0) {
+  return animBase(delay, { duration: 0.6 })
 }
 
 // ── Section badge ─────────────────────────────────────────────────────────────
 
 function SectionBadge({ text }: { text: string }) {
-  return (
-    <div className="flex items-center gap-4 mb-5 justify-center">
-      <div
-        className="h-px flex-1 max-w-12"
-        style={{ background: 'linear-gradient(to right, transparent, rgba(201,168,76,0.4))' }}
-      />
-      <p
-        className="text-[10px] font-black uppercase tracking-[0.32em] whitespace-nowrap"
-        style={{ color: '#C9A84C' }}
-      >
-        {text}
-      </p>
-      <div
-        className="h-px flex-1 max-w-12"
-        style={{ background: 'linear-gradient(to left, transparent, rgba(201,168,76,0.4))' }}
-      />
-    </div>
-  )
+  return <p className="eyebrow mb-5 text-center">{text}</p>
 }
 
 // ── SECTION 1 — HERO ──────────────────────────────────────────────────────────
@@ -45,72 +25,25 @@ function HeroStories() {
   const locale = useLocale()
 
   return (
-    <section
-      className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 md:px-12 pt-24 pb-20"
-      style={{ background: '#050505' }}
-    >
-      {/* Atmospheric layers */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: [
-              'radial-gradient(ellipse 70% 40% at 50% 5%, rgba(201,168,76,0.05) 0%, transparent 60%)',
-              'radial-gradient(ellipse 50% 40% at 25% 65%, rgba(220,38,38,0.03) 0%, transparent 55%)',
-              'radial-gradient(ellipse 40% 50% at 80% 70%, rgba(201,168,76,0.03) 0%, transparent 60%)',
-            ].join(', '),
-          }}
-        />
-        {/* Vignette */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, rgba(3,3,5,0.7) 80%, rgba(3,3,5,0.95) 100%)',
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
+    <section className="bg-fundo flex items-center justify-center px-4 pt-32 pb-24 sm:px-6 md:px-12">
+      <div className="max-w-4xl mx-auto text-center">
         <motion.div {...anim(0)}>
           <SectionBadge text={t('badge')} />
         </motion.div>
 
-        <motion.h1
-          {...anim(0.1)}
-          className="uppercase leading-[0.9] mb-3"
-          style={{
-            fontFamily: 'var(--font-barlow-condensed)',
-            fontWeight: 900,
-            fontSize: 'clamp(2.4rem, 5.5vw, 4.8rem)',
-            letterSpacing: '-0.01em',
-            color: '#F4F2EC',
-          }}
-        >
+        {/* Duas linhas, uma hierarquia: a segunda linha distingue-se pela cor
+            do texto, não por uma cor de acento. */}
+        <motion.h1 {...anim(0.1)} className="display display-hero mb-2 text-branco-cinza">
           {t('line1')}
         </motion.h1>
 
-        <motion.p
-          {...anim(0.16)}
-          className="uppercase leading-none mb-10 italic"
-          style={{
-            fontFamily: 'var(--font-barlow-condensed)',
-            fontWeight: 900,
-            fontSize: 'clamp(2.4rem, 5.5vw, 4.8rem)',
-            letterSpacing: '-0.01em',
-            color: '#C9A84C',
-            textShadow: '0 0 80px rgba(201,168,76,0.2)',
-          }}
-        >
+        <motion.p {...anim(0.16)} className="display display-hero mb-10 text-aco-claro">
           {t('line2')}
         </motion.p>
 
         <motion.p
           {...anim(0.25)}
-          className="max-w-2xl mx-auto mb-12 text-base sm:text-lg text-aco-claro"
-          style={{ lineHeight: 1.8 }}
+          className="max-w-2xl mx-auto mb-12 text-base sm:text-lg leading-relaxed text-aco-claro"
         >
           {t('subtitle')}
         </motion.p>
@@ -119,49 +52,13 @@ function HeroStories() {
           {...anim(0.34)}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <a
-            href={`/${locale}/questionario`}
-            className="cta-primary w-full sm:w-auto text-center px-10 py-4 bg-brasa font-black uppercase text-branco-cinza text-sm"
-            style={{
-              fontFamily: 'var(--font-barlow-condensed)',
-              letterSpacing: '0.18em',
-              boxShadow: '0 4px 40px rgba(220,38,38,0.35), 0 1px 0 rgba(255,255,255,0.05) inset',
-            }}
-          >
+          <a href={`/${locale}/questionario`} className="btn btn-primario min-h-14 w-full sm:w-auto">
             {t('cta1')}
           </a>
-          <a
-            href={`/${locale}/como-funciona`}
-            className="cta-secondary w-full sm:w-auto text-center px-8 py-4 font-bold uppercase text-sm"
-            style={{
-              color: '#C9A84C',
-              border: '1px solid rgba(201,168,76,0.4)',
-              fontFamily: 'var(--font-barlow-condensed)',
-              letterSpacing: '0.14em',
-            }}
-          >
+          <a href={`/${locale}/como-funciona`} className="btn btn-secundario min-h-14 w-full sm:w-auto">
             {t('cta2')}
           </a>
         </motion.div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator hidden sm:flex"
-        aria-hidden="true"
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="rgba(201,168,76,0.4)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
       </div>
     </section>
   )
@@ -173,34 +70,22 @@ function EmotionalIntro() {
   const t = useTranslations('stories.notAlone')
 
   return (
-    <section
-      className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#0A0A0C', borderTop: '1px solid rgba(255,255,255,0.04)' }}
-    >
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-3xl mx-auto text-center">
         <motion.div {...anim(0)}>
           <SectionBadge text={t('badge')} />
         </motion.div>
 
-        <motion.h2
-          {...anim(0.1)}
-          className="uppercase leading-tight mb-8"
-          style={{
-            fontFamily: 'var(--font-barlow-condensed)',
-            fontWeight: 900,
-            fontSize: 'clamp(2rem, 4.5vw, 3.8rem)',
-            color: '#F4F2EC',
-          }}
-        >
+        <motion.h2 {...anim(0.1)} className="display display-secao mb-8 text-branco-cinza">
           {t('title1')}
           <br />
-          <span style={{ color: '#C9A84C' }}>{t('title2')}</span>
+          <span className="text-aco-claro">{t('title2')}</span>
         </motion.h2>
 
-        <motion.p {...anim(0.18)} className="text-base sm:text-lg mb-3 text-aco-claro" style={{ lineHeight: 1.75 }}>
+        <motion.p {...anim(0.18)} className="text-base sm:text-lg leading-relaxed mb-3 text-aco-claro">
           {t('p1')}
         </motion.p>
-        <motion.p {...anim(0.22)} className="text-base sm:text-lg mb-12 text-aco-claro" style={{ lineHeight: 1.75 }}>
+        <motion.p {...anim(0.22)} className="text-base sm:text-lg leading-relaxed mb-12 text-aco-claro">
           {t('p2')}
         </motion.p>
 
@@ -225,16 +110,8 @@ function EmotionalIntro() {
               transition={{ delay: 0.36 + i * 0.08, duration: 0.5 }}
               className="flex items-center gap-3"
             >
-              <div
-                className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-                style={{ background: '#C9A84C', boxShadow: '0 0 8px rgba(201,168,76,0.5)' }}
-              />
-              <span
-                className="text-sm font-black uppercase tracking-[0.15em]"
-                style={{ color: '#C9A84C', fontFamily: 'var(--font-barlow-condensed)' }}
-              >
-                {t(key)}
-              </span>
+              <span className="w-1.5 h-1.5 rounded-full flex-shrink-0 bg-aco" aria-hidden="true" />
+              <span className="eyebrow">{t(key)}</span>
             </motion.div>
           ))}
         </motion.div>
@@ -259,63 +136,14 @@ function ProfileCard({ card, index }: { card: ProfileCardData; index: number }) 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ delay: (index % 3) * 0.07, duration: 0.5, ease: 'easeOut' }}
-      whileHover={{ y: -4, transition: { duration: 0.25 } }}
-      className="group relative break-inside-avoid mb-5"
-      style={{
-        background: 'rgba(10,10,14,0.95)',
-        border: '1px solid rgba(255,255,255,0.04)',
-        borderTop: '1px solid rgba(255,255,255,0.07)',
-        padding: '1.5rem',
-      }}
+      className="superficie-interativa break-inside-avoid mb-5 p-6"
     >
-      {/* Hover glow border */}
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{
-          boxShadow: 'inset 0 0 0 1px rgba(201,168,76,0.18), 0 4px 40px rgba(201,168,76,0.04)',
-        }}
-      />
+      <p className="eyebrow mb-4">{card.title}</p>
 
-      {/* Left accent bar */}
-      <div
-        className="absolute left-0 top-5 bottom-5 w-0.5"
-        style={{
-          background: 'linear-gradient(to bottom, rgba(201,168,76,0.55), rgba(201,168,76,0.08))',
-        }}
-      />
+      {/* First-person monologue — arquétipo declarado, nunca testemunho */}
+      <p className="text-sm leading-relaxed mb-5 italic text-aco-claro">{card.body}</p>
 
-      {/* Title */}
-      <p
-        className="font-black uppercase mb-4 pl-4"
-        style={{
-          fontFamily: 'var(--font-barlow-condensed)',
-          fontSize: '0.8rem',
-          letterSpacing: '0.14em',
-          color: '#C9A84C',
-        }}
-      >
-        {card.title}
-      </p>
-
-      {/* First-person monologue */}
-      <p
-        className="text-sm leading-relaxed mb-5 pl-4 italic text-aco-claro"
-        style={{ lineHeight: 1.8 }}
-      >
-        {card.body}
-      </p>
-
-      {/* Closing gold sentence */}
-      <p
-        className="text-xs font-bold pl-4 pt-4"
-        style={{
-          color: '#C9A84C',
-          borderTop: '1px solid rgba(201,168,76,0.1)',
-          fontFamily: 'var(--font-barlow-condensed)',
-          letterSpacing: '0.06em',
-          lineHeight: 1.6,
-        }}
-      >
+      <p className="border-t border-linha pt-4 text-sm font-semibold leading-snug text-branco-cinza">
         {card.closing}
       </p>
     </motion.div>
@@ -338,24 +166,11 @@ function ProfileMasonry() {
   ]
 
   return (
-    <section
-      className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#050505', borderTop: '1px solid rgba(255,255,255,0.04)' }}
-    >
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-6xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-14">
           <SectionBadge text={t('badge')} />
-          <h2
-            className="uppercase leading-tight"
-            style={{
-              fontFamily: 'var(--font-barlow-condensed)',
-              fontWeight: 900,
-              fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-              color: '#F4F2EC',
-            }}
-          >
-            {t('title')}
-          </h2>
+          <h2 className="display display-secao text-branco-cinza">{t('title')}</h2>
         </motion.div>
 
         {/* CSS columns masonry */}
@@ -417,45 +232,24 @@ function MethodSection() {
   ]
 
   return (
-    <section
-      className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#0A0A0C', borderTop: '1px solid rgba(255,255,255,0.04)' }}
-    >
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-5xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-4">
           <SectionBadge text={t('badge')} />
         </motion.div>
 
-        <motion.h2
-          {...anim(0.08)}
-          className="text-center uppercase leading-tight mb-2"
-          style={{
-            fontFamily: 'var(--font-barlow-condensed)',
-            fontWeight: 900,
-            fontSize: 'clamp(2rem, 4.5vw, 3.5rem)',
-            color: '#F4F2EC',
-          }}
-        >
+        <motion.h2 {...anim(0.08)} className="display display-secao mb-2 text-center text-branco-cinza">
           {t('title')}
         </motion.h2>
 
-        <motion.p
-          {...anim(0.14)}
-          className="text-center mb-4"
-          style={{
-            fontFamily: 'var(--font-barlow-condensed)',
-            fontWeight: 900,
-            fontSize: 'clamp(1.4rem, 2.8vw, 2rem)',
-            color: '#C9A84C',
-          }}
-        >
+        <motion.p {...anim(0.14)} className="display display-cartao mb-4 text-center text-aco-claro">
           {t('subtitle')}
         </motion.p>
 
         <motion.div {...anim(0.2)} className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-base mb-1.5 text-aco-claro" style={{ lineHeight: 1.75 }}>{t('p1')}</p>
-          <p className="text-base mb-1.5 text-aco-claro" style={{ lineHeight: 1.75 }}>{t('p2')}</p>
-          <p className="text-base text-aco-claro" style={{ lineHeight: 1.75 }}>{t('p3')}</p>
+          <p className="text-base leading-relaxed mb-1.5 text-aco-claro">{t('p1')}</p>
+          <p className="text-base leading-relaxed mb-1.5 text-aco-claro">{t('p2')}</p>
+          <p className="text-base leading-relaxed text-aco-claro">{t('p3')}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -466,45 +260,15 @@ function MethodSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: i * 0.08, duration: 0.5 }}
-              className="group relative p-6"
-              style={{
-                background: 'rgba(10,10,14,0.95)',
-                border: '1px solid rgba(255,255,255,0.05)',
-                borderTop: '1px solid rgba(255,255,255,0.08)',
-              }}
+              className="superficie p-6"
             >
-              {/* Bottom gold line on hover */}
-              <div
-                className="absolute bottom-0 left-0 w-0 group-hover:w-full h-0.5 transition-all duration-500"
-                style={{ background: 'linear-gradient(to right, #C9A84C, rgba(201,168,76,0.1))' }}
-              />
-
               <div className="flex items-start gap-4">
-                <div
-                  className="flex-shrink-0 flex items-center justify-center w-10 h-10"
-                  style={{
-                    color: '#C9A84C',
-                    background: 'rgba(201,168,76,0.06)',
-                    border: '1px solid rgba(201,168,76,0.15)',
-                  }}
-                >
+                <div className="superficie-alta flex-shrink-0 flex items-center justify-center w-10 h-10 text-aco-claro">
                   {pillar.icon}
                 </div>
                 <div>
-                  <h3
-                    className="font-black uppercase mb-2"
-                    style={{
-                      fontFamily: 'var(--font-barlow-condensed)',
-                      fontSize: '1.05rem',
-                      letterSpacing: '0.1em',
-                      color: '#C9A84C',
-                    }}
-                  >
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-aco-claro" style={{ lineHeight: 1.75 }}>
-                    {pillar.body}
-                  </p>
+                  <h3 className="display display-cartao mb-2 text-branco-cinza">{pillar.title}</h3>
+                  <p className="text-sm leading-relaxed text-aco-claro">{pillar.body}</p>
                 </div>
               </div>
             </motion.div>
@@ -522,95 +286,48 @@ function FoundingMembers() {
   const locale = useLocale()
 
   return (
-    <section
-      className="py-24 sm:py-32 px-4 sm:px-6 md:px-12 relative overflow-hidden"
-      style={{ background: '#050505', borderTop: '1px solid rgba(255,255,255,0.04)' }}
-    >
-      {/* Ember glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background:
-            'radial-gradient(ellipse 55% 35% at 50% 50%, rgba(220,38,38,0.04) 0%, transparent 70%)',
-        }}
-      />
-
-      <div className="relative z-10 max-w-2xl mx-auto text-center">
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
+      <div className="max-w-2xl mx-auto text-center">
         <motion.div {...anim(0)}>
           <SectionBadge text={t('badge')} />
         </motion.div>
 
-        <motion.h2
-          {...anim(0.08)}
-          className="uppercase leading-none mb-2"
-          style={{
-            fontFamily: 'var(--font-barlow-condensed)',
-            fontWeight: 900,
-            fontSize: 'clamp(2rem, 4.5vw, 3.8rem)',
-            color: '#F4F2EC',
-          }}
-        >
+        <motion.h2 {...anim(0.08)} className="display display-secao text-branco-cinza">
           {t('title1')}
         </motion.h2>
 
-        <motion.p
-          {...anim(0.14)}
-          className="uppercase leading-none mb-10 italic"
-          style={{
-            fontFamily: 'var(--font-barlow-condensed)',
-            fontWeight: 900,
-            fontSize: 'clamp(2rem, 4.5vw, 3.8rem)',
-            color: '#C9A84C',
-          }}
-        >
+        <motion.p {...anim(0.14)} className="display display-secao mb-10 text-aco-claro">
           {t('title2')}
         </motion.p>
 
-        <motion.div
-          {...anim(0.2)}
-          className="flex flex-col gap-2.5 mb-8 text-aco-claro"
-        >
-          <p className="text-base" style={{ lineHeight: 1.75 }}>{t('p1')}</p>
-          <p className="text-base" style={{ lineHeight: 1.75 }}>{t('p2')}</p>
-          <p className="text-base" style={{ lineHeight: 1.75 }}>{t('p3')}</p>
+        <motion.div {...anim(0.18)} className="mb-10">
+          <ImagemEmFalta
+            numero={6}
+            descricao="Duas ou três pessoas de idades diferentes, em planos muito próximos e sem rosto identificável — mãos, antebraços, um ombro. Casa ou rua."
+            proporcao="21 / 9"
+            dimensoes="1680 × 720"
+            tipo="fotografia"
+          />
         </motion.div>
 
-        {/* Divider */}
-        <motion.div
-          {...anim(0.24)}
-          className="w-16 h-px mx-auto mb-8"
-          style={{
-            background:
-              'linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent)',
-          }}
-        />
+        <motion.div {...anim(0.2)} className="flex flex-col gap-2.5 mb-8 text-aco-claro">
+          <p className="text-base leading-relaxed">{t('p1')}</p>
+          <p className="text-base leading-relaxed">{t('p2')}</p>
+          <p className="text-base leading-relaxed">{t('p3')}</p>
+        </motion.div>
 
-        <motion.div
-          {...anim(0.28)}
-          className="flex flex-col gap-2 mb-10"
-          style={{ color: '#b8b6b0' }}
-        >
+        <motion.div {...anim(0.24)} className="w-16 h-px mx-auto mb-8 bg-linha-forte" aria-hidden="true" />
+
+        <motion.div {...anim(0.28)} className="flex flex-col gap-2 mb-10 text-aco-claro">
           <p className="text-base font-semibold">{t('p4')}</p>
           <p className="text-base font-semibold">{t('p5')}</p>
         </motion.div>
 
         <motion.div {...anim(0.36)} className="flex flex-col items-center gap-3">
-          <a
-            href={`/${locale}/questionario`}
-            className="cta-primary inline-block px-10 py-4 bg-brasa font-black uppercase text-branco-cinza text-sm"
-            style={{
-              fontFamily: 'var(--font-barlow-condensed)',
-              letterSpacing: '0.18em',
-              boxShadow:
-                '0 4px 40px rgba(220,38,38,0.35), 0 1px 0 rgba(255,255,255,0.05) inset',
-            }}
-          >
+          <a href={`/${locale}/questionario`} className="btn btn-primario min-h-14">
             {t('cta')}
           </a>
-          <p className="text-xs text-aco" style={{ letterSpacing: '0.1em' }}>
-            {t('sub')}
-          </p>
+          <p className="text-xs text-aco">{t('sub')}</p>
         </motion.div>
       </div>
     </section>
@@ -682,24 +399,11 @@ function ValuesCards() {
   ]
 
   return (
-    <section
-      className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#0A0A0C', borderTop: '1px solid rgba(255,255,255,0.04)' }}
-    >
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-5xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-14">
           <SectionBadge text={t('badge')} />
-          <h2
-            className="uppercase leading-tight"
-            style={{
-              fontFamily: 'var(--font-barlow-condensed)',
-              fontWeight: 900,
-              fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-              color: '#F4F2EC',
-            }}
-          >
-            {t('title')}
-          </h2>
+          <h2 className="display display-secao text-branco-cinza">{t('title')}</h2>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -710,31 +414,13 @@ function ValuesCards() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: i * 0.07, duration: 0.5 }}
-              className="group p-5"
-              style={{
-                background: 'rgba(8,8,12,0.95)',
-                border: '1px solid rgba(255,255,255,0.04)',
-                borderLeft: '2px solid rgba(201,168,76,0.22)',
-                transition: 'border-left-color 0.3s',
-              }}
+              className="superficie p-5"
             >
               <div className="flex items-center gap-3 mb-3">
-                <div style={{ color: '#C9A84C' }}>{item.icon}</div>
-                <h3
-                  className="font-black uppercase"
-                  style={{
-                    fontFamily: 'var(--font-barlow-condensed)',
-                    fontSize: '0.95rem',
-                    letterSpacing: '0.1em',
-                    color: '#F4F2EC',
-                  }}
-                >
-                  {item.title}
-                </h3>
+                <span className="text-aco-claro">{item.icon}</span>
+                <h3 className="display display-cartao text-branco-cinza">{item.title}</h3>
               </div>
-              <p className="text-sm pl-8 text-aco" style={{ lineHeight: 1.65 }}>
-                {item.body}
-              </p>
+              <p className="text-sm leading-relaxed pl-8 text-aco">{item.body}</p>
             </motion.div>
           ))}
         </div>
@@ -756,24 +442,11 @@ function ForgePrinciples() {
   ]
 
   return (
-    <section
-      className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#050505', borderTop: '1px solid rgba(255,255,255,0.04)' }}
-    >
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-5xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-14">
           <SectionBadge text={t('badge')} />
-          <h2
-            className="uppercase leading-tight"
-            style={{
-              fontFamily: 'var(--font-barlow-condensed)',
-              fontWeight: 900,
-              fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-              color: '#F4F2EC',
-            }}
-          >
-            {t('title')}
-          </h2>
+          <h2 className="display display-secao text-branco-cinza">{t('title')}</h2>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -784,47 +457,16 @@ function ForgePrinciples() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="group relative p-6 text-center overflow-hidden"
-              style={{
-                background: 'rgba(10,10,14,0.95)',
-                border: '1px solid rgba(255,255,255,0.04)',
-              }}
+              className="superficie p-6 text-center"
             >
-              {/* Watermark number */}
-              <span
-                className="absolute bottom-2 right-2 font-black pointer-events-none select-none"
-                aria-hidden="true"
-                style={{
-                  fontFamily: 'var(--font-barlow-condensed)',
-                  fontSize: '5.5rem',
-                  color: 'rgba(201,168,76,0.045)',
-                  lineHeight: 1,
-                  transition: 'color 0.4s',
-                }}
-              >
+              {/* Ordinal: é ordem, não medida — fica pequeno e quieto, como
+                  nos passos da landing e do /como-funciona. */}
+              <span className="display display-ordinal block mb-4 text-aco/45" aria-hidden="true">
                 {p.num}
               </span>
 
-              {/* Top bar */}
-              <div
-                className="w-8 h-0.5 mx-auto mb-5 group-hover:w-14 transition-all duration-500"
-                style={{ background: '#C9A84C' }}
-              />
-
-              <h3
-                className="font-black uppercase mb-3 relative z-10"
-                style={{
-                  fontFamily: 'var(--font-barlow-condensed)',
-                  fontSize: '1.15rem',
-                  letterSpacing: '0.1em',
-                  color: '#C9A84C',
-                }}
-              >
-                {p.title}
-              </h3>
-              <p className="text-sm relative z-10 text-aco-claro" style={{ lineHeight: 1.75 }}>
-                {p.body}
-              </p>
+              <h3 className="display display-cartao mb-3 text-branco-cinza">{p.title}</h3>
+              <p className="text-sm leading-relaxed text-aco-claro">{p.body}</p>
             </motion.div>
           ))}
         </div>
@@ -835,35 +477,26 @@ function ForgePrinciples() {
 
 // ── SECTION 8 — FAQ ───────────────────────────────────────────────────────────
 
-function FAQItem({ question, answer }: { question: string; answer: string }) {
+function FAQItem({ id, question, answer }: { id: string; question: string; answer: string }) {
   const [open, setOpen] = useState(false)
+  const panelId = `stories-faq-${id}`
 
   return (
-    <div style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+    <div className="border-b border-linha">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="w-full flex items-center justify-between py-5 text-left gap-4"
+        className={`w-full flex items-center justify-between py-5 text-left gap-4 transition-colors duration-200 hover:text-branco-cinza ${
+          open ? 'text-branco-cinza' : 'text-aco-claro'
+        }`}
         aria-expanded={open}
+        aria-controls={panelId}
       >
+        <span className="text-base font-semibold leading-snug">{question}</span>
         <span
-          className="text-sm sm:text-base font-semibold transition-colors duration-200"
-          style={{
-            color: open ? '#C9A84C' : '#d0cec8',
-            fontFamily: 'var(--font-barlow-condensed)',
-            fontSize: '1.05rem',
-            letterSpacing: '0.02em',
-            lineHeight: 1.4,
-          }}
-        >
-          {question}
-        </span>
-        <span
-          className="flex-shrink-0 transition-transform duration-300"
-          style={{
-            color: open ? '#C9A84C' : '#4a4a52',
-            transform: open ? 'rotate(45deg)' : 'none',
-          }}
+          className="flex-shrink-0 text-aco-claro transition-transform duration-300"
+          style={{ transform: open ? 'rotate(45deg)' : 'none' }}
+          aria-hidden="true"
         >
           <svg
             width="15"
@@ -873,7 +506,6 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
             stroke="currentColor"
             strokeWidth="2.2"
             strokeLinecap="round"
-            aria-hidden="true"
           >
             <line x1="12" y1="5" x2="12" y2="19" />
             <line x1="5" y1="12" x2="19" y2="12" />
@@ -884,15 +516,14 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
+            id={panelId}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
             style={{ overflow: 'hidden' }}
           >
-            <p className="pb-5 text-sm text-aco-claro" style={{ lineHeight: 1.8 }}>
-              {answer}
-            </p>
+            <p className="pb-5 text-sm leading-relaxed text-aco-claro">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -913,32 +544,16 @@ function StoriesFAQ() {
   ]
 
   return (
-    <section
-      className="py-24 sm:py-32 px-4 sm:px-6 md:px-12"
-      style={{ background: '#0A0A0C', borderTop: '1px solid rgba(255,255,255,0.04)' }}
-    >
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-3xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-12">
           <SectionBadge text={t('badge')} />
-          <h2
-            className="uppercase leading-tight"
-            style={{
-              fontFamily: 'var(--font-barlow-condensed)',
-              fontWeight: 900,
-              fontSize: 'clamp(1.8rem, 4vw, 3rem)',
-              color: '#F4F2EC',
-            }}
-          >
-            {t('title')}
-          </h2>
+          <h2 className="display display-secao text-branco-cinza">{t('title')}</h2>
         </motion.div>
 
-        <motion.div
-          {...anim(0.1)}
-          style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
-        >
+        <motion.div {...anim(0.1)} className="border-t border-linha">
           {items.map((item, i) => (
-            <FAQItem key={i} question={item.q} answer={item.a} />
+            <FAQItem key={i} id={String(i)} question={item.q} answer={item.a} />
           ))}
         </motion.div>
       </div>
@@ -953,90 +568,37 @@ function FinalCTA() {
   const locale = useLocale()
 
   return (
-    <section
-      className="py-28 sm:py-36 px-4 sm:px-6 md:px-12 relative overflow-hidden"
-      style={{ background: '#050505', borderTop: '1px solid rgba(255,255,255,0.04)' }}
-    >
-      {/* Atmospheric glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background: [
-            'radial-gradient(ellipse 50% 35% at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 60%)',
-            'radial-gradient(ellipse 45% 35% at 50% 100%, rgba(220,38,38,0.04) 0%, transparent 60%)',
-          ].join(', '),
-        }}
-      />
-
-      <div className="relative z-10 max-w-3xl mx-auto text-center">
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
+      <div className="max-w-3xl mx-auto text-center">
         <motion.div {...anim(0)}>
           <SectionBadge text={t('badge')} />
         </motion.div>
 
-        <motion.h2
-          {...anim(0.08)}
-          className="uppercase leading-none mb-2"
-          style={{
-            fontFamily: 'var(--font-barlow-condensed)',
-            fontWeight: 900,
-            fontSize: 'clamp(2.2rem, 5vw, 4.5rem)',
-            color: '#F4F2EC',
-          }}
-        >
+        <motion.h2 {...anim(0.08)} className="display display-pagina text-branco-cinza">
           {t('title1')}
         </motion.h2>
 
-        <motion.p
-          {...anim(0.14)}
-          className="uppercase leading-none mb-10 italic"
-          style={{
-            fontFamily: 'var(--font-barlow-condensed)',
-            fontWeight: 900,
-            fontSize: 'clamp(2.2rem, 5vw, 4.5rem)',
-            color: '#C9A84C',
-            textShadow: '0 0 60px rgba(201,168,76,0.2)',
-          }}
-        >
+        <motion.p {...anim(0.14)} className="display display-pagina mb-10 text-aco-claro">
           {t('title2')}
         </motion.p>
 
         <motion.div {...anim(0.2)} className="flex flex-col gap-2 mb-12">
-          <p className="text-base text-aco-claro" style={{ lineHeight: 1.75 }}>{t('p1')}</p>
-          <p className="text-base font-semibold" style={{ color: '#b8b6b0', lineHeight: 1.75 }}>{t('p2')}</p>
+          <p className="text-base leading-relaxed text-aco-claro">{t('p1')}</p>
+          <p className="text-base font-semibold leading-relaxed text-branco-cinza">{t('p2')}</p>
         </motion.div>
 
         <motion.div {...anim(0.28)} className="mb-10">
-          <a
-            href={`/${locale}/questionario`}
-            className="cta-primary inline-block px-12 py-4 bg-brasa font-black uppercase text-branco-cinza text-sm"
-            style={{
-              fontFamily: 'var(--font-barlow-condensed)',
-              letterSpacing: '0.18em',
-              boxShadow:
-                '0 4px 60px rgba(220,38,38,0.4), 0 1px 0 rgba(255,255,255,0.05) inset',
-            }}
-          >
+          <a href={`/${locale}/questionario`} className="btn btn-primario min-h-14 px-10">
             {t('cta')}
           </a>
         </motion.div>
 
         {/* Closing mantra */}
-        <motion.div
-          {...anim(0.36)}
-          className="flex items-center justify-center gap-3 sm:gap-5"
-        >
+        <motion.div {...anim(0.36)} className="flex items-center justify-center gap-3 sm:gap-5">
           {(['sub1', 'sub2', 'sub3'] as const).map((key, i) => (
             <span key={key} className="flex items-center gap-3 sm:gap-5">
-              <span
-                className="text-[10px] font-bold uppercase tracking-[0.18em] text-aco"
-                style={{ fontFamily: 'var(--font-barlow-condensed)' }}
-              >
-                {t(key)}
-              </span>
-              {i < 2 && (
-                <span className="text-aco" style={{ fontSize: '0.5rem' }}>●</span>
-              )}
+              <span className="eyebrow">{t(key)}</span>
+              {i < 2 && <span className="w-1 h-1 rounded-full bg-aco" aria-hidden="true" />}
             </span>
           ))}
         </motion.div>

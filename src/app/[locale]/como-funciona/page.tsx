@@ -4,6 +4,7 @@ import { routing } from "../../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HowItWorksPage } from "@/features/landing/components/HowItWorksPage";
+import { gerarPlanoExemplo } from "@/features/plan/lib/exemplo";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -42,14 +43,19 @@ export async function generateMetadata({
   };
 }
 
-export default function ComoFuncionaPage() {
+export default async function ComoFuncionaPage() {
+  // Mesmo gerador, mesmo perfil de exemplo que a landing. O componente do
+  // plano é de cliente (usa useTranslations), por isso os dados são gerados
+  // aqui, no servidor, e descem por prop.
+  const planoExemplo = await gerarPlanoExemplo();
+
   return (
-    <div
-      className="min-h-screen text-branco-cinza"
-      style={{ background: "#050505", fontFamily: "var(--font-barlow), sans-serif" }}
-    >
+    // O `fontFamily` inline saiu: a família de produto já vem do `body` desde
+    // a Fase B, e repeti-la aqui era a última pista de que esta página tinha
+    // sido escrita antes do sistema existir.
+    <div className="min-h-screen bg-fundo text-branco-cinza">
       <Navbar activePage="howItWorks" />
-      <HowItWorksPage />
+      <HowItWorksPage planoExemplo={planoExemplo} />
       <Footer />
     </div>
   );

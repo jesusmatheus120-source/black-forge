@@ -8,7 +8,7 @@ interface Props {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-2 border-b border-aco/10 last:border-b-0">
+    <div className="flex items-center justify-between gap-3 py-2 border-b border-linha last:border-b-0">
       <span className="text-xs text-aco">{label}</span>
       <span className="text-sm font-semibold text-branco-cinza text-right">{value}</span>
     </div>
@@ -25,7 +25,7 @@ export async function QuizProfileCard({ quizResponse }: Props) {
   if (!quizResponse) {
     return (
       <div>
-        <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-branco-cinza">{t("titulo")}</h2>
+        <h2 className="display display-cartao text-branco-cinza">{t("titulo")}</h2>
         <p className="mt-3 text-sm font-semibold text-branco-cinza">{t("vazioTitulo")}</p>
         <p className="mt-1 text-xs leading-relaxed text-aco">{t("vazioDescricao")}</p>
         <RefazerQuestionarioButton label={t("vazioCta")} confirm={false} />
@@ -69,7 +69,7 @@ export async function QuizProfileCard({ quizResponse }: Props) {
 
   return (
     <div>
-      <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-branco-cinza">{t("titulo")}</h2>
+      <h2 className="display display-cartao text-branco-cinza">{t("titulo")}</h2>
 
       <div className="mt-4">
         <Row label={t("objetivoLabel")} value={objetivoValue} />

@@ -93,7 +93,7 @@ export function OtpCodeInput({
             onKeyDown={(e) => handleKeyDown(index, e)}
             onPaste={handlePaste}
             aria-label={`Dígito ${index + 1} de ${length}`}
-            className="h-14 w-full min-w-0 rounded-2xl border border-aco/30 bg-[#0B0B0D] text-center text-xl font-bold text-branco-cinza outline-none transition-colors duration-200 focus:border-dourado"
+            className="h-14 w-full min-w-0 rounded-superficie border border-linha-forte bg-superficie text-center text-xl font-bold text-branco-cinza outline-none transition-colors duration-200 focus:border-dourado"
           />
         ))}
       </div>

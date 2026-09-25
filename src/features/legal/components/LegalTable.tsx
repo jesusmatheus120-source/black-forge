@@ -9,16 +9,16 @@ interface Props {
 // na página — para caber em ecrãs estreitos sem partir o layout.
 export function LegalTable({ headers, rows, caption }: Props) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-aco/25">
+    <div className="overflow-x-auto rounded-superficie border border-linha-forte">
       <table className="w-full min-w-[560px] border-collapse text-left text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
-          <tr className="bg-onix/60">
+          <tr className="bg-fundo">
             {headers.map((header) => (
               <th
                 key={header}
                 scope="col"
-                className="border-b border-aco/25 px-4 py-3 text-xs font-bold uppercase tracking-[0.06em] text-dourado"
+                className="border-b border-linha-forte px-4 py-3 text-xs font-bold uppercase tracking-[0.06em] text-aco-claro"
               >
                 {header}
               </th>
@@ -27,7 +27,7 @@ export function LegalTable({ headers, rows, caption }: Props) {
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i} className="border-b border-aco/10 last:border-b-0">
+            <tr key={i} className="border-b border-linha last:border-b-0">
               {row.map((cell, j) => (
                 <td key={j} className="px-4 py-3 align-top leading-relaxed text-aco">
                   {cell}

@@ -10,7 +10,7 @@ interface Props {
 // real que falta.
 export function ComingSoonSection({ title, description, dependency }: Props) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-aco/20 bg-onix px-6 py-16 text-center">
+    <div className="flex flex-col items-center justify-center rounded-superficie border border-aco/20 bg-fundo px-6 py-16 text-center">
       <span className="mb-4 inline-flex rounded-full border border-dourado/40 bg-dourado/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-dourado">
         Brevemente
       </span>

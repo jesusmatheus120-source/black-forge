@@ -4,10 +4,10 @@ interface Props {
 
 export function AccessDenied({ locale = 'pt' }: Props) {
   return (
-    <div className="fixed inset-0 z-0 flex items-center justify-center bg-[#050507]">
+    <div className="fixed inset-0 z-0 flex items-center justify-center bg-fundo">
       <div className="text-center max-w-sm px-6">
         <div
-          className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-brasa/30 bg-[#1A0B0B]"
+          className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-brasa/30 bg-[var(--color-superficie-alta)]"
           aria-hidden="true"
         >
           <svg
@@ -15,7 +15,7 @@ export function AccessDenied({ locale = 'pt' }: Props) {
             height="28"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#D62828"
+            stroke="var(--color-brasa)"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -35,7 +35,7 @@ export function AccessDenied({ locale = 'pt' }: Props) {
         </p>
         <a
           href={`/${locale}/conta`}
-          className="inline-flex items-center gap-2 rounded-xl border border-aco/30 px-5 py-2.5 text-sm font-semibold text-branco-cinza transition-colors hover:border-aco/60"
+          className="inline-flex items-center gap-2 rounded-superficie border border-aco/30 px-5 py-2.5 text-sm font-semibold text-branco-cinza transition-colors hover:border-aco/60"
         >
           Voltar à conta
         </a>

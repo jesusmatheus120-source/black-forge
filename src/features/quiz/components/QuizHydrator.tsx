@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { useQuizStore, extractAnswers } from '@/features/quiz/store/useQuizStore'
 import type { QuizAnswers } from '@/features/quiz/lib/types'
+import { EMAIL_STEP, TOTAL_STEPS } from '@/features/quiz/lib/constants'
 
 interface Props {
   /** Respostas já guardadas no servidor, ou null se não houver nenhumas. */
@@ -51,8 +52,22 @@ export function QuizHydrator({ saved, children }: Props) {
           state.setField(key as keyof QuizAnswers, value as never)
         }
       }
-      if (saved.currentStep > 1) {
-        state.goToStep(saved.currentStep)
+      // ── Travão de posição ──
+      //
+      // Duas razões. A primeira: a 2026-09-12 o passo do compromisso saiu e
+      // os passos 15-18 passaram a 14-17, por isso um `current_step` gravado
+      // antes disso aponta para um ecrã diferente do que a pessoa via. A
+      // segunda, permanente: sem email não há plano para gerar, e cair na
+      // análise sem ele daria um ecrã de resultado vazio.
+      //
+      // Nunca retomar depois do passo do email sem email. Nenhuma resposta se
+      // perde — são guardadas por nome de campo, não por número de passo.
+      const passoGuardado = Math.min(saved.currentStep, TOTAL_STEPS)
+      const temEmail = Boolean(saved.answers.email)
+      const passo = temEmail ? passoGuardado : Math.min(passoGuardado, EMAIL_STEP)
+
+      if (passo > 1) {
+        state.goToStep(passo)
       }
     }
   }, [saved])

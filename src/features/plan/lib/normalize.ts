@@ -126,7 +126,7 @@ export function normalizeQuizProfile(input: {
       currentBody: sensitiveAnswers.tipoCorpoAtual ?? null,
       desiredBody: sensitiveAnswers.tipoCorpoDesejado ?? null,
       mainObstacle,
-      commitment: answers.compromisso ?? null,
+      waterIntake: answers.agua ?? null,
     },
   }
 }

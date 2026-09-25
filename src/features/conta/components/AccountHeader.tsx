@@ -16,10 +16,7 @@ export async function AccountHeader({ nome, email }: Props) {
     <header className="flex items-center gap-4 sm:gap-5">
       <AvatarInitials name={nome} email={email} size="lg" />
       <div>
-        <h1
-          className="text-2xl font-black uppercase leading-tight text-branco-cinza sm:text-3xl"
-          style={{ fontFamily: "var(--font-barlow-condensed), sans-serif", letterSpacing: "0.01em" }}
-        >
+        <h1 className="display display-secao text-branco-cinza">
           {t("bemVindo", { nome: primeiroNome })}
         </h1>
         <p className="mt-1 text-sm text-aco">{t("headerSubtitulo")}</p>

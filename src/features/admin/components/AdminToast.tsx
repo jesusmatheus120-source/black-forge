@@ -5,25 +5,25 @@ import type { ToastItem } from "./ToastProvider";
 
 const TOAST_STYLES: Record<ToastItem['type'], { bg: string; border: string; icon: string; iconColor: string }> = {
   success: {
-    bg: 'bg-[#0B1A0D]',
-    border: 'border-[#22c55e]/30',
+    bg: 'bg-[var(--color-superficie-alta)]',
+    border: 'border-verde/30',
     icon: '✓',
-    iconColor: 'text-[#22c55e]',
+    iconColor: 'text-verde',
   },
   error: {
-    bg: 'bg-[#1A0B0B]',
+    bg: 'bg-[var(--color-superficie-alta)]',
     border: 'border-brasa/30',
     icon: '✕',
     iconColor: 'text-brasa-texto',
   },
   warning: {
-    bg: 'bg-[#1A140B]',
+    bg: 'bg-[var(--color-dourado)]',
     border: 'border-dourado/30',
     icon: '⚠',
     iconColor: 'text-dourado',
   },
   info: {
-    bg: 'bg-[#0B0E1A]',
+    bg: 'bg-[var(--color-superficie-alta)]',
     border: 'border-aco/30',
     icon: 'i',
     iconColor: 'text-branco-cinza',
@@ -45,7 +45,7 @@ export function AdminToast({ toast, onDismiss }: Props) {
       animate={{ opacity: 1, x: 0, scale: 1 }}
       exit={{ opacity: 0, x: 24, scale: 0.97 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className={`pointer-events-auto flex items-center gap-3 rounded-xl border px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-sm ${styles.bg} ${styles.border}`}
+      className={`pointer-events-auto flex items-center gap-3 rounded-superficie border px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-sm ${styles.bg} ${styles.border}`}
     >
       <span
         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${styles.iconColor}`}

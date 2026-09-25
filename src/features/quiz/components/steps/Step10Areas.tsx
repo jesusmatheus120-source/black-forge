@@ -12,17 +12,6 @@ import { useRandomMicrocopy } from '@/features/quiz/lib/microcopy'
 import { FOCUS_AREA_OPTIONS } from '@/features/quiz/lib/constants'
 import type { FocusAreaId } from '@/features/quiz/lib/types'
 
-const ICONS: Record<FocusAreaId, string> = {
-  abs: '🔥',
-  chest: '🫁',
-  back: '🔙',
-  arms: '💪',
-  shoulders: '🎯',
-  legs: '🦵',
-  glutes: '🍑',
-  full_core: '⚡',
-}
-
 export function Step10Areas() {
   const t = useTranslations('quiz.step10')
   const tCta = useTranslations('quiz.cta')
@@ -56,7 +45,6 @@ export function Step10Areas() {
             key={id}
             id={id}
             label={t(id)}
-            icon={ICONS[id]}
             selected={areasFoco.includes(id)}
             onClick={() => handleToggle(id)}
           />

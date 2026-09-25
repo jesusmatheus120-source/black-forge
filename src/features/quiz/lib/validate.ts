@@ -7,7 +7,6 @@ import {
   LIMITATION_OPTIONS,
   WATER_OPTIONS,
   OBSTACLE_OPTIONS,
-  COMMITMENT_OPTIONS,
   PLAN_OPTIONS,
   FREQUENCY_MIN,
   FREQUENCY_MAX,
@@ -35,7 +34,7 @@ export const SENSITIVE_KEYS = [
 export const SPECIAL_CONSENT_VERSION = '2026-07-24-v1'
 
 // Versão do texto do checkbox de marketing (Step15Email.tsx, chave
-// quiz.step15.rgpd) — separada da versão do consentimento de dados
+// quiz.step14.rgpd) — separada da versão do consentimento de dados
 // sensíveis. Sobe sempre que a copy desse checkbox mudar.
 export const MARKETING_CONSENT_VERSION = '2026-07-27-v1'
 
@@ -149,10 +148,6 @@ export function validateQuizSavePayload(raw: unknown): ValidationResult {
     if (!isEnumArray(motivacao, OBSTACLE_OPTIONS)) return { ok: false, error: 'motivacao inválida' }
     if (motivacao.length > MAX_OBSTACLES) return { ok: false, error: 'motivacao tem opções a mais' }
     answers.motivacao = motivacao
-  }
-  if (a.compromisso !== undefined && a.compromisso !== null) {
-    if (!isEnum(a.compromisso, COMMITMENT_OPTIONS)) return { ok: false, error: 'compromisso inválido' }
-    answers.compromisso = a.compromisso
   }
   if (a.email !== undefined) {
     if (!isString(a.email) || a.email.length > 320) return { ok: false, error: 'email inválido' }

@@ -22,10 +22,10 @@ export function PasswordInput({ label, error, showToggleLabel, className, ...inp
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-erro` : undefined}
           className={[
-            "peer w-full rounded-2xl border bg-[#0B0B0B] px-4 pt-6 pb-2 pr-12 text-base text-branco-cinza",
+            "peer w-full rounded-superficie border bg-superficie px-4 pt-6 pb-2 pr-12 text-base text-branco-cinza",
             "outline-none transition-all duration-150",
-            "focus:border-dourado focus:shadow-[0_0_0_1px_#D4A12A,0_0_20px_rgba(212,161,42,0.15)]",
-            error ? "border-brasa" : "border-aco/40",
+            "focus:border-dourado focus:shadow-[0_0_0_1px_var(--color-dourado)]",
+            error ? "border-brasa" : "border-linha-forte",
             className ?? "",
           ].join(" ")}
           {...inputProps}
@@ -34,7 +34,7 @@ export function PasswordInput({ label, error, showToggleLabel, className, ...inp
           htmlFor={id}
           className={[
             "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-aco transition-all duration-150",
-            "peer-focus:top-3.5 peer-focus:text-xs peer-focus:text-dourado",
+            "peer-focus:top-3.5 peer-focus:text-xs peer-focus:text-branco-cinza",
             "peer-[:not(:placeholder-shown)]:top-3.5 peer-[:not(:placeholder-shown)]:text-xs",
           ].join(" ")}
         >
@@ -44,7 +44,7 @@ export function PasswordInput({ label, error, showToggleLabel, className, ...inp
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? showToggleLabel.hide : showToggleLabel.show}
-          className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full text-aco hover:text-dourado transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full text-aco hover:text-branco-cinza transition-colors"
         >
           {visible ? (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">

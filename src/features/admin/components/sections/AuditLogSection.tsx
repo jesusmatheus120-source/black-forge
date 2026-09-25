@@ -61,9 +61,9 @@ export function AuditLogSection({ data, actorEmail, action }: Props) {
             placeholder="Filtrar por email do admin…"
             value={actorInput}
             onChange={(e) => setActorInput(e.target.value)}
-            className="w-64 rounded-xl border border-aco/20 bg-[#0B0B0E] px-4 py-2 text-sm text-branco-cinza placeholder-aco focus:border-dourado/40 focus:outline-none focus:ring-1 focus:ring-dourado/30"
+            className="w-64 rounded-superficie border border-aco/20 bg-superficie px-4 py-2 text-sm text-branco-cinza placeholder-aco focus:border-dourado/40 focus:outline-none focus:ring-1 focus:ring-dourado/30"
           />
-          <button type="submit" className="rounded-xl border border-aco/20 px-4 py-2 text-sm font-semibold text-aco hover:text-branco-cinza hover:border-aco/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50">
+          <button type="submit" className="rounded-superficie border border-aco/20 px-4 py-2 text-sm font-semibold text-aco hover:text-branco-cinza hover:border-aco/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50">
             Filtrar
           </button>
         </form>
@@ -71,7 +71,7 @@ export function AuditLogSection({ data, actorEmail, action }: Props) {
           value={action}
           onChange={(e) => updateParams({ action: e.target.value === "" ? null : e.target.value })}
           aria-label="Filtrar por tipo de ação"
-          className="rounded-lg border border-aco/20 bg-[#0B0B0E] px-3 py-2 text-xs font-semibold text-branco-cinza focus:outline-none focus:ring-2 focus:ring-dourado/50"
+          className="rounded-controlo border border-aco/20 bg-superficie px-3 py-2 text-xs font-semibold text-branco-cinza focus:outline-none focus:ring-2 focus:ring-dourado/50"
         >
           <option value="">Todas as ações</option>
           {Object.entries(ACTION_LABELS).map(([key, label]) => (
@@ -80,10 +80,10 @@ export function AuditLogSection({ data, actorEmail, action }: Props) {
         </select>
       </div>
 
-      <div className="rounded-2xl border border-aco/20 overflow-x-auto">
+      <div className="rounded-superficie border border-aco/20 overflow-x-auto">
         <table className="w-full" role="table">
           <thead>
-            <tr className="border-b border-aco/15 bg-[#0B0B0E]">
+            <tr className="border-b border-aco/15 bg-superficie">
               <th scope="col" className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-aco">Quando</th>
               <th scope="col" className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-aco">Admin</th>
               <th scope="col" className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-aco">Ação</th>
@@ -108,13 +108,13 @@ export function AuditLogSection({ data, actorEmail, action }: Props) {
                   <td className="px-4 py-3 text-sm text-branco-cinza">{ACTION_LABELS[entry.action] ?? entry.action}</td>
                   <td className="px-4 py-3 text-sm text-aco">{entry.target_label ?? entry.target_id ?? "—"}</td>
                   <td className="px-4 py-3">
-                    <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${entry.success ? "bg-[#0D1F0D] border-[#22c55e]/25 text-[#22c55e]" : "bg-brasa/10 border-brasa/25 text-brasa-texto"}`}>
+                    <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${entry.success ? "bg-[var(--color-superficie-alta)] border-verde/25 text-verde" : "bg-brasa/10 border-brasa/25 text-brasa-texto"}`}>
                       {entry.success ? "Sucesso" : "Falhou"}
                     </span>
                   </td>
                 </tr>
                 {expandedId === entry.id && (
-                  <tr className="border-b border-aco/10 bg-[#0B0B0E]">
+                  <tr className="border-b border-aco/10 bg-superficie">
                     <td colSpan={5} className="px-4 py-3">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div>
@@ -149,7 +149,7 @@ export function AuditLogSection({ data, actorEmail, action }: Props) {
               type="button"
               onClick={() => updateParams({ page: String(Math.max(1, data.page - 1)) })}
               disabled={data.page === 1}
-              className="rounded-lg border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+              className="rounded-controlo border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
             >
               Anterior
             </button>
@@ -157,7 +157,7 @@ export function AuditLogSection({ data, actorEmail, action }: Props) {
               type="button"
               onClick={() => updateParams({ page: String(Math.min(totalPages, data.page + 1)) })}
               disabled={data.page === totalPages}
-              className="rounded-lg border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
+              className="rounded-controlo border border-aco/20 px-3 py-1.5 text-xs font-semibold text-aco transition-colors hover:border-aco/40 hover:text-branco-cinza disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dourado/50"
             >
               Seguinte
             </button>

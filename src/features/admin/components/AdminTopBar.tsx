@@ -34,7 +34,7 @@ export function AdminTopBar({ adminProfile }: Props) {
   const pathname = usePathname();
 
   return (
-    <header className="h-14 shrink-0 flex items-center justify-between border-b border-aco/15 bg-[#0B0B0E] px-6">
+    <header className="h-14 shrink-0 flex items-center justify-between border-b border-aco/15 bg-superficie px-6">
       <h1
         className="text-base font-black uppercase tracking-wider text-branco-cinza"
         style={{ fontFamily: "var(--font-barlow-condensed), sans-serif" }}

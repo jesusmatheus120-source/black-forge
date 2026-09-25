@@ -3,66 +3,152 @@
     "home": "Home",
     "howItWorks": "How It Works",
     "plans": "Plans",
-    "testimonials": "Testimonials",
+    "testimonials": "Stories",
     "faq": "FAQ",
     "login": "Log In",
     "registar": "Sign up",
     "sair": "Sign out",
     "admin": "Admin",
-    "aMinhaConta": "My account"
+    "aMinhaConta": "My account",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuLabel": "Navigation menu",
+    "language": "Language"
   },
   "hero": {
-    "tag": "Calisthenics & Military Style",
-    "title1": "Discipline",
-    "title2": "Conquest",
-    "title3": "Evolution",
-    "valueProp": "A calisthenics & military training method to transform body and mind.",
-    "slogan1": "Build the body,",
-    "slogan2": "Forge the mind.",
-    "descBase": "Personalised training, built from your answers, to develop",
-    "descStrength": "physical strength",
-    "descDiscipline": "mental discipline",
-    "descAnd": "and",
-    "descEvolution": "continuous evolution",
-    "cta1": "BUILD MY PLAN",
-    "cta2": "SEE HOW IT WORKS",
-    "hl0Title": "PERSONALISED PLAN",
-    "hl0Desc": "Built for your goals",
-    "hl1Title": "NO GYM",
-    "hl1Desc": "Train anywhere",
-    "hl2Title": "CONTINUOUS EVOLUTION",
-    "hl2Desc": "Adjusted to your progress"
-  },
-  "cards": {
-    "c0Title": "Personalised Plan",
-    "c0Desc": "Built for your goals",
-    "c1Title": "Continuous Evolution",
-    "c1Desc": "Evolves with you, week by week",
-    "c2Title": "No Gym",
-    "c2Desc": "Train anywhere"
+    "tag": "For anyone who's tried and given up",
+    "valueProp": "Stop deciding what to train.",
+    "descBase": "You answer the questionnaire once. The plan that comes out of it is built around your",
+    "descStrength": "goal",
+    "descDiscipline": "available time",
+    "descAnd": "and your",
+    "descEvolution": "physical limitations",
+    "cta1": "Build my plan",
+    "cta2": "See how it works",
+    "hl0Title": "Built from you",
+    "hl0Desc": "From your answers, not from a generic catalogue",
+    "hl1Title": "Wherever you train",
+    "hl1Desc": "At home, outdoors or at the gym",
+    "hl2Title": "Without what hurts you",
+    "hl2Desc": "Name an injury and the risky exercises come out",
+    "meta": {
+      "title": "Black Forge — Stop deciding what to train",
+      "description": "You answer the questionnaire once. The plan that comes out of it is built around your goal, your available time and your physical limitations."
+    }
   },
   "how": {
     "label": "The process",
-    "title": "How It Works",
-    "s0Label": "Answer",
-    "s0Desc": "Quick questionnaire about you.",
-    "s1Label": "Tailored Plan",
-    "s1Desc": "Get your personalized plan.",
-    "s2Label": "Train",
-    "s2Desc": "Follow the plan. Give your best.",
-    "s3Label": "Evolve",
-    "s3Desc": "Retake the questionnaire and generate a new plan."
+    "title": "How it works",
+    "s0Label": "You answer",
+    "s0Desc": "Questions about your life, your body and the time you have.",
+    "s1Label": "You get the plan",
+    "s1Desc": "Built from your answers, with the risky exercises already out.",
+    "s2Label": "You train",
+    "s2Desc": "You open it and you know what to do. Nothing to decide.",
+    "s3Label": "You adjust",
+    "s3Desc": "When your life changes, you redo the questionnaire and a new version comes out."
   },
   "method": {
-    "label": "The Four Pillars",
+    "label": "What the plan covers",
     "title": "The Method",
-    "p0": "CALISTHENICS",
-    "p1": "STRENGTH",
-    "p2": "ENDURANCE",
-    "p3": "DISCIPLINE"
+    "p0": "Calisthenics",
+    "p1": "Strength",
+    "p2": "Endurance",
+    "p3": "Mobility"
+  },
+  "sistema": {
+    "marca": "BFApp",
+    "selo": "Concept",
+    "titulo": "Four areas. The same context.",
+    "subtitulo": "Each panel combines a real training photo with the data the system already knows.",
+    "fecho": "The four areas share the same context — what happens in one shows up in the others.",
+    "contexto": {
+      "eyebrow": "01 · Context",
+      "titulo": "You say it once.",
+      "desc": "Goal, limitations, routine — saved, not repeated.",
+      "mensagemUtilizador": "I only have 30 min today.",
+      "mensagemResposta": "Adjusted your workout: 4 exercises, 28 min."
+    },
+    "acao": {
+      "eyebrow": "02 · Action",
+      "titulo": "Shows up ready.",
+      "exercicio1": "Push-ups · 4×12",
+      "exercicio2": "Plank · 3×40s"
+    },
+    "registo": {
+      "eyebrow": "03 · Log",
+      "titulo": "Gets logged.",
+      "hora": "1:24 PM",
+      "refeicao": "Lunch: rice, chicken and salad"
+    },
+    "progresso": {
+      "eyebrow": "04 · Result",
+      "titulo": "It adds up.",
+      "desc": "Every workout counts toward what you see here.",
+      "streak": "3/4",
+      "streakLabel": "workouts this week"
+    },
+    "carousel": {
+      "painel": "{atual} of {total}",
+      "irPara": "Go to panel {atual} of {total}"
+    }
+  },
+  "planosTeaser": {
+    "label": "One price. Everything included.",
+    "porMes": "month",
+    "desc": "Full plan, no workout limits. Coach, nutrition and progress join at the same price once they exist.",
+    "cta": "See plans"
+  },
+  "bfappReveal": {
+    "marca": "BFApp",
+    "selo": "Concept",
+    "titulo": "One product. Four areas. The same context.",
+    "desc": "Coach, training, nutrition and progress aren't four apps — they're four windows into the same system.",
+    "chip1Titulo": "Context",
+    "chip1Desc": "Knows what you told the questionnaire — never asks again.",
+    "chip2Titulo": "Action",
+    "chip2Desc": "Adjusts your workout without you having to ask.",
+    "chip3Titulo": "System",
+    "chip3Desc": "Coach, training, nutrition and progress — the same app."
+  },
+  "porqueBlackForge": {
+    "label": "Why Black Forge",
+    "titulo": "It's not another exercise list.",
+    "naoEUmaLista": {
+      "tab": "It's not a list",
+      "claim": "A generic list gives you exercises. Black Forge gives you a plan that already knows you.",
+      "diferenciacao": "We don't ask what you want to train today — we already know, because you answered once and the system saved it.",
+      "beneficio": "You open the app and today's workout is already there.",
+      "imagemDescricao": "Real life, outside the gym — see Asset 4 brief."
+    },
+    "adaptaATi": {
+      "tab": "Adapts to you",
+      "claim": "30 minutes of training doesn't have to weigh down your whole routine.",
+      "diferenciacao": "Say you only have 20 minutes, the plan adjusts — it doesn't force you to choose between everything or nothing.",
+      "beneficio": "A system that bends to your real week, not the other way round.",
+      "imagemDescricao": "Real life, outside the gym, light treatment — see Asset 4 brief."
+    },
+    "naoRepetes": {
+      "tab": "You don't repeat yourself",
+      "claim": "You never explain what you've already told it.",
+      "diferenciacao": "An injury, a preference, a routine — say it once, the system remembers.",
+      "beneficio": "Less friction every time you open the app.",
+      "imagemDescricao": "Real life, outside the gym — see Asset 4 brief."
+    }
+  },
+  "contraste": {
+    "linha1": "A list gives you exercises.",
+    "linha2": "Black Forge tells you what to do today.",
+    "cta": "Start questionnaire"
+  },
+  "planosCompleto": {
+    "label": "Plans",
+    "titulo": "One price. Everything included.",
+    "cta": "Choose your plan",
+    "proximaEvolucao": "BFApp's next evolution"
   },
   "footer": {
-    "tagline": "Discipline forges results."
+    "tagline": "A system, not willpower."
   },
   "quiz": {
     "cta": {
@@ -70,9 +156,10 @@
     },
     "progress": {
       "gettingStarted": "Getting started",
-      "buildingProfile": "Building your profile",
-      "creatingStrategy": "Creating your strategy",
-      "preparingPlan": "Preparing your personalised plan"
+      "buildingProfile": "Working out your starting point",
+      "creatingStrategy": "Defining the shape of the week",
+      "preparingPlan": "Almost there",
+      "back": "Back"
     },
     "microcopy": {
       "m1": "Good choice.",
@@ -84,15 +171,15 @@
     },
     "step01": {
       "title": "What's your sex?",
-      "subtitle": "This helps us personalise your training plan.",
-      "estimatedTime": "Less than 60 seconds.",
+      "subtitle": "It helps calibrate the prescription. That is all it is used for.",
+      "estimatedTime": "One question at a time. You can stop halfway.",
       "socialProof": "No commitments. No credit card.",
       "male": "Male",
       "female": "Female"
     },
     "step02": {
       "title": "What's your age range?",
-      "subtitle": "Your plan will be adjusted to your life stage.",
+      "subtitle": "Age changes recovery between sessions, not what you can do.",
       "unit": "years",
       "18-29": "18–29",
       "30-39": "30–39",
@@ -101,7 +188,7 @@
     },
     "step03": {
       "title": "What's your main goal?",
-      "subtitle": "Choose what motivates you most right now — you can add a second goal.",
+      "subtitle": "This is what defines the weekly split. You can add a second one.",
       "fat_loss": "Lose fat",
       "muscle_gain": "Gain muscle",
       "definition": "Muscle definition",
@@ -116,21 +203,21 @@
     },
     "step04": {
       "title": "How would you describe your body right now?",
-      "subtitle": "Be honest — it's the only way we can help you.",
+      "subtitle": "There's no right or wrong answer. It's just the starting point.",
       "lean": "Lean",
       "average": "Average",
       "overweight": "Extra weight"
     },
     "step05": {
       "title": "How do you want your body to look in the future?",
-      "subtitle": "Visualise the result you want to achieve.",
+      "subtitle": "No deadlines, no promises. It just tells us the direction.",
       "lean": "Lean and toned",
       "average": "Muscular",
       "overweight": "Athletic and balanced"
     },
     "step06": {
       "title": "What's your experience level?",
-      "subtitle": "There's no wrong answer — we just want to tailor your plan.",
+      "subtitle": "It decides which version of each exercise goes into the plan.",
       "scaleMin": "Beginner",
       "scaleMax": "Advanced",
       "placeholder": "Choose your level.",
@@ -142,7 +229,7 @@
     },
     "step07": {
       "title": "Where do you usually train?",
-      "subtitle": "You can pick more than one — we'll adapt the exercises to each.",
+      "subtitle": "Only exercises you can actually do where you choose will get in.",
       "home_no_equipment": "At home — no equipment",
       "home_equipment": "At home — with equipment",
       "outdoor": "Outdoors",
@@ -150,7 +237,7 @@
     },
     "step08": {
       "title": "How many times a week can you train?",
-      "subtitle": "Be realistic — consistency matters more than intensity.",
+      "subtitle": "Say what you have, not what you'd like to have. That's what the plan works with.",
       "unit": "days / week",
       "context": {
         "low": "Gradual start plan",
@@ -160,14 +247,14 @@
     },
     "step09": {
       "title": "How much time do you have per session?",
-      "subtitle": "Even 20 minutes makes a difference.",
+      "subtitle": "The plan is built to fit into this much time.",
       "unit": "minutes",
       "minLabel": "15",
       "maxLabel": "90+"
     },
     "step10": {
       "title": "Which areas do you want to focus on most?",
-      "subtitle": "You can choose more than one.",
+      "subtitle": "Those areas come up more often. The rest doesn't disappear.",
       "abs": "Abs",
       "chest": "Chest",
       "back": "Back",
@@ -179,7 +266,7 @@
     },
     "step11": {
       "title": "Do you have any injury or physical limitation?",
-      "subtitle": "This helps us avoid exercises that could cause pain.",
+      "subtitle": "Whatever you name here leaves the plan. It isn't a warning beside it — it's a filter.",
       "none": "No limitations",
       "knee": "Knee",
       "back": "Back / spine",
@@ -189,7 +276,7 @@
     },
     "step12": {
       "title": "How much water do you drink a day?",
-      "subtitle": "Hydration is an essential part of your progress.",
+      "subtitle": "If you drink little, the plan includes a hydration habit. It does not change the exercises.",
       "unit": "litres / day",
       "under1": "Less than 1 litre",
       "l12": "1 to 2 litres",
@@ -198,7 +285,7 @@
     },
     "step13": {
       "title": "What are your biggest obstacles to training?",
-      "subtitle": "You can pick up to two — we'll build specific strategies for them.",
+      "subtitle": "The habits the plan suggests come from here. You can pick up to two.",
       "no_time": "Lack of time",
       "no_energy": "Lack of energy",
       "dont_know_where": "Don't know where to start",
@@ -208,16 +295,9 @@
       "limiteAtingido": "You've already picked 2 obstacles. Remove one first."
     },
     "step14": {
-      "title": "Are you willing to commit to your plan?",
-      "subtitle": "The best results come from consistency, not perfection.",
-      "yes": "Yes, I'm fully committed",
-      "maybe": "I'll try my best",
-      "doubts": "I need help staying focused"
-    },
-    "step15": {
       "title": "Your plan is almost ready.",
       "subtitle": "Enter your email so we can save your results.",
-      "contextLine1": "We've analysed your answers and built a personalised plan for you.",
+      "contextLine1": "Your plan is built from the answers you gave.",
       "contextLine2": "Your email is only used to save access to your plan — never for spam.",
       "socialProof": "No spam. Just your plan.",
       "placeholder": "Your email address",
@@ -228,22 +308,24 @@
       "specialConsentLabel": "I allow my goal, body type and physical limitations to be used to generate my personalised training plan.",
       "specialConsentExplain": "Without this permission we cannot generate a plan for you. Your goal defines the whole programme, and your limitations are what let us remove exercises that could hurt you — a safe plan isn't possible without both. This data may be considered a special category under GDPR, so we ask for this permission separately from the Terms and the Privacy Policy. You can withdraw it or request deletion at any time, from your account or by contacting us."
     },
-    "step16": {
-      "title": "Preparing your plan...",
+    "step15": {
+      "title": "Building your plan.",
+      "preparing": "Building",
       "items": {
-        "goal": "Analysing your goal",
-        "availability": "Checking your training availability",
-        "experience": "Cross-referencing your experience level",
-        "strategy": "Building your personalised strategy",
-        "recommendations": "Creating recommendations",
-        "finalizing": "Finalising your plan"
+        "answers": "Answers received",
+        "limitations": "Limitations recorded: {list}",
+        "week": "Availability: {days} days of {minutes} minutes",
+        "location": "Training location: {location}",
+        "ready": "Plan ready"
       }
     },
-    "step17": {
+    "step16": {
       "badge": "BLACK FORGE ANALYSIS",
       "title": "Your profile is complete.",
-      "subtitle": "We've analysed your answers and identified the best path for your goals.",
+      "subtitle": "This is the plan that came out of your answers.",
       "profileLabel": "Your profile",
+      "excludedTitle": "What was left out",
+      "excludedWith": "{count} of the {total} exercises in the catalogue are incompatible with what you told us. None of them enters your plan.",
       "sections": {
         "goal": "Goal",
         "availability": "Availability",
@@ -251,20 +333,7 @@
         "location": "Training location",
         "focus": "Focus areas"
       },
-      "readinessLabel": "Readiness level",
-      "strengthLabel": "Your strength",
-      "strengthText": "You have enough weekly availability to make consistent progress.",
-      "challengeLabel": "Your biggest challenge",
-      "challengeText": "Your biggest challenge might not be training more, but staying consistent.",
       "interpretTitle": "What your data tells us",
-      "opportunityTitle": "Your potential for progress",
-      "opportunityP1": "Most people don't fail because of a lack of motivation.",
-      "opportunityP2": "They fail because they follow generic, inconsistent or unsustainable plans.",
-      "opportunityP3": "Your advantage is simple: now you have",
-      "opportunityH1": "direction",
-      "opportunityP4": "When there's a clear plan,",
-      "opportunityH2": "consistency",
-      "opportunityP5": "becomes easier and results stop depending on how motivated you feel each day.",
       "methodTitle": "Why the Black Forge Method is different",
       "method": {
         "i1": "Personalised to your profile",
@@ -313,7 +382,7 @@
         "habit_difficulty": "Keeping habits is your biggest challenge. The plan was designed with simple routines that become automatic over time."
       }
     },
-    "step18": {
+    "step17": {
       "badge": "BLACK FORGE",
       "title": "Your plan is ready.",
       "subtitle": "One plan. Everything included. Just pick how often you pay.",
@@ -346,9 +415,9 @@
       "decisionP1": "The difference between intention and results is execution.",
       "decisionP2": "The first step has already been taken.",
       "decisionP3": "Now all you need to do is unlock the plan built for you.",
-      "cta": "PAYMENTS COMING SOON",
+      "cta": "Payments aren't open yet",
       "disclaimer": "Payment is not possible yet — your plan stays saved in your account.",
-      "toastPaymentsSoon": "🔒 Payments coming soon — thanks for your interest!",
+      "toastPaymentsSoon": "Payments aren't connected yet. Your plan stays saved in your account.",
       "refazerCta": "Not what you're looking for? Redo the quiz",
       "savingBadge": "Save {percent}%",
       "includedTitle": "Included from day one",
@@ -360,9 +429,9 @@
       },
       "soonTitle": "In development",
       "soon": {
-        "d1": "Conversational AI coach",
-        "d2": "Food logging",
-        "d3": "Progress dashboard"
+        "d1": "A coach you talk to, to adjust the plan through conversation",
+        "d2": "A record of what you eat, written in plain language",
+        "d3": "Progress dashboard with weight and measurements"
       },
       "soonNote": "These do not exist yet. They are a launch requirement and are included at the same price.",
       "perMonthShort": "month",
@@ -380,86 +449,86 @@
   "howItWorks": {
     "meta": {
       "title": "How It Works | Black Forge",
-      "description": "Discover how the Black Forge Method works. A physical evolution system based on calisthenics, discipline, consistency and continuous progression."
+      "description": "You answer a questionnaire and out comes a training plan built from your answers, which leaves out the exercises incompatible with the limitations you name."
     },
     "hero": {
-      "badge": "BLACK FORGE METHOD",
-      "title": "HOW THE BLACK FORGE METHOD WORKS",
-      "subtitle": "Discover how we turn vague goals into a clear, structured plan adapted to your reality.",
-      "body1": "We don't believe in shortcuts.",
-      "body2": "We believe in direction, execution and consistency.",
-      "cta1": "BUILD MY PLAN",
-      "cta2": "VIEW PLANS"
+      "badge": "HOW IT WORKS",
+      "title": "From questionnaire to plan.",
+      "subtitle": "What happens between the first question and your training plan.",
+      "body1": "There are no shortcuts here.",
+      "body2": "There's one less thing to decide every day.",
+      "cta1": "Build my plan",
+      "cta2": "See the plans"
     },
     "reality": {
-      "badge": "THE TRUTH",
-      "title": "Why do so many people never get where they want to be?",
+      "badge": "WHY THIS EXISTS",
+      "title": "Why does almost everyone stop at three weeks?",
       "p1": "Most people don't fail because of a lack of willpower.",
       "p2": "Not because of laziness.",
       "p3": "Not because of a lack of motivation.",
-      "p4": "They fail because they try to evolve without direction.",
-      "p5": "They start a plan. Stop. Change methods. Start again.",
-      "p6": "Months pass. Years pass. And they still don't know what really works.",
-      "p7": "Without structure, even the strongest motivation disappears.",
-      "highlight": "That's precisely the problem Black Forge exists to solve."
+      "p4": "They stop because training on your own means deciding everything, every day.",
+      "p5": "Which exercises. How many sets. Which days. And what to do when something hurts.",
+      "p6": "After a month, the tiring part isn't the training. It's the decision before the training.",
+      "p7": "No amount of motivation holds up against that for long.",
+      "highlight": "That decision is what Black Forge takes off your shoulders."
     },
     "whatIs": {
       "badge": "WHAT IT IS",
-      "title": "More than workouts.",
+      "title": "What this actually is.",
       "p1": "Black Forge is not a list of exercises.",
-      "p2": "It's a physical and mental evolution system.",
-      "p3": "We combine principles of calisthenics, functional training, structured progression, discipline and consistency.",
-      "p4": "The goal is not just to train.",
-      "p5": "The goal is to create sustainable evolution.",
-      "card1": "Personalised Plan",
-      "card2": "Structured Method",
-      "card3": "Progressive Evolution",
-      "card4": "No Gym Required"
+      "p2": "It's a rules engine that builds a training week from your answers.",
+      "p3": "The catalogue is calisthenics and military training: push, pull, legs, core, conditioning and mobility.",
+      "p4": "It is not artificial intelligence.",
+      "p5": "It's written rules, which always do the same thing with the same answers.",
+      "card1": "Built from your answers",
+      "card2": "Rules, not AI",
+      "card3": "Redo it when you change",
+      "card4": "Wherever you train"
     },
     "process": {
       "badge": "THE PROCESS",
       "title": "The process in 4 steps",
-      "subtitle": "From your first click to your personalised plan.",
-      "step1Title": "ANSWER",
-      "step1Body": "Everything starts with a quick questionnaire.",
-      "step1P1": "We want to understand your goals, your experience, your availability and your context.",
-      "step1P2": "Because a plan only works when it makes sense for the person following it.",
-      "step2Title": "TAILORED PLAN",
-      "step2Body": "Based on your answers, we define a strategy adapted to your profile.",
-      "step2P1": "No generic plans. No copy and paste.",
-      "step2P2": "No one-size-fits-all solutions.",
-      "step3Title": "TRAIN",
-      "step3Body": "You receive clear guidance on what to do.",
-      "step3P1": "No doubts. No information overload. No unnecessary complexity.",
-      "step3P2": "Just execution.",
-      "step4Title": "EVOLVE",
-      "step4Body": "Evolution doesn't end with the first plan.",
+      "subtitle": "From the first click to the plan.",
+      "step1Title": "You answer",
+      "step1Body": "Seventeen screens, one question at a time.",
+      "step1P1": "Goal, experience, where you train, how many days you have, how long — and what hurts.",
+      "step1P2": "You can stop halfway. The answers are saved and you carry on where you left off.",
+      "step2Title": "The plan comes out",
+      "step2Body": "The rules cross-reference your answers and build the week.",
+      "step2P1": "The weekly split comes from the goal and the days you have available.",
+      "step2P2": "The sets, the reps and the rest come from the goal and your experience.",
+      "step3Title": "You train",
+      "step3Body": "You open it and what to do is there.",
+      "step3P1": "Each exercise comes with a short execution cue.",
+      "step3P2": "Nothing else to decide.",
+      "step4Title": "You adjust",
+      "step4Body": "The first plan isn't the last.",
       "step4P1": "Whenever your reality changes, you retake the questionnaire and the plan follows.",
-      "step4P2": "The goal is to ensure you keep advancing. No stagnation. No losing direction."
+      "step4P2": "Automatic progression from completed sessions does not exist yet — it is in development."
     },
     "includes": {
       "badge": "WHAT'S INCLUDED",
       "title": "Everything you get",
-      "i1": "Personalised Plan",
-      "i2": "Black Forge Method",
-      "i3": "Retake the Questionnaire",
-      "i4": "No Gym Required",
-      "i5": "AI Coach (soon)",
-      "i6": "Multi-language",
-      "i7": "Future Updates",
-      "i8": "Food Logging (soon)"
+      "i1": "Plan built from your answers",
+      "i2": "Risky exercises excluded",
+      "i3": "Redo the questionnaire whenever you want",
+      "i4": "Train at home, outdoors or at the gym",
+      "i5": "Coach by conversation (in development)",
+      "i6": "Portuguese, English and Spanish",
+      "i7": "Everything included in one price",
+      "i8": "Food log (in development)"
     },
     "forWho": {
       "badge": "WHO IT'S FOR",
-      "title": "Who benefits from the Black Forge Method?",
+      "title": "Who is this for?",
       "c1": "Beginners",
       "c2": "No gym needed",
       "c3": "Fat loss",
       "c4": "Muscle gain",
-      "c5": "Discipline",
-      "c6": "Consistency",
-      "c7": "Functional physique",
-      "c8": "Tired of being lost"
+      "c5": "Anyone coming back after years off",
+      "c6": "Anyone short on time",
+      "c7": "Anyone training with an old injury",
+      "c8": "Anyone sick of deciding"
     },
     "comparison": {
       "badge": "THE DIFFERENCE",
@@ -467,27 +536,27 @@
       "col1": "CRITERIA",
       "col2": "BLACK FORGE",
       "col3": "GENERIC",
-      "r1": "Personalisation",
-      "r2": "Progression",
-      "r3": "Structure",
-      "r4": "Clarity",
-      "r5": "Adaptation",
-      "r6": "Flexibility",
-      "r7": "Defined goals",
-      "r8": "Continuous evolution"
+      "r1": "Built from your answers",
+      "r2": "Sets and reps by your level",
+      "r3": "Week defined up front",
+      "r4": "You know what to do today",
+      "r5": "Leaves out what hurts you",
+      "r6": "Home, outdoors or gym",
+      "r7": "Fits the days you have",
+      "r8": "Redo it when your life changes"
     },
     "ninetyDays": {
       "badge": "YOUR FUTURE",
       "title": "Imagine where you could be in 90 days.",
       "p1": "We can't promise results.",
       "p2": "But we can state one thing.",
-      "p3": "If you keep going without direction, nothing changes.",
-      "highlight": "With a structured method:",
-      "b1": "Every workout has a purpose.",
-      "b2": "Every week has a direction.",
-      "b3": "Every decision brings you closer to your goals.",
+      "p3": "If you carry on deciding everything alone, chances are you'll stop again.",
+      "highlight": "With the plan already made:",
+      "b1": "You open it and train.",
+      "b2": "You spend nothing on deciding.",
+      "b3": "There's energy left for the part that counts.",
       "p4": "Evolution happens when there is consistency.",
-      "p5": "And consistency comes when there is a clear plan."
+      "p5": "And consistency is easier when there's nothing to choose."
     },
     "faq": {
       "badge": "FAQ",
@@ -495,11 +564,11 @@
       "q1": "Do I need a gym?",
       "a1": "No. The Black Forge Method was designed to train anywhere — at home, in a park or in a gym. All you need is your body and determination.",
       "q2": "Is it suitable for beginners?",
-      "a2": "Yes. The plan adapts to your experience level. If you've never trained, you start from the basics. If you have experience, the method adjusts the intensity.",
+      "a2": "Yes. The plan adapts to the experience level you give. If you've never trained, you start on the simplest version of each exercise. If you have experience, the catalogue opens up to the harder ones.",
       "q3": "Can I train at home?",
       "a3": "Absolutely. Most workouts require no equipment. Your body is the main tool.",
       "q4": "How long does the questionnaire take?",
-      "a4": "Less than 3 minutes. Simple and direct questions about you — goals, availability and context.",
+      "a4": "A few minutes. Seventeen screens, one question at a time — and you can stop halfway, because the answers are saved.",
       "q5": "Does the plan adapt to my progress?",
       "a5": "You can retake the questionnaire whenever you want and generate a new version of the plan. Automatic progression from completed sessions is in development.",
       "q6": "Can I use it in any country?",
@@ -508,26 +577,26 @@
       "a7": "Yes. The platform was built with a mobile-first approach. It works perfectly on any smartphone."
     },
     "finalCta": {
-      "badge": "START NOW",
-      "title": "Your evolution doesn't begin when you feel motivated.",
-      "title2": "It begins when you make a decision.",
+      "badge": "THE NEXT STEP",
+      "title": "You don't need to be motivated.",
+      "title2": "You need to answer a few questions.",
       "p1": "The first step is not the workout.",
-      "p2": "It's stopping going in circles.",
-      "p3": "The Black Forge Method is ready.",
-      "p4": "Now it's your turn.",
-      "cta": "BUILD MY PLAN",
-      "sub": "Takes less than 3 minutes. No commitment."
+      "p2": "It's to stop being the one who builds it all.",
+      "p3": "The plan comes out at the end.",
+      "p4": "You decide afterwards.",
+      "cta": "Build my plan",
+      "sub": "You can stop halfway. The answers are saved."
     }
   },
   "pricingPage": {
     "meta": {
       "title": "Plans | Black Forge",
-      "description": "Choose your plan and take the first step toward structured evolution — direction, discipline, consistency and real progression."
+      "description": "One product, everything included, three billing periods. The training plan is built from your answers and leaves out whatever is incompatible with your limitations."
     },
     "hero": {
-      "title": "Your Plan. Your Evolution.",
-      "subtitle1": "Progress begins when a decision exists.",
-      "subtitle2": "One plan. Everything included. Just pick how often you pay."
+      "title": "One price. Everything included.",
+      "subtitle1": "No tiers, no extras to pay for separately.",
+      "subtitle2": "You only choose how often you pay."
     },
     "plans": {
       "perMonth": "/ month",
@@ -539,36 +608,36 @@
     },
     "whyFail": {
       "badge": "THE PROBLEM",
-      "title": "The problem is rarely effort.",
-      "subtitle": "Usually it's a lack of direction.",
-      "highlight1": "direction",
-      "highlight2": "consistency",
-      "highlight3": "progression",
-      "l1": "Most people don't fail from a lack of motivation.",
-      "l2": "They fail because they keep switching plans.",
-      "l3": "Because they don't know what to do next.",
-      "l4": "Because they try to do everything at once.",
-      "l5": "Without structure, even the best motivation fades.",
-      "l6": "The Black Forge Method was created to solve exactly this problem.",
-      "l7": "Not through shortcuts.",
-      "l8": "But through direction, consistency and progression."
+      "title": "You didn't fail for lack of willpower.",
+      "subtitle": "You failed because you had to decide everything on your own.",
+      "highlight1": "decide",
+      "highlight2": "decisions",
+      "highlight3": "system",
+      "l1": "Every time you trained on your own, you had to decide everything.",
+      "l2": "Which exercises. How many sets. How many times a week.",
+      "l3": "And what to do on the day your knee starts playing up.",
+      "l4": "That's dozens of decisions before you even start.",
+      "l5": "After three weeks, the tiring part isn't the training any more.",
+      "l6": "It's having to decide the training.",
+      "l7": "You didn't lack willpower. You lacked a system.",
+      "l8": "That's what sits on this side: the decisions already made."
     },
     "anchor": {
-      "title1": "A single plan, because a method that works is not sold in pieces.",
+      "title1": "One product only, because a method that works isn't sold in pieces.",
       "title2": "You pay on whatever schedule suits you. The product is the same.",
-      "t1": "Structure built to encourage consistency",
-      "t2": "A plan built from your answers, not from a generic catalogue",
-      "t3": "No tiers, no extras charged separately"
+      "t1": "The plan decides for you what to do each day",
+      "t2": "Built from your answers, not from a generic catalogue",
+      "t3": "No tiers, no extras to pay for separately"
     },
     "methodPillars": {
       "badge": "THE METHOD",
-      "title": "Discipline. Structure. Evolution.",
-      "p1title": "Personalisation",
-      "p1body": "Every plan is built from your answers: level, goal, time available, and the equipment you have.",
-      "p2title": "Weekly Structure",
-      "p2body": "You know exactly what to train each day — no guessing, no wasted effort.",
-      "p3title": "Continuous Progression",
-      "p3body": "The plan evolves with you. What works today adjusts to keep working tomorrow."
+      "title": "What you actually get.",
+      "p1title": "Built from you",
+      "p1body": "The plan comes out of your answers: level, goal, time available and where you train.",
+      "p2title": "The week already decided",
+      "p2body": "You know what to train on each day. Nothing to choose, nothing to guess.",
+      "p3title": "Without what hurts you",
+      "p3body": "If you name an injury, the exercises that aggravate it don't enter the plan. It isn't a warning — it's a filter."
     },
     "faq": {
       "badge": "QUESTIONS",
@@ -576,22 +645,22 @@
       "q1": "Can I cancel at any time?",
       "a1": "Payments are not connected yet, so there is nothing to cancel. When they open there will be no contracts and no minimum terms — and this page will be updated with the exact process before any charge is made.",
       "q2": "How is my personalised plan created?",
-      "a2": "Once you complete the questionnaire, a rules engine combines your goal, experience, training location, available days and session length, and builds your training week from a catalogue of calisthenics and military-style exercises. If you report a physical limitation, risky exercises are excluded.",
+      "a2": "Once you finish the questionnaire, a rules engine cross-references your goal, experience, training location, available days and session length, and builds the week from a catalogue of calisthenics and military training exercises. If you name a physical limitation, the exercises that aggravate it are excluded — they don't show up with a warning beside them, they simply don't enter.",
       "q3": "Do I need a gym or equipment?",
       "a3": "No. The Black Forge Method was created to be practiced anywhere — at home, outdoors or at the gym.",
-      "q4": "When will I start feeling a difference?",
+      "q4": "How long until I feel a difference?",
       "a4": "It depends on your starting point and your consistency. What we know is that following a structured plan is always more effective than training without direction.",
       "q5": "Do all three billing periods give the same access?",
       "a5": "Yes. There is only one product, with everything included. The three periods differ only in total price and billing frequency."
     },
     "finalCta": {
-      "title": "The Mission Starts Now.",
-      "p1": "Thousands of people are looking for a more structured way to train.",
-      "p2": "The difference lies in having a method they can actually follow.",
-      "cta": "Build My Plan",
-      "l1": "No excuses.",
-      "l2": "Without direction there is no evolution.",
-      "l3": "The first step starts now."
+      "title": "The first step is the questionnaire.",
+      "p1": "You don't need to be motivated to answer a few questions.",
+      "p2": "And at the end the plan stays saved, whatever you decide next.",
+      "cta": "Build my plan",
+      "l1": "Answering commits you to nothing.",
+      "l2": "The plan stays saved in your account.",
+      "l3": "You decide later."
     },
     "unavailable": {
       "title": "Plans unavailable.",
@@ -630,8 +699,8 @@
     "soon": {
       "badge": "IN DEVELOPMENT",
       "title": "Coming before launch",
-      "d1": "Conversational AI coach, to answer questions and adjust your plan",
-      "d2": "Food logging",
+      "d1": "A coach you talk to: you ask for a session for today, you say your shoulder is playing up, and the plan adjusts through conversation",
+      "d2": "A record of what you eat, written by you in plain language",
       "d3": "Progress dashboard with weight and measurements",
       "note": "These three features do not exist yet. They are a launch requirement — Black Forge only opens to the public once they are ready, and they are included at the same price."
     }
@@ -639,87 +708,87 @@
   "stories": {
     "meta": {
       "title": "Stories | Black Forge",
-      "description": "We are not all the same. But the obstacles are. Discover why the Black Forge Method exists and why it might work for you."
+      "description": "The most common starting points of people looking for a training plan — and what changes when the decisions come already made."
     },
     "hero": {
-      "badge": "TRUST",
-      "line1": "Every transformation starts in exactly the same place.",
-      "line2": "A decision.",
-      "subtitle": "The difference was never about who started stronger. It was always about who found a method they could actually follow.",
-      "cta1": "BUILD MY PLAN",
-      "cta2": "HOW IT WORKS"
+      "badge": "WHO ARRIVES HERE",
+      "line1": "Nobody arrives here for not having tried.",
+      "line2": "They arrive for having tried alone.",
+      "subtitle": "What follows are not customers or real stories. They are the most common starting points of the people who look for this — you may recognise yourself in one of them.",
+      "cta1": "Build my plan",
+      "cta2": "How it works"
     },
     "notAlone": {
       "badge": "YOU ARE NOT ALONE",
       "title1": "If you've started dozens of times...",
       "title2": "you are not alone.",
-      "p1": "Most people don't fail because they don't want to change.",
-      "p2": "They fail because they try to do everything at once.",
-      "p3": "Without direction.",
-      "p4": "Without structure.",
-      "p5": "Without a plan.",
-      "h1": "Direction",
+      "p1": "Almost nobody gives up for not wanting it.",
+      "p2": "They give up from having to decide everything, always, alone.",
+      "p3": "What to train.",
+      "p4": "How many times a week.",
+      "p5": "And what to do on the day something hurts.",
+      "h1": "Decisions",
       "h2": "Structure",
-      "h3": "Plan"
+      "h3": "Adjustment"
     },
     "profiles": {
       "badge": "MAYBE YOU RELATE",
-      "title": "Maybe you recognise yourself in one of these stories.",
+      "title": "You may recognise yourself in one of these situations.",
       "busyDadTitle": "The Busy Father",
       "busyDadBody": "\"I wake up at 6am, take the kids to school, work all day, dinner, baths, bedtime stories. When I look at the clock it's already 10:30pm. Do I have the energy? Sometimes. The will? Always. The time? That's where it always breaks down.\"",
-      "busyDadClosing": "Your plan exists for your real life — not the life you imagine having.",
+      "busyDadClosing": "You say how many days you have and how long each one is. The plan fits into that — not into the life you should have.",
       "studentTitle": "The Student",
       "studentBody": "\"Between classes, assignments, exams and sleepless nights, taking care of my body feels like a luxury. I tried the gym. It lasted three weeks. Consistency is what I can never maintain.\"",
-      "studentClosing": "Consistency isn't motivation. It's structure.",
+      "studentClosing": "You don't need consistency to start. You need not to have to decide anything at eleven at night.",
       "shiftWorkerTitle": "The Shift Worker",
       "shiftWorkerBody": "\"My schedule changes every week. I have no routine. When I have a morning free, the gym isn't open yet. When I have a day off, my body needs rest. I've never found a method that worked with my life.\"",
-      "shiftWorkerClosing": "A flexible plan adapts to your schedule, not the other way around.",
+      "shiftWorkerClosing": "You choose the days and the length. When the shifts change, you redo the questionnaire and the plan changes with you.",
       "triedEverythingTitle": "Who Has Tried Everything",
       "triedEverythingBody": "\"I've done diets, tried gyms, bought home equipment, followed influencers, read books. I start well. After 3 weeks, something breaks down and I'm back to square one. I don't know anymore if the problem is me.\"",
-      "triedEverythingClosing": "The problem was never you. It was the lack of a method you could actually follow.",
+      "triedEverythingClosing": "The problem was never you. It was having to be the one building the plan, again.",
       "noGymTitle": "Who Never Liked Gyms",
       "noGymBody": "\"I don't connect with that environment. Mirrors everywhere, machines I don't know how to use, people who seem to know what they're doing. I always leave feeling like I don't belong there.\"",
-      "noGymClosing": "Your body is the tool. The space is yours to choose.",
+      "noGymClosing": "You say where you train — home, outdoors or gym — and only exercises you can actually do there get in.",
       "lostConsistencyTitle": "Who Lost Consistency",
       "lostConsistencyBody": "\"There was a time when I trained seriously. I was a different person. Then came the new job, a relationship, a house move. I kept postponing. That was two years ago. I don't recognise myself anymore.\"",
-      "lostConsistencyClosing": "You don't need to go back to the beginning. You need a new starting point.",
+      "lostConsistencyClosing": "You don't go back to the start. You start at the level you name, not the one you had two years ago.",
       "noDisciplineTitle": "Who Never Had Discipline",
       "noDisciplineBody": "\"My whole life I was told I lack willpower. I start projects and don't finish them. I make promises to myself and fail. I've accepted that I'm just not a disciplined person.\"",
       "noDisciplineClosing": "Discipline is not a personality trait. It's a consequence of having a system.",
       "deskJobTitle": "Who Sits All Day",
       "deskJobBody": "\"8 to 9 hours at a desk. I get home with my back aching, my head heavy and zero energy. I know I should move more. But after work, the last thing I want is physical effort.\"",
-      "deskJobClosing": "Sometimes what seems like lack of energy is lack of movement.",
+      "deskJobClosing": "You say how much time you have. If it's twenty minutes, the plan is twenty minutes.",
       "mirrorTitle": "Who Wants to Like the Mirror Again",
       "mirrorBody": "\"It's not vanity. It's that feeling of looking in the mirror and not recognising myself. Avoiding photos. Feeling uncomfortable in my own body. I want to feel like I'm taking care of myself.\"",
-      "mirrorClosing": "Taking care of yourself is not a luxury. It's a decision."
+      "mirrorClosing": "Taking care of yourself isn't a luxury. It's a decision — and it's the only one you have to make."
     },
     "method": {
       "badge": "THE METHOD",
-      "title": "The problem is rarely lack of effort.",
-      "subtitle": "Usually it's lack of direction.",
-      "p1": "Most people who don't get results are not lazy.",
-      "p2": "They're not lacking motivation.",
-      "p3": "What's missing is a clear system, adapted to their reality, that they can actually follow.",
+      "title": "Effort was never the problem.",
+      "subtitle": "The weight of deciding was.",
+      "p1": "People who don't get there are rarely lazy.",
+      "p2": "They rarely lack motivation.",
+      "p3": "What they lack is a system fitted to their reality, one they can actually follow.",
       "directionTitle": "Direction",
-      "directionBody": "Without knowing where you're going, every path seems wrong. The first step is having a clear destination.",
+      "directionBody": "Knowing what to do today is worth more than knowing everything. The plan answers that before you ask it.",
       "consistencyTitle": "Consistency",
-      "consistencyBody": "Results don't come from perfect sessions. They come from showing up repeatedly, even when you don't feel like it.",
+      "consistencyBody": "Results don't come from perfect sessions. They come from showing up again, especially when you don't feel like it.",
       "executionTitle": "Execution",
       "executionBody": "A plan you can't follow isn't a plan. It's a source of frustration.",
       "progressionTitle": "Progression",
-      "progressionBody": "The body adapts. The method does too. Evolution happens when there is structured progression."
+      "progressionBody": "The body adapts. When your reality changes, you redo the questionnaire and the plan follows."
     },
     "founding": {
       "badge": "FOUNDING MEMBERS",
       "title1": "The next stories don't exist yet.",
       "title2": "Because they're yet to be written.",
-      "p1": "Black Forge is at the beginning of its mission.",
+      "p1": "Black Forge is at the very beginning.",
       "p2": "We don't have hundreds of stories to show.",
-      "p3": "We have a method. A vision. And the conviction that there's a better way to train.",
+      "p3": "We have a method, a direction, and the conviction that there's a better way to do this.",
       "p4": "The first members are not just customers.",
       "p5": "They are the founders of something being built.",
-      "cta": "BECOME A FOUNDING MEMBER",
-      "sub": "Join the first ones."
+      "cta": "Build my plan",
+      "sub": "Answering costs nothing."
     },
     "values": {
       "badge": "WHAT PEOPLE SEEK",
@@ -728,8 +797,8 @@
       "energyBody": "For the day. For the family. For yourself.",
       "confidenceTitle": "More confidence",
       "confidenceBody": "In the body. In posture. In presence.",
-      "disciplineTitle": "More discipline",
-      "disciplineBody": "To build habits that last.",
+      "disciplineTitle": "Fewer decisions",
+      "disciplineBody": "So you don't spend all your energy choosing.",
       "structureTitle": "More structure",
       "structureBody": "To know what to do and when.",
       "healthTitle": "More health",
@@ -740,14 +809,14 @@
     "principles": {
       "badge": "THE PILLARS",
       "title": "The Black Forge Principles.",
-      "disciplineTitle": "Discipline",
-      "disciplineBody": "It's not motivation. It's doing what's necessary, regardless of how you feel.",
+      "disciplineTitle": "System",
+      "disciplineBody": "It isn't willpower. It's having the decisions made before you get there.",
       "consistencyTitle": "Consistency",
       "consistencyBody": "One session doesn't change your life. A hundred sessions change everything.",
       "executionTitle": "Execution",
       "executionBody": "No plan works while it remains an intention.",
       "progressionTitle": "Progression",
-      "progressionBody": "Each week should be better than the last. Always."
+      "progressionBody": "Each week should fit onto the one before. That's what makes the difference, not intensity."
     },
     "faq": {
       "badge": "FAQ",
@@ -771,51 +840,51 @@
       "title2": "Because you haven't started yet.",
       "p1": "Your first workout won't change your life.",
       "p2": "But it can change the direction of your life.",
-      "cta": "BUILD MY PLAN",
-      "sub1": "Discipline.",
-      "sub2": "Consistency.",
-      "sub3": "Evolution."
+      "cta": "Build my plan",
+      "sub1": "You answer.",
+      "sub2": "You get the plan.",
+      "sub3": "You train."
     }
   },
   "faqPage": {
     "metaTitle": "Frequently Asked Questions — Black Forge",
     "metaDescription": "All your questions about the Black Forge Method answered honestly. No empty promises, no marketing.",
     "heroEyebrow": "FREQUENTLY ASKED QUESTIONS",
-    "heroTitle": "This is where hesitation ends.",
-    "heroSub": "Every doubt answered honestly. No marketing. No empty promises.",
+    "heroTitle": "The questions people ask before paying.",
+    "heroSub": "Answered with what exists today, not with what we'd like to exist.",
     "beforeTitle": "Before you start reading",
     "b1": "We don't promise transformations in 30 days.",
     "b2": "The plan is built by a rules engine grounded in real training principles.",
     "b3": "You can cancel anytime. No penalties.",
-    "b4": "The method works if you do. There is no other way.",
+    "b4": "The plan takes the decisions off you. The training is still yours.",
     "navMethod": "The Method",
     "navResults": "Results",
     "navPlan": "The Plan",
     "navPayment": "Payment",
-    "navAI": "AI Coach (soon)",
+    "navAI": "Coach (in development)",
     "navStart": "Getting Started",
     "catMethodTitle": "The Method",
     "catMethodBadge": "FUNDAMENTALS",
     "m1q": "What is Black Forge?",
-    "m1a": "It is a personalised training system based on calisthenics and military principles. It is not a generic exercise app. A rules engine combines your answers — your level, your goals, your available time, your training space — and builds the plan from there. You execute.",
+    "m1a": "It's a training plan built from your answers. A rules engine cross-references your level, your goals, the time you have and the space where you train, and builds the week from a catalogue of calisthenics and military training. Deciding what to do stops being your job.",
     "m2q": "Is calisthenics only for people already in shape?",
-    "m2a": "No. Calisthenics is the most scalable training method that exists — it starts with movements anyone can do and progresses to exercises few can master. Your plan starts where you are, not where you think you should be.",
-    "m3q": "Why 'military style'? Do I have to do something extreme?",
-    "m3a": "Military style refers to structural discipline — sessions with clear objectives, planned progression, no wasted time. It's not special forces training. It's the mindset applied: you show up, you do the work, you leave.",
+    "m2a": "No. It's the kind of training that adapts most easily to each person's level: it starts with movements almost anyone can do and climbs from there. Your plan starts where you are.",
+    "m3q": "Why \"military training\"? Do I have to do something extreme?",
+    "m3a": "No. It refers to the kind of exercises in the catalogue — bodyweight work, conditioning, simple repeatable movements, no machines. It isn't special forces training, and there is nothing in the plan that asks more than what you said you could do.",
     "m4q": "Does it work for women?",
     "m4a": "Yes. The method has no gender. The goals are different, the progression is different, the plan is different — but the principles are the same. Strength, consistency, evolution.",
     "m5q": "What's the difference between Black Forge and a normal fitness app?",
-    "m5a": "A normal app gives you an exercise catalogue or generic plans. Black Forge starts from your specific reality and builds a plan for you, excluding movements that could aggravate any limitation you reported. You can retake the questionnaire whenever your reality changes and generate a new version.",
+    "m5a": "A normal app gives you a catalogue of exercises, or generic plans to choose from. Here the choosing is already done: the plan starts from your answers and leaves out the movements that could aggravate a limitation you named. You can redo the questionnaire whenever your reality changes.",
     "catResultsTitle": "Results",
     "catResultsBadge": "REAL EXPECTATIONS",
     "r1q": "How long until I see results?",
-    "r1a": "The right question is: how long until you build the habit? In the first 2-3 weeks you'll feel a difference in energy and clarity. Visible body changes start between 6 to 10 weeks of real consistency. We don't promise timelines — we promise structure that works if you follow it.",
+    "r1a": "The more useful question is another one: how long until it stops being hard? The first weeks are the difficult ones. We don't promise timelines or numbers — we promise you don't have to decide anything in order to show up.",
     "r2q": "What if I don't get results?",
     "r2a": "First: define what results mean to you. More strength? Better posture? Less fatigue? Most people who see no results are either not being consistent or have misaligned expectations. If the plan is not serving you, you can retake the questionnaire and generate another.",
     "r3q": "Do you promise I'll lose X pounds or gain X muscle?",
     "r3a": "No. Nobody should promise that without knowing your biology, your sleep, your nutrition, your stress. What we promise is a solid training method. Results depend on your life as a whole — training is one part, not the whole.",
     "r4q": "I've tried many things and nothing worked. Why would this be different?",
-    "r4a": "Because a plan you cannot follow is not your plan. What failed before was probably a lack of personalisation or structured progression. Here the plan is built from your answers and your real limitations.",
+    "r4a": "Because the part that failed probably wasn't your willpower. It was having to build the plan, adjust it and remember it, alone, every week. Here that comes already done, from your answers and your real limitations.",
     "catPlanTitle": "The Plan",
     "catPlanBadge": "HOW IT WORKS",
     "p1q": "Do I need a gym or special equipment?",
@@ -838,40 +907,40 @@
     "pay3a": "Yes. At the end of the questionnaire we show a summary of the plan built for you — how many training days it has, how many exercises and how many minutes per session. The full content (exercises, sets and reps) is available in your account, which is free.",
     "pay4q": "Will payments be secure?",
     "pay4a": "There is no active payment processor on the platform yet, and no card data is collected or stored today. The plan is to integrate Stripe, which handles processing without Black Forge seeing your card details. This answer will be updated once it is connected.",
-    "catAITitle": "AI Coach (in development)",
+    "catAITitle": "Coach by conversation (in development)",
     "catAIBadge": "COACHING",
-    "ai1q": "What will the AI Coach be?",
+    "ai1q": "What will the coach be?",
     "ai1a": "It does not exist yet — it is in development and is one of our launch requirements. It will be an assistant with context on your plan, your goals and your history, which you will be able to ask how to perform an exercise, what to do when a session was too hard, or how to adjust the plan if your week changed.",
-    "ai2q": "Will it actually be useful or just a generic chatbot?",
+    "ai2q": "Will it actually be useful, or just a generic chatbot?",
     "ai2a": "The intention is for it to have context on your profile and plan, so answers are relevant to your situation rather than generic. Since it is not built yet, we will not promise exact behaviour — this answer will be updated once it exists.",
     "ai3q": "Will it replace a human trainer?",
-    "ai3a": "No, and that is not the intention. A human trainer watches you train and corrects your form in real time. What the AI Coach will be able to do is be available whenever you decide to train, and keep in mind what you answered in the questionnaire.",
-    "ai4q": "Will I be able to talk to the AI Coach about nutrition?",
+    "ai3a": "No, and that is not the intention. A human trainer watches you train and corrects your form in real time. What the coach will be able to do is be there when you decide to train, with what you answered in the questionnaire already in mind.",
+    "ai4q": "Will I be able to talk to the coach about nutrition?",
     "ai4a": "The idea is that it will be able to give general nutrition guidance that supports your training. It will not be a nutritionist and does not replace medical advice. If you have specific nutritional needs or health conditions, consult a professional.",
     "catStartTitle": "Getting Started",
     "catStartBadge": "FIRST STEPS",
     "s1q": "How does the process to start work?",
-    "s1a": "You answer the questionnaire (takes 3-4 minutes). You see a summary of the plan built for you. You create an account — free, under a minute — and get access to the full plan, with exercises, sets and reps.",
+    "s1a": "You answer the questionnaire — seventeen screens, one question at a time, and you can stop halfway. You see a summary of the plan built for you. You create an account, which is free, and you get the full plan: exercises, sets and reps.",
     "s2q": "Is the questionnaire mandatory?",
     "s2a": "Yes. Without the questionnaire there's no personalization. It's the foundation of everything — your level, your goals, your space and available time. That's what makes the plan yours and nobody else's.",
     "s3q": "What if my goals change?",
     "s3a": "You retake the questionnaire and generate a new version of the plan. Previous versions stay in your history — nothing is deleted.",
     "s4q": "What's the first concrete step?",
-    "s4a": "Click the 'Start' button and answer the questionnaire. It takes less time than a warm-up set. The only thing you can lose is one more day without structure.",
+    "s4a": "Open the questionnaire and answer the first question. You don't have to finish it in one go — the answers are saved.",
     "mythTitle": "Myths that hold you back.",
     "mythBadge": "MYTHS VS REALITY",
     "myth1myth": "I need to be in shape to start",
     "myth1real": "You start where you are. The plan is built for your current level, not where you think you should be.",
     "myth2myth": "Calisthenics isn't enough to build muscle",
-    "myth2real": "The athletes with the most muscular control in the world train calisthenics. The challenge is progressive — there's always a level above.",
+    "myth2real": "The challenge is progressive: there's always a harder version of the same movement. The plan gives you the one that matches the level you gave.",
     "myth3myth": "I need to train every day to see results",
     "myth3real": "3 consistent sessions per week beat 7 erratic ones. Consistency beats frequency.",
     "myth4myth": "A plan generated by software cannot be serious",
     "myth4real": "The plan is assembled by a rules engine built on validated training principles — progression by level, volume matched to the goal, and exclusion of movements incompatible with your limitations. It does not improvise: it applies methodology consistently.",
     "myth5myth": "I've tried and failed — I'm not disciplined",
-    "myth5real": "You failed in a system not built for you. Discipline grows with structure. A plan you can follow is the foundation of discipline.",
+    "myth5real": "You failed at a plan you had to build yourself. Discipline isn't a personality trait: it's a consequence of having a system.",
     "myth6myth": "It only works for young people",
-    "myth6real": "The method was designed specifically for people with real lives — responsibilities, limited time, and a body that isn't 20 years old. It works best when you have concrete reasons to train.",
+    "myth6real": "The plan was designed for people with a real life — responsibilities, limited time and a body that isn't twenty any more. You say how much time you have, and that's what it works with.",
     "timelineTitle": "How long does it take to build a habit?",
     "timelineBadge": "TIMELINE",
     "tl1week": "Week 1-2",
@@ -882,25 +951,28 @@
     "tl2body": "Initial motivation drops. This is where the plan's structure replaces motivation. You don't need to want to train — you need to have the plan.",
     "tl3week": "Week 5-8",
     "tl3title": "The real adjustment",
-    "tl3body": "Your body starts adapting. The session that was hard becomes normal. Progression becomes visible to you.",
+    "tl3body": "The body settles into the volume. The session that was hard in week one usually stops being hard.",
     "tl4week": "Week 9-12",
-    "tl4title": "The installed habit",
-    "tl4body": "Training stops being a decision — it is part of your week. This is where the real game begins.",
+    "tl4title": "It stops being a decision",
+    "tl4body": "Training becomes part of the week, like anything else you do without thinking. That's the goal — not intensity.",
     "stuckTitle": "What if you get stuck?",
     "stuckBadge": "OBSTACLES",
-    "stuckBody": "Everyone gets stuck at some point. A bad week, a trip, an injury, lost motivation. Consistency is not perfection — it is always coming back. The first step is having a plan built for your reality.",
+    "stuckBody": "Everyone falls off at some point. A bad week, a trip, an injury. Consistency isn't never failing — it's coming back without having to start over. The plan is still where it was.",
     "stuckCta": "Start the questionnaire",
-    "ctaTitle": "Doubt doesn't disappear by waiting.",
-    "ctaBody": "It disappears when you start. Fill in the questionnaire — it takes 3 minutes and your plan is ready.",
-    "ctaCta": "START NOW",
-    "ctaSub": "No credit card needed to see the preview."
+    "ctaTitle": "Doubt doesn't resolve itself by waiting.",
+    "ctaBody": "Answer the questionnaire and see what comes out. You can stop halfway, and at the end the plan stays saved.",
+    "ctaCta": "Start now",
+    "ctaSub": "No card needed to see the plan summary.",
+    "mythLabel": "Myth",
+    "realLabel": "Reality",
+    "navAriaLabel": "Question categories"
   },
   "auth": {
     "login": {
       "title": "Sign in",
       "subtitle": "Pick up your training where you left off.",
-      "tagline": "Discipline. Growth. Evolution.",
-      "quote": "Today you train. No excuses.",
+      "tagline": "Your plan is where you left it.",
+      "quote": "Nothing to decide. Just open it.",
       "emailLabel": "Email",
       "passwordLabel": "Password",
       "rememberMe": "Remember me",
@@ -914,10 +986,10 @@
       "passwordRedefinida": "Password reset successfully. You can now sign in."
     },
     "registo": {
-      "title": "Join Black Forge",
+      "title": "Create your account",
       "subtitle": "Create your account to unlock your plan.",
-      "tagline": "Build the body, forge the mind.",
-      "quote": "Every account is the start of a commitment.",
+      "tagline": "We keep your plan. You do the training.",
+      "quote": "The account is what keeps your plan from getting lost.",
       "nameLabel": "Full name",
       "emailLabel": "Email",
       "passwordLabel": "Password",
@@ -948,7 +1020,7 @@
     "recuperarPassword": {
       "title": "Recover password",
       "subtitle": "Enter your email and we'll send you instructions.",
-      "tagline": "Discipline. Growth. Evolution.",
+      "tagline": "Your plan is still saved.",
       "emailLabel": "Email",
       "submit": "Send instructions",
       "submitLoading": "Sending…",
@@ -966,7 +1038,7 @@
     "redefinirPassword": {
       "title": "Set a new password",
       "subtitle": "Choose a strong password for your account.",
-      "tagline": "Discipline. Growth. Evolution.",
+      "tagline": "Your plan is still saved.",
       "passwordLabel": "New password",
       "confirmarLabel": "Confirm password",
       "submit": "Save new password",
@@ -978,7 +1050,7 @@
     "verificarEmail": {
       "title": "Confirm your email",
       "subtitle": "We've sent a 6-digit code to {email}.",
-      "tagline": "Discipline. Growth. Evolution.",
+      "tagline": "Your plan is still saved.",
       "porqueVerificar": "Verification confirms the account is yours and protects your progress and data.",
       "codigoLabel": "Verification code",
       "submit": "Verify code",
@@ -990,7 +1062,7 @@
     },
     "conta": {
       "bemVindo": "Welcome, {nome}",
-      "headerSubtitulo": "Your headquarters. Everything you need, in one place.",
+      "headerSubtitulo": "Your plan and your account, in one place.",
       "logout": "Sign out",
       "perfilTitulo": "Profile",
       "emailLabel": "Email",
@@ -1015,8 +1087,8 @@
       "preferenciasTitulo": "Preferences",
       "idiomaLabel": "Language",
       "progressoTitulo": "Progress",
-      "progressoDescricao": "Weight, photos and measurements will show up here once you start tracking your progress.",
-      "brevemente": "Coming soon",
+      "progressoDescricao": "Weight, photos and measurements will appear here once this part exists. It is still in development.",
+      "brevemente": "In development",
       "contaTitulo": "Account",
       "gerirSubscricao": "Manage subscription",
       "consentimentoTitulo": "Emails",
@@ -1038,7 +1110,7 @@
         "semLimitacoes": "None reported",
         "semDadosSensiveis": "Not stored — not authorised yet. You can enable this when you redo the quiz.",
         "vazioTitulo": "You haven't done the quiz yet",
-        "vazioDescricao": "Answer a few questions to get a personalised plan.",
+        "vazioDescricao": "Answer a few questions and a plan comes out, built from what you tell us.",
         "vazioCta": "Take the quiz",
         "refazerCta": "Redo the quiz"
       }
@@ -1096,21 +1168,21 @@
       "saudacaoSemNome": "Hi."
     },
     "weekly": {
-      "subject": "Your training week starts now",
-      "preheader": "No excuses. Time to train.",
+      "subject": "Your training week",
+      "preheader": "Your plan is waiting.",
       "tips": [
-        "Consistency beats intensity. A short workout done beats the perfect one postponed.",
-        "Sleep well. Recovery is where the body rebuilds what training tears down.",
-        "No time for the full session today? Do half. Never zero.",
-        "Repeat the basics. Push-ups, pull-ups, squats — the foundation carries everything else."
+        "A short session you actually did beats the perfect session you put off.",
+        "Sleep. It's while sleeping that the body builds back what the training took apart.",
+        "If you haven't got time for the whole session today, do half. Half counts.",
+        "The basics are what pay: push-ups, rows, squats — whatever is in your plan."
       ],
-      "nudge": "Haven't started this week yet? Sign in and pick up where you left off.",
+      "nudge": "Haven't opened it this week? Everything is where you left it.",
       "cta": "Continue my training"
     },
     "discountOffer": {
-      "subject": "10% off all of Black Forge — just for you",
-      "preheader": "Your offer is waiting.",
-      "corpo": "We noticed you answered the questionnaire but have not moved forward. Here is a 10% discount code, for when payments open.",
+      "subject": "A 10% code, for when payments open",
+      "preheader": "It stays saved in your account.",
+      "corpo": "You answered the questionnaire but haven't gone further. Here's a 10% discount code, for when payments are switched on.",
       "codigoLabel": "Your code:",
       "cta": "See the plans"
     },
@@ -1121,54 +1193,60 @@
       "aviso": "Payments are not connected at this stage — when they are, this is the code you use."
     },
     "funnelImmediate": {
-      "subject": "Your plan is being built",
-      "preheader": "We read your answers.",
-      "corpo": "We looked at your answers: {objetivo}, {dias} days a week, training {local}. This is what shapes your plan — not a generic one.",
+      "subject": "Your plan is built",
+      "preheader": "Built from what you answered.",
+      "corpo": "Your plan came out of your answers: {objetivo}, {dias} days a week, training {local}. That's what defines the week — it isn't a generic plan with your name on it.",
       "cta": "Continue"
     },
     "funnel1h": {
-      "subject": "Your plan is still waiting",
-      "preheader": "You haven't seen it yet.",
-      "corpo": "You finished the questionnaire an hour ago. The plan built from your answers is still where you left it.",
+      "subject": "Your plan is still where you left it",
+      "preheader": "Nothing to repeat.",
+      "corpo": "You answered the questionnaire an hour ago. The plan that came out of it is saved, and there's no need to answer again.",
       "cta": "See my plan"
     },
     "funnel24h": {
       "subject": "How your plan was built",
       "preheader": "It's not a generic plan.",
-      "corpo": "Your plan doesn't come from a fixed table. It comes straight from your answers — goal, experience, limitations, available days — and adjusts the prescription to that. Worth going back to see what's ready.",
+      "corpo": "Your plan doesn't come from a fixed table. It comes out of your answers — goal, experience, limitations, available days — and the prescription adjusts to that. If you named a limitation, the exercises that aggravate it were left out.",
       "cta": "See my plan"
     },
     "funnel48h": {
-      "subject": "10% reserved for you",
+      "subject": "A 10% code set aside for you",
       "preheader": "The code is already yours.",
-      "corpo": "You haven't moved forward yet, so we reserved you a 10% discount code, valid for 24 hours.",
+      "corpo": "You haven't gone further, so here's a 10% discount code, valid for 24 hours.",
       "codigoLabel": "Your code:",
       "aviso": "Payments aren't connected yet at this stage — once they are, this is the code you'll use.",
       "cta": "See the plans"
     },
     "funnel72h": {
-      "subject": "Your code expires in hours",
-      "preheader": "It won't be reissued after this.",
-      "corpo": "The 10% code we gave you 24 hours ago expires soon and won't be issued again.",
+      "subject": "Your 10% code ends today",
+      "preheader": "After this it isn't renewed.",
+      "corpo": "The 10% code we gave you 24 hours ago ends today and won't be issued again. The plan stays saved either way.",
       "codigoLabel": "Your code:",
       "aviso": "Payments aren't connected yet at this stage — once they are, this is the code you'll use.",
       "cta": "See the plans"
     },
     "funnel7d": {
-      "subject": "Last time we'll write about this",
+      "subject": "The last time we write to you about this",
       "preheader": "After this, we'll leave it.",
-      "corpo": "A week has passed since you answered the questionnaire. We won't write about this again — but your plan stays saved, whenever you want to come back.",
+      "corpo": "A week has passed since you answered the questionnaire. We won't write to you about this again. Your plan stays saved, for whenever you want it.",
       "cta": "Back to my plan"
     }
   },
   "wheel": {
-    "titulo": "Spin and win a discount",
+    "titulo": "One spin. One discount.",
     "subtitulo": "One spin per account. The code stays saved in your account.",
-    "rodar": "Spin the wheel",
+    "premios": "You can win 5%, 10% or 15%.",
+    "rodar": "Spin",
     "aRodar": "Spinning…",
     "fechar": "Close",
     "aSpinnar": "Spinning the wheel…",
     "ganhaste": "You won {percent}% off!",
+    "ganhasteLabel": "You won",
+    "copiar": "Copy code",
+    "copiado": "Copied!",
+    "verPlanos": "See the plans",
+    "notaPagamentos": "Payments aren't connected yet. When they are, this is the code you use.",
     "codigoLabel": "Your code",
     "jaTemDesconto": "You already have an active discount on your account.",
     "precisaConta": "Create an account or sign in to spin and claim the discount.",
@@ -1678,6 +1756,13 @@
       "seriesTempo": "{sets}×{seconds}s",
       "descanso": "Rest {seconds}s"
     },
+    "exemplo": {
+      "selo": "Example",
+      "semana": "Week 1",
+      "exercicios": "{count} exercises",
+      "exclusao": "exercises were left out of this plan, because the example profile reports a knee limitation. They are not warnings beside the plan — they are removed.",
+      "nota": "Example profile: three days a week, 30 minutes a session, at home with no equipment. The plan above is not an illustration — it is what the Black Forge generator produces from these answers."
+    },
     "card": {
       "titulo": "Your training plan",
       "vazioTitulo": "No plan yet",
@@ -1745,6 +1830,7 @@
       "track_sessions": "Write down what you did each session. What isn't measured doesn't improve."
     },
     "habit": {
+      "hydration": "Drink water through the day, not only around training. Being short on it shows up in the session straight away.",
       "same_time_daily": "Train at the same time every day. The decision disappears once it becomes routine.",
       "prepare_night_before": "Lay your kit out the night before. One less obstacle between you and the session.",
       "two_minute_rule": "On bad days, commit to two minutes only. You'll almost always finish the whole session.",
@@ -1926,6 +2012,71 @@
         "name": "Hamstring stretch",
         "cue": "Leg extended, hinge at the hip with a straight back."
       }
+    }
+  },
+  "momentos": {
+    "marca": "BFApp",
+    "titulo": "A system that comes with you.",
+    "subtitulo": "You answer once. From then on, the coach, your training, your food and your progress share the same context — they are not four apps, they are four windows into the same system.",
+    "fecho": "What happens in one area shows up in the others. That is what makes this a system and not a list of features.",
+    "coach": {
+      "eyebrow": "Coach",
+      "titulo": "Talk to your system.",
+      "desc": "You say what changed — the time you have today, a shoulder playing up, a hard week — and the plan follows. You never explain the same thing twice.",
+      "ecra": "Coach",
+      "msgUtilizador": "I only have 30 min today.",
+      "msgSistema": "Adjusted your session: 4 exercises, 28 min.",
+      "campo": "Message your coach…",
+      "foto": "Person aged 35-45 sitting at home at the end of the day, phone in hand, focused and calm. Left third of the frame, the rest left open for the interface to sit over. Natural late-afternoon light. No workout clothes, no gym."
+    },
+    "treino": {
+      "eyebrow": "Training",
+      "titulo": "You open it and you already know.",
+      "desc": "Today's session is built from your answers, with risky exercises already left out. There is nothing to decide before you start.",
+      "ecra": "Today's session",
+      "sessao": "Full body · 28 min",
+      "ex1": "Push-ups",
+      "ex2": "Plank",
+      "ex3": "Squat",
+      "semana": "3/4 this week",
+      "foto": "Person mid-session at home or outdoors, genuine effort, never at peak strain. Full body or medium-long shot, subject to the right. Natural light. No bare torso, no barbell, no punching bag, no commercial gym."
+    },
+    "alimentacao": {
+      "eyebrow": "Food",
+      "titulo": "Keep track of what you eat.",
+      "desc": "You write it in plain language, with nothing to weigh and no lists to search. It is stored in the same place as everything else.",
+      "ecra": "Today's log",
+      "r1": "Oats, banana and coffee",
+      "r2": "Rice, chicken and salad",
+      "r3": "Soup and scrambled eggs",
+      "nota": "Written by you, in plain language.",
+      "foto": "Person preparing or eating a simple meal in a real kitchen, window light. Medium shot, subject to the left. Home cooking, no food styling. No shakes, no supplements, no rows of meal-prep containers."
+    },
+    "progresso": {
+      "eyebrow": "Progress",
+      "titulo": "See the ground you have covered.",
+      "desc": "Where you were, where you are and how far is left. A number on its own says nothing — the distance between the three is the information.",
+      "ecra": "Progress",
+      "atual": "Current weight",
+      "meta": "Target",
+      "inicio": "Start:",
+      "foto": "Person aged 40-50 in a quiet moment at home after training, satisfied and contained — never exaggerated celebration. Medium shot, subject to the right. Soft natural light."
+    }
+  },
+  "personas": {
+    "label": "Who this is for",
+    "titulo": "You might recognise yourself in one of these.",
+    "busyDad": {
+      "foto": "Adult aged 35-42 at the end of the day, at home, with a small child nearby — the child is never the subject. Kitchen or living room, late-afternoon light. Busy, not annoyed."
+    },
+    "triedEverything": {
+      "foto": "Adult aged 30-38 sitting on the edge of the bed, trainers already on, looking at their phone. Bedroom, low light. Doubtful, never defeated — no head in hands."
+    },
+    "deskJob": {
+      "foto": "Adult aged 40-50 straightening up at a desk, hand on lower back. Office or home desk, screen visible but unreadable. Discomfort, never staged pain."
+    },
+    "noGym": {
+      "foto": "Adult aged 28-35 walking past a gym door and carrying on, in a coat, going-out clothes. Street, late afternoon. The gym behind must stay unidentifiable — no real logo."
     }
   }
 }
