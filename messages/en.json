@@ -2013,5 +2013,70 @@
         "cue": "Leg extended, hinge at the hip with a straight back."
       }
     }
+  },
+  "momentos": {
+    "marca": "BFApp",
+    "titulo": "A system that comes with you.",
+    "subtitulo": "You answer once. From then on, the coach, your training, your food and your progress share the same context — they are not four apps, they are four windows into the same system.",
+    "fecho": "What happens in one area shows up in the others. That is what makes this a system and not a list of features.",
+    "coach": {
+      "eyebrow": "Coach",
+      "titulo": "Talk to your system.",
+      "desc": "You say what changed — the time you have today, a shoulder playing up, a hard week — and the plan follows. You never explain the same thing twice.",
+      "ecra": "Coach",
+      "msgUtilizador": "I only have 30 min today.",
+      "msgSistema": "Adjusted your session: 4 exercises, 28 min.",
+      "campo": "Message your coach…",
+      "foto": "Person aged 35-45 sitting at home at the end of the day, phone in hand, focused and calm. Left third of the frame, the rest left open for the interface to sit over. Natural late-afternoon light. No workout clothes, no gym."
+    },
+    "treino": {
+      "eyebrow": "Training",
+      "titulo": "You open it and you already know.",
+      "desc": "Today's session is built from your answers, with risky exercises already left out. There is nothing to decide before you start.",
+      "ecra": "Today's session",
+      "sessao": "Full body · 28 min",
+      "ex1": "Push-ups",
+      "ex2": "Plank",
+      "ex3": "Squat",
+      "semana": "3/4 this week",
+      "foto": "Person mid-session at home or outdoors, genuine effort, never at peak strain. Full body or medium-long shot, subject to the right. Natural light. No bare torso, no barbell, no punching bag, no commercial gym."
+    },
+    "alimentacao": {
+      "eyebrow": "Food",
+      "titulo": "Keep track of what you eat.",
+      "desc": "You write it in plain language, with nothing to weigh and no lists to search. It is stored in the same place as everything else.",
+      "ecra": "Today's log",
+      "r1": "Oats, banana and coffee",
+      "r2": "Rice, chicken and salad",
+      "r3": "Soup and scrambled eggs",
+      "nota": "Written by you, in plain language.",
+      "foto": "Person preparing or eating a simple meal in a real kitchen, window light. Medium shot, subject to the left. Home cooking, no food styling. No shakes, no supplements, no rows of meal-prep containers."
+    },
+    "progresso": {
+      "eyebrow": "Progress",
+      "titulo": "See the ground you have covered.",
+      "desc": "Where you were, where you are and how far is left. A number on its own says nothing — the distance between the three is the information.",
+      "ecra": "Progress",
+      "atual": "Current weight",
+      "meta": "Target",
+      "inicio": "Start:",
+      "foto": "Person aged 40-50 in a quiet moment at home after training, satisfied and contained — never exaggerated celebration. Medium shot, subject to the right. Soft natural light."
+    }
+  },
+  "personas": {
+    "label": "Who this is for",
+    "titulo": "You might recognise yourself in one of these.",
+    "busyDad": {
+      "foto": "Adult aged 35-42 at the end of the day, at home, with a small child nearby — the child is never the subject. Kitchen or living room, late-afternoon light. Busy, not annoyed."
+    },
+    "triedEverything": {
+      "foto": "Adult aged 30-38 sitting on the edge of the bed, trainers already on, looking at their phone. Bedroom, low light. Doubtful, never defeated — no head in hands."
+    },
+    "deskJob": {
+      "foto": "Adult aged 40-50 straightening up at a desk, hand on lower back. Office or home desk, screen visible but unreadable. Discomfort, never staged pain."
+    },
+    "noGym": {
+      "foto": "Adult aged 28-35 walking past a gym door and carrying on, in a coat, going-out clothes. Street, late afternoon. The gym behind must stay unidentifiable — no real logo."
+    }
   }
 }

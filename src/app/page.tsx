@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
+import { LogoBF } from "@/components/ui/LogoBF";
 
 // Os nomes das línguas ficam cada um na sua língua — é o que um seletor de
 // idioma faz, e por isso não passam pelo next-intl.
@@ -24,14 +24,7 @@ export default function LanguagePickerPage() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-fundo px-6">
       {/* Marca */}
       <div className="flex flex-col items-center gap-4 mb-16">
-        <Image
-          src="/logo.png"
-          alt="Black Forge"
-          width={120}
-          height={120}
-          className="object-contain"
-          priority
-        />
+        <LogoBF altura={56} comTextoAlternativo />
         <span className="display display-marca display-pagina text-branco-cinza">
           Black Forge
         </span>

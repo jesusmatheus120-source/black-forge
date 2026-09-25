@@ -39,6 +39,25 @@
      Três níveis, e chega. Os 15 cinzentos avulsos (#B8B8B8, #B3B3B3,
      #A8A8B0, #D4D0C8, #F5F5F5…) colapsam nestes. */
   --color-branco-cinza: #F4F2EC;   /* 17.67:1 no fundo · 15.31:1 no topo da escada */
+
+  /* ── Superfície clara ─────────────────────────────────────────────────
+     A cor das secções claras (`.folha-clara`, `.cartao-claro`), separada
+     do `--color-branco-cinza` a 2026-09-25.
+
+     Antes, o fundo das folhas era o MESMO token que a cor de texto. Isso
+     era um acidente histórico: a folha clara nasceu como um cartão e
+     reaproveitou a cor que estava à mão. E prendia as duas decisões uma à
+     outra — não se podia afinar a superfície sem mexer no texto de todo o
+     site.
+
+     O valor é mais frio e mais neutro do que o `#F4F2EC`, que puxa para o
+     creme. Sobre uma folha do tamanho de uma secção inteira, o creme lê
+     como papel envelhecido; este lê como superfície. É a única coisa que
+     o benchmark empresta aqui — o TRATAMENTO da superfície clara, não as
+     cores dele (decisão do dono, 2026-09-25).
+
+     Contraste medido: #0A0A0C sobre #F5F5F7 dá 18.36:1 (era 17.67:1). */
+  --color-superficie-clara: #F5F5F7;
   --color-aco-claro: #9A9AA2;      /*  7.08:1 ·  6.14:1 */
   --color-aco: #8A8A8F;            /*  5.76:1 ·  4.99:1 — o mínimo da escada */
 
@@ -65,6 +84,20 @@
      Já andava em 16 sítios como hex órfão (#22C55E). Agora tem nome. */
   --color-verde: #22C55E;
 
+  /* O mesmo significado, para superfície CLARA. Adicionado a 2026-09-25
+     ao passar o bloco de preços a `.folha-clara`: o `--color-verde` dá
+     18.9:1 sobre o fundo escuro mas apenas **2.09:1** sobre `#F5F5F7` —
+     reprova AA com folga e o selo de poupança ficava praticamente
+     ilegível. Medido, não estimado.
+
+     #0F7A38 dá 4.99:1 sobre a superfície clara. Escolhido entre seis
+     candidatos por ser o que passa AA com mais margem sem escurecer ao
+     ponto de deixar de se ler como verde.
+
+     REGRA: sobre fundo escuro usa-se `--color-verde`; sobre `.folha-clara`
+     ou `.cartao-claro` usa-se este. Nunca o contrário. */
+  --color-verde-escuro: #0F7A38;
+
   /* ── Cantos ───────────────────────────────────────────────────────────
      Havia dois produtos: a landing sem raio nenhum (cartaz industrial) e o
      questionário a rounded-2xl (app). Um só valor, entre os dois: 10px lê
@@ -72,11 +105,40 @@
   --radius-controlo: 6px;    /* botões, chips, campos */
   --radius-superficie: 10px; /* cartões, painéis */
   --radius-modal: 16px;      /* modais e folhas */
+
+  /* Raio da folha clara. É maior do que tudo o resto de propósito: não é um
+     cartão, é uma SECÇÃO a subir sobre a anterior, e o raio é o que faz ler
+     como uma folha e não como um bloco de fundo trocado. Ver .folha-clara. */
+  --radius-folha: 40px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MOVIMENTO — TOKENS
+   Uma física só, partilhada pelo site de marketing E pelo questionário.
+   Até 2026-09-25 a curva vivia duplicada: uma cópia em SlideWrapper.tsx
+   (PREMIUM_EASE) e `ease: 'easeOut'` em lib/motion.ts. Agora há um sítio.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --motion-rapido: 180ms;  /* hover, estados ativos, inversão de cor */
+  --motion-base: 280ms;    /* acordeão, cross-fade, troca de conteúdo */
+  --motion-lento: 420ms;   /* reveal de título, folha clara a subir */
+  --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 :root {
   --background: #0A0A0C;
   --foreground: #F4F2EC;
+}
+
+/* O painel do menu mobile vive em `position: fixed; right: 0` e sai do ecrã
+   por `translateX(100%)`. Fechado, continuava a somar ~320px ao
+   `scrollWidth` — a página inteira tinha scroll horizontal (medido: 1752px
+   num viewport de 1440px). `clip` em vez de `hidden` de propósito: `hidden`
+   cria um contexto de scroll que parte o `position: sticky` da
+   sub-navegação da folha clara e da média do BlocoMedia. */
+html {
+  overflow-x: clip;
 }
 
 body {
@@ -105,6 +167,75 @@ body {
   .secao {
     padding-block: 7.5rem;
   }
+}
+
+/* ── SECÇÃO FULL-BLEED ─────────────────────────────────────────────────
+   O contentor que faltava. `.secao` dá ritmo vertical mas quem a usa
+   acrescenta sempre `mx-auto max-w-6xl` a seguir — e é isso que faz o site
+   inteiro ler como a mesma caixa centrada repetida. Havia 57 `max-w-*` em
+   cinco páginas (auditoria §1.1).
+
+   `.secao-full` NÃO tem largura máxima e NÃO tem padding lateral. A média
+   vai de bordo a bordo. O texto lá dentro recebe a sua medida por
+   `.medida-texto` / `.medida-titulo` e a sua margem por `.gutter`.
+
+   Regra: a largura passa a ser decidida pelo CONTEÚDO, não pela secção. */
+.secao-full {
+  position: relative;
+  width: 100%;
+  padding-block: 4rem;
+}
+
+@media (min-width: 1024px) {
+  /* Baixou de 9rem a 2026-09-25. A 9rem em cima + 9rem em baixo, duas
+     secções seguidas somavam 288px de vazio — e no browser isso lia-se
+     como a página ter buracos, não ritmo. O benchmark também respira
+     muito, mas o espaço dele está PREENCHIDO com média de bordo a bordo.
+     Enquanto a média não existir, menos vazio é mais honesto. */
+  .secao-full {
+    padding-block: 6.5rem;
+  }
+}
+
+/* Margem lateral do texto dentro de uma secção full-bleed. Os mesmos
+   valores que as secções antigas usavam inline (px-5 sm:px-8 lg:px-12),
+   agora num sítio só para não divergirem página a página. */
+.gutter {
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .gutter {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gutter {
+    padding-inline: 3rem;
+  }
+}
+
+/* ── MEDIDAS DE TEXTO ──────────────────────────────────────────────────
+   A largura de leitura deixa de vir de um `max-w-2xl` escolhido à mão em
+   cada ficheiro e passa a vir da medida em caracteres, que é o que
+   realmente governa legibilidade. */
+
+/* Corpo de texto. ~65ch é o intervalo confortável para leitura contínua. */
+.medida-texto {
+  max-width: 65ch;
+}
+
+/* Títulos grandes. ~18ch força a quebra de linha editorial — um título de
+   capítulo a 72px numa só linha atravessa o ecrã e deixa de se ler como
+   composição. */
+.medida-titulo {
+  max-width: 18ch;
+}
+
+/* Títulos de secção, um pouco mais largos que os de capítulo. */
+.medida-titulo-largo {
+  max-width: 26ch;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -144,27 +275,61 @@ body {
    A line-height sobe à medida que o tamanho desce. Um título grande quer as
    linhas apertadas; um título de cartão a 21px, não. */
 
-/* Só o h1 da landing. É o maior objeto do site e é onde a promessa vive. */
+/* ── A ESCALA EDITORIAL (2026-09-25) ───────────────────────────────────
+   A escala anterior tinha um problema medido: `.display-secao` valia 34px
+   e o título de secção do benchmark anda nos 72px. O título de SECÇÃO
+   deles era maior do que o nosso título de HERO (60px). Ver
+   docs/2026-09-21-auditoria-website-sistema-visual-global.md §2.
+
+   Os valores subiram nos tokens existentes em vez de entrarem em tokens
+   novos paralelos. Foi decisão deliberada: duas escalas a conviver durante
+   as fases seguintes era pior do que um estado intermédio em que as
+   páginas interiores ficam grandes antes de serem recompostas. Ver §3.1 do
+   mesmo documento.
+
+   O mínimo de cada clamp é para telemóvel e é deliberadamente alto — 44px
+   de hero num ecrã de 390px é grande, e é para ser. O impacto não é um
+   luxo de desktop. */
+
+/* Um por página, e só um. É onde a promessa vive. */
 .display-hero {
-  font-size: clamp(2.25rem, 4.6vw, 3.75rem); /* 60px no topo — era 68px */
+  font-size: clamp(2.75rem, 7.5vw, 6rem); /* 44 → 96px */
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+/* Pausas tipográficas e títulos de capítulo — o degrau novo, e o que faz a
+   página ter batida em vez de uma lista de secções iguais. */
+.display-capitulo {
+  font-size: clamp(2rem, 5.2vw, 4.5rem); /* 32 → 72px */
   line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
-/* h1 de páginas interiores e o título do CTA final. */
+/* h1 de páginas interiores. Partilha o degrau de capítulo: uma página
+   interior abre com o mesmo peso com que a home muda de capítulo. */
 .display-pagina {
-  font-size: clamp(1.85rem, 3.6vw, 2.625rem); /* 42px — era 51px em caixa alta */
-  line-height: 1.05;
+  font-size: clamp(2rem, 5.2vw, 4.5rem); /* 32 → 72px */
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
-/* Títulos de secção (h2). O degrau que mais mudou: -26%. */
+/* Títulos de secção (h2). */
 .display-secao {
-  font-size: clamp(1.5rem, 2.8vw, 2.125rem); /* 34px — era 46px em caixa alta */
-  line-height: 1.08;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem); /* 28 → 44px */
+  line-height: 1.06;
 }
 
-/* Títulos de cartão e de passo (h3). */
+/* Títulos dentro de um bloco — o degrau novo entre secção e cartão. */
+.display-bloco {
+  font-size: clamp(1.375rem, 2vw, 1.75rem); /* 22 → 28px */
+  line-height: 1.12;
+}
+
+/* Títulos de cartão e de passo (h3). Inalterado: é o degrau que já estava
+   certo, e mexer-lhe empurrava tudo o que vive dentro de um painel. */
 .display-cartao {
-  font-size: clamp(1.125rem, 1.6vw, 1.3125rem); /* 21px — era 28px */
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem); /* 21px */
   line-height: 1.15;
 }
 
@@ -264,12 +429,99 @@ body {
    Só existe dentro de .cartao-claro — usar `style={{ color:
    "var(--texto-secundario-claro)" }}` em vez de repetir o rgba à mão. */
 .cartao-claro {
-  background: var(--color-branco-cinza);
+  background: var(--color-superficie-clara);
   color: var(--color-fundo);
   border: 1px solid var(--color-linha-clara);
   border-radius: var(--radius-superficie);
   box-shadow: 0 20px 40px -20px rgba(10, 10, 12, 0.35);
   --texto-secundario-claro: rgba(10, 10, 12, 0.62);
+}
+
+/* ── A FOLHA CLARA ─────────────────────────────────────────────────────
+   NÃO é um cartão. É uma SECÇÃO INTEIRA clara, de bordo a bordo, que sobe
+   sobre o ambiente escuro e muda de capítulo.
+
+   A diferença face a `.cartao-claro` é toda no significado: o cartão é um
+   objeto DENTRO de uma secção escura; a folha É a secção, e enquanto dura
+   o site está noutro ambiente. É o mecanismo que o benchmark usa para
+   separar capítulos — observado em `/difference` (vídeo 2, 33,6-35,0 s), a
+   subir sobre o hero em vídeo e a levar consigo uma sub-navegação fixa.
+
+   Máximo duas por página, e cada uma tem de fazer trabalho: a primeira é o
+   ARGUMENTO, a segunda é a DECISÃO DE COMPRAR. O fundo escuro continua a
+   regra por defeito em tudo o resto — o claro nunca conta a história do
+   produto (CLAUDE.md, regra de 2026-09-14).
+
+   O raio existe só em cima: é o que faz a folha ler como uma superfície a
+   deslizar por cima, e não como um fundo que mudou de cor. */
+.folha-clara {
+  position: relative;
+  z-index: 1;
+  background: var(--color-superficie-clara);
+  color: var(--color-fundo);
+  border-radius: var(--radius-folha) var(--radius-folha) 0 0;
+  --texto-secundario-claro: rgba(10, 10, 12, 0.62);
+}
+
+/* Em telemóvel o raio desce: a 40px num ecrã estreito a curva come os
+   cantos do conteúdo em vez de sugerir uma folha. */
+@media (max-width: 639px) {
+  .folha-clara {
+    border-radius: 24px 24px 0 0;
+  }
+}
+
+/* ── Espaços de média por produzir ─────────────────────────────────────
+   O fundo por defeito de `ImagemEmFalta`. Vive aqui, e não em estilo
+   inline no componente, precisamente para a regra da folha clara logo
+   abaixo o poder inverter — inline ganharia sempre.
+
+   Superfície PREENCHIDA, não um vazio: à escala a que a arquitetura nova
+   usa média (meio viewport, por vezes o viewport inteiro), um retângulo
+   tracejado e vazio lia-se como uma página partida em vez de um espaço
+   reservado. A diagonal dá volume suficiente para o bloco ler como peça
+   de composição, e o centro fica livre — é onde o sujeito vai estar. */
+[data-media-reservada] {
+  background: linear-gradient(
+    135deg,
+    var(--color-superficie) 0%,
+    var(--color-fundo) 55%,
+    var(--color-superficie) 100%
+  );
+}
+
+/* ── Espaços de média dentro da folha ──────────────────────────────────
+   `ImagemEmFalta` pinta-se escura, porque é isso que serve em 90% do
+   site. Dentro da folha clara isso lia-se como um buraco preto recortado
+   na página — visível no browser a 2026-09-25. Aqui inverte-se: a mesma
+   peça, o mesmo significado, o ambiente certo. */
+.folha-clara [data-media-reservada] {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 12, 0.05) 0%,
+    rgba(10, 10, 12, 0.02) 55%,
+    rgba(10, 10, 12, 0.06) 100%
+  );
+  border-color: var(--color-linha-clara);
+}
+
+.folha-clara [data-media-reservada] .selo {
+  background: rgba(10, 10, 12, 0.06);
+  border-color: var(--color-linha-clara);
+  color: var(--texto-secundario-claro);
+}
+
+.folha-clara [data-media-reservada] p,
+.folha-clara [data-media-reservada] .eyebrow {
+  color: var(--texto-secundario-claro);
+}
+
+/* Quando a folha acaba e a página volta ao escuro, o corte é direto — sem
+   raio em baixo. O corte seco é o que dá força à secção seguinte (é assim
+   que o benchmark entra em "Trackers tell you what you did"). */
+.folha-clara + * {
+  position: relative;
+  z-index: 2;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -401,7 +653,7 @@ body {
 }
 
 .entrada {
-  animation: bf-entrada 0.36s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: bf-entrada var(--motion-lento) var(--motion-ease) both;
 }
 
 /* As partículas de brasa do ecrã de análise e da autenticação saíram a

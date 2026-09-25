@@ -70,7 +70,7 @@ function EmotionalIntro() {
   const t = useTranslations('stories.notAlone')
 
   return (
-    <section className="secao border-t border-linha bg-fundo px-4 sm:px-6 md:px-12">
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-3xl mx-auto text-center">
         <motion.div {...anim(0)}>
           <SectionBadge text={t('badge')} />
@@ -166,7 +166,7 @@ function ProfileMasonry() {
   ]
 
   return (
-    <section className="secao border-t border-linha bg-fundo px-4 sm:px-6 md:px-12">
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-6xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-14">
           <SectionBadge text={t('badge')} />
@@ -232,7 +232,7 @@ function MethodSection() {
   ]
 
   return (
-    <section className="secao border-t border-linha bg-fundo px-4 sm:px-6 md:px-12">
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-5xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-4">
           <SectionBadge text={t('badge')} />
@@ -286,7 +286,7 @@ function FoundingMembers() {
   const locale = useLocale()
 
   return (
-    <section className="secao border-t border-linha bg-fundo px-4 sm:px-6 md:px-12">
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-2xl mx-auto text-center">
         <motion.div {...anim(0)}>
           <SectionBadge text={t('badge')} />
@@ -399,7 +399,7 @@ function ValuesCards() {
   ]
 
   return (
-    <section className="secao border-t border-linha bg-fundo px-4 sm:px-6 md:px-12">
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-5xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-14">
           <SectionBadge text={t('badge')} />
@@ -442,7 +442,7 @@ function ForgePrinciples() {
   ]
 
   return (
-    <section className="secao border-t border-linha bg-fundo px-4 sm:px-6 md:px-12">
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-5xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-14">
           <SectionBadge text={t('badge')} />
@@ -544,7 +544,7 @@ function StoriesFAQ() {
   ]
 
   return (
-    <section className="secao border-t border-linha bg-fundo px-4 sm:px-6 md:px-12">
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-3xl mx-auto">
         <motion.div {...anim(0)} className="text-center mb-12">
           <SectionBadge text={t('badge')} />
@@ -568,7 +568,7 @@ function FinalCTA() {
   const locale = useLocale()
 
   return (
-    <section className="secao border-t border-linha bg-fundo px-4 sm:px-6 md:px-12">
+    <section className="secao bg-fundo px-4 sm:px-6 md:px-12">
       <div className="max-w-3xl mx-auto text-center">
         <motion.div {...anim(0)}>
           <SectionBadge text={t('badge')} />

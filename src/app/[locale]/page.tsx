@@ -5,11 +5,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PLAN_PRICING_LIST } from "@/lib/pricing";
 import { gerarPlanoExemplo } from "@/features/plan/lib/exemplo";
+import { CtaFlutuante } from "@/components/ui/CtaFlutuante";
 import { HeroSection } from "@/features/landing/components/homepage/HeroSection";
-import { ComoFuncionaSection } from "@/features/landing/components/homepage/ComoFuncionaSection";
-import { SistemaSection } from "@/features/landing/components/homepage/SistemaSection";
-import { PlanosTeaserSection } from "@/features/landing/components/homepage/PlanosTeaserSection";
-import { BFAppRevealSection } from "@/features/landing/components/homepage/BFAppRevealSection";
+import { PausaSection } from "@/features/landing/components/homepage/PausaSection";
+import { PerguntasSection } from "@/features/landing/components/homepage/PerguntasSection";
+import { PlanoSection } from "@/features/landing/components/homepage/PlanoSection";
+import { MomentosSection } from "@/features/landing/components/homepage/MomentosSection";
+import { PersonasSection } from "@/features/landing/components/homepage/PersonasSection";
 import { PorqueBlackForgeSection } from "@/features/landing/components/homepage/PorqueBlackForgeSection";
 import { ContrasteSection } from "@/features/landing/components/homepage/ContrasteSection";
 import { PlanosCompletoSection } from "@/features/landing/components/homepage/PlanosCompletoSection";
@@ -85,16 +87,21 @@ export default async function LandingPage({
     <div className="min-h-screen bg-fundo text-branco-cinza">
       <Navbar activePage="home" />
 
-      <HeroSection locale={locale} t={t} planoExemplo={planoExemplo} />
-      <ComoFuncionaSection t={t} />
-      <SistemaSection t={t} />
-      <PlanosTeaserSection locale={locale} t={t} planoMensal={PLAN_PRICING_LIST[0]} />
-      <BFAppRevealSection t={t} />
+      <HeroSection locale={locale} t={t} />
+      <PausaSection t={t} />
+      <PlanoSection t={t} planoExemplo={planoExemplo} />
+      <MomentosSection t={t} />
+      <PersonasSection t={t} />
       <PorqueBlackForgeSection t={t} />
       <ContrasteSection locale={locale} t={t} />
       <PlanosCompletoSection locale={locale} t={t} planPricingList={PLAN_PRICING_LIST} />
+      <PerguntasSection locale={locale} t={t} />
 
       <Footer />
+
+      {/* O CTA persistente do site. Aparece quando o hero sai do ecrã e
+          inverte de cor sobre as secções claras. Ver CtaFlutuante. */}
+      <CtaFlutuante href={`/${locale}/questionario`} label={t("hero.cta1")} />
     </div>
   );
 }

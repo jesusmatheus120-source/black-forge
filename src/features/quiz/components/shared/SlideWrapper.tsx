@@ -1,8 +1,11 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { EASE as PREMIUM_EASE } from '@/lib/motion'
 
-const PREMIUM_EASE = [0.22, 0.61, 0.36, 1] as [number, number, number, number]
+// A curva vem do sistema global desde 2026-09-25. Estava declarada aqui com
+// estes mesmos valores — o funil e o site partilham agora a mesma física, e
+// o alias local mantém o resto do ficheiro inalterado.
 
 const variants = {
   enter: (direction: 'forward' | 'back') => ({

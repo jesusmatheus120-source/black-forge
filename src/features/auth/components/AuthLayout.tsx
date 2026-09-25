@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { LogoBF } from "@/components/ui/LogoBF";
 
 interface Props {
   children: ReactNode;
@@ -26,13 +26,7 @@ export function AuthLayout({ children, tagline, quote }: Props) {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="relative z-10 max-w-sm text-center"
         >
-          <Image
-            src="/logo.png"
-            alt="Black Forge"
-            width={72}
-            height={72}
-            className="mx-auto mb-6 object-contain"
-          />
+          <LogoBF altura={44} comTextoAlternativo className="mx-auto mb-6" />
           <p className="text-2xl font-bold text-branco-cinza leading-snug">{tagline}</p>
           {quote && <p className="mt-4 text-sm text-aco leading-relaxed">{quote}</p>}
         </motion.div>

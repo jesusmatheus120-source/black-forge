@@ -2013,5 +2013,70 @@
         "cue": "Pierna extendida, flexiona por la cadera con la espalda recta."
       }
     }
+  },
+  "momentos": {
+    "marca": "BFApp",
+    "titulo": "Un sistema que va contigo.",
+    "subtitulo": "Respondes una vez. A partir de ahí, el coach, el entrenamiento, la alimentación y el progreso comparten el mismo contexto — no son cuatro aplicaciones, son cuatro ventanas al mismo sistema.",
+    "fecho": "Lo que ocurre en un área aparece en las demás. Eso es lo que hace de esto un sistema y no una lista de funciones.",
+    "coach": {
+      "eyebrow": "Coach",
+      "titulo": "Habla con tu sistema.",
+      "desc": "Dices lo que ha cambiado — el tiempo que tienes hoy, un hombro que molesta, una semana difícil — y el plan te acompaña. No vuelves a explicar lo que ya dijiste.",
+      "ecra": "Coach",
+      "msgUtilizador": "Hoy solo tengo 30 min.",
+      "msgSistema": "He ajustado el entrenamiento: 4 ejercicios, 28 min.",
+      "campo": "Escribe al coach…",
+      "foto": "Persona de 35-45 años sentada en casa al final del día, móvil en la mano, concentrada y tranquila. Tercio izquierdo del encuadre, el resto libre para que la interfaz entre encima. Luz natural de final de tarde. Sin ropa de entrenamiento, sin gimnasio."
+    },
+    "treino": {
+      "eyebrow": "Entrenamiento",
+      "titulo": "Lo abres y ya sabes qué hacer.",
+      "desc": "El entrenamiento de hoy está montado a partir de tus respuestas, con los ejercicios de riesgo ya fuera. No tienes que decidir nada antes de empezar.",
+      "ecra": "Entrenamiento de hoy",
+      "sessao": "Cuerpo completo · 28 min",
+      "ex1": "Flexiones",
+      "ex2": "Plancha",
+      "ex3": "Sentadilla",
+      "semana": "3/4 esta semana",
+      "foto": "Persona a mitad de un entrenamiento en casa o en la calle, esfuerzo genuino, nunca en el pico. Cuerpo entero o plano americano, sujeto a la derecha. Luz natural. Sin torso desnudo, sin barra, sin saco de boxeo, sin gimnasio comercial."
+    },
+    "alimentacao": {
+      "eyebrow": "Alimentación",
+      "titulo": "Sigue lo que comes.",
+      "desc": "Lo registras en lenguaje normal, sin pesar nada ni buscar en listas. Queda guardado en el mismo sitio que el resto.",
+      "ecra": "Registro de hoy",
+      "r1": "Avena, plátano y café",
+      "r2": "Arroz, pollo y ensalada",
+      "r3": "Sopa y huevos revueltos",
+      "nota": "Escrito por ti, en lenguaje normal.",
+      "foto": "Persona preparando o comiendo una comida sencilla en una cocina real, luz de ventana. Plano medio, sujeto a la izquierda. Comida casera, nada de food styling. Sin batidos, sin suplementos, sin tuppers alineados."
+    },
+    "progresso": {
+      "eyebrow": "Progreso",
+      "titulo": "Mira el camino que ya has hecho.",
+      "desc": "Dónde estabas, dónde estás y cuánto falta. Un número solo no dice nada — la distancia entre los tres es la información.",
+      "ecra": "Progreso",
+      "atual": "Peso actual",
+      "meta": "Objetivo",
+      "inicio": "Inicio:",
+      "foto": "Persona de 40-50 años en un momento tranquilo en casa, después del entrenamiento, expresión satisfecha y contenida — nunca celebración exagerada. Plano medio, sujeto a la derecha. Luz natural suave."
+    }
+  },
+  "personas": {
+    "label": "Para quién es esto",
+    "titulo": "Quizá te reconozcas en una de estas situaciones.",
+    "busyDad": {
+      "foto": "Adulto de 35-42 años al final del día, en casa, con un niño pequeño cerca — el niño nunca es el tema. Cocina o salón, luz de final de tarde. Ocupado, no irritado."
+    },
+    "triedEverything": {
+      "foto": "Adulto de 30-38 años sentado en el borde de la cama, zapatillas ya puestas, mirando el móvil. Dormitorio, luz tenue. Dudoso, nunca derrotado — sin cabeza entre las manos."
+    },
+    "deskJob": {
+      "foto": "Adulto de 40-50 años enderezándose en el escritorio, mano en la espalda. Oficina o mesa de casa, pantalla visible pero ilegible. Incomodidad, nunca escenificación de dolor."
+    },
+    "noGym": {
+      "foto": "Adulto de 28-35 años pasando por la puerta de un gimnasio y siguiendo de largo, con abrigo, ropa de calle. Calle, final de tarde. El gimnasio al fondo debe quedar irreconocible — ningún logotipo real."
+    }
   }
 }

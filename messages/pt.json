@@ -2013,5 +2013,70 @@
         "cue": "Perna estendida, dobra pela anca com as costas direitas."
       }
     }
+  },
+  "momentos": {
+    "marca": "BFApp",
+    "titulo": "Um sistema que anda contigo.",
+    "subtitulo": "Respondes uma vez. A partir daí, o coach, o treino, a alimentação e o progresso partilham o mesmo contexto — não são quatro aplicações, são quatro janelas para o mesmo sistema.",
+    "fecho": "O que acontece numa área aparece nas outras. É isso que faz disto um sistema e não uma lista de funcionalidades.",
+    "coach": {
+      "eyebrow": "Coach",
+      "titulo": "Fala com o teu sistema.",
+      "desc": "Dizes o que mudou — o tempo que tens hoje, um ombro a incomodar, uma semana difícil — e o plano acompanha. Não voltas a explicar o que já disseste.",
+      "ecra": "Coach",
+      "msgUtilizador": "Só tenho 30 min hoje.",
+      "msgSistema": "Ajustei o treino: 4 exercícios, 28 min.",
+      "campo": "Escreve ao coach…",
+      "foto": "Pessoa de 35-45 anos sentada em casa ao fim do dia, telemóvel na mão, expressão concentrada e calma. Terço esquerdo do enquadramento, resto do espaço para a interface entrar por cima. Luz natural de fim de tarde. Sem roupa de treino, sem ginásio."
+    },
+    "treino": {
+      "eyebrow": "Treino",
+      "titulo": "Abres e já sabes o que fazer.",
+      "desc": "O treino de hoje está montado a partir das tuas respostas, com os exercícios de risco já de fora. Não tens de decidir nada antes de começar.",
+      "ecra": "Treino de hoje",
+      "sessao": "Corpo inteiro · 28 min",
+      "ex1": "Flexões",
+      "ex2": "Prancha",
+      "ex3": "Agachamento",
+      "semana": "3/4 esta semana",
+      "foto": "Pessoa a meio de um treino em casa ou na rua, esforço genuíno, nunca no pico. Corpo inteiro ou plano americano, sujeito à direita. Luz natural. Sem torso nu, sem barra, sem saco de boxe, sem ginásio comercial."
+    },
+    "alimentacao": {
+      "eyebrow": "Alimentação",
+      "titulo": "Acompanha o que comes.",
+      "desc": "Registas em linguagem normal, sem pesar nada nem procurar em listas. Fica guardado no mesmo sítio que o resto.",
+      "ecra": "Registo de hoje",
+      "r1": "Aveia, banana e café",
+      "r2": "Arroz, frango e salada",
+      "r3": "Sopa e ovos mexidos",
+      "nota": "Escrito por ti, em linguagem normal.",
+      "foto": "Pessoa a preparar ou a comer uma refeição simples numa cozinha real, luz de janela. Plano médio, sujeito à esquerda. Comida caseira, nada de food styling. Sem batidos, sem suplementos, sem tupperware alinhado."
+    },
+    "progresso": {
+      "eyebrow": "Progresso",
+      "titulo": "Vê o caminho que já fizeste.",
+      "desc": "Onde estavas, onde estás e quanto falta. Um número sozinho não diz nada — a distância entre os três é que é a informação.",
+      "ecra": "Progresso",
+      "atual": "Peso atual",
+      "meta": "Meta",
+      "inicio": "Início:",
+      "foto": "Pessoa de 40-50 anos num momento tranquilo em casa, depois do treino, expressão satisfeita e contida — nunca celebração exagerada. Plano médio, sujeito à direita. Luz natural suave."
+    }
+  },
+  "personas": {
+    "label": "Para quem é isto",
+    "titulo": "Talvez te revejas numa destas situações.",
+    "busyDad": {
+      "foto": "Adulto de 35-42 anos ao fim do dia, em casa, com uma criança pequena por perto — a criança nunca é o assunto. Cozinha ou sala, luz de fim de tarde. Ocupado, não irritado."
+    },
+    "triedEverything": {
+      "foto": "Adulto de 30-38 anos sentado na beira da cama, ténis já calçados, a olhar para o telemóvel. Quarto, luz fraca. Duvidoso, nunca derrotado — sem cabeça nas mãos."
+    },
+    "deskJob": {
+      "foto": "Adulto de 40-50 anos a endireitar-se na secretária, mão nas costas. Escritório ou mesa de casa, ecrã visível mas ilegível. Desconforto, nunca encenação de dor."
+    },
+    "noGym": {
+      "foto": "Adulto de 28-35 anos a passar à porta de um ginásio e a seguir em frente, de casaco, roupa de sair. Rua, fim de tarde. O ginásio ao fundo tem de ficar irreconhecível — nenhum logótipo real."
+    }
   }
 }

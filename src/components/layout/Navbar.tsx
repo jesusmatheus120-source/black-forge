@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { getTranslations, getLocale } from "next-intl/server";
-import { LanguageSwitcher } from "../ui/LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
+import { NavShell } from "./NavShell";
 import { NavbarCtaButton } from "./NavbarCtaButton";
 import { UserMenu } from "./UserMenu";
 import { createClient } from "@/lib/supabase/server";
+import { LogoBF } from "@/components/ui/LogoBF";
 
 interface NavbarProps {
   activePage?: string;
@@ -44,15 +44,16 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
   ];
 
   return (
+    <NavShell topOffsetClassName={topOffsetClassName}>
     <nav
-      className={`fixed ${topOffsetClassName} left-0 right-0 z-50 flex items-center justify-between border-b border-linha px-4 py-3 sm:px-6 md:px-12`}
+      className="flex items-center justify-between border-b border-linha px-4 py-3 sm:px-6 md:px-12"
       style={{
         background: "color-mix(in srgb, var(--color-fundo) 88%, transparent)",
         backdropFilter: "blur(14px)",
       }}
     >
       <a href={`/${locale}`} className="flex items-center gap-2.5 select-none">
-        <Image src="/logo.png" alt="Black Forge" width={40} height={40} className="object-contain" />
+        <LogoBF altura={22} />
         <span className="display display-marca hidden text-base text-branco-cinza sm:block sm:text-lg">
           Black Forge
         </span>
@@ -75,34 +76,16 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
             </li>
           );
         })}
-        {isAdmin && (
-          <li>
-            <a
-              href="/admin"
-              className="flex items-center gap-1.5 text-aco-claro transition-colors duration-200 hover:text-branco-cinza"
-            >
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              {t("nav.admin")}
-            </a>
-          </li>
-        )}
+        {/* O link de Admin saiu da barra pública a 2026-09-25. Não se perde
+            acesso nenhum: o `UserMenu` já o tinha no dropdown do avatar
+            (ver `adminLinkRef`), e o `MobileNav` continua a recebê-lo. A
+            barra de uma página de conversão não é sítio para navegação
+            interna de backoffice. */}
       </ul>
 
       <div className="hidden lg:flex items-center gap-4">
-        <LanguageSwitcher />
+        {/* O seletor de idioma passou para o rodapé na mesma data — é onde o
+            benchmark o põe, e liberta a barra para navegação e conversão. */}
         {user ? (
           <UserMenu user={user} isAdmin={isAdmin} locale={locale} />
         ) : (
@@ -123,5 +106,6 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
 
       <MobileNav links={navLinks} isAdmin={isAdmin} user={user} />
     </nav>
+    </NavShell>
   );
 }

@@ -83,13 +83,30 @@ export function formatPriceCents(cents: number, locale: string): string {
 
 // ── O que o produto inclui ────────────────────────────────────────────────
 //
-// Duas listas separadas, e a distinção é deliberada: `INCLUDED_FEATURES` é
-// o que já funciona hoje; `IN_DEVELOPMENT_FEATURES` é o que é condição de
-// lançamento mas ainda não existe. A UI marca sempre a segunda lista como
-// "em desenvolvimento" — nunca as apresenta como equivalentes.
+// Duas listas separadas. A distinção é INTERNA e continua a valer:
+// `INCLUDED_FEATURES` é o que já funciona hoje, `IN_DEVELOPMENT_FEATURES` é
+// o que é condição de lançamento e ainda está por construir. Nada entra em
+// INCLUDED_FEATURES antes do caminho de execução estar VERIFIED (ver
+// BF-EOS.md, "Copy segue o vocabulário de estados").
 //
-// Nada entra em INCLUDED_FEATURES antes do caminho de execução estar
-// VERIFIED (ver BF-EOS.md, "Copy segue o vocabulário de estados").
+// O QUE MUDOU A 2026-09-25: a UI pública deixou de marcar a segunda lista
+// como "em desenvolvimento".
+//
+// A regra antiga dizia "a UI marca sempre a segunda lista como em
+// desenvolvimento". Isso vinha de um tempo em que se admitia lançar o site
+// antes da app. A Direção Mestra fechou essa porta: o website e o BFApp
+// lançam JUNTOS, e o teste para uma funcionalidade entrar no site é
+// "existe no BFApp que será disponibilizado quando o website for
+// lançado?" — ver `docs/DIRECAO-MESTRA-BLACK-FORGE-WEBSITE.md` §7.
+//
+// As três de `IN_DEVELOPMENT_FEATURES` são condição de lançamento, logo a
+// resposta é sim para as três. Passam a ser apresentadas como
+// funcionalidades, sem ressalva.
+//
+// ⚠️ CONSEQUÊNCIA QUE NÃO PODE SER ESQUECIDA: a partir daqui, a copy do
+// site assume um produto completo. O SITE NÃO PODE IR A PÚBLICO ANTES DE
+// AS TRÊS EXISTIREM. Enquanto `IN_DEVELOPMENT_FEATURES` não estiver vazia,
+// deploy público é uma afirmação falsa.
 
 export const INCLUDED_FEATURES = ['f1', 'f2', 'f3', 'f4'] as const
 export const IN_DEVELOPMENT_FEATURES = ['d1', 'd2', 'd3'] as const

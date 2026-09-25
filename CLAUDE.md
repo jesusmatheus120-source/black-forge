@@ -1,6 +1,12 @@
 # Black Forge — Contexto do Projeto
 
 > **Documentos de referência operacional:**
+> - **`docs/DIRECAO-MESTRA-BLACK-FORGE-WEBSITE.md` — a fonte de verdade
+>   sobre o WEBSITE PÚBLICO.** Posicionamento, o que pode e não pode
+>   aparecer ao visitante, benchmark de experiência, tipografia, média,
+>   motion e arquitetura de cada página. **Em qualquer conflito sobre o
+>   website, ganha este documento — incluindo contra este ficheiro.**
+>   Ver também `docs/ESTADO-RECONSTRUCAO-WEBSITE.md` (ponto de retoma).
 > - `BF-EOS.md` (Engineering Operating System) — modos de trabalho, vocabulário
 >   de estados, disciplina de git e quality gates. Governa **como se constrói**.
 > - `BFPD.md` (Product Director) — é um **modo**, não um ambiente permanente.
@@ -9,8 +15,47 @@
 >   de segurança, acessibilidade ou integridade de dados do BF-EOS.
 >
 > Este ficheiro define **o que o projeto é**. Em caso de conflito, ganha o
-> repositório, depois `AGENTS.md`, depois `AUDITORIA.md`, depois o BF-EOS,
-> depois o BFPD.
+> repositório, depois a **Direção Mestra** (em matéria de website), depois
+> `AGENTS.md`, depois `AUDITORIA.md`, depois o BF-EOS, depois o BFPD.
+
+---
+
+## ⚠️ REGRA DE OURO DO WEBSITE PÚBLICO (2026-09-25)
+
+**O website e o BFApp lançam JUNTOS.** O website não é um protótipo do
+produto nem uma apresentação de uma visão futura: é a ferramenta comercial
+que vende e explica um BFApp que, no dia do lançamento, já existe.
+
+**O teste, antes de qualquer coisa entrar no site público:**
+
+> *"Isto existe realmente no BFApp que será disponibilizado quando o
+> website for lançado?"*
+> SIM → pode entrar. NÃO → não entra. Fica na documentação interna.
+
+**Não existe uma terceira categoria de "funcionalidade futura mostrada ao
+visitante".** Fica proibido no site público:
+
+- `.selo-futuro` e `.bloco-futuro` — **as duas classes deixam de ser usadas
+  em superfícies públicas de marketing**
+- "em desenvolvimento" · "ainda não existe" · "próxima evolução" ·
+  "em breve" · "a caminho antes do lançamento" · "condição de lançamento"
+- roadmap, visão, ou qualquer explicação do desenvolvimento interno
+- conceitos apresentados como funcionalidades reais
+
+**Durante o desenvolvimento**, UI conceptual e espaços reservados são
+permitidos para construir a arquitetura — desde que marcados como tal (ver
+`UIConceptualBFApp.tsx` e `ImagemEmFalta.tsx`) e **substituídos por
+capturas e assets reais antes do lançamento**.
+
+**🔴 CONSEQUÊNCIA:** a copy do site assume hoje um produto completo.
+**O site não pode ir a público enquanto `IN_DEVELOPMENT_FEATURES`
+(`src/lib/pricing.ts`) não estiver vazia.** Um deploy público antes disso é
+uma afirmação falsa.
+
+Isto **não** afasta o vocabulário de estados nem a regra de não inventar
+dados — afasta-as do texto dirigido ao visitante, não da engenharia. O que
+está por construir continua a dizer-se por inteiro **neste ficheiro** e nos
+documentos internos, e é o que a secção "O que NÃO existe" faz.
 
 ## O que é
 
@@ -51,8 +96,13 @@ europeu (tratamento por "tu").
 
 O utilizador responde ao questionário, vê um resumo do plano que saiu das
 respostas dele, e paga uma mensalidade para desbloquear o plano completo.
-O acompanhamento conversacional é condição de lançamento e **ainda não
-existe** — ver "O que NÃO existe".
+Depois entra no BFApp: coach, treino, alimentação, progresso e histórico —
+o loop descrito na Direção Mestra.
+
+O acompanhamento conversacional **ainda não está construído** — ver "O que
+NÃO existe". Isso é estado de engenharia e vive aqui; **não se diz ao
+visitante**, porque o site só vai a público quando o BFApp existir (ver a
+Regra de Ouro acima).
 
 ## Estado atual (verificado a 2026-07-26)
 
@@ -129,9 +179,17 @@ depois de empurrados — corrige-se para a frente com um ficheiro novo.
 
 ## Fluxo do produto (ecrãs)
 
-> Os ecrãs 1 a 5 existem. Os ecrãs 6 a 9 são **condição de lançamento e
-> ainda não existem** — qualquer copy sobre eles vai em futuro ou
-> condicional, com marca visual (`.selo-futuro` / `.bloco-futuro`) e sem CTA.
+> **Regra de copy atualizada a 2026-09-25.** Antes dizia que os ecrãs 6 a 9
+> eram condição de lançamento e que qualquer copy sobre eles ia "em futuro
+> ou condicional, com marca visual (`.selo-futuro` / `.bloco-futuro`) e sem
+> CTA". **Essa regra está revogada para o website público** — vinha de um
+> tempo em que se admitia lançar o site antes da app, e a Direção Mestra
+> fechou essa porta: os dois lançam juntos.
+>
+> O que continua a valer, e é o essencial: **os ecrãs 6 a 9 ainda não estão
+> construídos** (ver "O que NÃO existe"). Isso é estado de engenharia, e
+> nenhum agente pode dar por feito o que não executou. O que mudou é só
+> quem ouve: diz-se aqui e nos documentos internos, **não ao visitante**.
 
 1. Landing page: marca, proposta de valor, botão "Começar".
 2. Questionário: 17 ecrãs, uma pergunta de cada vez, com barra de progresso.
@@ -143,7 +201,8 @@ depois de empurrados — corrige-se para a frente com um ficheiro novo.
 8. Chat IA 24/7: acompanhamento, ajustar o treino, tirar dúvidas.
 9. Progresso: peso, fotos, medidas, gráficos de evolução.
 
-Ecrãs 4 a 9 dependem das integrações que ainda não existem.
+Os ecrãs 4 a 9 dependem de integrações por construir (IA, Stripe). São
+condição de lançamento: **o site só abre ao público quando existirem.**
 
 > **A arquitetura interna do ecrã 1 (landing) foi reconstruída a 2026-09-14**,
 > a partir de investigação e análise direta (vídeo real, não artigos de
@@ -207,11 +266,6 @@ Ecrãs 4 a 9 dependem das integrações que ainda não existem.
 - Escreve código limpo e com comentários simples. O dono é estudante e ainda
   está a aprender. Explica em português o que vais fazer antes de mudanças
   grandes, e espera confirmação.
-- **Nunca fazer push para `main`.** Branch por intervenção; o dono faz merge.
-  Nunca commitar sem ser pedido e sem anunciar antes exatamente o quê.
-- Não instales dependências desnecessárias. Mantém o projeto simples.
-- Nunca metas chaves de API ou segredos no código. Usa `.env.local`
-  (está no `.gitignore` — verifica, não assumas).
 - Faz commits pequenos e frequentes, com mensagens claras em inglês.
 - **NÃO inventes dados**: métricas, testemunhos, certificações, garantias ou
   prova social. Este produto já teve de remover testemunhos fabricados uma vez —

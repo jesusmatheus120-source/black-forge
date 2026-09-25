@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+function formatarModelo(modelo: string, atual: number, total: number): string {
+  return modelo.replace("{atual}", String(atual)).replace("{total}", String(total));
+}
+
 /**
  * Carrossel mínimo, 1 painel de cada vez, para mobile — sem drag manual em
  * JS: usa `scroll-snap` nativo (dá inércia/momentum de graça, funciona com
@@ -11,19 +15,24 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * Não é uma biblioteca genérica — construído só para este uso (a grelha "O
  * sistema" em mobile). Ver docs/2026-09-14-arquitetura-final-homepage-desktop-mobile.md.
  *
- * Os textos de acessibilidade (`slideLabel`/`goToLabel`) são passados pelo
- * chamador, já traduzidos — este componente não sabe em que locale está.
+ * Os textos de acessibilidade são passados pelo chamador como MODELOS
+ * (strings com `{atual}`/`{total}` literais, ex.: `t.raw('...')` do
+ * next-intl), nunca como funções — este é um Client Component, e o
+ * chamador (`SistemaSection`) é um Server Component. Passar uma função de
+ * um Server Component para um Client Component falha em runtime ("Functions
+ * cannot be passed directly to Client Components") — só o `tsc`/`build`
+ * não apanham isto, é um erro só visível a renderizar a página a sério.
  */
 export function Carousel({
   items,
   ariaLabel,
-  slideLabel = (atual, total) => `${atual} de ${total}`,
-  goToLabel = (atual, total) => `Ir para o painel ${atual} de ${total}`,
+  slideLabelModelo = "{atual} de {total}",
+  goToLabelModelo = "Ir para o painel {atual} de {total}",
 }: {
   items: { id: string; content: ReactNode }[];
   ariaLabel: string;
-  slideLabel?: (atual: number, total: number) => string;
-  goToLabel?: (atual: number, total: number) => string;
+  slideLabelModelo?: string;
+  goToLabelModelo?: string;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -71,7 +80,7 @@ export function Carousel({
             className="w-full flex-shrink-0 snap-center"
             role="group"
             aria-roledescription="slide"
-            aria-label={slideLabel(i + 1, items.length)}
+            aria-label={formatarModelo(slideLabelModelo, i + 1, items.length)}
           >
             {item.content}
           </div>
@@ -83,7 +92,7 @@ export function Carousel({
           <button
             key={item.id}
             type="button"
-            aria-label={goToLabel(i + 1, items.length)}
+            aria-label={formatarModelo(goToLabelModelo, i + 1, items.length)}
             onClick={() => {
               panelRefs.current[i]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
             }}
@@ -95,7 +104,7 @@ export function Carousel({
       </div>
 
       <p aria-live="polite" className="sr-only">
-        {slideLabel(activeIndex + 1, items.length)}
+        {formatarModelo(slideLabelModelo, activeIndex + 1, items.length)}
       </p>
     </div>
   );

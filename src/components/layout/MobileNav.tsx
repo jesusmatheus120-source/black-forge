@@ -1,11 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { logout } from "@/features/auth/lib/actions";
 import { getLegalPath } from "@/features/legal/lib/paths";
 import { LOCALES } from "../ui/FlagIcons";
 import type { Locale } from "../../../i18n/routing";
+import { LogoBF } from "@/components/ui/LogoBF";
 
 interface NavLink {
   label: string;
@@ -79,7 +79,7 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
         {/* Drawer header */}
         <div className="flex items-center justify-between border-b border-linha px-6 py-4">
           <div className="flex items-center gap-2.5">
-            <Image src="/logo.png" alt="Black Forge" width={34} height={34} className="object-contain" />
+            <LogoBF altura={20} />
             <span className="display display-marca text-sm text-branco-cinza">Black Forge</span>
           </div>
           <button
