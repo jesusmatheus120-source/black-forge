@@ -2,22 +2,16 @@ import type { getTranslations } from "next-intl/server";
 import { Revelar } from "@/components/ui/Revelar";
 
 /**
- * PAUSA TIPOGRÁFICA — a respiração entre o hero e o produto.
+ * PAUSA TIPOGRÁFICA — porque é que o BFApp existe.
  *
- * Sem imagem, sem cartão, sem botão. Só duas linhas grandes e um parágrafo
- * deslocado para a direita, muito mais pequeno. É o padrão que o benchmark
- * usa a seguir a cada hero — "The science behind better performance"
- * (vídeo 2, 4 s) e "From knowing more to living better" (22 s) — e a sua
- * função é dar BATIDA à página: sem estes momentos, uma sequência de
- * secções full-bleed lê-se como uma sucessão de cartazes sem hierarquia.
+ * Sem imagem, sem cartão, sem botão. Duas linhas grandes e um parágrafo
+ * recuado e pequeno na coluna da direita: é a batida entre o hero e o
+ * primeiro capítulo. A assimetria é o que faz a composição.
  *
- * A assimetria é deliberada e é o que faz a composição: o título à
- * esquerda em `.medida-titulo`, o parágrafo recuado e pequeno na coluna da
- * direita. Alinhados, seriam um bloco de texto; desencontrados, são
- * composição.
- *
- * A copy é a de `stories.method` — já aprovada, já escrita nos três
- * idiomas, e é exatamente a afirmação central do produto. Nada de novo.
+ * A copy mudou a 2026-10-01: era "O esforço nunca foi o problema", que
+ * explicava a dor mas não a resposta. Agora as duas linhas SÃO a ideia
+ * central do produto — "deixas de decidir o que fazer, continuas a ser tu
+ * a fazer" — e o parágrafo explica a dor que ela resolve.
  */
 export function PausaSection({
   t,
@@ -29,9 +23,9 @@ export function PausaSection({
       <div className="gutter mx-auto grid max-w-[110rem] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
         <Revelar variante="titulo" className="lg:col-span-7">
           <h2 className="display display-capitulo text-branco-cinza">
-            {t("stories.method.title")}
+            {t("home.pausa.titulo1")}
             <br />
-            <span className="text-aco">{t("stories.method.subtitle")}</span>
+            <span className="text-aco">{t("home.pausa.titulo2")}</span>
           </h2>
         </Revelar>
 
@@ -41,10 +35,10 @@ export function PausaSection({
           className="lg:col-span-4 lg:col-start-9 lg:self-end lg:pb-3"
         >
           <p className="medida-texto text-base leading-relaxed text-aco-claro">
-            {t("stories.method.p1")} {t("stories.method.p2")}
+            {t("home.pausa.p1")}
           </p>
           <p className="medida-texto mt-4 text-base leading-relaxed text-branco-cinza">
-            {t("stories.method.p3")}
+            {t("home.pausa.p2")}
           </p>
         </Revelar>
       </div>

@@ -3,71 +3,71 @@ import { getTranslations } from "next-intl/server";
 import { routing } from "../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { PLAN_PRICING_LIST } from "@/lib/pricing";
-import { gerarPlanoExemplo } from "@/features/plan/lib/exemplo";
 import { CtaFlutuante } from "@/components/ui/CtaFlutuante";
 import { HeroSection } from "@/features/landing/components/homepage/HeroSection";
 import { PausaSection } from "@/features/landing/components/homepage/PausaSection";
-import { PerguntasSection } from "@/features/landing/components/homepage/PerguntasSection";
-import { PlanoSection } from "@/features/landing/components/homepage/PlanoSection";
-import { MomentosSection } from "@/features/landing/components/homepage/MomentosSection";
-import { PersonasSection } from "@/features/landing/components/homepage/PersonasSection";
-import { PorqueBlackForgeSection } from "@/features/landing/components/homepage/PorqueBlackForgeSection";
-import { ContrasteSection } from "@/features/landing/components/homepage/ContrasteSection";
+import { ContextoSection } from "@/features/landing/components/homepage/ContextoSection";
+import { CoachSection } from "@/features/landing/components/homepage/CoachSection";
+import { TreinoSection } from "@/features/landing/components/homepage/TreinoSection";
+import { AlimentacaoSection } from "@/features/landing/components/homepage/AlimentacaoSection";
+import { RegistoSection } from "@/features/landing/components/homepage/RegistoSection";
+import { ProgressoSection } from "@/features/landing/components/homepage/ProgressoSection";
+import { AdaptacaoSection } from "@/features/landing/components/homepage/AdaptacaoSection";
+import { CicloSection } from "@/features/landing/components/homepage/CicloSection";
 import { PlanosCompletoSection } from "@/features/landing/components/homepage/PlanosCompletoSection";
+import { PerguntasSection } from "@/features/landing/components/homepage/PerguntasSection";
+import { FechoSection } from "@/features/landing/components/homepage/FechoSection";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-/* A landing era a única página de marketing sem metadados próprios, por isso
-   herdava os da raiz — que descreviam o produto como "calistenia e estilo
-   militar, com acompanhamento por IA", em português nas três locales. A
-   modalidade não entra nos metadados, e o acompanhamento por IA não existe.
-   O texto aqui é a copy do hero que já estava aprovada nas três línguas. */
+/* Metadados próprios da homepage. Desde 2026-10-01 dizem o que o produto é
+   — um coach pessoal com IA — e nunca uma modalidade. Ver
+   docs/2026-10-01-auditoria-mestra-bfapp.md. */
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "hero" });
+  const t = await getTranslations({ locale, namespace: "home.meta" });
 
   return {
-    title: t("meta.title"),
-    description: t("meta.description"),
+    title: t("title"),
+    description: t("description"),
     alternates: {
       canonical: `/${locale}`,
       languages: { pt: "/pt", en: "/en", es: "/es" },
     },
     openGraph: {
-      title: t("meta.title"),
-      description: t("meta.description"),
+      title: t("title"),
+      description: t("description"),
       type: "website",
       locale: locale === "pt" ? "pt_PT" : locale === "es" ? "es_ES" : "en_US",
     },
     twitter: {
       card: "summary_large_image",
-      title: t("meta.title"),
-      description: t("meta.description"),
+      title: t("title"),
+      description: t("description"),
     },
   };
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   HOMEPAGE — reconstruída a 2026-09-14 a partir de investigação e análise
-   direta (vídeo real do whoop.com) do WHOOP WEBSITE, usado como molde de
-   arquitetura, ritmo e uso de imagem — nunca a sua identidade. Sequência
-   aprovada, ver docs/2026-09-14-arquitetura-final-homepage-desktop-mobile.md:
+   HOMEPAGE — reconstruída a 2026-10-01 à volta do coach.
 
-   Nav (CTA persistente) → Hero → Como funciona (absorve O método) →
-   O sistema → Planos (compacto) → BFApp (revelação) →
-   Porquê o Black Forge → Afirmação de contraste → Planos (completo).
+   A página conta o ciclo do produto em capítulos numerados, pela ordem em
+   que se vive: quem é o BFApp → porque existe → 01 o coach conhece-te →
+   02 pergunta-lhe → 03 treina onde estás → 04 come melhor → 05 regista e
+   vê a semana → 06 vê o caminho → 07 quando a vida muda → 08 todos os
+   dias → planos → perguntas → fecho.
 
-   Cada secção agora vive em src/features/landing/components/homepage/ —
-   primeiro precedente deste tipo (a landing era 100% inline). As outras
-   páginas de marketing (HowItWorksPage, PlanosPage, StoriesPage, FAQPage)
-   não foram retocadas para condizer.
+   Ambiente: escuro até ao Registo (decisão), CLARO no Registo
+   (acompanhamento), escuro até aos Planos, CLARO nos Planos (comprar),
+   escuro no fim. Duas subidas para a luz, cada uma com função.
+
+   Antes: ver docs/2026-10-01-auditoria-mestra-bfapp.md, secção B.
    ═══════════════════════════════════════════════════════════════════════ */
 
 export default async function LandingPage({
@@ -78,30 +78,29 @@ export default async function LandingPage({
   const { locale } = await params;
   const t = await getTranslations({ locale });
 
-  // O gerador real, com um perfil de exemplo. Determinístico e sem rede, por
-  // isso corre no render estático sem custo — e o que o hero mostra é output
-  // verdadeiro, não uma maquete. Ver src/features/plan/lib/exemplo.ts.
-  const planoExemplo = await gerarPlanoExemplo();
-
   return (
     <div className="min-h-screen bg-fundo text-branco-cinza">
       <Navbar activePage="home" />
 
       <HeroSection locale={locale} t={t} />
       <PausaSection t={t} />
-      <PlanoSection t={t} planoExemplo={planoExemplo} />
-      <MomentosSection t={t} />
-      <PersonasSection t={t} />
-      <PorqueBlackForgeSection t={t} />
-      <ContrasteSection locale={locale} t={t} />
-      <PlanosCompletoSection locale={locale} t={t} planPricingList={PLAN_PRICING_LIST} />
+      <ContextoSection locale={locale} t={t} />
+      <CoachSection t={t} />
+      <TreinoSection />
+      <AlimentacaoSection t={t} />
+      <RegistoSection t={t} />
+      <ProgressoSection t={t} />
+      <AdaptacaoSection />
+      <CicloSection t={t} />
+      <PlanosCompletoSection locale={locale} t={t} />
       <PerguntasSection locale={locale} t={t} />
+      <FechoSection locale={locale} t={t} />
 
       <Footer />
 
       {/* O CTA persistente do site. Aparece quando o hero sai do ecrã e
           inverte de cor sobre as secções claras. Ver CtaFlutuante. */}
-      <CtaFlutuante href={`/${locale}/questionario`} label={t("hero.cta1")} />
+      <CtaFlutuante href={`/${locale}/questionario`} label={t("home.hero.cta")} />
     </div>
   );
 }
