@@ -30,7 +30,7 @@ export function CoachSection({
   return (
     <section className="relative [overflow-x:clip]">
       <MediaFullBleed espaco={HOME_COACH} altura="auto" scrim="esquerda">
-        <div className="gutter mx-auto grid max-w-[110rem] grid-cols-1 items-end gap-12 pb-16 pt-[22rem] sm:pt-[26rem] lg:min-h-[100vh] lg:grid-cols-12 lg:gap-0 lg:py-24">
+        <div className="gutter mx-auto grid max-w-[110rem] grid-cols-1 items-end gap-12 pb-16 pt-[22rem] sm:pt-[26rem] lg:min-h-[100vh] lg:grid-cols-12 lg:gap-0 lg:pb-24 lg:pt-[16rem]">
           <Revelar variante="titulo" className="lg:col-span-6">
             <p className="eyebrow" style={{ color: "var(--color-brasa-texto)" }}>
               {t("home.coach.eyebrow")}

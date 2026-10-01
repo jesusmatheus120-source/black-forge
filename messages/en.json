@@ -1763,7 +1763,7 @@
       "semana": "Week 1",
       "exercicios": "{count} exercises",
       "exclusao": "exercises were left out of this plan, because the example profile reports a knee limitation. They are not warnings beside the plan — they are removed.",
-      "nota": "Example profile: three days a week, 30 minutes a session, at home with no equipment. The plan above is not an illustration — it is what the Black Forge generator produces from these answers."
+      "nota": "Example profile: never trained regularly, three days a week, 30 minutes a session, at home with no equipment, a knee to protect. The plan above is not an illustration — it's the first plan BFApp builds from these answers."
     },
     "card": {
       "titulo": "Your training plan",
@@ -2113,7 +2113,7 @@
         },
         "experiencia": {
           "label": "Experience",
-          "valor": "Trained a few years ago, then stopped"
+          "valor": "Never trained regularly"
         },
         "local": {
           "label": "Where you train",

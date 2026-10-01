@@ -19,11 +19,17 @@ import type { ExerciseId, NormalizedQuizProfile, TrainingPlan } from './types'
  *
  * O objectivo é `definition` de propósito: `military_aesthetics` descreve
  * uma modalidade do catálogo e não pode aparecer no hero (ver CLAUDE.md).
+ *
+ * A experiência é `never` desde 2026-10-01. Com `occasional`, a limitação
+ * no joelho retirava quase todo o condicionamento e o único que sobrava
+ * era `shadow_box` — boxe, e em inglês, no exemplo mais visível do site
+ * (auditoria mestra, B5). Com `never` o teto é o nível 1 e o gerador
+ * escolhe marcha no lugar. O catálogo não foi tocado.
  */
 export const PERFIL_EXEMPLO: NormalizedQuizProfile = {
   goal: 'definition',
   secondaryGoal: null,
-  experience: 'occasional',
+  experience: 'never',
   location: ['home_no_equipment'],
   daysPerWeek: 3,
   sessionMinutes: 30,

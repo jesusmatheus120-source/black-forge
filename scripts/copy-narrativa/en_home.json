@@ -25,13 +25,34 @@
       "fichaTitulo": "What your coach learns",
       "exemplo": "Example",
       "campos": {
-        "objetivo": { "label": "Goal", "valor": "Lose fat without losing strength" },
-        "experiencia": { "label": "Experience", "valor": "Trained a few years ago, then stopped" },
-        "local": { "label": "Where you train", "valor": "At home, no equipment, and in the park" },
-        "semana": { "label": "Time", "valor": "3 days a week · 30 minutes" },
-        "areas": { "label": "What you want to work on", "valor": "Legs and core" },
-        "limitacoes": { "label": "Limitations", "valor": "Right knee" },
-        "obstaculo": { "label": "What's hardest for you", "valor": "Lack of time" }
+        "objetivo": {
+          "label": "Goal",
+          "valor": "Lose fat without losing strength"
+        },
+        "experiencia": {
+          "label": "Experience",
+          "valor": "Never trained regularly"
+        },
+        "local": {
+          "label": "Where you train",
+          "valor": "At home, no equipment, and in the park"
+        },
+        "semana": {
+          "label": "Time",
+          "valor": "3 days a week · 30 minutes"
+        },
+        "areas": {
+          "label": "What you want to work on",
+          "valor": "Legs and core"
+        },
+        "limitacoes": {
+          "label": "Limitations",
+          "valor": "Right knee"
+        },
+        "obstaculo": {
+          "label": "What's hardest for you",
+          "valor": "Lack of time"
+        }
       }
     },
     "coach": {
@@ -53,9 +74,18 @@
       "texto": "Your training is decided for where you are and what you have there. Sets, reps, rest and duration come from your goal and your level — and exercises that could aggravate a limitation are left out.",
       "pillsAria": "Choose where you train",
       "locais": {
-        "casa": { "label": "At home", "desc": "No equipment, a small space. Your coach builds the session with your bodyweight and what's around you." },
-        "parque": { "label": "In the park", "desc": "A bench, a low bar, room to run. The session uses what the park gives you." },
-        "ginasio": { "label": "At the gym", "desc": "Machines, weights and bars. You walk in with the session already decided — no improvising." }
+        "casa": {
+          "label": "At home",
+          "desc": "No equipment, a small space. Your coach builds the session with your bodyweight and what's around you."
+        },
+        "parque": {
+          "label": "In the park",
+          "desc": "A bench, a low bar, room to run. The session uses what the park gives you."
+        },
+        "ginasio": {
+          "label": "At the gym",
+          "desc": "Machines, weights and bars. You walk in with the session already decided — no improvising."
+        }
       }
     },
     "alimentacao": {
@@ -73,10 +103,22 @@
       "titulo": "You do it. You log it. You see what happened.",
       "texto": "Every workout done and every meal logged lives in the same place. That's what lets your coach — and you — see the week as it was, not as it should have been.",
       "itens": {
-        "treino": { "titulo": "You mark the workout as done", "texto": "One tap at the end of the session. If you changed something, say so — your coach takes it into account next time." },
-        "refeicao": { "titulo": "You log what you ate", "texto": "One sentence is enough: \"rice, chicken and salad\". It sits in your day, next to your training." },
-        "semanaTreino": { "titulo": "You see your training week", "texto": "Sessions done, consistency and what's next. Not a pile of numbers: it tells you where you are and what to do now." },
-        "semanaMesa": { "titulo": "You see your week at the table", "texto": "Meals logged, patterns, and what your coach suggests adjusting — without turning food into a spreadsheet." }
+        "treino": {
+          "titulo": "You mark the workout as done",
+          "texto": "One tap at the end of the session. If you changed something, say so — your coach takes it into account next time."
+        },
+        "refeicao": {
+          "titulo": "You log what you ate",
+          "texto": "One sentence is enough: \"rice, chicken and salad\". It sits in your day, next to your training."
+        },
+        "semanaTreino": {
+          "titulo": "You see your training week",
+          "texto": "Sessions done, consistency and what's next. Not a pile of numbers: it tells you where you are and what to do now."
+        },
+        "semanaMesa": {
+          "titulo": "You see your week at the table",
+          "texto": "Meals logged, patterns, and what your coach suggests adjusting — without turning food into a spreadsheet."
+        }
       }
     },
     "progresso": {
@@ -84,12 +126,30 @@
       "titulo": "Not a number. A path.",
       "texto": "Progress in BFApp tells you the whole story — from where you started to your next step.",
       "passos": {
-        "inicio": { "titulo": "Where you started", "texto": "Your starting point is saved. It's the reference for everything else." },
-        "agora": { "titulo": "Where you are", "texto": "Where you stand today, based on what you log." },
-        "objetivo": { "titulo": "Where you're going", "texto": "The goal you set — and can change whenever you want." },
-        "mudou": { "titulo": "What changed", "texto": "What has moved since the start, and what was behind it." },
-        "falta": { "titulo": "How far to go", "texto": "The distance to your goal, with no made-up deadlines." },
-        "proxima": { "titulo": "What to do next", "texto": "One concrete next action, decided with your coach." }
+        "inicio": {
+          "titulo": "Where you started",
+          "texto": "Your starting point is saved. It's the reference for everything else."
+        },
+        "agora": {
+          "titulo": "Where you are",
+          "texto": "Where you stand today, based on what you log."
+        },
+        "objetivo": {
+          "titulo": "Where you're going",
+          "texto": "The goal you set — and can change whenever you want."
+        },
+        "mudou": {
+          "titulo": "What changed",
+          "texto": "What has moved since the start, and what was behind it."
+        },
+        "falta": {
+          "titulo": "How far to go",
+          "texto": "The distance to your goal, with no made-up deadlines."
+        },
+        "proxima": {
+          "titulo": "What to do next",
+          "texto": "One concrete next action, decided with your coach."
+        }
       }
     },
     "adaptacao": {
@@ -146,18 +206,79 @@
       }
     },
     "adaptacao": {
-      "tempo": { "pill": "Less time", "user": "I only have 30 minutes today.", "coach": "Deal. We'll do today's session in 28 minutes: 4 exercises, shorter rest, same focus.", "chip": "Today's workout adjusted" },
-      "parque": { "pill": "Somewhere else", "user": "I'm in the park today.", "coach": "I switched the session to what the park has: a bar, a bench and room for intervals. 30 minutes.", "chip": "Session adapted to the park" },
-      "equipamento": { "pill": "No equipment", "user": "I'm away and have no equipment.", "coach": "No problem. Bodyweight, 25 minutes — fits in a hotel room.", "chip": "No-equipment session" },
-      "semana": { "pill": "Short week", "user": "I can only train 3 times this week.", "coach": "I reorganised the week into 3 full-body sessions, so you don't skip any area.", "chip": "Week reorganised" },
-      "limitacao": { "pill": "New limitation", "user": "My shoulder has been hurting.", "coach": "I removed the exercises that load the shoulder and added alternatives. If the pain continues, see a health professional.", "chip": "Risky exercises removed" }
+      "tempo": {
+        "pill": "Less time",
+        "user": "I only have 30 minutes today.",
+        "coach": "Deal. We'll do today's session in 28 minutes: 4 exercises, shorter rest, same focus.",
+        "chip": "Today's workout adjusted"
+      },
+      "parque": {
+        "pill": "Somewhere else",
+        "user": "I'm in the park today.",
+        "coach": "I switched the session to what the park has: a bar, a bench and room for intervals. 30 minutes.",
+        "chip": "Session adapted to the park"
+      },
+      "equipamento": {
+        "pill": "No equipment",
+        "user": "I'm away and have no equipment.",
+        "coach": "No problem. Bodyweight, 25 minutes — fits in a hotel room.",
+        "chip": "No-equipment session"
+      },
+      "semana": {
+        "pill": "Short week",
+        "user": "I can only train 3 times this week.",
+        "coach": "I reorganised the week into 3 full-body sessions, so you don't skip any area.",
+        "chip": "Week reorganised"
+      },
+      "limitacao": {
+        "pill": "New limitation",
+        "user": "My shoulder has been hurting.",
+        "coach": "I removed the exercises that load the shoulder and added alternatives. If the pain continues, see a health professional.",
+        "chip": "Risky exercises removed"
+      }
     },
     "treino": {
       "feito": "Mark as done",
       "semana": "2 of 3 this week",
-      "casa": { "sessao": "Full body", "meta": "28 min · At home · No equipment", "e1n": "Squat", "e1p": "3×12", "e2n": "Incline push-up", "e2p": "3×10", "e3n": "Glute bridge", "e3p": "3×15", "e4n": "Plank", "e4p": "3×35 s", "descanso": "45 s rest between sets" },
-      "parque": { "sessao": "Full body", "meta": "30 min · Park · Bench and bar", "e1n": "Low-bar row", "e1p": "3×8", "e2n": "Bench step-up", "e2p": "3×10 per leg", "e3n": "Bench push-up", "e3p": "3×12", "e4n": "Running intervals", "e4p": "6×40 s", "descanso": "60 s rest between sets" },
-      "ginasio": { "sessao": "Legs and back", "meta": "45 min · Gym", "e1n": "Leg press", "e1p": "4×10", "e2n": "Seated row", "e2p": "4×10", "e3n": "Romanian deadlift", "e3p": "3×8", "e4n": "Lat pulldown", "e4p": "3×10", "descanso": "90 s rest between sets" }
+      "casa": {
+        "sessao": "Full body",
+        "meta": "28 min · At home · No equipment",
+        "e1n": "Squat",
+        "e1p": "3×12",
+        "e2n": "Incline push-up",
+        "e2p": "3×10",
+        "e3n": "Glute bridge",
+        "e3p": "3×15",
+        "e4n": "Plank",
+        "e4p": "3×35 s",
+        "descanso": "45 s rest between sets"
+      },
+      "parque": {
+        "sessao": "Full body",
+        "meta": "30 min · Park · Bench and bar",
+        "e1n": "Low-bar row",
+        "e1p": "3×8",
+        "e2n": "Bench step-up",
+        "e2p": "3×10 per leg",
+        "e3n": "Bench push-up",
+        "e3p": "3×12",
+        "e4n": "Running intervals",
+        "e4p": "6×40 s",
+        "descanso": "60 s rest between sets"
+      },
+      "ginasio": {
+        "sessao": "Legs and back",
+        "meta": "45 min · Gym",
+        "e1n": "Leg press",
+        "e1p": "4×10",
+        "e2n": "Seated row",
+        "e2p": "4×10",
+        "e3n": "Romanian deadlift",
+        "e3p": "3×8",
+        "e4n": "Lat pulldown",
+        "e4p": "3×10",
+        "descanso": "90 s rest between sets"
+      }
     },
     "alimentacao": {
       "hoje": "Today",
@@ -205,5 +326,7 @@
       "nota": "You eat late on Thursday: prepare dinner the day before."
     }
   },
-  "footer": { "tagline": "A coach that goes with you." }
+  "footer": {
+    "tagline": "A coach that goes with you."
+  }
 }

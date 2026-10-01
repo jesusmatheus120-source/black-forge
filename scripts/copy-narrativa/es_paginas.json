@@ -20,12 +20,36 @@
       "eyebrow": "Un día con BFApp",
       "titulo": "De despertarte al final de la semana.",
       "texto": "Cómo entra el coach en un día normal — con trabajo, poco tiempo y planes que cambian.",
-      "m1": { "hora": "07:30", "titulo": "Abres BFApp y el día ya está decidido.", "texto": "El entrenamiento de hoy está ahí: el sitio, la duración, los ejercicios. No tienes que pensar qué hacer." },
-      "m2": { "hora": "13:10", "titulo": "Registras la comida en una frase.", "texto": "«Arroz, pollo y ensalada.» El coach lo une al resto de tu día." },
-      "m3": { "hora": "18:20", "titulo": "La tarde se complicó. Se lo dices al coach.", "texto": "«Hoy estoy en el parque.» La sesión cambia para caber en el tiempo y en el sitio donde estás." },
-      "m4": { "hora": "18:30", "titulo": "Entrenas. Lo demás ya está decidido.", "texto": "Series, repeticiones y descanso definidos, cada ejercicio con una indicación corta. Al final, lo marcas como hecho." },
-      "m5": { "hora": "21:00", "titulo": "Cena con una sugerencia, no con una regla.", "texto": "El coach sabe que entrenaste y sugiere una cena que sirve a tu objetivo." },
-      "m6": { "hora": "Domingo", "titulo": "Ves la semana — y el camino.", "texto": "Entrenamientos hechos, comidas registradas, qué cambió y qué viene." }
+      "m1": {
+        "hora": "07:30",
+        "titulo": "Abres BFApp y el día ya está decidido.",
+        "texto": "El entrenamiento de hoy está ahí: el sitio, la duración, los ejercicios. No tienes que pensar qué hacer."
+      },
+      "m2": {
+        "hora": "13:10",
+        "titulo": "Registras la comida en una frase.",
+        "texto": "«Arroz, pollo y ensalada.» El coach lo une al resto de tu día."
+      },
+      "m3": {
+        "hora": "18:20",
+        "titulo": "La tarde se complicó. Se lo dices al coach.",
+        "texto": "«Hoy estoy en el parque.» La sesión cambia para caber en el tiempo y en el sitio donde estás."
+      },
+      "m4": {
+        "hora": "18:30",
+        "titulo": "Entrenas. Lo demás ya está decidido.",
+        "texto": "Series, repeticiones y descanso definidos, cada ejercicio con una indicación corta. Al final, lo marcas como hecho."
+      },
+      "m5": {
+        "hora": "21:00",
+        "titulo": "Cena con una sugerencia, no con una regla.",
+        "texto": "El coach sabe que entrenaste y sugiere una cena que sirve a tu objetivo."
+      },
+      "m6": {
+        "hora": "Domingo",
+        "titulo": "Ves la semana — y el camino.",
+        "texto": "Entrenamientos hechos, comidas registradas, qué cambió y qué viene."
+      }
     },
     "inicio": {
       "eyebrow": "Donde todo empieza",
@@ -80,21 +104,81 @@
     "seloExemplo": "Ejemplo de conversación",
     "oCoach": "Lo que hace el coach",
     "situacoes": {
-      "s1": { "etiqueta": "Poco tiempo", "titulo": "Tienes 25 minutos entre el trabajo y la cena.", "situacao": "Los niños, el trabajo, la casa. Cuando sobra tiempo, sobra poco — y no llega para el entrenamiento que estaba en el papel.", "coach": "Dices cuánto tiempo tienes. La sesión cabe en eso, sin fingir que tienes una hora.", "user": "Hoy solo tengo 25 minutos.", "resposta": "Hacemos 4 ejercicios en circuito, 24 minutos. El mismo foco de hoy." },
-      "s2": { "etiqueta": "En casa", "titulo": "Entrenas en el salón, sin material.", "situacao": "No quieres ir a un gimnasio, o no puedes. Tienes el suelo, una pared y poco espacio.", "coach": "El coach monta sesiones con tu peso corporal y lo que tienes alrededor — y sube la dificultad cuando estés listo.", "user": "Solo tengo el suelo del salón.", "resposta": "Es suficiente. Cuerpo completo con peso corporal, 30 minutos, sin saltos para no molestar al vecino de abajo." },
-      "s3": { "etiqueta": "En el gimnasio", "titulo": "Pagas el gimnasio, pero no sabes qué hacer dentro.", "situacao": "Máquinas que no sabes usar, gente que parece saberlo todo. Siempre acabas haciendo las mismas tres cosas.", "coach": "Llegas con la sesión decidida: qué máquinas, cuántas series, cuánto descanso. Sin improvisar.", "user": "Estoy en el gimnasio, tengo 50 minutos.", "resposta": "Hoy: piernas y espalda. Empieza en la prensa, 4×10. Te explico cada ejercicio cuando llegues a él." },
-      "s4": { "etiqueta": "En el parque", "titulo": "Prefieres entrenar al aire libre.", "situacao": "Un parque cerca de casa, un banco, quizá una barra. Pero nunca sabes bien qué hacer con ellos.", "coach": "El coach usa lo que tiene el parque y monta la sesión a su alrededor.", "user": "Estoy en el parque. Hay un banco y una barra.", "resposta": "Perfecto. Remo en barra baja, subidas al banco e intervalos corriendo. 30 minutos." },
-      "s5": { "etiqueta": "Rutina que cambia", "titulo": "Trabajas por turnos. Ninguna semana es igual.", "situacao": "Cuando tienes la mañana libre, el plan dice que es día de descanso. Cuando libras, el cuerpo pide sofá.", "coach": "Le dices al coach cómo es tu semana — y reorganiza los entrenamientos alrededor de ella, semana a semana.", "user": "Esta semana tengo turnos de noche.", "resposta": "Pasé los entrenamientos a primera hora de la tarde: 3 sesiones cortas. El domingo queda libre." },
-      "s6": { "etiqueta": "Volver", "titulo": "Entrenabas en serio. Después se paró todo.", "situacao": "Un trabajo nuevo, una mudanza, un hijo. Han pasado dos años y ya no sabes por dónde volver a empezar.", "coach": "Empiezas en el nivel en que estás hoy, no en el de hace dos años. El coach sube contigo a medida que vuelves.", "user": "Entrené durante años, pero lo dejé hace dos.", "resposta": "Empezamos con 3 sesiones suaves por semana. Dentro de tres semanas vemos cómo te sientes y subimos." }
+      "s1": {
+        "etiqueta": "Poco tiempo",
+        "titulo": "Tienes 25 minutos entre el trabajo y la cena.",
+        "situacao": "Los niños, el trabajo, la casa. Cuando sobra tiempo, sobra poco — y no llega para el entrenamiento que estaba en el papel.",
+        "coach": "Dices cuánto tiempo tienes. La sesión cabe en eso, sin fingir que tienes una hora.",
+        "user": "Hoy solo tengo 25 minutos.",
+        "resposta": "Hacemos 4 ejercicios en circuito, 24 minutos. El mismo foco de hoy."
+      },
+      "s2": {
+        "etiqueta": "En casa",
+        "titulo": "Entrenas en el salón, sin material.",
+        "situacao": "No quieres ir a un gimnasio, o no puedes. Tienes el suelo, una pared y poco espacio.",
+        "coach": "El coach monta sesiones con tu peso corporal y lo que tienes alrededor — y sube la dificultad cuando estés listo.",
+        "user": "Solo tengo el suelo del salón.",
+        "resposta": "Es suficiente. Cuerpo completo con peso corporal, 30 minutos, sin saltos para no molestar al vecino de abajo."
+      },
+      "s3": {
+        "etiqueta": "En el gimnasio",
+        "titulo": "Pagas el gimnasio, pero no sabes qué hacer dentro.",
+        "situacao": "Máquinas que no sabes usar, gente que parece saberlo todo. Siempre acabas haciendo las mismas tres cosas.",
+        "coach": "Llegas con la sesión decidida: qué máquinas, cuántas series, cuánto descanso. Sin improvisar.",
+        "user": "Estoy en el gimnasio, tengo 50 minutos.",
+        "resposta": "Hoy: piernas y espalda. Empieza en la prensa, 4×10. Te explico cada ejercicio cuando llegues a él."
+      },
+      "s4": {
+        "etiqueta": "En el parque",
+        "titulo": "Prefieres entrenar al aire libre.",
+        "situacao": "Un parque cerca de casa, un banco, quizá una barra. Pero nunca sabes bien qué hacer con ellos.",
+        "coach": "El coach usa lo que tiene el parque y monta la sesión a su alrededor.",
+        "user": "Estoy en el parque. Hay un banco y una barra.",
+        "resposta": "Perfecto. Remo en barra baja, subidas al banco e intervalos corriendo. 30 minutos."
+      },
+      "s5": {
+        "etiqueta": "Rutina que cambia",
+        "titulo": "Trabajas por turnos. Ninguna semana es igual.",
+        "situacao": "Cuando tienes la mañana libre, el plan dice que es día de descanso. Cuando libras, el cuerpo pide sofá.",
+        "coach": "Le dices al coach cómo es tu semana — y reorganiza los entrenamientos alrededor de ella, semana a semana.",
+        "user": "Esta semana tengo turnos de noche.",
+        "resposta": "Pasé los entrenamientos a primera hora de la tarde: 3 sesiones cortas. El domingo queda libre."
+      },
+      "s6": {
+        "etiqueta": "Volver",
+        "titulo": "Entrenabas en serio. Después se paró todo.",
+        "situacao": "Un trabajo nuevo, una mudanza, un hijo. Han pasado dos años y ya no sabes por dónde volver a empezar.",
+        "coach": "Empiezas en el nivel en que estás hoy, no en el de hace dos años. El coach sube contigo a medida que vuelves.",
+        "user": "Entrené durante años, pero lo dejé hace dos.",
+        "resposta": "Empezamos con 3 sesiones suaves por semana. Dentro de tres semanas vemos cómo te sientes y subimos."
+      }
     },
     "procuram": {
       "eyebrow": "Lo que la gente busca",
-      "l1": { "titulo": "Más energía.", "texto": "Para el día, para la familia, para ti." },
-      "l2": { "titulo": "Menos decisiones.", "texto": "Para no gastar toda la energía eligiendo." },
-      "l3": { "titulo": "Más estructura.", "texto": "Saber qué hacer, y cuándo." },
-      "l4": { "titulo": "Más salud.", "texto": "Para estar presente en los años que importan." },
-      "l5": { "titulo": "Más confianza.", "texto": "En el cuerpo, en la postura, en la presencia." },
-      "l6": { "titulo": "Volver a aparecer.", "texto": "Sobre todo los días en que no apetece." }
+      "l1": {
+        "titulo": "Más energía.",
+        "texto": "Para el día, para la familia, para ti."
+      },
+      "l2": {
+        "titulo": "Menos decisiones.",
+        "texto": "Para no gastar toda la energía eligiendo."
+      },
+      "l3": {
+        "titulo": "Más estructura.",
+        "texto": "Saber qué hacer, y cuándo."
+      },
+      "l4": {
+        "titulo": "Más salud.",
+        "texto": "Para estar presente en los años que importan."
+      },
+      "l5": {
+        "titulo": "Más confianza.",
+        "texto": "En el cuerpo, en la postura, en la presencia."
+      },
+      "l6": {
+        "titulo": "Volver a aparecer.",
+        "texto": "Sobre todo los días en que no apetece."
+      }
     },
     "fecho": {
       "titulo1": "La próxima historia aún no existe.",
@@ -103,7 +187,9 @@
       "cta": "Empezar"
     }
   },
-  "nav": { "comecar": "Empezar" },
+  "nav": {
+    "comecar": "Empezar"
+  },
   "auth": {
     "login": {
       "tagline": "Tu coach está donde lo dejaste.",
@@ -117,6 +203,11 @@
       "eyebrow": "BFApp · Tu cuenta",
       "progressoDescricao": "Dónde empezaste, dónde estás y cuánto falta — a partir de lo que registras.",
       "brevemente": "Concepto"
+    }
+  },
+  "plan": {
+    "exemplo": {
+      "nota": "Perfil de ejemplo: nunca ha entrenado con regularidad, tres días por semana, 30 minutos por sesión, en casa y sin material, una rodilla que proteger. El plan de arriba no es una ilustración: es el primer plan que BFApp monta a partir de estas respuestas."
     }
   }
 }

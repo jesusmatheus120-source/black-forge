@@ -36,6 +36,9 @@ export function EcraBFApp({
 }) {
   const t = useTranslations('bfapp')
   const ficheiro = ECRAS_BFAPP[captura]
+  // O selo mostra só o ecrã (UI-0x); a variante completa fica no atributo,
+  // para quem for substituir a captura saber exatamente qual é.
+  const ecra = captura.split('-').slice(0, 2).join('-')
 
   return (
     <div
@@ -57,8 +60,8 @@ export function EcraBFApp({
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-3 border-b border-linha px-5 pb-3 pt-5">
             <span className="eyebrow text-[0.625rem] text-aco-claro">{titulo}</span>
-            <span className="selo text-[0.625rem]">
-              {captura} · {t('conceito')}
+            <span className="selo text-[0.625rem]" data-captura={captura}>
+              {ecra} · {t('conceito')}
             </span>
           </div>
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-4 py-4">

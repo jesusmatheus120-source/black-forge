@@ -1763,7 +1763,7 @@
       "semana": "Semana 1",
       "exercicios": "{count} ejercicios",
       "exclusao": "ejercicios quedaron fuera de este plan, porque el perfil de ejemplo indica una limitación en la rodilla. No son avisos al lado del plan: se eliminan.",
-      "nota": "Perfil de ejemplo: tres días por semana, 30 minutos por sesión, en casa y sin equipamiento. El plan de arriba no es una ilustración: es lo que el generador de Black Forge produce a partir de estas respuestas."
+      "nota": "Perfil de ejemplo: nunca ha entrenado con regularidad, tres días por semana, 30 minutos por sesión, en casa y sin material, una rodilla que proteger. El plan de arriba no es una ilustración: es el primer plan que BFApp monta a partir de estas respuestas."
     },
     "card": {
       "titulo": "Tu plan de entrenamiento",
@@ -2113,7 +2113,7 @@
         },
         "experiencia": {
           "label": "Experiencia",
-          "valor": "Entrenó hace unos años y lo dejó"
+          "valor": "Nunca ha entrenado con regularidad"
         },
         "local": {
           "label": "Dónde entrenas",
