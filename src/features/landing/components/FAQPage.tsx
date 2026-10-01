@@ -1,487 +1,173 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { anim as animBase } from '@/lib/motion'
+import { useLocale, useTranslations } from 'next-intl'
+import { Acordeao } from '@/components/ui/Acordeao'
+import { CtaFlutuante } from '@/components/ui/CtaFlutuante'
+import { PillNav, useSeccaoAtiva } from '@/components/ui/PillNav'
+import { Revelar } from '@/components/ui/Revelar'
+import { HERO_SENTINEL_ID } from '@/lib/landingConstants'
+import { formatPriceCents, PLAN_PRICING } from '@/lib/pricing'
 
-// y=20, duration=0.55 — diferente do resto do site (24/0.5), comportamento
-// existente, preservado ao migrar para o helper partilhado em @/lib/motion.
-function anim(delay = 0) {
-  return animBase(delay, { y: 20, duration: 0.55 })
-}
+/**
+ * /PERGUNTAS — reconstruída a 2026-10-01.
+ *
+ * O QUE MUDOU. As respostas antigas pareciam documentação de
+ * desenvolvimento: uma categoria inteira chamava-se "Coach por conversa
+ * (em desenvolvimento)", e havia "ainda não existe", "os pagamentos ainda
+ * não estão ligados", "esta resposta será atualizada", "um motor de
+ * regras", "calistenia e treino militar" (auditoria mestra, B3/B9/C7).
+ *
+ * Agora as categorias seguem o produto — o BFApp, o coach, treino,
+ * alimentação, progresso, planos, começar — e respondem no presente,
+ * sobre o produto de lançamento. Os LIMITES ficam, e ficam claros: o
+ * coach não substitui médico nem nutricionista, não promete prazos.
+ * Honestidade não é falar do que falta; é não prometer o que não se faz.
+ *
+ * Visual: hero tipográfico à escala do resto do site (antes: 72px
+ * centrado), sub-nav em pills fixa, cada categoria com título fixo à
+ * esquerda e respostas à direita — sem cartões. Mitos e linha do tempo
+ * passam a composições tipográficas.
+ *
+ * Os preços na resposta "Quanto custa?" vêm de `PLAN_PRICING`, nunca
+ * escritos na copy.
+ */
+const CATEGORIAS = [
+  { id: 'bfapp', perguntas: ['q1', 'q2', 'q3', 'q4', 'q5'] },
+  { id: 'coach', perguntas: ['q1', 'q2', 'q3', 'q4'] },
+  { id: 'treino', perguntas: ['q1', 'q2', 'q3', 'q4'] },
+  { id: 'alimentacao', perguntas: ['q1', 'q2', 'q3'] },
+  { id: 'progresso', perguntas: ['q1', 'q2', 'q3'] },
+  { id: 'planos', perguntas: ['q1', 'q2', 'q3', 'q4'] },
+  { id: 'comecar', perguntas: ['q1', 'q2', 'q3', 'q4'] },
+] as const
 
-// Hero section
-function FAQHero() {
-  const t = useTranslations('faqPage')
-  const locale = useLocale()
+const IDS = CATEGORIAS.map((c) => c.id) as string[]
+const MITOS = ['m1', 'm2', 'm3', 'm4', 'm5'] as const
+const SEMANAS = ['w1', 'w2', 'w3', 'w4'] as const
 
-  return (
-    <section className="bg-fundo px-6 pt-32 pb-20 flex flex-col items-center text-center">
-      <motion.p {...anim(0)} className="eyebrow mb-4">
-        {t('heroEyebrow')}
-      </motion.p>
-
-      <motion.h1 {...anim(0.1)} className="display display-pagina mb-5 text-branco-cinza">
-        {t('heroTitle')}
-      </motion.h1>
-
-      <motion.p {...anim(0.2)} className="text-base sm:text-lg max-w-xl leading-relaxed text-aco-claro">
-        {t('heroSub')}
-      </motion.p>
-
-      {/* Before-anything honest bullets */}
-      <motion.div
-        {...anim(0.3)}
-        className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl w-full text-left"
-      >
-        {(['b1', 'b2', 'b3', 'b4'] as const).map((key) => (
-          <div key={key} className="superficie flex items-start gap-3 px-4 py-3">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-              className="mt-0.5 shrink-0 text-verde"
-            >
-              <path d="M4 10.5L8 14.5L16 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span className="text-sm leading-snug text-aco-claro">{t(key)}</span>
-          </div>
-        ))}
-      </motion.div>
-
-      {/* Jump to questionnaire */}
-      <motion.a
-        {...anim(0.4)}
-        href={`/${locale}/questionario`}
-        className="btn btn-primario mt-10 min-h-14 px-8"
-        whileTap={{ scale: 0.97 }}
-      >
-        {t('ctaCta')}
-      </motion.a>
-    </section>
-  )
-}
-
-// Category navigation (sticky)
-const CATEGORIES = [
-  { id: 'method',  navKey: 'navMethod'  as const },
-  { id: 'results', navKey: 'navResults' as const },
-  { id: 'plan',    navKey: 'navPlan'    as const },
-  { id: 'payment', navKey: 'navPayment' as const },
-  { id: 'ai',      navKey: 'navAI'      as const },
-  { id: 'start',   navKey: 'navStart'   as const },
-]
-
-function FAQCategoryNav({ active }: { active: string }) {
-  const t = useTranslations('faqPage')
-
-  return (
-    <nav
-      className="sticky z-30 top-14 py-3 px-4 overflow-x-auto border-b border-linha bg-fundo/95 backdrop-blur-sm"
-      aria-label={t('navAriaLabel')}
-    >
-      <ul className="flex items-center gap-2 min-w-max mx-auto justify-center">
-        {CATEGORIES.map((cat) => {
-          const isActive = active === cat.id
-          return (
-            <li key={cat.id}>
-              <a
-                href={`#faq-${cat.id}`}
-                aria-current={isActive ? 'true' : undefined}
-                className={`rounded-controlo border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-200 ${
-                  isActive
-                    ? 'border-linha-forte bg-superficie-alta text-branco-cinza'
-                    : 'border-transparent text-aco hover:text-branco-cinza'
-                }`}
-              >
-                {t(cat.navKey)}
-              </a>
-            </li>
-          )
-        })}
-      </ul>
-    </nav>
-  )
-}
-
-// Single accordion item
-function AccordionItem({
-  id,
-  question,
-  answer,
-  open,
-  onToggle,
-}: {
-  id: string
-  question: string
-  answer: string
-  open: boolean
-  onToggle: () => void
-}) {
-  const shouldReduce = useReducedMotion()
-  const panelId = `faq-panel-${id}`
-  const headerId = `faq-header-${id}`
-
-  return (
-    <div className="border-b border-linha">
-      <button
-        id={headerId}
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={onToggle}
-        className={`w-full flex items-center justify-between gap-4 py-5 text-left transition-colors duration-150 hover:text-branco-cinza ${
-          open ? 'text-branco-cinza' : 'text-aco-claro'
-        }`}
-      >
-        <span className="text-base sm:text-lg font-semibold leading-snug">{question}</span>
-        <span
-          className="shrink-0 w-6 h-6 flex items-center justify-center rounded-controlo border border-linha-forte text-aco-claro transition-transform duration-200"
-          style={{ transform: open ? 'rotate(45deg)' : 'none' }}
-          aria-hidden="true"
-        >
-          +
-        </span>
-      </button>
-
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={panelId}
-            role="region"
-            aria-labelledby={headerId}
-            initial={shouldReduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-            animate={shouldReduce ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
-            exit={shouldReduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: 'easeInOut' }}
-            style={{ overflow: 'hidden' }}
-          >
-            <p className="pb-5 text-sm sm:text-base leading-relaxed text-aco">{answer}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-// One FAQ category block
-function FAQCategoryBlock({
-  id,
-  title,
-  badge,
-  items,
-  observerRef,
-}: {
-  id: string
-  title: string
-  badge: string
-  items: { id: string; q: string; a: string }[]
-  observerRef: (el: HTMLElement | null) => void
-}) {
-  const [openId, setOpenId] = useState<string | null>(null)
-
-  return (
-    <section
-      id={`faq-${id}`}
-      ref={observerRef}
-      className="scroll-mt-28"
-    >
-      <motion.div {...anim(0)} className="mb-6">
-        <p className="eyebrow mb-2">{badge}</p>
-        <h2 className="display display-secao text-branco-cinza">{title}</h2>
-      </motion.div>
-
-      <div>
-        {items.map((item) => (
-          <AccordionItem
-            key={item.id}
-            id={item.id}
-            question={item.q}
-            answer={item.a}
-            open={openId === item.id}
-            onToggle={() => setOpenId(openId === item.id ? null : item.id)}
-          />
-        ))}
-      </div>
-    </section>
-  )
-}
-
-// All 6 FAQ categories
-function FAQCategories({ onActiveChange }: { onActiveChange: (id: string) => void }) {
-  const t = useTranslations('faqPage')
-  const sectionRefs = useRef<Map<string, HTMLElement>>(new Map())
-
-  const categories = [
-    {
-      id: 'method',
-      title: t('catMethodTitle'),
-      badge: t('catMethodBadge'),
-      items: [
-        { id: 'm1', q: t('m1q'), a: t('m1a') },
-        { id: 'm2', q: t('m2q'), a: t('m2a') },
-        { id: 'm3', q: t('m3q'), a: t('m3a') },
-        { id: 'm4', q: t('m4q'), a: t('m4a') },
-        { id: 'm5', q: t('m5q'), a: t('m5a') },
-      ],
-    },
-    {
-      id: 'results',
-      title: t('catResultsTitle'),
-      badge: t('catResultsBadge'),
-      items: [
-        { id: 'r1', q: t('r1q'), a: t('r1a') },
-        { id: 'r2', q: t('r2q'), a: t('r2a') },
-        { id: 'r3', q: t('r3q'), a: t('r3a') },
-        { id: 'r4', q: t('r4q'), a: t('r4a') },
-      ],
-    },
-    {
-      id: 'plan',
-      title: t('catPlanTitle'),
-      badge: t('catPlanBadge'),
-      items: [
-        { id: 'p1', q: t('p1q'), a: t('p1a') },
-        { id: 'p2', q: t('p2q'), a: t('p2a') },
-        { id: 'p3', q: t('p3q'), a: t('p3a') },
-        { id: 'p4', q: t('p4q'), a: t('p4a') },
-        { id: 'p5', q: t('p5q'), a: t('p5a') },
-      ],
-    },
-    {
-      id: 'payment',
-      title: t('catPaymentTitle'),
-      badge: t('catPaymentBadge'),
-      items: [
-        { id: 'pay1', q: t('pay1q'), a: t('pay1a') },
-        { id: 'pay2', q: t('pay2q'), a: t('pay2a') },
-        { id: 'pay3', q: t('pay3q'), a: t('pay3a') },
-        { id: 'pay4', q: t('pay4q'), a: t('pay4a') },
-      ],
-    },
-    {
-      id: 'ai',
-      title: t('catAITitle'),
-      badge: t('catAIBadge'),
-      items: [
-        { id: 'ai1', q: t('ai1q'), a: t('ai1a') },
-        { id: 'ai2', q: t('ai2q'), a: t('ai2a') },
-        { id: 'ai3', q: t('ai3q'), a: t('ai3a') },
-        { id: 'ai4', q: t('ai4q'), a: t('ai4a') },
-      ],
-    },
-    {
-      id: 'start',
-      title: t('catStartTitle'),
-      badge: t('catStartBadge'),
-      items: [
-        { id: 's1', q: t('s1q'), a: t('s1a') },
-        { id: 's2', q: t('s2q'), a: t('s2a') },
-        { id: 's3', q: t('s3q'), a: t('s3a') },
-        { id: 's4', q: t('s4q'), a: t('s4a') },
-      ],
-    },
-  ]
-
-  // IntersectionObserver — update active category based on which section is most visible
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id.replace('faq-', '')
-            onActiveChange(id)
-          }
-        })
-      },
-      { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
-    )
-
-    sectionRefs.current.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [onActiveChange])
-
-  return (
-    <div className="flex flex-col gap-16">
-      {categories.map((cat) => (
-        <FAQCategoryBlock
-          key={cat.id}
-          id={cat.id}
-          title={cat.title}
-          badge={cat.badge}
-          items={cat.items}
-          observerRef={(el) => {
-            if (el) sectionRefs.current.set(cat.id, el)
-            else sectionRefs.current.delete(cat.id)
-          }}
-        />
-      ))}
-    </div>
-  )
-}
-
-// Myths vs Reality cards
-function MythCards() {
-  const t = useTranslations('faqPage')
-
-  const myths = [
-    { myth: t('myth1myth'), real: t('myth1real') },
-    { myth: t('myth2myth'), real: t('myth2real') },
-    { myth: t('myth3myth'), real: t('myth3real') },
-    { myth: t('myth4myth'), real: t('myth4real') },
-    { myth: t('myth5myth'), real: t('myth5real') },
-    { myth: t('myth6myth'), real: t('myth6real') },
-  ]
-
-  return (
-    <section className="secao bg-fundo px-6">
-      <div className="max-w-5xl mx-auto">
-        <motion.div {...anim(0)} className="text-center mb-12">
-          <p className="eyebrow mb-3">{t('mythBadge')}</p>
-          <h2 className="display display-secao text-branco-cinza">{t('mythTitle')}</h2>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {myths.map((item, i) => (
-            <motion.div key={i} {...anim(i * 0.07)} className="superficie overflow-hidden">
-              {/* Mito / Realidade: a cor aqui é semântica, não decorativa —
-                  brasa-texto é a cor de erro do sistema e verde é a de
-                  confirmação. Nenhuma das duas pinta fundos nem bordas. */}
-              <div className="px-5 py-4 border-b border-linha">
-                <p className="eyebrow mb-1 text-brasa-texto">{t('mythLabel')}</p>
-                <p className="text-sm leading-snug text-aco-claro">
-                  "{item.myth}"
-                </p>
-              </div>
-              <div className="px-5 py-4">
-                <p className="eyebrow mb-1 text-verde">{t('realLabel')}</p>
-                <p className="text-sm leading-snug text-aco">{item.real}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-// Habit timeline
-function HabitTimeline() {
-  const t = useTranslations('faqPage')
-
-  const steps = [
-    { week: t('tl1week'), title: t('tl1title'), body: t('tl1body') },
-    { week: t('tl2week'), title: t('tl2title'), body: t('tl2body') },
-    { week: t('tl3week'), title: t('tl3title'), body: t('tl3body') },
-    { week: t('tl4week'), title: t('tl4title'), body: t('tl4body') },
-  ]
-
-  return (
-    <section className="secao bg-fundo px-6">
-      <div className="max-w-4xl mx-auto">
-        <motion.div {...anim(0)} className="text-center mb-14">
-          <p className="eyebrow mb-3">{t('timelineBadge')}</p>
-          <h2 className="display display-secao text-branco-cinza">{t('timelineTitle')}</h2>
-        </motion.div>
-
-        <div className="relative">
-          {/* vertical connector line */}
-          <div className="absolute left-6 top-0 bottom-0 w-px hidden sm:block bg-linha-forte" aria-hidden="true" />
-
-          <div className="flex flex-col gap-8">
-            {steps.map((step, i) => (
-              <motion.div key={i} {...anim(i * 0.1)} className="flex items-start gap-6 sm:gap-8 pl-0 sm:pl-14 relative">
-                {/* dot */}
-                <div
-                  className="absolute left-4 top-1 hidden sm:block w-4 h-4 rounded-full border-2 border-branco-cinza bg-fundo shrink-0"
-                  aria-hidden="true"
-                />
-                <div className="superficie p-5 flex-1">
-                  <p className="eyebrow mb-1">{step.week}</p>
-                  <h3 className="display display-cartao mb-2 text-branco-cinza">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-aco">{step.body}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-// Stuck section
-function StuckSection() {
-  const t = useTranslations('faqPage')
-  const locale = useLocale()
-
-  return (
-    <section className="bg-fundo px-6 py-16">
-      <motion.div {...anim(0)} className="superficie max-w-3xl mx-auto text-center p-10">
-        <p className="eyebrow mb-3">{t('stuckBadge')}</p>
-        <h2 className="display display-secao mb-5 text-branco-cinza">{t('stuckTitle')}</h2>
-        <p className="text-base leading-relaxed mb-8 text-aco">{t('stuckBody')}</p>
-        <a href={`/${locale}/questionario`} className="btn btn-secundario px-8">
-          {t('stuckCta')}
-        </a>
-      </motion.div>
-    </section>
-  )
-}
-
-// Final CTA
-function FAQCTA() {
-  const t = useTranslations('faqPage')
-  const locale = useLocale()
-
-  return (
-    <section className="secao bg-fundo px-6 text-center">
-      <motion.div {...anim(0)} className="max-w-2xl mx-auto">
-        <h2 className="display display-pagina mb-5 text-branco-cinza">{t('ctaTitle')}</h2>
-        <p className="text-base sm:text-lg mb-8 text-aco-claro">{t('ctaBody')}</p>
-        <motion.a
-          href={`/${locale}/questionario`}
-          whileTap={{ scale: 0.97 }}
-          className="btn btn-primario min-h-14 px-10"
-        >
-          {t('ctaCta')}
-        </motion.a>
-        <p className="mt-4 text-xs text-aco">{t('ctaSub')}</p>
-      </motion.div>
-    </section>
-  )
-}
-
-// Root export
 export function FAQPage() {
-  const [activeCategory, setActiveCategory] = useState('method')
+  const t = useTranslations('perguntas')
+  const locale = useLocale()
+  const ativa = useSeccaoAtiva(IDS)
 
-  // Deep-link support: open category from URL hash on mount
-  useEffect(() => {
-    const hash = window.location.hash.replace('#faq-', '')
-    if (hash && CATEGORIES.some((c) => c.id === hash)) {
-      setActiveCategory(hash)
-    }
-  }, [])
+  const precos = {
+    mensal: formatPriceCents(PLAN_PRICING.monthly.amountCents, locale),
+    trimestral: formatPriceCents(PLAN_PRICING.quarterly.amountCents, locale),
+    anual: formatPriceCents(PLAN_PRICING.yearly.amountCents, locale),
+  }
 
   return (
     <>
-      <FAQHero />
+      {/* ═══ HERO tipográfico ═══ */}
+      <section className="gutter mx-auto max-w-[110rem] pb-16 pt-36 lg:pb-24 lg:pt-48">
+        <Revelar variante="titulo">
+          <h1 className="display display-hero medida-titulo text-branco-cinza">{t('hero.titulo')}</h1>
+          <p className="medida-texto mt-8 text-lg leading-relaxed text-aco-claro sm:text-xl">{t('hero.lead')}</p>
+        </Revelar>
+      </section>
+      <div id={HERO_SENTINEL_ID} aria-hidden="true" />
 
-      <FAQCategoryNav active={activeCategory} />
-
-      <div className="bg-fundo px-6 py-16">
-        <div className="max-w-3xl mx-auto">
-          <FAQCategories onActiveChange={setActiveCategory} />
+      {/* ═══ SUB-NAV fixa ═══ */}
+      <div className="sticky top-14 z-30 border-y border-linha bg-fundo/95 backdrop-blur-sm">
+        <div className="gutter mx-auto max-w-[110rem] py-2">
+          <PillNav
+            items={CATEGORIAS.map((c) => ({ id: c.id, label: t(`categorias.${c.id}`) }))}
+            activeId={ativa}
+            modo="ancora"
+            ariaLabel={t('navAria')}
+          />
         </div>
       </div>
 
-      <MythCards />
-      <HabitTimeline />
-      <StuckSection />
-      <FAQCTA />
+      {/* ═══ CATEGORIAS ═══ */}
+      <div className="gutter mx-auto max-w-[110rem]">
+        {CATEGORIAS.map((cat) => (
+          <section
+            key={cat.id}
+            id={cat.id}
+            className="grid scroll-mt-32 grid-cols-1 gap-8 border-b border-linha py-16 lg:grid-cols-12 lg:gap-16 lg:py-24"
+          >
+            <div className="lg:col-span-4">
+              <h2 className="display display-secao text-branco-cinza lg:sticky lg:top-36">
+                {t(`categorias.${cat.id}`)}
+              </h2>
+            </div>
+            <div className="lg:col-span-7 lg:col-start-6">
+              <Acordeao
+                variante="lista"
+                items={cat.perguntas.map((q) => ({
+                  id: `${cat.id}-${q}`,
+                  titulo: t(`itens.${cat.id}.${q}.p`),
+                  conteudo: t(`itens.${cat.id}.${q}.r`, precos),
+                }))}
+              />
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {/* ═══ MITOS — tipográfico ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto max-w-[110rem]">
+          <Revelar variante="titulo">
+            <p className="eyebrow">{t('mitos.eyebrow')}</p>
+            <h2 className="display display-capitulo mt-5 text-branco-cinza">{t('mitos.titulo')}</h2>
+          </Revelar>
+          <dl className="mt-14 flex flex-col">
+            {MITOS.map((m) => (
+              <Revelar
+                key={m}
+                variante="bloco"
+                className="grid grid-cols-1 gap-3 border-t border-linha py-8 lg:grid-cols-12 lg:gap-0"
+              >
+                <dt className="lg:col-span-5">
+                  <span className="sr-only">{t('mitos.mito')}: </span>
+                  <span className="display display-bloco text-aco">“{t(`mitos.${m}.mito`)}”</span>
+                </dt>
+                <dd className="text-lg leading-relaxed text-branco-cinza lg:col-span-6 lg:col-start-7">
+                  <span className="sr-only">{t('mitos.realidade')}: </span>
+                  {t(`mitos.${m}.realidade`)}
+                </dd>
+              </Revelar>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ═══ LINHA DO TEMPO DO HÁBITO ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto max-w-[110rem]">
+          <Revelar variante="titulo">
+            <p className="eyebrow">{t('habito.eyebrow')}</p>
+            <h2 className="display display-capitulo medida-titulo mt-5 text-branco-cinza">{t('habito.titulo')}</h2>
+          </Revelar>
+          <ol className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {SEMANAS.map((w, i) => (
+              <Revelar key={w} as="li" variante="bloco" delay={i * 0.06} className="border-t border-linha-forte pt-6">
+                <p className="eyebrow text-aco-claro">{t(`habito.${w}.semana`)}</p>
+                <h3 className="display display-bloco mt-3 text-branco-cinza">{t(`habito.${w}.titulo`)}</h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-aco-claro">{t(`habito.${w}.texto`)}</p>
+              </Revelar>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ═══ FECHO ═══ */}
+      <section className="secao-full">
+        <div className="gutter mx-auto max-w-[110rem]">
+          <Revelar variante="titulo" className="flex flex-col items-start gap-8">
+            <h2 className="display display-capitulo medida-titulo text-branco-cinza">{t('fecho.titulo')}</h2>
+            <p className="medida-texto text-base leading-relaxed text-aco-claro">{t('fecho.texto')}</p>
+            <a href={`/${locale}/questionario`} className="btn btn-primario">
+              {t('fecho.cta')}
+            </a>
+            <p className="text-[0.875rem] text-aco">{t('fecho.sub')}</p>
+          </Revelar>
+        </div>
+      </section>
+
+      <CtaFlutuante href={`/${locale}/questionario`} label={t('fecho.cta')} />
     </>
   )
 }
