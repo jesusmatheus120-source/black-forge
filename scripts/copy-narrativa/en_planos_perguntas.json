@@ -1,0 +1,161 @@
+{
+  "planos": {
+    "meta": {
+      "title": "Plans | Black Forge",
+      "description": "The full BFApp — coach, training, food and progress — for one price. Monthly, quarterly or yearly, with no tiers or extras."
+    },
+    "indisponivel": {
+      "title": "Plans unavailable.",
+      "body": "The plans page is temporarily unavailable. Please try again in a moment."
+    },
+    "hero": {
+      "titulo": "One price. Everything included.",
+      "lead": "The full BFApp — coach, training, food and progress. No tiers, no extras: you only choose how often you pay."
+    },
+    "pausa": {
+      "titulo1": "You didn't fail for lack of willpower.",
+      "titulo2": "You were missing someone deciding with you.",
+      "p1": "Every time you trained on your own, you had to decide everything: which exercises, how many sets, how often, what to eat, what to do the day your knee starts acting up.",
+      "p2": "That's what's on this side: a coach that decides with you, every day."
+    },
+    "periodos": {
+      "monthly": { "label": "Monthly" },
+      "quarterly": { "label": "Quarterly" },
+      "yearly": { "label": "Yearly" }
+    },
+    "precos": {
+      "eyebrow": "Choose how often you pay",
+      "titulo": "The same BFApp. Three ways to pay.",
+      "diario": "less than {value} a day",
+      "equivalente": "≈ {value} / month",
+      "poupa": "Save {percent}%",
+      "cta": "Get started",
+      "antes": "You start with the questionnaire and see your plan summary before you pay. No contracts, no minimum term."
+    },
+    "inclui": {
+      "eyebrow": "What's included",
+      "titulo": "Everything BFApp does, on every plan.",
+      "nota": "In Portuguese, English and Spanish. Works in your phone or computer browser.",
+      "grupos": {
+        "coach": { "titulo": "Coach", "i1": "Conversation with context: it knows your goal, your time and your history", "i2": "Answers when you need them", "i3": "Adjusts your plan when you tell it what changed" },
+        "treino": { "titulo": "Training", "i1": "A plan built from your context", "i2": "At home, in the park or at the gym, with the equipment you have", "i3": "Risky exercises removed based on your limitations" },
+        "alimentacao": { "titulo": "Food", "i1": "Meal logging in plain language", "i2": "Suggestions tied to your goal and your day", "i3": "No mandatory calorie counting" },
+        "progresso": { "titulo": "Progress", "i1": "Training and food dashboards for your week", "i2": "Start, now, goal and how far to go", "i3": "A history of everything you've done" }
+      }
+    },
+    "comparacao": {
+      "eyebrow": "The difference",
+      "titulo": "A coach, versus a generic plan.",
+      "colCriterio": "Criterion",
+      "colBfapp": "BFApp",
+      "colGenerico": "Generic plan",
+      "sim": "Yes",
+      "nao": "No",
+      "r1": "Starts from your context",
+      "r2": "Tells you what to do today",
+      "r3": "Adapts to place and equipment",
+      "r4": "Adjusts when you tell it what changed",
+      "r5": "Removes what could hurt you",
+      "r6": "Includes food",
+      "r7": "Shows progress and history",
+      "r8": "Fits the time you have"
+    },
+    "perguntas": {
+      "eyebrow": "Questions",
+      "titulo": "Before you choose."
+    },
+    "fecho": {
+      "titulo": "The first step is the questionnaire.",
+      "texto": "You don't need to be motivated to answer a few questions. At the end you see your plan summary — and only then do you decide.",
+      "cta": "Get started"
+    }
+  },
+  "perguntas": {
+    "meta": {
+      "title": "Frequently asked questions | Black Forge",
+      "description": "What BFApp is, what the coach does, training at home, in the park or at the gym, food, progress, pricing and how to start."
+    },
+    "hero": {
+      "titulo": "Questions before you start.",
+      "lead": "What BFApp is, what the coach does — and what it doesn't —, what it costs and how you start."
+    },
+    "navAria": "Question categories",
+    "categorias": {
+      "bfapp": "BFApp",
+      "coach": "The coach",
+      "treino": "Training",
+      "alimentacao": "Food",
+      "progresso": "Progress",
+      "planos": "Plans and payment",
+      "comecar": "Getting started"
+    },
+    "itens": {
+      "bfapp": {
+        "q1": { "p": "What is BFApp?", "r": "A personal coach powered by artificial intelligence. It knows your context — goal, time, where you train, limitations — and decides your training with you, helps you with food, keeps track of what you do and shows you your progress. When your life changes, your plan changes with you." },
+        "q2": { "p": "Does it really use artificial intelligence?", "r": "Yes. The coach uses AI to understand what you tell it and combine it with what it already knows about you. Some rules always apply, whatever is asked — for example, exercises that could aggravate a limitation you reported never make it in." },
+        "q3": { "p": "Does it replace a trainer, a nutritionist or a doctor?", "r": "No. A trainer watches you train and corrects your form in real time; a nutritionist or a doctor assesses your health. The coach is with you day to day and decides with you what to do — but it doesn't replace professional advice." },
+        "q4": { "p": "Is it for women? And for my age?", "r": "Yes. BFApp has no target gender or age: it starts from your context. It was designed for people with real lives — work, family, little time and a body that's no longer twenty." },
+        "q5": { "p": "Do I need to install anything?", "r": "No. BFApp works in your phone or computer browser, in Portuguese, English and Spanish." }
+      },
+      "coach": {
+        "q1": { "p": "What can I ask the coach?", "r": "What you'd ask a trainer who knows you: what to train today, shorten the session because you have less time, adapt to where you are, suggest a meal, explain an exercise, reorganise the week or understand how you're progressing." },
+        "q2": { "p": "How does the plan adapt?", "r": "The questionnaire gives the coach its first context. After that, whenever something changes — less time, somewhere else, no equipment, a shorter week, a new pain — you tell it, and it adjusts what makes sense. You never start over." },
+        "q3": { "p": "Does the coach remember what I told it?", "r": "Yes. Your context, what you've done and what you've logged are saved. You don't have to explain an injury or your routine every time you open BFApp." },
+        "q4": { "p": "What if something hurts?", "r": "Tell the coach. It removes the exercises that could aggravate that area and suggests alternatives. If the pain persists or is strong, the advice is always the same: see a health professional." }
+      },
+      "treino": {
+        "q1": { "p": "Do I need a gym?", "r": "No. You train at home, in the park or at the gym. You say where you are and what you have to hand, and the session is decided for that." },
+        "q2": { "p": "Is it for people who have never trained?", "r": "Yes. You start at the level you report, with the simplest version of each exercise, and the difficulty goes up as you progress." },
+        "q3": { "p": "How long are the workouts?", "r": "As long as you have. You set the duration in the questionnaire and, on a tighter day, you tell the coach — the session adjusts." },
+        "q4": { "p": "How many days a week do I have to train?", "r": "The ones you have. Three consistent days beat six irregular ones. If you have fewer in a given week, the coach reorganises." }
+      },
+      "alimentacao": {
+        "q1": { "p": "Does BFApp help with food?", "r": "Yes. You log what you eat in plain language and the coach suggests meals that fit your goal and your day. It sits in the same place as your training, because the two go together." },
+        "q2": { "p": "Do I have to count calories?", "r": "No. You log in sentences, not grams. The aim is to help you make better decisions, not to turn food into a spreadsheet." },
+        "q3": { "p": "Does it replace a nutritionist's plan?", "r": "No. The suggestions are general guidance to support your training. If you have a health condition or specific needs, see a professional." }
+      },
+      "progresso": {
+        "q1": { "p": "What do I see in progress?", "r": "Where you started, where you are, your goal, what changed, how far you have to go and your next action — plus your weekly training and food dashboards." },
+        "q2": { "p": "Is my history saved?", "r": "Yes. Workouts done, meals logged and the versions of your plan stay in your history." },
+        "q3": { "p": "How long until I see results?", "r": "We don't promise deadlines or numbers. It depends on where you start, your sleep, your food and your consistency. What BFApp does is take decisions out of your way and show you, honestly, what's changing." }
+      },
+      "planos": {
+        "q1": { "p": "How much does it cost?", "r": "There's one product, everything included: {mensal} a month, {trimestral} a quarter or {anual} a year. No tiers, no extras." },
+        "q2": { "p": "Do I see anything before paying?", "r": "Yes. At the end of the questionnaire you see the summary of the plan built from your answers. The subscription unlocks the full BFApp: coach, training, food and progress." },
+        "q3": { "p": "Can I cancel at any time?", "r": "Yes. You cancel in your account, with no penalties and no minimum term." },
+        "q4": { "p": "Are payments secure?", "r": "They're processed by Stripe. Black Forge never sees or stores your card details." }
+      },
+      "comecar": {
+        "q1": { "p": "How do I start?", "r": "You answer the questionnaire — 17 questions, one at a time. You see your plan summary, create an account and choose how often you pay." },
+        "q2": { "p": "How long does the questionnaire take?", "r": "A few minutes. You can stop halfway: your answers are saved." },
+        "q3": { "p": "Is the questionnaire required?", "r": "Yes. It's the coach's first context — without it, anything it recommended would be generic." },
+        "q4": { "p": "What if my goals change?", "r": "Tell the coach. The new goal becomes part of your context, and the plan adjusts from there." }
+      }
+    },
+    "mitos": {
+      "eyebrow": "Myths",
+      "titulo": "Myths that hold you back.",
+      "mito": "Myth",
+      "realidade": "Reality",
+      "m1": { "mito": "I need to be in shape to start.", "realidade": "You start where you are. The coach starts from your level today." },
+      "m2": { "mito": "No gym, no results.", "realidade": "Home, park or gym: what counts is showing up with a session that makes sense for where you are." },
+      "m3": { "mito": "I have to train every day.", "realidade": "Three consistent sessions a week beat seven irregular ones." },
+      "m4": { "mito": "I tried and failed. I'm not disciplined.", "realidade": "You failed on a plan you had to build and adjust alone. Discipline is easier when someone decides with you." },
+      "m5": { "mito": "An app doesn't know me.", "realidade": "The coach starts from what you told it and what you log — and it remembers. That's the difference from a generic plan." }
+    },
+    "habito": {
+      "eyebrow": "Timeline",
+      "titulo": "How long does it take to build a habit?",
+      "w1": { "semana": "Weeks 1–2", "titulo": "The start", "texto": "High motivation, body adapting. It's normal for it to be hard. The coach doesn't ask for perfection — it asks you to show up." },
+      "w2": { "semana": "Weeks 3–4", "titulo": "The first test", "texto": "Early motivation drops. This is where having the decisions already made replaces willpower." },
+      "w3": { "semana": "Weeks 5–8", "titulo": "The real adjustment", "texto": "Your body adjusts to the volume. The session that was hard in week one usually stops being hard." },
+      "w4": { "semana": "Weeks 9–12", "titulo": "It stops being a decision", "texto": "Training becomes part of the week, like anything else you do without thinking." }
+    },
+    "fecho": {
+      "titulo": "Doubt doesn't go away by waiting.",
+      "texto": "Answer the questionnaire and see the plan summary it produces. You can stop halfway.",
+      "cta": "Get started",
+      "sub": "No card needed to see the summary."
+    }
+  }
+}
