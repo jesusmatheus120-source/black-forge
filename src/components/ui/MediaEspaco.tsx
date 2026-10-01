@@ -34,7 +34,10 @@ export function MediaEspaco({
 
   const src = ehVideo(ficheiro) ? ficheiro.poster : ficheiro.imagem
 
+  // `<img>` e não `next/image`: o registo de assets não guarda dimensões
+  // intrínsecas, e o espaço já é reservado por aspect-ratio.
   return (
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
       alt={espaco.descricao}

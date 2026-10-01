@@ -119,7 +119,7 @@ export function UITreino({ local }: { local: LocalTreino }) {
         </div>
         <p className="mt-2 text-[0.75rem] text-aco">{t('treino.semana')}</p>
         {/* Uma imagem de um botão, não um botão: não é interativo. */}
-        <span className="mt-4 flex min-h-11 w-full items-center justify-center rounded-[var(--radius-controlo)] bg-brasa text-[0.8125rem] font-semibold text-branco-cinza">
+        <span className="mt-4 flex min-h-11 w-full items-center justify-center rounded-[var(--radius-controlo)] bg-brasa text-[0.8125rem] font-semibold text-white">
           {t('treino.feito')}
         </span>
       </div>

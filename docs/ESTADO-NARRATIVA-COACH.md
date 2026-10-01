@@ -21,50 +21,47 @@ ainda não existe. Ler antes: `docs/2026-10-01-auditoria-mestra-bfapp.md`.
   o dono pediu a natureza do produto na primeira dobra. **CLAUDE.md por
   atualizar pelo dono.**
 
-## Feito (WRITTEN — ainda não compilado nem verificado no browser)
-- `src/lib/assets.ts` — novos espaços (HOME_COACH, TREINO_LOCAIS,
-  HOME_ALIMENTACAO, PLANOS_CONTEXTO, SITUACOES_HISTORIAS, AUTH_PAINEL) e o
-  registo `ECRAS_BFAPP` (14 capturas, uma por variante de UI-01…UI-06)
-- `src/lib/launchGate.ts` — L1…L11
-- `src/components/ui/MediaEspaco.tsx` — média em fluxo lida do registo
-- `src/features/landing/components/bfapp/EcraBFApp.tsx` (moldura 9:16 +
-  selo "Conceito") e `EcrasBFApp.tsx` (UICoach, UITreino, UIAlimentacao,
-  UIProgresso, UIDashTreino, UIDashAlimentacao) — namespace `bfapp`
-- Homepage nova (`src/app/[locale]/page.tsx`): Hero → Pausa → Contexto →
-  Coach → Treino (pills) → Alimentação → Registo (folha clara, BlocoMedia)
-  → Progresso → Adaptação (interativo) → Ciclo → Planos (folha clara) →
-  Perguntas → Fecho. Namespaces `home`, `planos`, `perguntas`, `bfapp`.
-- Partilhados: `landing/components/planos/CartoesPreco.tsx`, `IncluiGrupos.tsx`
-- Apagados: ContrasteSection, MomentosSection, PersonasSection,
-  PorqueBlackForge*, PlanoSection, UIConceptualBFApp
+## Feito — APPLIED (código commitado; typecheck 0, build OK, lint sem erros novos, contraste OK)
+- Registo de média + `ECRAS_BFAPP` (14 capturas) em `src/lib/assets.ts`;
+  `src/lib/launchGate.ts` (L1…L11 — bloqueiam deploy público)
+- Ecrãs conceptuais UI-01…UI-06: `landing/components/bfapp/` (selo "Conceito")
+- `src/components/ui/MediaEspaco.tsx`
+- Homepage nova (13 capítulos) — `src/app/[locale]/page.tsx` + `homepage/*`
+- `/como-funciona` (um dia com o BFApp), `/planos`, `/historias` (6 situações),
+  `/perguntas` (categorias novas + JSON-LD) — todos reescritos
+- Nav: CTA "Começar" → questionário (desktop e mobile)
+- Login/registo: `AuthLayout` com painel de média `AUTH_PAINEL`; `AuthHeader` editorial
+- Conta: Navbar + cabeçalho editorial; ProgressCard sem "em desenvolvimento"
+- Copy PT/EN/ES: fontes em `scripts/copy-narrativa/*.json`, aplicar com
+  `python3 scripts/copy-narrativa/merge.py` (paridade 1177 chaves nas 3 línguas)
+- Namespaces antigos removidos com `scripts/copy-narrativa/limpar.py`
+  (preservados: `stories.profiles`, `method`)
+- Perfil de exemplo do plano: experiência `never` (evita "Shadow boxing")
 
 ## Por fazer, por ordem
-1. **Copy PT/EN/ES** dos namespaces `home`, `bfapp`, `planos`, `perguntas`,
-   `comoFunciona`, `historias` (+ `footer.tagline`, `nav.comecar`,
-   `auth.login/registo.tagline/quote`, `auth.conta.progresso*`) — script de
-   merge para os três `messages/*.json`
-2. `/como-funciona` — "Um dia com o BFApp" (BlocoMedia por horas), o
-   questionário como primeiro contexto (PlanoExemplo real), folha clara
-   "o que o coach faz / não faz", perguntas, fecho
-3. `/planos` — hero, pausa, folha clara (CartoesPreco + IncluiGrupos),
-   comparação BFApp vs plano genérico, perguntas, fecho; namespace `planos`
-   (incl. `planos.indisponivel` para `planos/page.tsx`)
-4. `/historias` — 6 situações editoriais (pouco tempo, casa, ginásio,
-   parque, rotina que muda, voltar), sem cartões nem testemunhos;
-   "o que as pessoas procuram" tipográfico; fecho
-5. `/perguntas` — namespace `perguntas` (categorias bfapp, coach, treino,
-   alimentacao, progresso, planos, comecar), mitos, hábito, fecho; JSON-LD
-   em `perguntas/page.tsx`
-6. Nav: CTA "Começar" → questionário (em vez de Registar). Login/registo:
-   painel com `AUTH_PAINEL`. Conta: Navbar + cabeçalho editorial +
-   ProgressCard sem "em desenvolvimento"
-7. Apagar namespaces antigos não usados (`how`, `method`?, `sistema`,
-   `planosTeaser`, `bfappReveal`, `porqueBlackForge`, `contraste`,
-   `planosCompleto`, `momentos`, `personas`, `howItWorks`, `pricingPage`,
-   `faqPage`, `hero` exceto se usado) — **`method` é usado pelo passo 16**;
-   preservar `stories.profiles` (9 perfis, Direção Mestra §27)
-8. QA: `npx tsc --noEmit`, `npx eslint` (baseline 12 erros em ficheiros não
-   tocados), `npm run build`, `node scripts/contraste.mjs`, browser
-   1440×900 e 390×844 (método Chromium em ESTADO-RECONSTRUCAO-WEBSITE §1)
-9. Relatório final em `docs/2026-10-01-relatorio-narrativa-coach.md` +
-   asset list atualizada
+1. **QA no browser** (servidor: `npm run dev`; método Chromium em
+   `docs/ESTADO-RECONSTRUCAO-WEBSITE.md` §1; script de capturas
+   reutilizável = ver abaixo). Páginas: `/pt`, `/pt/como-funciona`,
+   `/pt/planos`, `/pt/historias`, `/pt/perguntas`, `/pt/login`,
+   `/pt/registo` (+ `/pt/conta` precisa de sessão). A 1440×900 e 390×844:
+   scroll horizontal = 0, consola = 0 erros, ordem mobile, sticky, CTA
+   flutuante, pills (Treino e Adaptação), acordeões. Ver também `/en` e `/es`.
+   - Já verificado no browser (antes do resto): homepage desktop OK; corrigido
+     o choque do eyebrow do capítulo Coach com a ficha do espaço reservado.
+2. Corrigir o que o QA encontrar
+3. Relatório final curto em `docs/2026-10-01-relatorio-narrativa-coach.md`
+   (o que mudou, páginas, componentes, contradições eliminadas, o que
+   continua conceptual, o que depende do BFApp = launchGate L1–L11,
+   problemas, QA, lista de assets da estrutura FINAL)
+4. Atualizar `docs/ASSET-LIST-WEBSITE.md` com os espaços novos (24–27, 22,
+   17, 50–55, 60, 101–103, 6 + capturas UI-01…UI-06 por variante)
+
+## Fora do âmbito — reportar ao dono (não mexer sem decisão)
+- Questionário: passo 3 "Estética militar", passo 16 `method.p0`
+  "Calistenia" e badge "BLACK FORGE ANALYSIS", passo 17 "Em
+  desenvolvimento"/"Ainda não é possível pagar" (verdade enquanto não há Stripe)
+- Termos (`legal.terms.sections.6`) dizem "calistenia e estilo militar";
+  Privacidade diz IA/Stripe "planeado" — atualizar quando L1/L9 existirem
+- Emails/roleta: "pagamentos ainda não estão ligados"
+- `CLAUDE.md` ainda diz "BFApp nunca no hero" e cita `.selo-futuro` — o dono
+  tem de o atualizar

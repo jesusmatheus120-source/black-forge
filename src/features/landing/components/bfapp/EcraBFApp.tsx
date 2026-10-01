@@ -51,6 +51,7 @@ export function EcraBFApp({
       }}
     >
       {ficheiro ? (
+        // eslint-disable-next-line @next/next/no-img-element -- captura 9:16, espaço já reservado por aspect-ratio
         <img
           src={ficheiro.imagem}
           alt={titulo}
