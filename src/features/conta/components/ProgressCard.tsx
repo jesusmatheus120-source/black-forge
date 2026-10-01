@@ -19,8 +19,8 @@ export async function ProgressCard() {
       <h2 className="display display-cartao mt-4 text-branco-cinza">
         {t("progressoTitulo")}
       </h2>
-      <p className="mt-2 text-xs leading-relaxed text-aco">{t("progressoDescricao")}</p>
-      <span className="selo-futuro mt-4">{t("brevemente")}</span>
+      <p className="mt-2 text-sm leading-relaxed text-aco-claro">{t("progressoDescricao")}</p>
+      <span className="selo mt-4">{t("brevemente")}</span>
     </div>
   );
 }

@@ -1,8 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useLocale } from "next-intl";
 import type { ReactNode } from "react";
 import { LogoBF } from "@/components/ui/LogoBF";
+import { MediaFullBleed } from "@/components/ui/MediaFullBleed";
+import { AUTH_PAINEL } from "@/lib/assets";
+import { DUR, EASE } from "@/lib/motion";
 
 interface Props {
   children: ReactNode;
@@ -10,34 +14,57 @@ interface Props {
   quote?: string;
 }
 
-// Layout partilhado por todos os ecrãs de autenticação: painel de marca
-// à esquerda (desktop) + cartão de conteúdo à direita. Em mobile fica
-// numa só coluna, com a ação principal sempre visível sem scroll.
+/**
+ * Layout partilhado por todos os ecrãs de autenticação.
+ *
+ * ALTERADO A 2026-10-01: o painel da esquerda era uma superfície cinzenta
+ * com o logo e uma frase centrada — um formulário genérico, isolado do
+ * resto do site. Agora é MÉDIA de bordo a bordo (espaço `AUTH_PAINEL`),
+ * com a frase à escala de capítulo assente no terço inferior, como os
+ * heros das páginas de marketing. O logo leva de volta ao site.
+ *
+ * Mobile: sem painel (a ação principal tem de estar visível sem scroll),
+ * mas com o logo e a frase por cima do formulário, na mesma tipografia.
+ */
 export function AuthLayout({ children, tagline, quote }: Props) {
+  const locale = useLocale();
+  const reduzido = useReducedMotion();
+
   return (
-    <div className="min-h-screen bg-fundo flex flex-col lg:flex-row">
-      {/* Painel de marca: a profundidade faz-se com a superfície, não com
-          lavagens de cor. Saíram daqui dois gradientes decorativos (brasa e
-          dourado) e uma animação em loop infinito sobre um elemento vazio. */}
-      <div className="relative hidden lg:flex lg:w-[42%] items-center justify-center overflow-hidden border-r border-linha bg-superficie px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 max-w-sm text-center"
-        >
-          <LogoBF altura={44} comTextoAlternativo className="mx-auto mb-6" />
-          <p className="text-2xl font-bold text-branco-cinza leading-snug">{tagline}</p>
-          {quote && <p className="mt-4 text-sm text-aco leading-relaxed">{quote}</p>}
-        </motion.div>
+    <div className="flex min-h-screen flex-col bg-fundo lg:flex-row">
+      {/* ── Painel de média (desktop) ── */}
+      <div className="relative hidden lg:block lg:w-[46%]">
+        <div className="sticky top-0 h-screen">
+          <MediaFullBleed espaco={AUTH_PAINEL} altura="auto" scrim="base" className="h-full">
+            <div className="flex h-full flex-col justify-between p-12">
+              <a href={`/${locale}`} className="inline-flex w-fit">
+                <LogoBF altura={36} comTextoAlternativo />
+              </a>
+              <div>
+                <p className="display display-capitulo medida-titulo text-branco-cinza">{tagline}</p>
+                {quote && (
+                  <p className="medida-texto mt-5 text-base leading-relaxed text-aco-claro">{quote}</p>
+                )}
+              </div>
+            </div>
+          </MediaFullBleed>
+        </div>
       </div>
 
-      <div className="flex-1 flex items-center justify-center px-4 py-10 sm:px-6">
+      {/* ── Formulário ── */}
+      <div className="flex flex-1 flex-col px-4 py-8 sm:px-6 lg:items-center lg:justify-center lg:py-16">
+        <div className="mb-10 lg:hidden">
+          <a href={`/${locale}`} className="inline-flex">
+            <LogoBF altura={28} comTextoAlternativo />
+          </a>
+          <p className="display display-secao mt-8 text-branco-cinza">{tagline}</p>
+        </div>
+
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={reduzido ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="w-full max-w-md"
+          transition={{ duration: DUR.lento, ease: EASE }}
+          className="mx-auto w-full max-w-md"
         >
           {children}
         </motion.div>

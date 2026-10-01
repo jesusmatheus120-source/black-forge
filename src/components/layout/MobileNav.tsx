@@ -212,11 +212,11 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
                 {t("login")}
               </a>
               <a
-                href={`/${locale}/registo`}
+                href={`/${locale}/questionario`}
                 onClick={close}
                 className="btn btn-primario w-full min-h-14"
               >
-                {t("registar")}
+                {t("comecar")}
               </a>
             </>
           )}

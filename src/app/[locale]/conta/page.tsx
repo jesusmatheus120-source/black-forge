@@ -16,14 +16,16 @@ import { ProgressCard } from "@/features/conta/components/ProgressCard";
 import { QuizProfileCard } from "@/features/conta/components/QuizProfileCard";
 import { AccountSettingsCard } from "@/features/conta/components/AccountSettingsCard";
 import { WheelAutoOpen } from "@/features/wheel/components/WheelAutoOpen";
+import { Navbar } from "@/components/layout/Navbar";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-// O quartel-general do utilizador — perfil, desconto ganho, preferências,
-// progresso (placeholder) e definições de conta, tudo em cartões premium
-// independentes.
+// A conta do utilizador — perfil, plano, progresso, desconto, preferências e
+// definições. Desde 2026-10-01 vive dentro do site: tem a mesma navegação
+// das páginas de marketing e um cabeçalho editorial, em vez de uma página
+// isolada sem forma de voltar.
 export default async function ContaPage({
   params,
 }: {
@@ -62,11 +64,12 @@ export default async function ContaPage({
 
   return (
     <>
-      <div className="min-h-screen bg-fundo px-4 py-12 sm:py-16">
-      <div className="mx-auto max-w-5xl">
+      <Navbar />
+      <div className="gutter min-h-screen bg-fundo pb-16 pt-32 sm:pb-24 lg:pt-40">
+      <div className="mx-auto max-w-6xl">
         <AccountHeader nome={nome} email={email} />
 
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
           <div className="flex flex-col gap-6">
             <AccountCard delay={0.05}>
               <ProfileCard nome={nome} email={email} isOAuth={isOAuth} />

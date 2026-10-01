@@ -97,9 +97,12 @@ export async function Navbar({ activePage, topOffsetClassName = "top-0" }: Navba
               {t("nav.login")}
             </a>
             {/* Contorno por defeito: o CTA primário do site é o do hero.
-                Só na landing (ver NavbarCtaButton) ganha peso quando o hero
-                sai do ecrã — nas outras páginas fica sempre assim. */}
-            <NavbarCtaButton href={`/${locale}/registo`} label={t("nav.registar")} />
+                Ganha peso quando o hero sai do ecrã (ver NavbarCtaButton).
+                Desde 2026-10-01 leva ao QUESTIONÁRIO, não ao registo: havia
+                dois caminhos de entrada a competir, e o do nav saltava o
+                passo em que o coach ganha contexto (auditoria mestra, F2).
+                O registo continua no fim do questionário e em /login. */}
+            <NavbarCtaButton href={`/${locale}/questionario`} label={t("nav.comecar")} />
           </>
         )}
       </div>
