@@ -38,23 +38,20 @@ ainda não existe. Ler antes: `docs/2026-10-01-auditoria-mestra-bfapp.md`.
   (preservados: `stories.profiles`, `method`)
 - Perfil de exemplo do plano: experiência `never` (evita "Shadow boxing")
 
-## Por fazer, por ordem
-1. **QA no browser** (servidor: `npm run dev`; método Chromium em
-   `docs/ESTADO-RECONSTRUCAO-WEBSITE.md` §1; script de capturas
-   reutilizável = ver abaixo). Páginas: `/pt`, `/pt/como-funciona`,
-   `/pt/planos`, `/pt/historias`, `/pt/perguntas`, `/pt/login`,
-   `/pt/registo` (+ `/pt/conta` precisa de sessão). A 1440×900 e 390×844:
-   scroll horizontal = 0, consola = 0 erros, ordem mobile, sticky, CTA
-   flutuante, pills (Treino e Adaptação), acordeões. Ver também `/en` e `/es`.
-   - Já verificado no browser (antes do resto): homepage desktop OK; corrigido
-     o choque do eyebrow do capítulo Coach com a ficha do espaço reservado.
-2. Corrigir o que o QA encontrar
-3. Relatório final curto em `docs/2026-10-01-relatorio-narrativa-coach.md`
-   (o que mudou, páginas, componentes, contradições eliminadas, o que
-   continua conceptual, o que depende do BFApp = launchGate L1–L11,
-   problemas, QA, lista de assets da estrutura FINAL)
-4. Atualizar `docs/ASSET-LIST-WEBSITE.md` com os espaços novos (24–27, 22,
-   17, 50–55, 60, 101–103, 6 + capturas UI-01…UI-06 por variante)
+## QA e fecho — 2026-10-02 (VERIFIED no browser, dev; build ✓)
+QA completo em 7 páginas × PT/EN/ES × 390/1440: scroll horizontal 0,
+consola 0, links 0 partidos. 11 problemas encontrados e corrigidos
+(commits `084c432`, `bb4f0f5`, `37b14c1`, `87484d4`) — os mais graves:
+menu mobile sem links, homepage a abrir a meio em mobile, e **EN/ES com
+nav e metade do texto em português** (`setRequestLocale` em todas as
+páginas `[locale]`). Detalhe em `docs/2026-10-01-relatorio-narrativa-coach.md`.
+Asset list reescrita a partir do código: `docs/ASSET-LIST-WEBSITE.md`.
+
+**`/conta` com sessão: BLOCKED(on conta de teste do dono).**
+
+## Próximo passo
+À espera de confirmação do dono. Candidatos: decidir os conflitos abaixo;
+remover o registo morto `PROCESSO_COMO_FUNCIONA` (40–42) de `assets.ts`.
 
 ## Fora do âmbito — reportar ao dono (não mexer sem decisão)
 - Questionário: passo 3 "Estética militar", passo 16 `method.p0`
