@@ -1,23 +1,29 @@
-# ASSET LIST — todas as imagens e vídeos que o website precisa
+# ASSET LIST — o que o website precisa, por categoria
 
-**Atualizado:** 2026-10-02 (depois do QA da narrativa do coach)
+**Atualizado:** 2026-10-02 — fecho da fase de QA/narrativa
 **Branch:** `feat/narrativa-coach-bfapp`
-**Âmbito:** só os espaços que **existem e são renderizados** no código hoje.
-Cada item corresponde ao `numero` visível no selo do espaço reservado
-(`FOTOGRAFIA · 24`, `VÍDEO · 6`…) e a uma entrada em `src/lib/assets.ts`.
-A ficha de produção completa de cada espaço é o campo `descricao` desse
-ficheiro — é o mesmo texto que aparece no ecrã.
+**Fonte:** o código atual. Cada asset desta lista corresponde a um espaço
+**renderizado hoje** numa secção real — o `numero` do selo no ecrã
+(`FOTOGRAFIA · 24`, `VÍDEO · 6`) ou o id do ecrã conceptual (`UI-01`).
+A ficha completa de cada espaço de média é o campo `descricao` em
+`src/lib/assets.ts` (é o texto que aparece no espaço reservado).
+
+**Estratégia:** o website fica quase final agora; o BFApp é desenvolvido
+em paralelo. Quando o BFApp existir, troca-se **CONCEITO → PRODUTO REAL**
+mudando uma linha em `src/lib/assets.ts` por asset — nenhuma página muda.
 
 **Nada nesta lista foi produzido. Nada deve ser escolhido de stock.**
-Enquanto um espaço tiver `ficheiro: null`, o site mostra o espaço
-reservado — e o deploy público está bloqueado (`launchGate.ts`, L10 e L11).
+Enquanto faltar qualquer asset, o deploy público está bloqueado
+(`launchGate.ts`, L10 e L11).
 
-> **Substitui a versão de 2026-09-25.** Essa versão listava fichas da
-> arquitetura anterior (IMG-20/21/23, IMG-30–33, IMG-14–16, IMG-40–42) que
-> **já não existem em nenhuma página**. Não produzir nada contra esses ids.
+## Visão geral
 
-**Como entra um asset:** muda-se uma linha em `src/lib/assets.ts`
-(`ficheiro: null` → o caminho do ficheiro). Nenhuma página muda.
+| Categoria | O que é | Quantidade | Quando |
+|---|---|---|---|
+| **A** | Assets **independentes da app** | **23** (3 vídeos · 14 fotografias · 6 logos) | **Já podem ser produzidos** |
+| **B** | Assets que **dependem do BFApp real** | **14** capturas de ecrã | Quando cada ecrã existir no BFApp |
+| **C** | **UI conceptual** em produção no site, marcada "Conceito" | **14** ecrãs (os mesmos ids de B) + elementos de exemplo | Fica até B chegar — não se produz nada |
+| **D** | **Não produzir** | — | Nunca, ou não nesta estrutura |
 
 ---
 
@@ -57,7 +63,11 @@ Não se repetem em cada ficha. Valem sempre.
 
 ---
 
-## 1. HEROS — vídeo (com fotografia como alternativa)
+# A. INDEPENDENTES DA APP — já podem ser produzidos
+
+Fotografia, vídeo e logo. Não mostram o BFApp, por isso não esperam por ele.
+
+## A1. HEROS — vídeo (com fotografia como alternativa)
 
 Full-bleed, título por dentro. Desktop 86vh, mobile 72vh com **recorte
 vertical dedicado** (duas produções, não um crop).
@@ -80,7 +90,7 @@ sessão de filmagem, com enquadramentos e elencos diferentes.
 
 ---
 
-## 2. HOMEPAGE — capítulos
+## A2. HOMEPAGE — capítulos
 
 | Nº | Capítulo | Proporção · resolução | Sujeito | Espaço livre para | O que mostra |
 |---|---|---|---|---|---|
@@ -91,15 +101,19 @@ sessão de filmagem, com enquadramentos e elencos diferentes.
 | **22** | 04 · Alimentação | 4:3 · 1800×1350 | DIREITA | ecrã de alimentação (UI-03) à esquerda | Refeição simples numa cozinha real, telemóvel pousado ao lado. Comida caseira |
 | **17** | Planos (homepage) | 21:9 · 1680×720 | livre | — | 1–2 pessoas pós-treino, satisfação contida. **Luz alta e clara** — vive na folha clara |
 
+**27 (ginásio) e 52 (ginásio)** podem ser produzidas já, mas a promessa
+"no ginásio" depende do catálogo de ginásio (`launchGate.ts`, L8). A foto
+não espera; o lançamento sim.
+
 **25, 26 e 27 trocam entre si com as pills** (cross-fade): têm de funcionar
 como um conjunto — mesma luz, mesmo enquadramento, sítios diferentes.
 
 > O capítulo 05 · Registo, 06 · Progresso, 07 · Adaptação e 08 · Todos os
-> dias **não levam fotografia** — mostram só ecrãs do BFApp (secção 4).
+> dias **não levam fotografia** — mostram só ecrãs do BFApp (categoria B/C).
 
 ---
 
-## 3. OUTRAS PÁGINAS
+## A3. OUTRAS PÁGINAS
 
 ### `/planos`
 Usa o **17** (o mesmo da homepage, na folha clara de preços). Nada mais.
@@ -131,45 +145,7 @@ Sem média. Nada a produzir.
 
 ---
 
-## 4. CAPTURAS REAIS DO BFAPP — 14
-
-Substituem a UI conceptual (`landing/components/bfapp/EcrasBFApp.tsx`).
-Registo em `src/lib/assets.ts` → `ECRAS_BFAPP`. **Obrigatórias antes do
-lançamento público** (`launchGate.ts`, L10). Enquanto não existirem, cada
-ecrã renderiza com o selo `UI-0x · CONCEITO`.
-
-**Formato:** captura do ecrã real, **sem moldura de telemóvel** — a
-moldura é do website. Fundo escuro nativo da app. PNG, 2×. **Sem dados de
-utilizador real.** O conteúdo de cada captura deve corresponder ao que o
-ecrã conceptual mostra hoje (é o que a copy à volta descreve).
-
-| Id | Ecrã | Onde aparece |
-|---|---|---|
-| **UI-01** | Coach — "O que treino hoje?" | `/` › O coach |
-| **UI-01-tempo** | Coach — "Hoje só tenho 30 minutos." | `/` › Adaptação |
-| **UI-01-parque** | Coach — "Hoje estou no parque." | `/` › Adaptação · `/como-funciona` |
-| **UI-01-equipamento** | Coach — "Estou fora e não tenho equipamento." | `/` › Adaptação |
-| **UI-01-semana** | Coach — "Esta semana só consigo treinar 3 vezes." | `/` › Adaptação |
-| **UI-01-limitacao** | Coach — "Ando com dores no ombro." | `/` › Adaptação |
-| **UI-02-casa** | Treino de hoje — em casa | `/` › Treino, Registo · `/como-funciona` |
-| **UI-02-parque** | Treino de hoje — no parque | `/` › Treino · `/como-funciona` |
-| **UI-02-ginasio** | Treino de hoje — no ginásio | `/` › Treino |
-| **UI-03-registo** | Alimentação — refeições registadas | `/` › Registo · `/como-funciona` |
-| **UI-03-sugestao** | Alimentação — sugestão do coach | `/` › Alimentação · `/como-funciona` |
-| **UI-04** | Progresso | `/` › Progresso |
-| **UI-05** | Dashboard de treino | `/` › Registo · `/como-funciona` |
-| **UI-06** | Dashboard de alimentação | `/` › Registo |
-
-**UI-04 é a mais importante.** Não pode ser "Peso: 91 kg". Tem de
-comunicar o percurso: início → agora → objetivo → o que mudou → quanto
-falta → próxima ação.
-
-**UI-02-ginasio depende do catálogo de ginásio** (`launchGate.ts`, L8 —
-hoje o catálogo é só peso corporal).
-
----
-
-## 5. LOGO — versões em falta
+## A4. LOGO — versões em falta
 
 O ficheiro atual (`public/images/black-forge-BF-logo.png`, 1536×1024) é um
 **render**: fundo preto gravado, glow, muito padding. Funciona porque todos
@@ -186,31 +162,85 @@ os sítios onde aparece têm fundo escuro; o `LogoBF` recorta-o por CSS.
 
 ---
 
-## 6. NÃO PRODUZIR
+# B. DEPENDEM DO BFAPP REAL — ficam para mais tarde
+
+Capturas do ecrã real do BFApp. **Só podem ser feitas quando o ecrã existe
+e funciona** — uma captura de um ecrã que não existe seria um mockup, e um
+mockup apresentado como captura é uma afirmação falsa.
+
+Registo: `src/lib/assets.ts` → `ECRAS_BFAPP` (hoje todos `null`).
+**Formato:** captura do ecrã real, **sem moldura de telemóvel** (a moldura
+é do website). Fundo escuro nativo. PNG, 2×. **Sem dados de utilizador
+real.** O conteúdo deve corresponder ao que o ecrã conceptual mostra hoje,
+porque é isso que a copy à volta descreve.
+
+| Id | Ecrã | Onde aparece | Depende de |
+|---|---|---|---|
+| **UI-01** | Coach — "O que treino hoje?" | `/` › O coach | L1 |
+| **UI-01-tempo** | Coach — "Hoje só tenho 30 minutos." | `/` › Adaptação | L1, L2 |
+| **UI-01-parque** | Coach — "Hoje estou no parque." | `/` › Adaptação · `/como-funciona` | L1, L2 |
+| **UI-01-equipamento** | Coach — "Estou fora e não tenho equipamento." | `/` › Adaptação | L1, L2 |
+| **UI-01-semana** | Coach — "Esta semana só consigo treinar 3 vezes." | `/` › Adaptação | L1, L2 |
+| **UI-01-limitacao** | Coach — "Ando com dores no ombro." | `/` › Adaptação | L1, L2 |
+| **UI-02-casa** | Treino de hoje — em casa | `/` › Treino, Registo · `/como-funciona` | L3 |
+| **UI-02-parque** | Treino de hoje — no parque | `/` › Treino · `/como-funciona` | L3 |
+| **UI-02-ginasio** | Treino de hoje — no ginásio | `/` › Treino | L3, **L8** |
+| **UI-03-registo** | Alimentação — refeições registadas | `/` › Registo · `/como-funciona` | L4 |
+| **UI-03-sugestao** | Alimentação — sugestão do coach | `/` › Alimentação · `/como-funciona` | L1, L4 |
+| **UI-04** | Progresso | `/` › Progresso | L7 |
+| **UI-05** | Dashboard de treino | `/` › Registo · `/como-funciona` | L5 |
+| **UI-06** | Dashboard de alimentação | `/` › Registo | L6 |
+
+Todas fecham **L10**. **UI-04 é a mais importante:** não pode ser "Peso:
+91 kg" — tem de mostrar início → agora → objetivo → o que mudou → quanto
+falta → próxima ação.
+
+---
+
+# C. UI CONCEPTUAL — continua marcada "Conceito"
+
+Não é para produzir: **já está no site**, em código, e é o que ocupa o
+lugar de B até o BFApp existir.
+
+| O quê | Onde vive | Marca visível | Sai quando |
+|---|---|---|---|
+| 14 ecrãs do BFApp (ids da tabela B) | `landing/components/bfapp/EcrasBFApp.tsx` + `EcraBFApp.tsx` | selo `UI-0x · CONCEITO` | a captura correspondente entra em `ECRAS_BFAPP` — o selo desaparece sozinho |
+| Exemplos de conversa em `/historias` (6) | `StoriesPage.tsx` | selo `EXEMPLO DE CONVERSA` | ficam como exemplo; têm de bater certo com o comportamento real do coach (L1/L2) antes do lançamento |
+| "O que o coach fica a saber" em `/` › Contexto | `ContextoSection.tsx` | selo `EXEMPLO` | fica — são respostas de exemplo ao questionário, que já existe |
+
+> O **plano de exemplo** de `/como-funciona` não é conceptual: é gerado pelo
+> motor real a partir de um perfil de exemplo, e está identificado como tal.
+
+---
+
+# D. NÃO PRODUZIR
 
 | Asset | Porquê |
 |---|---|
-| **40, 41, 42** (`PROCESSO_COMO_FUNCIONA` em `assets.ts`) | Ainda estão no registo, mas **nenhuma página os usa** desde a reescrita de `/como-funciona`. Registo morto — a remover |
-| IMG-20, 21, 23, 30–33, 14–16 (lista antiga) | Pertenciam à arquitetura anterior da homepage. Já não existem |
-| Visual por cartão de preço | Há **1** produto, não 3. Três visuais diferentes seriam inventados |
+| **40, 41, 42** (`PROCESSO_COMO_FUNCIONA` em `assets.ts`) | Estão no registo mas **nenhuma página os usa** desde a reescrita de `/como-funciona`. Registo morto — a remover numa limpeza |
+| IMG-20, 21, 23, 30–33, 14–16 (lista de 2026-09-25) | Pertenciam à arquitetura anterior da homepage. Já não existem |
+| Mockups/renders do BFApp a fingir capturas | Ou é captura real (B), ou é a UI conceptual com selo (C). Não há terceira via |
+| Média para `/perguntas` | A página não tem espaço de média |
+| Visual por cartão de preço | Há **1** produto, não 3 |
 | Fotografia de atletas ou parceiros | Não há nenhum. **Não inventar prova social** |
-| **Qualquer estatística de eficácia** | Não há dados. Não fabricar nenhum |
+| Qualquer estatística de eficácia | Não há dados. Não fabricar nenhum |
 | Testemunhos com cara e nome | `/historias` são **situações**, não clientes. O produto já teve de remover testemunhos fabricados uma vez |
 
 ---
 
-## 7. RESUMO
+# RESUMO
 
-| Tipo | Quantidade | Números |
+| Categoria | Itens | Estado |
 |---|---|---|
-| Vídeos de hero (com poster) | **3** | 6, 101, 102 |
-| Fotografias | **14** | 103 · 24, 25, 26, 27, 22, 17 · 50–55 · 60 |
-| Capturas do BFApp | **14** | UI-01 (×6), UI-02 (×3), UI-03 (×2), UI-04, UI-05, UI-06 |
-| Versões de logo | **6** | LOGO-01 a 06 |
-| **Total a produzir** | **37** | |
+| A — vídeos de hero | 6, 101, 102 | por produzir — **pode começar já** |
+| A — fotografias | 103 · 24, 25, 26, 27, 22, 17 · 50–55 · 60 (14) | por produzir — **pode começar já** |
+| A — logo | LOGO-01 a 06 | por produzir — **pode começar já** |
+| B — capturas do BFApp | 14 (UI-01 ×6, UI-02 ×3, UI-03 ×2, UI-04, UI-05, UI-06) | `BLOCKED(on BFApp real)` |
+| C — UI conceptual | 14 ecrãs + exemplos | em produção no site com selo — sai com B |
+| D — não produzir | ver tabela | — |
 
-Todos `WRITTEN` como espaço reservado em código; **nenhum produzido**.
+**Total a produzir: 37** (23 já · 14 depois do BFApp).
 
-> O defeito conhecido da versão anterior (`StoriesPage.tsx` a usar o
-> número 6, que colidia com o hero da homepage) **já não existe**: a
-> `/historias` reescrita usa 50–55 e 103.
+> O defeito da versão de 2026-09-25 (`/historias` a usar o número 6, que
+> colidia com o hero da homepage) **já não existe**: a página reescrita usa
+> 50–55 e 103.

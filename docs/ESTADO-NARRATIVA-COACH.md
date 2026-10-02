@@ -49,9 +49,18 @@ Asset list reescrita a partir do código: `docs/ASSET-LIST-WEBSITE.md`.
 
 **`/conta` com sessão: BLOCKED(on conta de teste do dono).**
 
+## FASE FECHADA — 2026-10-02
+QA aprovado pelo dono (11/11 correções aceites). Relatório final e
+verificação de consistência: `docs/2026-10-01-relatorio-narrativa-coach.md`
+(§7 e §11). Asset list por categoria (A já produzível · B depende do BFApp ·
+C conceito · D não produzir): `docs/ASSET-LIST-WEBSITE.md`.
+
 ## Próximo passo
-À espera de confirmação do dono. Candidatos: decidir os conflitos abaixo;
-remover o registo morto `PROCESSO_COMO_FUNCIONA` (40–42) de `assets.ts`.
+**À espera de confirmação do dono — não avançar sem ela.** Recomendado:
+1. Arrancar a produção dos assets da categoria A (23: 3 vídeos, 14 fotos, 6 logos).
+2. Decisões do dono sobre os conflitos abaixo + L12 (BFApp web/trilingue) no `launchGate`.
+3. Limpeza pequena: remover `PROCESSO_COMO_FUNCIONA` (40–42) de `assets.ts`.
+4. Conta de teste para verificar `/conta` com sessão.
 
 ## Fora do âmbito — reportar ao dono (não mexer sem decisão)
 - Questionário: passo 3 "Estética militar", passo 16 `method.p0`

@@ -1,6 +1,6 @@
 # RELATÓRIO — NARRATIVA DO COACH (BFApp = coach pessoal com IA)
 
-**Fase iniciada:** 2026-10-01 · **QA e fecho:** 2026-10-02
+**Fase iniciada:** 2026-10-01 · **QA e fecho:** 2026-10-02 · **Estado: FECHADA — QA aprovado pelo dono a 2026-10-02**
 **Branch:** `feat/narrativa-coach-bfapp` — **sem merge para `main`**
 **Ponto de partida:** `docs/2026-10-01-auditoria-mestra-bfapp.md`
 **Ponto de retoma:** `docs/ESTADO-NARRATIVA-COACH.md`
@@ -33,14 +33,14 @@ inventariado em `src/lib/launchGate.ts` e **bloqueia o deploy público**
 | `/historias` | Reescrita: 6 situações comuns (não clientes, não testemunhos), cada uma com exemplo de conversa |
 | `/perguntas` | Categorias novas (BFApp, coach, treino, alimentação, progresso, planos, começar) + mitos + linha do tempo + JSON-LD |
 | `/login`, `/registo` | `AuthLayout` com painel de média e frase editorial |
-| `/conta` | Navbar + cabeçalho editorial; sem "em desenvolvimento" |
+| `/conta` | Navbar + cabeçalho editorial; sem "em desenvolvimento" — **APPLIED**, não VERIFIED (sem sessão de teste) |
 
 ## 3. Componentes
 
 - **Novos:** `homepage/*` (14 secções), `bfapp/EcraBFApp.tsx` +
   `bfapp/EcrasBFApp.tsx` (UI conceptual UI-01…UI-06 com selo "Conceito"),
   `ui/MediaEspaco.tsx`, `lib/launchGate.ts`
-- **Registo de média:** `lib/assets.ts` (17 espaços + 14 capturas `ECRAS_BFAPP`)
+- **Registo de média:** `lib/assets.ts` — 17 espaços usados + 14 capturas `ECRAS_BFAPP` (há mais 3 entradas, 40–42, que nenhuma página usa — ver §8)
 - **Copy:** fontes em `scripts/copy-narrativa/*.json`, aplicadas com
   `merge.py` (paridade de chaves PT/EN/ES); namespaces antigos removidos com
   `limpar.py`
@@ -109,19 +109,22 @@ varrimento de texto português visível e em `aria-label`/`alt`/`placeholder`.
 
 ### Problemas encontrados e corrigidos
 
-| # | Problema | Onde | Correção | Commit |
-|---|---|---|---|---|
-| 1 | **Menu mobile sem links** — o drawer ficava com a altura da barra; só "Entrar"/"Começar" visíveis, sobrepostos ao hero | todas as páginas, mobile | Overlay e drawer em portal para `body` (o `backdrop-filter` do nav e o `transform` do NavShell prendiam o `fixed`) | `084c432` |
-| 2 | **Homepage abria a meio** (scrollY 4780) em mobile | `/`, mobile | `PillNav` faz só scroll horizontal da fila; `scrollIntoView` mexia na página | `084c432` |
-| 3 | Selo da ficha do hero tapado pelo nav | heros, todas | Padding de topo na ficha do espaço reservado (só heros) | `084c432` |
-| 4 | **EN e ES com nav, rodapé e metade do texto em português** | `/en/*`, `/es/*` | `setRequestLocale` no layout `[locale]` e nas 21 páginas | `87484d4` |
-| 5 | Barra sticky da `/perguntas` a flutuar com faixa de conteúdo por cima (nav escondido) / tapada (nav visível) | `/perguntas` | `top` segue o nav via `--topo-sticky`, escrito pelo NavShell | `bb4f0f5` |
-| 6 | Pill ativa da `/perguntas` não voltava à 1.ª categoria no topo | `/perguntas` | `useSeccaoAtiva` repõe a 1.ª acima da faixa de leitura | `bb4f0f5` |
-| 7 | "1 exercícios ficaram fora deste plano" | `/como-funciona` | Plural ICU nas 3 línguas | `bb4f0f5` |
-| 8 | Rodapé alinhado a 128px, secções a 48px | todas, desktop | Rodapé com a largura das secções (`max-w-[110rem]`) | `bb4f0f5` |
-| 9 | Ficha do hero sobreposta ao título | `/planos`, mobile | Ficha a 3 linhas em mobile quando há texto por cima | `bb4f0f5` |
-| 10 | Ficha do 103 com nota interna ("Ficha de produção na Fase 5") | `/historias` | Ficha de produção real | `bb4f0f5` |
-| 11 | Logo sobreposto à ficha do painel | `/login`, `/registo`, desktop | `classeTopo="pt-24"` no painel | `37b14c1` |
+| Id | Sev. | Problema | Onde | Idioma · ecrã | Correção | Commit |
+|---|---|---|---|---|---|---|
+| QA-01 | **P0** | Menu mobile sem links — drawer com a altura da barra | todas as páginas | todos · mobile | Overlay e drawer em portal para `body` (`MobileNav.tsx`) | `084c432` |
+| QA-02 | **P0** | Homepage abria a meio (scrollY 4780) | `/` | todos · mobile | `PillNav` faz só scroll horizontal da fila | `084c432` |
+| QA-03 | **P0** | Nav, rodapé e metade do texto em PT | todas | EN, ES · ambos | `setRequestLocale` no layout `[locale]` e nas 21 páginas | `87484d4` |
+| QA-04 | P2 | Barra sticky desalinhada com o nav | `/perguntas` | todos · ambos | `top` segue `--topo-sticky` (NavShell) | `bb4f0f5` |
+| QA-05 | P3 | Pill ativa não voltava à 1.ª categoria | `/perguntas` | todos · ambos | `useSeccaoAtiva` repõe a 1.ª no topo | `bb4f0f5` |
+| QA-06 | P2 | "1 exercícios ficaram fora" | `/como-funciona` | PT, EN, ES · ambos | Plural ICU | `bb4f0f5` |
+| QA-07 | P3 | Rodapé a 128px, secções a 48px | todas | todos · desktop | `max-w-[110rem]` | `bb4f0f5` |
+| QA-08 | P3 | Selo da ficha do hero tapado pelo nav | 4 heros | todos · ambos | `classeTopo` `pt-16` nos heros | `084c432` |
+| QA-09 | P2 | Ficha do hero sobreposta ao título | `/planos` | todos · mobile | Ficha a 3 linhas em mobile com texto por cima | `bb4f0f5` |
+| QA-10 | P3 | Ficha do 103 com nota interna | `/historias` | todos · ambos | Ficha de produção real | `bb4f0f5` |
+| QA-11 | P3 | Logo sobreposto à ficha do painel | `/login`, `/registo` | todos · desktop | `classeTopo="pt-24"` | `37b14c1` |
+
+**Totais:** 3 P0 · 0 P1 · 3 P2 · 5 P3. Corrigidos: 11/11. O dono aceitou
+as 11 correções a 2026-10-02.
 
 Cada correção foi retestada na página afetada e a bateria completa voltou a
 correr em EN/ES depois da #4.
@@ -170,6 +173,13 @@ build` ✓ · `contraste.mjs` OK. Locale verificado também em `next start`
   a moldura tem proporção fixa e a conversa assenta em baixo. Aceitável
   como conceito; desaparece com as capturas reais.
 
+- **Lacuna no `launchGate`:** a copy afirma que "o BFApp funciona no
+  browser do telemóvel e do computador, em português, inglês e espanhol"
+  (`planos.inclui.nota`, `perguntas.itens.bfapp.q5.r`). Isto é uma
+  afirmação sobre o BFApp e **não está em L1–L11**. Recomenda-se acrescentar
+  um L12 (BFApp web e trilingue) quando o dono autorizar mexer no
+  `launchGate`. Não foi alterado.
+
 ## 9. Avisos de handover (há outro programador no repositório)
 
 - **Refactor largo:** as 21 páginas de `src/app/[locale]/` passaram a chamar
@@ -183,7 +193,24 @@ build` ✓ · `contraste.mjs` OK. Locale verificado também em `next start`
 
 ## 10. Assets da estrutura final
 
-Lista completa e fichas em **`docs/ASSET-LIST-WEBSITE.md`** (reescrita a
-2026-10-02 a partir do código): **3 vídeos** (6, 101, 102) · **14
-fotografias** (103, 24–27, 22, 17, 50–55, 60) · **14 capturas do BFApp** ·
-**6 versões de logo**. Nenhum produzido.
+Lista e fichas em **`docs/ASSET-LIST-WEBSITE.md`** (reescrita a 2026-10-02 a
+partir do código, por categoria):
+
+| Cat. | O quê | Quantos |
+|---|---|---|
+| A | Independentes da app — **já podem ser produzidos** | 3 vídeos (6, 101, 102) · 14 fotografias (103, 24–27, 22, 17, 50–55, 60) · 6 logos |
+| B | Dependem do BFApp real — `BLOCKED(on BFApp)` | 14 capturas (UI-01…UI-06 e variantes) |
+| C | UI conceptual no site com selo "Conceito" | os 14 ecrãs de B + exemplos de conversa |
+| D | Não produzir | 40–42, lista antiga, mockups a fingir capturas, prova social |
+
+Nenhum produzido.
+
+## 11. Verificação final de consistência — 2026-10-02
+
+| Par | Resultado |
+|---|---|
+| Código ↔ relatório | Ordem dos 13 capítulos da homepage confere com `page.tsx`; 11 correções presentes nos commits indicados; árvore limpa |
+| Código ↔ asset list | Os 17 espaços e as 14 capturas da lista são exatamente os renderizados (levantados de `assets.ts` + usos em `src/`); 40–42 assinalados como não usados |
+| Narrativa ↔ `launchGate` | Afirmações sobre coach, memória, adaptação, alimentação, dashboards, progresso, ginásio e pagamentos cobertas por L1–L9; **uma lacuna** (BFApp web/trilingue — §8) |
+| Narrativa ↔ asset list | Cada capítulo com média tem o seu espaço; capítulos só com ecrã (Registo, Progresso, Adaptação, Ciclo) não pedem fotografia |
+| Copy pública ↔ auditoria | B1–B10 resolvidos (§4) |
