@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { AuthLayout } from "@/features/auth/components/AuthLayout";
 import { VerificarEmailForm } from "@/features/auth/components/VerificarEmailForm";
@@ -14,6 +14,7 @@ export default async function VerificarEmailPage({
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ email?: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = await params;
   const { email } = await searchParams;
   const t = await getTranslations({ locale, namespace: "auth" });

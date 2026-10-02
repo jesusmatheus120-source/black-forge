@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { HERO_SENTINEL_ID } from "@/lib/landingConstants";
 
 /**
- * O CTA "Registar" do nav. Em todas as páginas fica exatamente como sempre
+ * O CTA "Começar" do nav (até 2026-10-01 era "Registar"). Em todas as páginas fica como sempre
  * esteve — contorno (`.btn-secundario`). Só na landing, que tem uma
  * sentinela `#hero-sentinela` (ver HeroSection), ganha peso (preenchido a
  * brasa) assim que o hero sai do ecrã — nas restantes páginas a sentinela

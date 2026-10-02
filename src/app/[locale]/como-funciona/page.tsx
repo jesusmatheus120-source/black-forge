@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -16,11 +16,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "howItWorks" });
+  const t = await getTranslations({ locale, namespace: "comoFunciona.meta" });
 
   return {
-    title: t("meta.title"),
-    description: t("meta.description"),
+    title: t("title"),
+    description: t("description"),
     alternates: {
       canonical: `/${locale}/como-funciona`,
       languages: {
@@ -30,20 +30,25 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: t("meta.title"),
-      description: t("meta.description"),
+      title: t("title"),
+      description: t("description"),
       type: "website",
       locale: locale === "pt" ? "pt_PT" : locale === "es" ? "es_ES" : "en_US",
     },
     twitter: {
       card: "summary_large_image",
-      title: t("meta.title"),
-      description: t("meta.description"),
+      title: t("title"),
+      description: t("description"),
     },
   };
 }
 
-export default async function ComoFuncionaPage() {
+export default async function ComoFuncionaPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   // Mesmo gerador, mesmo perfil de exemplo que a landing. O componente do
   // plano é de cliente (usa useTranslations), por isso os dados são gerados
   // aqui, no servidor, e descem por prop.

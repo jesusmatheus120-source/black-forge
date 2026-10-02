@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { logout } from "@/features/auth/lib/actions";
 import { getLegalPath } from "@/features/legal/lib/paths";
@@ -18,8 +19,16 @@ interface MobileNavProps {
   user?: { email: string; name: string | null } | null;
 }
 
+const semSubscricao = () => () => {};
+
 export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProps) {
   const [open, setOpen] = useState(false);
+  // O overlay e o drawer são desenhados em `document.body` (portal). Dentro
+  // do Navbar ficavam presos à barra: o `<nav>` tem `backdrop-filter` e o
+  // NavShell usa `transform`, e ambos fazem de "caixa" para filhos `fixed`
+  // — o drawer ficava com a altura da barra e os links desapareciam.
+  // O portal só existe depois de montar (no servidor não há `document`).
+  const montado = useSyncExternalStore(semSubscricao, () => true, () => false);
   const locale = useLocale();
   const t = useTranslations("nav");
   const tLegal = useTranslations("legal.nav");
@@ -55,6 +64,7 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
         <span className="block w-4 h-0.5 bg-branco-cinza transition-all duration-300" />
       </button>
 
+      {montado && createPortal(<>
       {/* Overlay — mesmo tratamento dos outros modais do produto (Modal.tsx) */}
       <div
         className={`fixed inset-0 z-[60] bg-fundo/80 backdrop-blur-sm transition-opacity duration-300 ${
@@ -212,16 +222,17 @@ export function MobileNav({ links, isAdmin = false, user = null }: MobileNavProp
                 {t("login")}
               </a>
               <a
-                href={`/${locale}/registo`}
+                href={`/${locale}/questionario`}
                 onClick={close}
                 className="btn btn-primario w-full min-h-14"
               >
-                {t("registar")}
+                {t("comecar")}
               </a>
             </>
           )}
         </div>
       </div>
+      </>, document.body)}
     </>
   );
 }

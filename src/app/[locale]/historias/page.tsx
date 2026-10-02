@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -15,11 +15,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "stories" });
+  const t = await getTranslations({ locale, namespace: "historias.meta" });
 
   return {
-    title: t("meta.title"),
-    description: t("meta.description"),
+    title: t("title"),
+    description: t("description"),
     alternates: {
       canonical: `/${locale}/historias`,
       languages: {
@@ -29,20 +29,25 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: t("meta.title"),
-      description: t("meta.description"),
+      title: t("title"),
+      description: t("description"),
       type: "website",
       locale: locale === "pt" ? "pt_PT" : locale === "es" ? "es_ES" : "en_US",
     },
     twitter: {
       card: "summary_large_image",
-      title: t("meta.title"),
-      description: t("meta.description"),
+      title: t("title"),
+      description: t("description"),
     },
   };
 }
 
-export default function HistoriasPageRoute() {
+export default async function HistoriasPageRoute({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   return (
     <div className="min-h-screen bg-fundo text-branco-cinza">
       <Navbar activePage="testimonials" />

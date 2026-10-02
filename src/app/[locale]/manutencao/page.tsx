@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -9,7 +9,12 @@ export const metadata: Metadata = {
 // Página exibida a visitantes não-admin quando maintenance_mode está
 // ativo (ver proxy.ts + src/lib/siteSettings.ts). Admins nunca são
 // redirecionados para aqui.
-export default async function ManutencaoPage() {
+export default async function ManutencaoPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("maintenance");
 
   return (

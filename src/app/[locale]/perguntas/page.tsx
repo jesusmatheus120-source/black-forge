@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FAQPage } from "@/features/landing/components/FAQPage";
+import { formatPriceCents, PLAN_PRICING } from "@/lib/pricing";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -15,11 +16,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "faqPage" });
+  const t = await getTranslations({ locale, namespace: "perguntas.meta" });
 
   return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
+    title: t("title"),
+    description: t("description"),
     alternates: {
       canonical: `/${locale}/perguntas`,
       languages: {
@@ -29,36 +30,34 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: t("metaTitle"),
-      description: t("metaDescription"),
+      title: t("title"),
+      description: t("description"),
       type: "website",
       locale: locale === "pt" ? "pt_PT" : locale === "es" ? "es_ES" : "en_US",
     },
     twitter: {
       card: "summary_large_image",
-      title: t("metaTitle"),
-      description: t("metaDescription"),
+      title: t("title"),
+      description: t("description"),
     },
   };
 }
 
-// JSON-LD FAQPage schema — server-side, uses PT questions for all locales (sufficient for SEO)
-async function FAQJsonLd({ locale }: { locale: string }) {
-  const t = await getTranslations({ locale, namespace: "faqPage" });
+// JSON-LD FAQPage — no servidor, no idioma da página. As perguntas são as
+// mesmas chaves que a página mostra; o preço é interpolado de PLAN_PRICING.
+const PERGUNTAS_JSONLD = [
+  "bfapp.q1", "bfapp.q2", "bfapp.q3", "coach.q1", "coach.q2",
+  "treino.q1", "alimentacao.q1", "progresso.q3", "planos.q1", "planos.q3", "comecar.q1",
+] as const;
 
-  const questions = [
-    { q: t("m1q"), a: t("m1a") },
-    { q: t("m2q"), a: t("m2a") },
-    { q: t("m3q"), a: t("m3a") },
-    { q: t("r1q"), a: t("r1a") },
-    { q: t("r3q"), a: t("r3a") },
-    { q: t("p1q"), a: t("p1a") },
-    { q: t("p2q"), a: t("p2a") },
-    { q: t("pay1q"), a: t("pay1a") },
-    { q: t("pay2q"), a: t("pay2a") },
-    { q: t("ai1q"), a: t("ai1a") },
-    { q: t("s1q"), a: t("s1a") },
-  ];
+async function FAQJsonLd({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: "perguntas.itens" });
+  const precos = {
+    mensal: formatPriceCents(PLAN_PRICING.monthly.amountCents, locale),
+    trimestral: formatPriceCents(PLAN_PRICING.quarterly.amountCents, locale),
+    anual: formatPriceCents(PLAN_PRICING.yearly.amountCents, locale),
+  };
+  const questions = PERGUNTAS_JSONLD.map((k) => ({ q: t(`${k}.p`), a: t(`${k}.r`, precos) }));
 
   const schema = {
     "@context": "https://schema.org",
@@ -86,6 +85,7 @@ export default async function PerguntasPageRoute({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = await params;
 
   return (

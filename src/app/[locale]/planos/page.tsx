@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -16,11 +16,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pricingPage" });
+  const t = await getTranslations({ locale, namespace: "planos.meta" });
 
   return {
-    title: t("meta.title"),
-    description: t("meta.description"),
+    title: t("title"),
+    description: t("description"),
     alternates: {
       canonical: `/${locale}/planos`,
       languages: {
@@ -30,25 +30,30 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: t("meta.title"),
-      description: t("meta.description"),
+      title: t("title"),
+      description: t("description"),
       type: "website",
       locale: locale === "pt" ? "pt_PT" : locale === "es" ? "es_ES" : "en_US",
     },
     twitter: {
       card: "summary_large_image",
-      title: t("meta.title"),
-      description: t("meta.description"),
+      title: t("title"),
+      description: t("description"),
     },
   };
 }
 
-export default async function PlanosPageRoute() {
+export default async function PlanosPageRoute({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   const isPublic = await isPlansPagePublic();
 
   // Resolve D-6: plans_page_public em site_settings agora tem efeito real.
   if (!isPublic) {
-    const t = await getTranslations("pricingPage.unavailable");
+    const t = await getTranslations("planos.indisponivel");
     return (
       <div
         className="flex min-h-screen flex-col items-center justify-center px-6 text-center text-branco-cinza"

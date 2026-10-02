@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "../../../i18n/routing";
 import { HtmlLang } from "../../components/ui/HtmlLang";
@@ -20,6 +20,11 @@ export default async function LocaleLayout({
   if (!(routing.locales as readonly string[]).includes(locale)) {
     notFound();
   }
+
+  // Sem isto, os Server Components que chamam `getTranslations()` sem
+  // idioma (Navbar, Footer, páginas) caíam no idioma por defeito: /en e
+  // /es saíam com o nav e metade do texto em português.
+  setRequestLocale(locale);
 
   const messages = await getMessages({ locale });
 

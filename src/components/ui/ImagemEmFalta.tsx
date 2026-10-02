@@ -37,6 +37,7 @@ export function ImagemEmFalta({
   className = '',
   preencher = false,
   fichaNoTopo = false,
+  classeTopo = '',
 }: {
   /** Número na lista de assets dos documentos. */
   numero: number
@@ -64,10 +65,19 @@ export function ImagemEmFalta({
    * meu plano" aterrava em cima da descrição do asset.
    */
   fichaNoTopo?: boolean
+  /** Padding de topo (classe Tailwind) para o que fica por cima — ex.: `pt-16` sob o nav. */
+  classeTopo?: string
 }) {
   const ficha = (
     <div className="p-4 sm:p-5">
-      <p className="medida-texto text-[0.8125rem] leading-snug text-aco-claro">
+      {/* Com texto por cima, em telemóvel a ficha fica a 3 linhas: a
+          descrição completa chocava com o título do hero (/planos). Em
+          desktop e na lista de assets lê-se inteira. */}
+      <p
+        className={`medida-texto text-[0.8125rem] leading-snug text-aco-claro ${
+          fichaNoTopo ? 'line-clamp-3 sm:line-clamp-none' : ''
+        }`}
+      >
         {descricao}
       </p>
       <p className="mt-1.5 text-[0.6875rem] text-aco">{dimensoes}</p>
@@ -84,6 +94,11 @@ export function ImagemEmFalta({
       data-media-reservada=""
       className={`relative flex flex-col overflow-hidden border border-dashed border-linha-forte ${
         fichaNoTopo ? 'justify-start' : 'justify-between'
+      } ${
+        // Espaço no topo para o que fica por cima do espaço reservado (o
+        // nav fixo num hero, o logo no painel de login): sem isto o selo e
+        // o início da ficha ficavam tapados.
+        classeTopo
       } ${
         preencher ? 'h-full w-full' : 'w-full rounded-[var(--radius-superficie)]'
       } ${className}`}

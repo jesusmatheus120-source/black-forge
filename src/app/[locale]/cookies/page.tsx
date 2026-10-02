@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "../../../../i18n/routing";
 import { getLegalPath, getLegalAlternates } from "@/features/legal/lib/paths";
 import { Navbar } from "@/components/layout/Navbar";
@@ -46,6 +46,7 @@ export default async function CookiesPageRoute({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = await params;
 
   return (

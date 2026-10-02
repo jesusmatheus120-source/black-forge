@@ -13,13 +13,18 @@ export async function AccountHeader({ nome, email }: Props) {
   const primeiroNome = nome?.trim().split(/\s+/)[0] || email;
 
   return (
-    <header className="flex items-center gap-4 sm:gap-5">
-      <AvatarInitials name={nome} email={email} size="lg" />
-      <div>
-        <h1 className="display display-secao text-branco-cinza">
-          {t("bemVindo", { nome: primeiroNome })}
-        </h1>
-        <p className="mt-1 text-sm text-aco">{t("headerSubtitulo")}</p>
+    <header>
+      <p className="eyebrow" style={{ color: "var(--color-brasa-texto)" }}>
+        {t("eyebrow")}
+      </p>
+      <div className="mt-6 flex items-center gap-4 sm:gap-6">
+        <AvatarInitials name={nome} email={email} size="lg" />
+        <div className="min-w-0">
+          <h1 className="display display-pagina text-branco-cinza">
+            {t("bemVindo", { nome: primeiroNome })}
+          </h1>
+          <p className="mt-2 text-base text-aco-claro">{t("headerSubtitulo")}</p>
+        </div>
       </div>
     </header>
   );

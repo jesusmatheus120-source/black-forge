@@ -61,7 +61,15 @@ export function PillNav({
     if (!ativa) return
     if (fila.scrollWidth <= fila.clientWidth) return
 
-    ativa.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    // Só o scroll HORIZONTAL da fila. `scrollIntoView` também mexia no
+    // scroll da página: ao montar, a homepage abria em telemóvel já a meio,
+    // na secção Adaptação, em vez de no hero.
+    const f = fila.getBoundingClientRect()
+    const a = ativa.getBoundingClientRect()
+    fila.scrollTo({
+      left: fila.scrollLeft + (a.left - f.left) - (f.width - a.width) / 2,
+      behavior: 'smooth',
+    })
   }, [activeId])
 
   const claro = tema === 'claro'
@@ -156,7 +164,21 @@ export function useSeccaoAtiva(ids: string[]): string {
       .filter((el): el is HTMLElement => el !== null)
 
     for (const el of elementos) observer.observe(el)
-    return () => observer.disconnect()
+
+    // Acima da primeira secção nenhuma cruza a faixa de leitura, e a barra
+    // ficava com a última secção vista ao voltar ao topo da página.
+    function noTopo() {
+      const primeira = elementos[0]
+      if (primeira && primeira.getBoundingClientRect().top > window.innerHeight * 0.3) {
+        setAtivo(ids[0])
+      }
+    }
+    window.addEventListener('scroll', noTopo, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', noTopo)
+    }
     // A lista é estável por secção; a string evita re-subscrever a cada render.
   }, [ids.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
 

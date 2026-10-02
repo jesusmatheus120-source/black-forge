@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { verifyUnsubscribeToken } from "@/lib/email/unsubscribeToken";
@@ -17,6 +17,7 @@ export default async function UnsubscribePage({
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ token?: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = await params;
   const { token } = await searchParams;
   const t = await getTranslations({ locale, namespace: "unsubscribe" });

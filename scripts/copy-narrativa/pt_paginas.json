@@ -1,0 +1,213 @@
+{
+  "comoFunciona": {
+    "meta": {
+      "title": "Como funciona | Black Forge",
+      "description": "Como é ter um coach pessoal com IA: conhece o teu contexto, decide contigo o treino e a alimentação, guarda o que fazes e ajusta quando a tua vida muda."
+    },
+    "hero": {
+      "titulo": "Como é ter um coach que te conhece.",
+      "lead": "Do primeiro questionário ao dia a dia: o que o BFApp faz por ti — e o que continua a ser teu.",
+      "cta": "Começar"
+    },
+    "pausa": {
+      "titulo": "Porque é que quase toda a gente para às três semanas?",
+      "p1": "Não é por falta de vontade.",
+      "p2": "É porque treinar sozinho é decidir tudo, todos os dias: que exercícios, quantas séries, onde, o que comer — e o que fazer quando alguma coisa dói ou a semana se desarruma.",
+      "p3": "Ao fim de um mês, o cansativo já não é o treino. É a decisão antes do treino.",
+      "destaque": "É essa decisão que o coach tira de cima de ti."
+    },
+    "dia": {
+      "eyebrow": "Um dia com o BFApp",
+      "titulo": "Do acordar ao fim da semana.",
+      "texto": "Como o coach entra num dia normal — com trabalho, pouco tempo e planos que mudam.",
+      "m1": {
+        "hora": "07:30",
+        "titulo": "Abres o BFApp e o dia já está decidido.",
+        "texto": "O treino de hoje está lá: o sítio, a duração, os exercícios. Não tens de pensar no que fazer."
+      },
+      "m2": {
+        "hora": "13:10",
+        "titulo": "Registas o almoço numa frase.",
+        "texto": "«Arroz, frango e salada.» O coach junta isso ao resto do teu dia."
+      },
+      "m3": {
+        "hora": "18:20",
+        "titulo": "A tarde complicou-se. Dizes ao coach.",
+        "texto": "«Hoje estou no parque.» A sessão muda para caber no tempo e no sítio onde estás."
+      },
+      "m4": {
+        "hora": "18:30",
+        "titulo": "Treinas. O resto já está decidido.",
+        "texto": "Séries, repetições e descanso definidos, cada exercício com uma indicação curta. No fim, marcas como feito."
+      },
+      "m5": {
+        "hora": "21:00",
+        "titulo": "Jantar com uma sugestão, não com uma regra.",
+        "texto": "O coach sabe que treinaste e sugere um jantar que serve o teu objetivo."
+      },
+      "m6": {
+        "hora": "Domingo",
+        "titulo": "Vês a semana — e o caminho.",
+        "texto": "Treinos feitos, refeições registadas, o que mudou e o que vem a seguir."
+      }
+    },
+    "inicio": {
+      "eyebrow": "Onde tudo começa",
+      "titulo": "O questionário é o primeiro contexto.",
+      "texto": "17 perguntas, uma de cada vez: objetivo, experiência, onde treinas e com que equipamento, quantos dias, quanto tempo, que zonas queres trabalhar, o que te dói e o que mais te custa.",
+      "texto2": "Podes parar a meio — as respostas ficam guardadas. No fim, vês o primeiro plano que saiu delas. Este, por exemplo:",
+      "cta": "Começar o questionário"
+    },
+    "faz": {
+      "eyebrow": "Sem letra pequena",
+      "titulo": "O que o coach faz. E o que não faz.",
+      "fazLabel": "Faz",
+      "naoLabel": "Não faz",
+      "f1": "Decide contigo o treino de cada dia",
+      "f2": "Adapta ao tempo, ao sítio e ao equipamento que tens",
+      "f3": "Retira os exercícios que podem agravar uma limitação",
+      "f4": "Ajuda-te a comer melhor e a registar o que comes",
+      "f5": "Mostra-te onde estavas, onde estás e quanto falta",
+      "f6": "Ajusta o plano quando a tua vida muda",
+      "n1": "Não substitui um médico, um fisioterapeuta ou um nutricionista",
+      "n2": "Não promete resultados em prazos",
+      "n3": "Não te obriga a contar calorias",
+      "n4": "Não treina por ti — continuas a ser tu a fazer"
+    },
+    "perguntas": {
+      "eyebrow": "Perguntas",
+      "titulo": "O que se pergunta sobre o coach."
+    },
+    "fecho": {
+      "titulo1": "Não precisas de estar motivado.",
+      "titulo2": "Precisas de dar ao coach o primeiro contexto.",
+      "texto": "O primeiro passo é o questionário. Podes parar a meio — as respostas ficam guardadas.",
+      "cta": "Começar"
+    }
+  },
+  "historias": {
+    "meta": {
+      "title": "Histórias | Black Forge",
+      "description": "Situações comuns — pouco tempo, rotina que muda, treino em casa, no parque ou no ginásio — e o que muda quando tens um coach que se adapta."
+    },
+    "hero": {
+      "titulo": "Ninguém chega aqui por não ter tentado.",
+      "lead": "O que se segue não são clientes nem testemunhos. São situações comuns — e o que um coach que se adapta muda em cada uma.",
+      "cta": "Começar"
+    },
+    "pausa": {
+      "titulo1": "Se já começaste dezenas de vezes,",
+      "titulo2": "não és o único.",
+      "texto": "Quase ninguém desiste por não querer. Desiste por ter de decidir tudo sozinho — e porque o plano não acompanha quando a vida muda."
+    },
+    "situacoesEyebrow": "Seis situações",
+    "seloExemplo": "Exemplo de conversa",
+    "oCoach": "O que o coach faz",
+    "situacoes": {
+      "s1": {
+        "etiqueta": "Pouco tempo",
+        "titulo": "Tens 25 minutos entre o trabalho e o jantar.",
+        "situacao": "Os miúdos, o trabalho, a casa. Quando sobra tempo, sobra pouco — e não chega para o treino que estava no papel.",
+        "coach": "Dizes quanto tempo tens. A sessão cabe nisso, sem fingir que tens uma hora.",
+        "user": "Hoje só tenho 25 minutos.",
+        "resposta": "Fazemos 4 exercícios em circuito, 24 minutos. O mesmo foco de hoje."
+      },
+      "s2": {
+        "etiqueta": "Em casa",
+        "titulo": "Treinas na sala, sem equipamento.",
+        "situacao": "Não queres ir a um ginásio, ou não tens como. Tens o chão, uma parede e pouco espaço.",
+        "coach": "O coach monta sessões com o peso do corpo e o que tens à volta — e sobe a dificuldade quando estiveres pronto.",
+        "user": "Só tenho o chão da sala.",
+        "resposta": "Chega. Corpo inteiro com o peso do corpo, 30 minutos, sem saltos para não incomodar o vizinho de baixo."
+      },
+      "s3": {
+        "etiqueta": "No ginásio",
+        "titulo": "Pagas o ginásio, mas não sabes o que fazer lá dentro.",
+        "situacao": "Máquinas que não sabes usar, pessoas que parecem saber. Acabas sempre a fazer as mesmas três coisas.",
+        "coach": "Chegas com a sessão decidida: que máquinas, quantas séries, quanto descanso. Sem improvisar.",
+        "user": "Estou no ginásio, tenho 50 minutos.",
+        "resposta": "Hoje: pernas e costas. Começa no leg press, 4×10. Explico cada exercício quando lá chegares."
+      },
+      "s4": {
+        "etiqueta": "No parque",
+        "titulo": "Preferes treinar ao ar livre.",
+        "situacao": "Um parque perto de casa, um banco, talvez uma barra. Mas nunca sabes bem o que fazer com isso.",
+        "coach": "O coach usa o que o parque tem e monta a sessão à volta disso.",
+        "user": "Estou no parque. Há um banco e uma barra.",
+        "resposta": "Perfeito. Remada na barra baixa, subidas ao banco e intervalos a correr. 30 minutos."
+      },
+      "s5": {
+        "etiqueta": "Rotina que muda",
+        "titulo": "Trabalhas por turnos. Nenhuma semana é igual.",
+        "situacao": "Quando tens a manhã livre, o plano diz que é dia de descanso. Quando tens folga, o corpo pede sofá.",
+        "coach": "Dizes ao coach como é a tua semana — e ele reorganiza os treinos à volta dela, semana a semana.",
+        "user": "Esta semana tenho turnos da noite.",
+        "resposta": "Passei os treinos para o início da tarde: 3 sessões curtas. O domingo fica livre."
+      },
+      "s6": {
+        "etiqueta": "Voltar",
+        "titulo": "Já treinaste a sério. Depois parou tudo.",
+        "situacao": "Um trabalho novo, uma mudança, um filho. Passaram dois anos e já não sabes por onde recomeçar.",
+        "coach": "Começas no nível em que estás hoje, não no de há dois anos. O coach sobe contigo à medida que voltas.",
+        "user": "Treinei durante anos, mas parei há dois.",
+        "resposta": "Começamos com 3 sessões leves por semana. Daqui a três semanas vemos como te sentes e subimos."
+      }
+    },
+    "procuram": {
+      "eyebrow": "O que as pessoas procuram",
+      "l1": {
+        "titulo": "Mais energia.",
+        "texto": "Para o dia, para a família, para ti."
+      },
+      "l2": {
+        "titulo": "Menos decisões.",
+        "texto": "Para não gastares a energia toda a escolher."
+      },
+      "l3": {
+        "titulo": "Mais estrutura.",
+        "texto": "Saber o que fazer, e quando."
+      },
+      "l4": {
+        "titulo": "Mais saúde.",
+        "texto": "Para estar presente nos anos que importam."
+      },
+      "l5": {
+        "titulo": "Mais confiança.",
+        "texto": "No corpo, na postura, na presença."
+      },
+      "l6": {
+        "titulo": "Voltar a aparecer.",
+        "texto": "Sobretudo nos dias em que não apetece."
+      }
+    },
+    "fecho": {
+      "titulo1": "A próxima história ainda não existe.",
+      "titulo2": "Porque ainda não começaste.",
+      "texto": "O primeiro treino não muda a tua vida. Mas pode mudar a direção dela.",
+      "cta": "Começar"
+    }
+  },
+  "nav": {
+    "comecar": "Começar"
+  },
+  "auth": {
+    "login": {
+      "tagline": "O teu coach está onde o deixaste.",
+      "quote": "Entra e vê o que faz sentido fazer hoje."
+    },
+    "registo": {
+      "tagline": "A conta onde o teu coach guarda o teu contexto.",
+      "quote": "As tuas respostas, os teus treinos e o teu progresso, num só sítio."
+    },
+    "conta": {
+      "eyebrow": "BFApp · A tua conta",
+      "progressoDescricao": "Onde começaste, onde estás e quanto falta — a partir do que registas.",
+      "brevemente": "Conceito"
+    }
+  },
+  "plan": {
+    "exemplo": {
+      "nota": "Perfil de exemplo: nunca treinou com regularidade, três dias por semana, 30 minutos por sessão, em casa e sem equipamento, joelho a proteger. O plano acima não é uma ilustração — é o primeiro plano que o BFApp monta a partir destas respostas."
+    }
+  }
+}

@@ -31,7 +31,7 @@ export async function Footer() {
 
   return (
     <footer className="secao-full bg-fundo pb-10">
-      <div className="gutter mx-auto flex w-full max-w-7xl flex-col gap-12">
+      <div className="gutter mx-auto flex w-full max-w-[110rem] flex-col gap-12">
         {/* ── Marca ── */}
         <div className="flex flex-col gap-6">
           <div className="flex items-center gap-3">
