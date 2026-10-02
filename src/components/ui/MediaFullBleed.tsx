@@ -104,6 +104,7 @@ export function MediaFullBleed({
             /* Havendo texto por cima, a ficha sobe para o topo e liberta a
                metade de baixo, que é onde o título e o CTA assentam. */
             fichaNoTopo={Boolean(children)}
+            sobNav={altura === 'hero'}
           />
         ) : ehVideo(ficheiro) ? (
           <>

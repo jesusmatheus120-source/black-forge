@@ -61,7 +61,15 @@ export function PillNav({
     if (!ativa) return
     if (fila.scrollWidth <= fila.clientWidth) return
 
-    ativa.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    // Só o scroll HORIZONTAL da fila. `scrollIntoView` também mexia no
+    // scroll da página: ao montar, a homepage abria em telemóvel já a meio,
+    // na secção Adaptação, em vez de no hero.
+    const f = fila.getBoundingClientRect()
+    const a = ativa.getBoundingClientRect()
+    fila.scrollTo({
+      left: fila.scrollLeft + (a.left - f.left) - (f.width - a.width) / 2,
+      behavior: 'smooth',
+    })
   }, [activeId])
 
   const claro = tema === 'claro'

@@ -37,6 +37,7 @@ export function ImagemEmFalta({
   className = '',
   preencher = false,
   fichaNoTopo = false,
+  sobNav = false,
 }: {
   /** Número na lista de assets dos documentos. */
   numero: number
@@ -64,6 +65,8 @@ export function ImagemEmFalta({
    * meu plano" aterrava em cima da descrição do asset.
    */
   fichaNoTopo?: boolean
+  /** O espaço começa no topo da página, por baixo do nav fixo. */
+  sobNav?: boolean
 }) {
   const ficha = (
     <div className="p-4 sm:p-5">
@@ -84,6 +87,10 @@ export function ImagemEmFalta({
       data-media-reservada=""
       className={`relative flex flex-col overflow-hidden border border-dashed border-linha-forte ${
         fichaNoTopo ? 'justify-start' : 'justify-between'
+      } ${
+        // Um hero começa por baixo do nav fixo (64px): sem isto o selo
+        // e o início da ficha ficavam tapados pela barra.
+        sobNav ? 'pt-16' : ''
       } ${
         preencher ? 'h-full w-full' : 'w-full rounded-[var(--radius-superficie)]'
       } ${className}`}
