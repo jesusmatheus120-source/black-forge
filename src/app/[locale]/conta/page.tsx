@@ -1,3 +1,4 @@
+import { setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { routing } from "../../../../i18n/routing";
 import { createClient } from "@/lib/supabase/server";
@@ -31,6 +32,7 @@ export default async function ContaPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = await params;
 
   const supabase = await createClient();

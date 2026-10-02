@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -43,7 +43,12 @@ export async function generateMetadata({
   };
 }
 
-export default async function PlanosPageRoute() {
+export default async function PlanosPageRoute({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   const isPublic = await isPlansPagePublic();
 
   // Resolve D-6: plans_page_public em site_settings agora tem efeito real.

@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { QuizShell } from '@/features/quiz/components/QuizShell'
 import { QuizHydrator } from '@/features/quiz/components/QuizHydrator'
 import { getSavedQuizProgress } from '@/features/quiz/lib/queries'
@@ -6,7 +6,12 @@ import { isQuizActive } from '@/lib/siteSettings'
 
 // Resolve D-6: quiz_active em site_settings agora tem efeito real —
 // quando desligado, mostra mensagem em vez do questionário.
-export default async function QuizPage() {
+export default async function QuizPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   const active = await isQuizActive()
 
   if (!active) {

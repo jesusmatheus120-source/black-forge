@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { AuthLayout } from "@/features/auth/components/AuthLayout";
 import { RecuperarPasswordForm } from "@/features/auth/components/RecuperarPasswordForm";
@@ -12,6 +12,7 @@ export default async function RecuperarPasswordPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "auth" });
 

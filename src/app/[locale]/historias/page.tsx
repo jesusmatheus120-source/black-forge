@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -42,7 +42,12 @@ export async function generateMetadata({
   };
 }
 
-export default function HistoriasPageRoute() {
+export default async function HistoriasPageRoute({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   return (
     <div className="min-h-screen bg-fundo text-branco-cinza">
       <Navbar activePage="testimonials" />

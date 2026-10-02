@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -43,7 +43,12 @@ export async function generateMetadata({
   };
 }
 
-export default async function ComoFuncionaPage() {
+export default async function ComoFuncionaPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   // Mesmo gerador, mesmo perfil de exemplo que a landing. O componente do
   // plano é de cliente (usa useTranslations), por isso os dados são gerados
   // aqui, no servidor, e descem por prop.

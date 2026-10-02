@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { AuthLayout } from "@/features/auth/components/AuthLayout";
 import { RegistoForm } from "@/features/auth/components/RegistoForm";
@@ -13,6 +13,7 @@ export default async function RegistoPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "auth" });
 

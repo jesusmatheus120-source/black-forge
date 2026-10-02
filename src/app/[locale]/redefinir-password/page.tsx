@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../../../i18n/routing";
 import { createClient } from "@/lib/supabase/server";
 import { AuthLayout } from "@/features/auth/components/AuthLayout";
@@ -15,6 +15,7 @@ export default async function RedefinirPasswordPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "auth" });
 
