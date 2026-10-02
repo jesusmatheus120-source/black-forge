@@ -37,6 +37,22 @@ export function NavShell({
 }) {
   const [escondido, setEscondido] = useState(false);
   const ultimoY = useRef(0);
+  const cascaRef = useRef<HTMLDivElement>(null);
+
+  // Diz às barras sticky (PillNav) onde podem colar: por baixo do nav
+  // quando está à vista, no topo quando se escondeu.
+  useEffect(() => {
+    function publicar() {
+      // offsetTop/offsetHeight ignoram o `transform`: a medição não pode
+      // depender de em que ponto da animação de entrada/saída o nav está.
+      const casca = cascaRef.current;
+      const altura = escondido || !casca ? 0 : casca.offsetTop + casca.offsetHeight;
+      document.documentElement.style.setProperty("--topo-sticky", `${Math.max(0, altura)}px`);
+    }
+    publicar();
+    window.addEventListener("resize", publicar);
+    return () => window.removeEventListener("resize", publicar);
+  }, [escondido]);
 
   useEffect(() => {
     ultimoY.current = window.scrollY;
@@ -63,6 +79,7 @@ export function NavShell({
 
   return (
     <div
+      ref={cascaRef}
       className={`fixed ${topOffsetClassName} left-0 right-0 z-50 transition-transform`}
       style={{
         transform: escondido ? "translateY(-100%)" : "translateY(0)",

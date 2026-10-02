@@ -127,11 +127,11 @@ export const HERO_PLANOS: EspacoMedia = {
   ficheiro: null,
 }
 
-/** D0 — Hero de `/historias`. Ficha na Fase 5. */
+/** D0 — Hero de `/historias`. */
 export const HERO_HISTORIAS: EspacoMedia = {
   numero: 103,
   descricao:
-    'Hero de "Histórias" — uma pessoa, contexto doméstico, nunca treino. Ficha de produção na Fase 5.',
+    'Uma pessoa de 30-50 anos em casa, num momento calmo do dia — à janela ou à mesa, telemóvel pousado ao lado. Nunca a treinar. Sujeito no terço DIREITO; os 45% da esquerda têm de ser superfície escura e lisa para o título assentar. Luz natural.',
   proporcao: '16 / 9',
   dimensoes: '2560 × 1440 (desktop) · 1200 × 1500 (mobile)',
   tipo: 'fotografia',

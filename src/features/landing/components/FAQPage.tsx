@@ -68,7 +68,16 @@ export function FAQPage() {
       <div id={HERO_SENTINEL_ID} aria-hidden="true" />
 
       {/* ═══ SUB-NAV fixa ═══ */}
-      <div className="sticky top-14 z-30 border-y border-linha bg-fundo/95 backdrop-blur-sm">
+      {/* `top` segue o nav (`--topo-sticky`, escrito pelo NavShell): por
+          baixo dele quando está à vista, no topo quando se esconde. Com
+          `top-14` fixo ficava uma faixa de conteúdo por cima da barra. */}
+      <div
+        className="sticky z-30 border-y border-linha bg-fundo/95 backdrop-blur-sm"
+        style={{
+          top: 'var(--topo-sticky, 3.5rem)',
+          transition: 'top var(--motion-base) var(--motion-ease)',
+        }}
+      >
         <div className="gutter mx-auto max-w-[110rem] py-2">
           <PillNav
             items={CATEGORIAS.map((c) => ({ id: c.id, label: t(`categorias.${c.id}`) }))}

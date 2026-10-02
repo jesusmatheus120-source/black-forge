@@ -1150,7 +1150,7 @@
       "selo": "Exemplo",
       "semana": "Semana 1",
       "exercicios": "{count} exercícios",
-      "exclusao": "exercícios ficaram fora deste plano, porque o perfil de exemplo indica uma limitação no joelho. Não são avisos ao lado do plano — saem.",
+      "exclusao": "{count, plural, one {exercício ficou fora deste plano} other {exercícios ficaram fora deste plano}}, porque o perfil de exemplo indica uma limitação no joelho. Não são avisos ao lado do plano — saem.",
       "nota": "Perfil de exemplo: nunca treinou com regularidade, três dias por semana, 30 minutos por sessão, em casa e sem equipamento, joelho a proteger. O plano acima não é uma ilustração — é o primeiro plano que o BFApp monta a partir destas respostas."
     },
     "card": {

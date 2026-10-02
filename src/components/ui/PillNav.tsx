@@ -164,7 +164,21 @@ export function useSeccaoAtiva(ids: string[]): string {
       .filter((el): el is HTMLElement => el !== null)
 
     for (const el of elementos) observer.observe(el)
-    return () => observer.disconnect()
+
+    // Acima da primeira secção nenhuma cruza a faixa de leitura, e a barra
+    // ficava com a última secção vista ao voltar ao topo da página.
+    function noTopo() {
+      const primeira = elementos[0]
+      if (primeira && primeira.getBoundingClientRect().top > window.innerHeight * 0.3) {
+        setAtivo(ids[0])
+      }
+    }
+    window.addEventListener('scroll', noTopo, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', noTopo)
+    }
     // A lista é estável por secção; a string evita re-subscrever a cada render.
   }, [ids.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
 

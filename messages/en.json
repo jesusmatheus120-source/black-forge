@@ -1150,7 +1150,7 @@
       "selo": "Example",
       "semana": "Week 1",
       "exercicios": "{count} exercises",
-      "exclusao": "exercises were left out of this plan, because the example profile reports a knee limitation. They are not warnings beside the plan — they are removed.",
+      "exclusao": "{count, plural, one {exercise was left out of this plan} other {exercises were left out of this plan}}, because the example profile reports a knee limitation. They are not warnings beside the plan — they are removed.",
       "nota": "Example profile: never trained regularly, three days a week, 30 minutes a session, at home with no equipment, a knee to protect. The plan above is not an illustration — it's the first plan BFApp builds from these answers."
     },
     "card": {

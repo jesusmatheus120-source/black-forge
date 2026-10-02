@@ -103,7 +103,7 @@ export function PlanoExemplo({
           lado do plano: os exercícios saem do plano. */}
       <div className="flex items-center gap-4 border-t border-linha bg-superficie-alta px-4 py-4 sm:px-5">
         <span className="display display-numero shrink-0 text-branco-cinza">{excluidos.length}</span>
-        <p className="text-[0.8125rem] leading-snug text-aco-claro">{t('exemplo.exclusao')}</p>
+        <p className="text-[0.8125rem] leading-snug text-aco-claro">{t('exemplo.exclusao', { count: excluidos.length })}</p>
       </div>
 
       {/* ── O que é de exemplo, dito por extenso ── */}

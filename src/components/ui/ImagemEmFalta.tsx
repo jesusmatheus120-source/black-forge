@@ -70,7 +70,14 @@ export function ImagemEmFalta({
 }) {
   const ficha = (
     <div className="p-4 sm:p-5">
-      <p className="medida-texto text-[0.8125rem] leading-snug text-aco-claro">
+      {/* Com texto por cima, em telemóvel a ficha fica a 3 linhas: a
+          descrição completa chocava com o título do hero (/planos). Em
+          desktop e na lista de assets lê-se inteira. */}
+      <p
+        className={`medida-texto text-[0.8125rem] leading-snug text-aco-claro ${
+          fichaNoTopo ? 'line-clamp-3 sm:line-clamp-none' : ''
+        }`}
+      >
         {descricao}
       </p>
       <p className="mt-1.5 text-[0.6875rem] text-aco">{dimensoes}</p>
