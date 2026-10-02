@@ -42,6 +42,7 @@ export function MediaFullBleed({
   scrim = 'esquerda',
   children,
   className = '',
+  classeTopo,
 }: {
   espaco: EspacoMedia
   /** `hero` = 86vh (desktop) / 72vh (mobile). `bloco` = 70vh. `auto` = o que o conteúdo pedir. */
@@ -50,6 +51,8 @@ export function MediaFullBleed({
   /** O texto que vive DENTRO da média. */
   children?: ReactNode
   className?: string
+  /** Só para o espaço reservado: padding de topo da ficha. Por defeito `pt-16` num hero (nav fixo). */
+  classeTopo?: string
 }) {
   const [podeAnimar, setPodeAnimar] = useState(false)
 
@@ -104,7 +107,7 @@ export function MediaFullBleed({
             /* Havendo texto por cima, a ficha sobe para o topo e liberta a
                metade de baixo, que é onde o título e o CTA assentam. */
             fichaNoTopo={Boolean(children)}
-            sobNav={altura === 'hero'}
+            classeTopo={classeTopo ?? (altura === 'hero' ? 'pt-16' : '')}
           />
         ) : ehVideo(ficheiro) ? (
           <>

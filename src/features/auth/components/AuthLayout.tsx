@@ -35,7 +35,7 @@ export function AuthLayout({ children, tagline, quote }: Props) {
       {/* ── Painel de média (desktop) ── */}
       <div className="relative hidden lg:block lg:w-[46%]">
         <div className="sticky top-0 h-screen">
-          <MediaFullBleed espaco={AUTH_PAINEL} altura="auto" scrim="base" className="h-full">
+          <MediaFullBleed espaco={AUTH_PAINEL} altura="auto" scrim="base" className="h-full" classeTopo="pt-24">
             <div className="flex h-full flex-col justify-between p-12">
               <a href={`/${locale}`} className="inline-flex w-fit">
                 <LogoBF altura={36} comTextoAlternativo />
